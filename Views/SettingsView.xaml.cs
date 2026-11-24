@@ -1,0 +1,358 @@
+using System.Net.Http;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using FUStudioInventar.Helpers;
+using FUStudioInventar.Models;
+using FUStudioInventar.Services;
+
+namespace FUStudioInventar.Views;
+
+public partial class SettingsView : UserControl
+{
+    private bool _ready;
+
+    public SettingsView()
+    {
+        InitializeComponent();
+
+        ModelBox.ItemsSource = AppSettings.Models.Select(m => m.Label).ToList();
+        int idx = Array.FindIndex(AppSettings.Models, m => m.Id == AppSettings.Model);
+        ModelBox.SelectedIndex = idx >= 0 ? idx : 0;
+        SearchesBox.ItemsSource = Enumerable.Range(1, 10).Select(i => i.ToString()).ToList();
+        SearchesBox.SelectedIndex = AppSettings.MaxSearches - 1;
+        WebSearchBox.IsChecked = AppSettings.WebSearch;
+
+        UpdateDataInfo();
+        AutoBackupBox.IsChecked = BackupService.Enabled;
+        var keeps = new[] { 3, 5, 10, 20, 30, 50 };
+        KeepBox.ItemsSource = keeps;
+        KeepBox.SelectedItem = keeps.Contains(BackupService.Keep) ? BackupService.Keep : 10;
+        UpdateBackupInfo();
+        var v = Assembly.GetExecutingAssembly().GetName().Version;
+        AboutText.Text = $"FU Studio Inventar {v?.Major}.{v?.Minor}.{v?.Build}\n" +
+                         "Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.\n" +
+                         "Online-Quellen: Reverb (Angebote/Fotos), ModularGrid (Eurorack), Produktseiten der Hersteller, Wikipedia/Wikimedia Commons als Rückfall, optional Claude API mit Websuche.";
+
+        UpdateKeyState();
+        UpdateReverbState();
+        _ready = true;
+    }
+
+    private void UpdateKeyState()
+    {
+        bool has = AppSettings.HasApiKey;
+        KeyStateText.Text = has ? "Key gespeichert" : "kein Key";
+        KeyStateText.Foreground = has ? Brushes2.Success : Brushes2.Grey;
+        KeyState.BorderBrush = has ? Brushes2.Success : Brushes2.Grey;
+        KeyBox.Password = "";
+        TestButton.IsEnabled = has;
+    }
+
+    private void SaveKey_Click(object sender, RoutedEventArgs e)
+    {
+        var key = KeyBox.Password.Trim();
+        if (key.Length == 0) { KeyMessage.Text = "Bitte den API-Key einfügen."; return; }
+        if (!key.StartsWith("sk-", StringComparison.Ordinal))
+        {
+            var r = MessageBox.Show("Der Key beginnt nicht mit „sk-“. Trotzdem speichern?", "API-Key", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (r != MessageBoxResult.Yes) return;
+        }
+        AppSettings.ApiKey = key;
+        UpdateKeyState();
+        KeyMessage.Text = "Gespeichert. Tipp: „Verbindung testen“.";
+    }
+
+    private async void TestKey_Click(object sender, RoutedEventArgs e)
+    {
+        var key = KeyBox.Password.Trim().Length > 0 ? KeyBox.Password.Trim() : AppSettings.ApiKey;
+        if (string.IsNullOrWhiteSpace(key)) { KeyMessage.Text = "Kein Key vorhanden."; return; }
+        TestButton.IsEnabled = false;
+        KeyMessage.Text = "Teste Verbindung …";
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+            await ClaudeResearch.TestKeyAsync(key, cts.Token);
+            KeyMessage.Text = "✓ Verbindung erfolgreich – der Key funktioniert.";
+        }
+        catch (ClaudeException ex) { KeyMessage.Text = "✗ " + ex.Message; }
+        catch (HttpRequestException ex) { KeyMessage.Text = "✗ Keine Verbindung: " + ex.Message; }
+        catch (OperationCanceledException) { KeyMessage.Text = "✗ Zeitüberschreitung."; }
+        finally { TestButton.IsEnabled = AppSettings.HasApiKey; }
+    }
+
+    private void RemoveKey_Click(object sender, RoutedEventArgs e)
+    {
+        if (!AppSettings.HasApiKey) return;
+        if (MessageBox.Show("Gespeicherten API-Key entfernen?", "API-Key", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        AppSettings.ApiKey = "";
+        UpdateKeyState();
+        KeyMessage.Text = "Key entfernt.";
+    }
+
+    private void Console_Click(object sender, RoutedEventArgs e) => Shell.Open("https://console.anthropic.com/");
+
+    private void Model_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_ready && ModelBox.SelectedIndex >= 0) AppSettings.Model = AppSettings.Models[ModelBox.SelectedIndex].Id;
+    }
+
+    private void Searches_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_ready && SearchesBox.SelectedIndex >= 0) AppSettings.MaxSearches = SearchesBox.SelectedIndex + 1;
+    }
+
+    private void WebSearch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_ready) AppSettings.WebSearch = WebSearchBox.IsChecked == true;
+    }
+
+    // ------------------------------------------------------------ Reverb
+
+    private void UpdateReverbState()
+    {
+        bool has = AppSettings.HasReverbToken;
+        ReverbStateText.Text = has ? "Token gespeichert" : "kein Token";
+        ReverbStateText.Foreground = has ? Brushes2.Success : Brushes2.Grey;
+        ReverbState.BorderBrush = has ? Brushes2.Success : Brushes2.Grey;
+        ReverbBox.Password = "";
+        ReverbTestButton.IsEnabled = has;
+    }
+
+    private void SaveReverb_Click(object sender, RoutedEventArgs e)
+    {
+        var t = ReverbBox.Password.Trim();
+        if (t.Length == 0) { ReverbMessage.Text = "Bitte den Token einfügen."; return; }
+        AppSettings.ReverbToken = t;
+        UpdateReverbState();
+        ReverbMessage.Text = "Gespeichert. Tipp: „Verbindung testen“.";
+    }
+
+    private async void TestReverb_Click(object sender, RoutedEventArgs e)
+    {
+        var t = ReverbBox.Password.Trim().Length > 0 ? ReverbBox.Password.Trim() : AppSettings.ReverbToken;
+        if (string.IsNullOrWhiteSpace(t)) { ReverbMessage.Text = "Kein Token vorhanden."; return; }
+        ReverbTestButton.IsEnabled = false;
+        ReverbMessage.Text = "Teste Verbindung …";
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+            await ReverbClient.TestTokenAsync(t, cts.Token);
+            ReverbMessage.Text = "✓ Verbindung erfolgreich – der Token funktioniert.";
+        }
+        catch (ReverbException ex) { ReverbMessage.Text = "✗ " + ex.Message; }
+        catch (HttpRequestException ex) { ReverbMessage.Text = "✗ Keine Verbindung: " + ex.Message; }
+        catch (OperationCanceledException) { ReverbMessage.Text = "✗ Zeitüberschreitung."; }
+        finally { ReverbTestButton.IsEnabled = AppSettings.HasReverbToken; }
+    }
+
+    private void RemoveReverb_Click(object sender, RoutedEventArgs e)
+    {
+        if (!AppSettings.HasReverbToken) return;
+        if (MessageBox.Show("Gespeicherten Reverb-Token entfernen?", "Reverb", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        AppSettings.ReverbToken = "";
+        UpdateReverbState();
+        ReverbMessage.Text = "Token entfernt.";
+    }
+
+    private void ReverbSite_Click(object sender, RoutedEventArgs e) => Shell.Open("https://reverb.com/");
+
+    private void OpenLog_Click(object sender, RoutedEventArgs e)
+    {
+        if (File.Exists(OnlineLog.FilePath)) Shell.Open(OnlineLog.FilePath);
+        else MessageBox.Show("Bisher wurden keine Fehler bei Online-Abfragen protokolliert.", "Online-Protokoll", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    // ------------------------------------------------------------ Datenordner / Synchronisation
+
+    private void UpdateDataInfo()
+    {
+        bool isDefault = DataLocation.IsDefault(App.Db.DataDir);
+        DataPath.Text = "Datenordner: " + App.Db.DataDir +
+                        (isDefault ? "  (lokaler Standardordner)" : "") +
+                        "\nDatenbank, importierte Bilder und Dokumente liegen dort.";
+        SyncHint.Text = isDefault
+            ? "Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen. " +
+              "Auf dem zweiten Rechner anschließend denselben Ordner auswählen."
+            : "Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner " +
+              "gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.";
+        ResetDataDirButton.Visibility = isDefault ? Visibility.Collapsed : Visibility.Visible;
+
+        var conflicts = DataLocation.FindConflictCopies(App.Db.DataDir);
+        ConflictText.Visibility = conflicts.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        ConflictText.Text = conflicts.Count > 0
+            ? "Achtung – Konfliktkopien im Datenordner: " + string.Join(", ", conflicts) +
+              ". Änderungen daraus bei Bedarf von Hand übertragen, danach die Kopien löschen."
+            : "";
+    }
+
+    private void ChangeDataDir_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFolderDialog
+        {
+            Title = "Neuen Datenordner wählen (z. B. ein Ordner in Synology Drive)",
+            InitialDirectory = Path.GetDirectoryName(App.Db.DataDir.TrimEnd('\\')) ?? "",
+        };
+        if (dlg.ShowDialog() != true) return;
+        SwitchTo(dlg.FolderName);
+    }
+
+    private void ResetDataDir_Click(object sender, RoutedEventArgs e) => SwitchTo(DataLocation.DefaultDir);
+
+    private void SwitchTo(string target)
+    {
+        const string title = "Datenordner ändern";
+        target = Path.GetFullPath(target).TrimEnd('\\');
+        var current = Path.GetFullPath(App.Db.DataDir).TrimEnd('\\');
+        if (string.Equals(target, current, StringComparison.OrdinalIgnoreCase))
+        {
+            MessageBox.Show("Das ist bereits der aktuelle Datenordner.", title, MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        if (target.StartsWith(current + "\\", StringComparison.OrdinalIgnoreCase) || current.StartsWith(target + "\\", StringComparison.OrdinalIgnoreCase))
+        {
+            MessageBox.Show("Der neue Datenordner darf nicht innerhalb des bisherigen liegen (und umgekehrt).", title, MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        var targetDb = Path.Combine(target, Data.Database.DbFileName);
+        if (File.Exists(targetDb))
+        {
+            int n = Data.Database.CountDevicesIn(targetDb);
+            if (n < 0)
+            {
+                MessageBox.Show("Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.\n" +
+                                "Ist die Synchronisation schon abgeschlossen?", title, MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var lockInfo = InstanceLock.Read(target);
+            string lockNote = lockInfo != null && !lockInfo.IsThisMachine && !lockInfo.IsStale
+                ? $"\n\nHinweis: Das Inventar ist gerade auf „{lockInfo.Machine}“ geöffnet."
+                : "";
+            if (MessageBox.Show(
+                    $"In diesem Ordner liegt bereits ein Inventar mit {n} Geräten.\n\n{target}\n\n" +
+                    "Dieses Inventar ab jetzt verwenden? Die Daten im bisherigen Ordner bleiben unverändert erhalten, " +
+                    "werden aber nicht übernommen." + lockNote + "\n\nDie App startet danach neu.",
+                    title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            DataLocation.Set(target);
+            DataLocation.Restart();
+            return;
+        }
+
+        if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any() &&
+            MessageBox.Show("Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.\n" +
+                            Path.Combine(target, "FUStudioInventar-Daten") + "\n\nTrotzdem diesen Ordner verwenden?",
+                            title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+
+        if (MessageBox.Show(
+                "Das Inventar (Datenbank, Bilder und Dokumente) wird kopiert nach:\n\n" + target + "\n\n" +
+                "Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.\n\nFortfahren?",
+                title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+
+        try
+        {
+            Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
+            App.Db.CopyDataTo(target);
+        }
+        catch (Exception ex)
+        {
+            Mouse.OverrideCursor = null;
+            MessageBox.Show("Das Kopieren ist fehlgeschlagen:\n\n" + ex.Message + "\n\nDer bisherige Datenordner wird weiter verwendet.",
+                title, MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+        Mouse.OverrideCursor = null;
+        DataLocation.Set(target);
+        MessageBox.Show("Fertig. Das Inventar liegt jetzt in:\n" + target + "\n\n" +
+                        "Auf dem zweiten Rechner nach der Synchronisation unter Einstellungen → „Datenordner ändern …“ denselben Ordner wählen.",
+                        title, MessageBoxButton.OK, MessageBoxImage.Information);
+        DataLocation.Restart();
+    }
+
+    // ------------------------------------------------------------ Sicherung
+
+    private void UpdateBackupInfo()
+    {
+        var list = BackupService.List();
+        BackupInfo.Text = list.Count == 0
+            ? "Noch keine Sicherung vorhanden."
+            : $"Letzte Sicherung: {list[0].Created:dd.MM.yyyy HH:mm} Uhr  ·  {list.Count} Sicherung(en) im Ordner „{BackupService.FolderName}“";
+    }
+
+    private void AutoBackup_Changed(object sender, RoutedEventArgs e)
+    {
+        if (!_ready) return;
+        BackupService.Enabled = AutoBackupBox.IsChecked == true;
+    }
+
+    private void Keep_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_ready || KeepBox.SelectedItem is not int n) return;
+        BackupService.Keep = n;
+        BackupService.Prune();
+        UpdateBackupInfo();
+    }
+
+    private void BackupNow_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var f = BackupService.Create("manuell");
+            UpdateBackupInfo();
+            MessageBox.Show("Sicherung erstellt:\n" + f, "Sicherung", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Die Sicherung ist fehlgeschlagen:\n\n" + ex.Message, "Sicherung", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    private void Restore_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Sicherung zum Wiederherstellen auswählen",
+            Filter = "Inventar-Sicherung|*.db",
+            InitialDirectory = Directory.Exists(BackupService.Folder) ? BackupService.Folder : App.Db.DataDir
+        };
+        if (dlg.ShowDialog() != true) return;
+        if (string.Equals(Path.GetFullPath(dlg.FileName), Path.GetFullPath(App.Db.DbPath), StringComparison.OrdinalIgnoreCase))
+        {
+            MessageBox.Show("Das ist die aktuell verwendete Datenbank.", "Wiederherstellen", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        int n = Data.Database.CountDevicesIn(dlg.FileName);
+        if (n < 0)
+        {
+            MessageBox.Show("Die gewählte Datei ist keine gültige Inventar-Datenbank.", "Wiederherstellen", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        var when = File.GetLastWriteTime(dlg.FileName);
+        if (MessageBox.Show(
+                $"Sicherung vom {when:dd.MM.yyyy HH:mm} Uhr mit {n} Geräten wiederherstellen?\n\n" +
+                "Der aktuelle Stand wird vorher als Sicherung „vor Wiederherstellung“ abgelegt und kann so zurückgeholt werden.\n\n" +
+                "Die App startet danach neu.",
+                "Wiederherstellen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        try
+        {
+            BackupService.Restore(dlg.FileName);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Die Wiederherstellung ist fehlgeschlagen:\n\n" + ex.Message, "Wiederherstellen", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+        App.SkipAutoBackup = true;
+        DataLocation.Restart();
+    }
+
+    private void OpenBackupFolder_Click(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(BackupService.Folder);
+        Shell.Open(BackupService.Folder);
+    }
+
+    private void OpenFolder_Click(object sender, RoutedEventArgs e) => Shell.Open(App.Db.DataDir);
+    private void Stats_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Statistics);
+}

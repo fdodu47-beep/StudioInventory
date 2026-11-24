@@ -1,0 +1,72 @@
+<UserControl x:Class="FUStudioInventar.Views.StatsRow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="StatIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="32" />
+            <Setter Property="Foreground" Value="{StaticResource AccentSoftBrush}" />
+            <Setter Property="Margin" Value="28,0,24,0" />
+        </Style>
+        <Style x:Key="StatNumber" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+            <Setter Property="FontSize" Value="34" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="StatLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Foreground" Value="#C9D6D9" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="18" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="18" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="18" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Button x:Name="CardDevices" Grid.Column="0" Height="104" Style="{StaticResource CardButton}" Click="Devices_Click">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource StatIcon}" Text="&#xE81E;" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="DevicesNumber" Style="{StaticResource StatNumber}" Text="0" />
+                    <TextBlock Style="{StaticResource StatLabel}" Text="Gerätepositionen" />
+                </StackPanel>
+            </StackPanel>
+        </Button>
+
+        <Button x:Name="CardImages" Grid.Column="2" Height="104" Style="{StaticResource CardButton}" Click="Devices_Click">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource StatIcon}" Text="&#xE8B9;" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="ImagesNumber" Style="{StaticResource StatNumber}" Text="0" />
+                    <TextBlock Style="{StaticResource StatLabel}" Text="Gerätebilder" />
+                </StackPanel>
+            </StackPanel>
+        </Button>
+
+        <Button x:Name="CardWishlist" Grid.Column="4" Height="104" Style="{StaticResource CardButton}" Click="Wishlist_Click">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource StatIcon}" Text="&#xEB51;" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="WishlistNumber" Style="{StaticResource StatNumber}" Text="0" />
+                    <TextBlock Style="{StaticResource StatLabel}" Text="Wishlist" />
+                </StackPanel>
+            </StackPanel>
+        </Button>
+
+        <Button x:Name="CardEurorack" Grid.Column="6" Height="104" Style="{StaticResource CardButton}" Click="Eurorack_Click">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource StatIcon}" Text="&#xE950;" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="EurorackNumber" Style="{StaticResource StatNumber}" Text="0" />
+                    <TextBlock Style="{StaticResource StatLabel}" Text="Eurorack-Module" />
+                </StackPanel>
+            </StackPanel>
+        </Button>
+    </Grid>
+</UserControl>

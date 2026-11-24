@@ -1,0 +1,427 @@
+using System.ComponentModel;
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Media;
+
+namespace FUStudioInventar.Models;
+
+public abstract class Observable : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler PropertyChanged;
+    protected void OnChanged([CallerMemberName] string name = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+}
+
+/// <summary>Formatierung (deutsch).</summary>
+public static class Fmt
+{
+    public static readonly CultureInfo De = new("de-DE");
+
+    public static string Price(double? p) => p.HasValue ? p.Value.ToString("N2", De) + " €" : "–";
+
+    public static string Relative(DateTime t)
+    {
+        var diff = DateTime.Now - t;
+        if (diff.TotalMinutes < 1) return "gerade eben";
+        if (diff.TotalMinutes < 60) return $"vor {(int)diff.TotalMinutes} Min.";
+        if (t.Date == DateTime.Today) return $"vor {(int)diff.TotalHours} Std.";
+        if (t.Date == DateTime.Today.AddDays(-1)) return "gestern";
+        int days = (DateTime.Today - t.Date).Days;
+        if (days < 30) return $"vor {days} Tagen";
+        return t.ToString("dd.MM.yyyy", De);
+    }
+
+    public static string Stamp(DateTime t)
+    {
+        if (t.Date == DateTime.Today) return "Heute, " + t.ToString("HH:mm", De);
+        if (t.Date == DateTime.Today.AddDays(-1)) return "Gestern, " + t.ToString("HH:mm", De);
+        return t.ToString("dd.MM.yyyy, HH:mm", De);
+    }
+
+    public static string Size(long bytes)
+    {
+        if (bytes >= 1024 * 1024) return (bytes / 1048576.0).ToString("0.0", De) + " MB";
+        if (bytes >= 1024) return (bytes / 1024.0).ToString("0", De) + " KB";
+        return bytes + " B";
+    }
+
+    /// <summary>
+    /// Flexibles Datum für Kauf/Garantie. Eingabe: „15.04.2025“, „15.4.25“, „04.2025“, „4/2025“, „2025“, „2025-04-15“.
+    /// Gespeichert wird „yyyy-MM-dd“, „yyyy-MM“ oder „yyyy“ (je nach Genauigkeit).
+    /// </summary>
+    public static bool TryParseFlexDate(string text, out string stored)
+    {
+        stored = "";
+        var t = (text ?? "").Trim();
+        if (t.Length == 0) return true;
+        t = t.Replace('/', '.').Replace(" ", "");
+        int Year(string y) { int v = int.Parse(y, CultureInfo.InvariantCulture); return v < 100 ? 2000 + v : v; }
+        Match m;
+        if ((m = Regex.Match(t, @"^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$")).Success)
+            return Build(int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value), m.Groups[3].Success ? int.Parse(m.Groups[3].Value) : 0, out stored);
+        if ((m = Regex.Match(t, @"^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$")).Success)
+            return Build(Year(m.Groups[3].Value), int.Parse(m.Groups[2].Value), int.Parse(m.Groups[1].Value), out stored);
+        if ((m = Regex.Match(t, @"^(\d{1,2})\.(\d{4})$")).Success)
+            return Build(int.Parse(m.Groups[2].Value), int.Parse(m.Groups[1].Value), 0, out stored);
+        if ((m = Regex.Match(t, @"^(\d{4})$")).Success)
+            return Build(int.Parse(m.Groups[1].Value), 0, 0, out stored);
+        return false;
+    }
+
+    private static bool Build(int y, int mo, int d, out string stored)
+    {
+        stored = "";
+        if (y < 1950 || y > 2100) return false;
+        if (mo == 0) { stored = y.ToString("0000", CultureInfo.InvariantCulture); return true; }
+        if (mo < 1 || mo > 12) return false;
+        if (d == 0) { stored = $"{y:0000}-{mo:00}"; return true; }
+        if (d < 1 || d > DateTime.DaysInMonth(y, mo)) return false;
+        stored = $"{y:0000}-{mo:00}-{d:00}";
+        return true;
+    }
+
+    /// <summary>Gespeichertes flexibles Datum zur Anzeige („15.04.2025“, „04.2025“, „2025“).</summary>
+    public static string FlexDate(string stored)
+    {
+        if (string.IsNullOrWhiteSpace(stored)) return "";
+        var p = stored.Split('-');
+        return p.Length switch
+        {
+            3 => $"{p[2]}.{p[1]}.{p[0]}",
+            2 => $"{p[1]}.{p[0]}",
+            _ => stored
+        };
+    }
+
+    /// <summary>Letzter Tag des angegebenen Zeitraums (für Garantie-Vergleiche).</summary>
+    public static DateTime? FlexDateEnd(string stored)
+    {
+        if (string.IsNullOrWhiteSpace(stored)) return null;
+        var p = stored.Split('-');
+        try
+        {
+            int y = int.Parse(p[0], CultureInfo.InvariantCulture);
+            if (p.Length == 1) return new DateTime(y, 12, 31);
+            int m = int.Parse(p[1], CultureInfo.InvariantCulture);
+            if (p.Length == 2) return new DateTime(y, m, DateTime.DaysInMonth(y, m));
+            return new DateTime(y, m, int.Parse(p[2], CultureInfo.InvariantCulture));
+        }
+        catch { return null; }
+    }
+
+    public static bool TryParsePrice(string text, out double? value)
+    {
+        value = null;
+        if (string.IsNullOrWhiteSpace(text)) return true;
+        var t = text.Replace("€", "").Replace("EUR", "").Replace(" ", "").Trim();
+        // "1299.00" (Punkt als Dezimaltrenner) erkennen
+        if (t.Contains('.') && !t.Contains(','))
+        {
+            int idx = t.LastIndexOf('.');
+            int decimals = t.Length - idx - 1;
+            if (decimals is 1 or 2) t = t.Substring(0, idx).Replace(".", "") + "," + t.Substring(idx + 1);
+        }
+        if (double.TryParse(t, NumberStyles.Number, De, out var v)) { value = v; return true; }
+        return false;
+    }
+}
+
+/// <summary>Stammdaten (Kategorien, Status ...).</summary>
+public static class Catalog
+{
+    public const string StatusInventory = "Im Inventar";
+    public const string StatusWishlist = "Wishlist";
+    public const string StatusSold = "Verkauft";
+    public const string EurorackCategory = "Eurorack-Modul";
+
+    public static readonly string[] Statuses =
+        { "Im Inventar", "Verliehen", "In Reparatur", "Verkauft", "Wishlist" };
+
+    public static readonly string[] Categories =
+    {
+        "Synthesizer", "Drum-Synthesizer", "Drum-Computer", "Groovebox", "Sampler", "Keyboard",
+        "Eurorack-Modul", "Eurorack-Gehäuse", "Effektgerät", "Audio-Interface", "Mixer",
+        "Controller", "Monitoring", "Mikrofon", "Kopfhörer", "Software", "Kabel & Zubehör", "Sonstiges"
+    };
+
+    public static readonly string[] ModuleTypes =
+        { "Tischgerät", "19\"-Rackgerät", "Keyboard", "Eurorack", "Pedal", "Software", "Zubehör" };
+
+    public static readonly string[] FirmwareStates = { "Aktuell", "Update verfügbar", "Unbekannt" };
+
+    public static string PrefixFor(string category, string status)
+    {
+        if (status == StatusWishlist) return "WL";
+        return category switch
+        {
+            "Synthesizer" or "Drum-Synthesizer" or "Drum-Computer" or "Groovebox" or "Sampler" or "Keyboard" => "ST",
+            "Eurorack-Modul" or "Eurorack-Gehäuse" => "EU",
+            "Audio-Interface" or "Mixer" or "Monitoring" or "Mikrofon" or "Kopfhörer" => "AU",
+            "Effektgerät" => "FX",
+            "Controller" => "CT",
+            "Software" => "SW",
+            _ => "SO"
+        };
+    }
+
+    public static string GlyphFor(string category) => category switch
+    {
+        "Eurorack-Modul" or "Eurorack-Gehäuse" => "",
+        "Audio-Interface" or "Mixer" => "",
+        "Mikrofon" => "",
+        "Kopfhörer" or "Monitoring" => "",
+        "Software" => "",
+        "Controller" or "Keyboard" => "",
+        _ => ""
+    };
+
+    public static Brush StatusBrush(string status) => status switch
+    {
+        "Im Inventar" => Brushes2.Success,
+        "Verliehen" => Brushes2.Info,
+        "In Reparatur" => Brushes2.Warning,
+        "Wishlist" => Brushes2.Accent,
+        _ => Brushes2.Grey
+    };
+}
+
+public static class Brushes2
+{
+    public static readonly Brush Success = Make("#2ECC71");
+    public static readonly Brush Warning = Make("#F5A623");
+    public static readonly Brush Info = Make("#5AA9F0");
+    public static readonly Brush Accent = Make("#34D3BA");
+    public static readonly Brush Grey = Make("#7C8F95");
+    public static readonly Brush Danger = Make("#E5534B");
+
+    public static Brush Make(string hex)
+    {
+        var b = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+        b.Freeze();
+        return b;
+    }
+}
+
+public class Device : Observable
+{
+    public long Id { get; set; }
+    public string InventoryId { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Manufacturer { get; set; } = "";
+    public string Category { get; set; } = "Synthesizer";
+    public string Status { get; set; } = Catalog.StatusInventory;
+    public string ModuleType { get; set; } = "Tischgerät";
+    public double? Price { get; set; }
+    public string Description { get; set; } = "";
+    public string Notes { get; set; } = "";
+    public DateTime? NotesUpdatedAt { get; set; }
+    public int? Hp { get; set; }
+    public string CaseName { get; set; } = "";
+    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime UpdatedAt { get; set; } = DateTime.Now;
+    public double? MarketValue { get; set; }
+    public DateTime? MarketCheckedAt { get; set; }
+
+    // Kauf & Garantie (ab 1.4.0); Datumsangaben als „yyyy-MM-dd“, „yyyy-MM“ oder „yyyy“
+    public string SerialNumber { get; set; } = "";
+    public string PurchaseDate { get; set; } = "";
+    public string Dealer { get; set; } = "";
+    public string WarrantyUntil { get; set; } = "";
+
+    // aus Abfragen ergänzt
+    public string PrimaryImage { get; set; }
+    public int ImageCount { get; set; }
+    public int LinkCount { get; set; }
+    public string FirstUrl { get; set; }
+
+    private bool _fav;
+    public bool IsFavorite
+    {
+        get => _fav;
+        set { _fav = value; OnChanged(); OnChanged(nameof(FavoriteGlyph)); }
+    }
+
+    public string FavoriteGlyph => IsFavorite ? "" : "";
+    public string PriceText => Fmt.Price(Price);
+    public string UpdatedText => Fmt.Relative(UpdatedAt);
+    public bool IsWishlist => Status == Catalog.StatusWishlist;
+    public string PlaceholderGlyph => Catalog.GlyphFor(Category);
+    public Brush StatusBrush => Catalog.StatusBrush(Status);
+    public string HpText => Hp.HasValue ? Hp + " HP" : "–";
+    public string Subtitle => string.IsNullOrEmpty(InventoryId) ? Category : $"{Category}  ·  {InventoryId}";
+    public string HeaderLine => string.Join("  ·  ", new[] { Manufacturer, Category, InventoryId }.Where(s => !string.IsNullOrWhiteSpace(s)));
+    public string DisplayDescription => string.IsNullOrWhiteSpace(Description) ? "Noch keine Beschreibung hinterlegt." : Description;
+    public double TileWidth => Math.Max(46, (Hp ?? 8) * 9.0);
+    public bool HasUrl => !string.IsNullOrWhiteSpace(FirstUrl);
+    public string SerialText => string.IsNullOrWhiteSpace(SerialNumber) ? "–" : SerialNumber;
+    public string PurchaseDateText => string.IsNullOrWhiteSpace(PurchaseDate) ? "–" : Fmt.FlexDate(PurchaseDate);
+    public string DealerText => string.IsNullOrWhiteSpace(Dealer) ? "–" : Dealer;
+    public string WarrantyText => string.IsNullOrWhiteSpace(WarrantyUntil) ? "–" : "bis " + Fmt.FlexDate(WarrantyUntil);
+    public bool HasPurchaseInfo => !string.IsNullOrWhiteSpace(SerialNumber) || !string.IsNullOrWhiteSpace(PurchaseDate)
+                                   || !string.IsNullOrWhiteSpace(Dealer) || !string.IsNullOrWhiteSpace(WarrantyUntil);
+
+    /// <summary>Restlaufzeit der Garantie, z. B. „noch 14 Monate“ / „abgelaufen“.</summary>
+    public string WarrantyState
+    {
+        get
+        {
+            var end = Fmt.FlexDateEnd(WarrantyUntil);
+            if (!end.HasValue) return "";
+            if (end.Value.Date < DateTime.Today) return "abgelaufen";
+            int months = (end.Value.Year - DateTime.Today.Year) * 12 + end.Value.Month - DateTime.Today.Month;
+            if (months <= 0) return "läuft diesen Monat ab";
+            return months == 1 ? "noch 1 Monat" : $"noch {months} Monate";
+        }
+    }
+
+    public Brush WarrantyBrush
+    {
+        get
+        {
+            var end = Fmt.FlexDateEnd(WarrantyUntil);
+            if (!end.HasValue) return Brushes.Transparent;
+            if (end.Value.Date < DateTime.Today) return new SolidColorBrush(Color.FromRgb(0x9A, 0xA8, 0xAD));
+            if (end.Value.Date < DateTime.Today.AddMonths(3)) return new SolidColorBrush(Color.FromRgb(0xF5, 0xA6, 0x23));
+            return new SolidColorBrush(Color.FromRgb(0x2E, 0xCC, 0x71));
+        }
+    }
+
+    public string MarketText => MarketValue.HasValue
+        ? "Marktwert ≈ " + Fmt.Price(MarketValue) + (MarketCheckedAt.HasValue ? $" ({MarketCheckedAt.Value:dd.MM.yyyy})" : "")
+        : "";
+}
+
+public class SpecEntry
+{
+    public string Key { get; set; } = "";
+    public string Value { get; set; } = "";
+}
+
+public class DeviceImage
+{
+    public long Id { get; set; }
+    public long DeviceId { get; set; }
+    public string Path { get; set; } = "";
+    public int SortOrder { get; set; }
+}
+
+public class DeviceDocument
+{
+    public long Id { get; set; }
+    public long DeviceId { get; set; }
+    public string DeviceName { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Path { get; set; } = "";
+    public string DocType { get; set; } = "Dokument";
+    public string Language { get; set; } = "";
+    public long SizeBytes { get; set; }
+    public DateTime AddedAt { get; set; } = DateTime.Now;
+
+    public string Meta => string.IsNullOrWhiteSpace(Language) ? DocType : $"{DocType}  ·  {Language}";
+    public string SizeText => Fmt.Size(SizeBytes);
+    public string DateText => AddedAt.ToString("dd.MM.yyyy", Fmt.De);
+    public string Extension => (System.IO.Path.GetExtension(Path) ?? "").TrimStart('.').ToUpperInvariant() is { Length: > 0 } e ? e : "DOC";
+    public bool Exists => File.Exists(Path);
+}
+
+public class FirmwareEntry
+{
+    public long Id { get; set; }
+    public long DeviceId { get; set; }
+    public string DeviceName { get; set; } = "";
+    public string Component { get; set; } = "Firmware";
+    public string Version { get; set; } = "";
+    public string State { get; set; } = "Aktuell";
+
+    public string Glyph
+    {
+        get
+        {
+            var c = (Component ?? "").ToLowerInvariant();
+            if (c.Contains("editor") || c.Contains("librarian") || c.Contains("software") || c.Contains("app")) return "";
+            if (c.Contains("sound") || c.Contains("preset") || c.Contains("sample")) return "";
+            return "";
+        }
+    }
+
+    public Brush StateBrush => State switch
+    {
+        "Aktuell" => Brushes2.Success,
+        "Update verfügbar" => Brushes2.Warning,
+        _ => Brushes2.Grey
+    };
+
+    public string StateGlyph => State switch
+    {
+        "Aktuell" => "",
+        "Update verfügbar" => "",
+        _ => ""
+    };
+}
+
+public class DeviceLink
+{
+    public long Id { get; set; }
+    public long DeviceId { get; set; }
+    public string Title { get; set; } = "";
+    public string Url { get; set; } = "";
+
+    public string Glyph
+    {
+        get
+        {
+            var t = ((Title ?? "") + " " + (Url ?? "")).ToLowerInvariant();
+            if (t.Contains("firmware") || t.Contains("download") || t.Contains("software")) return "";
+            if (t.Contains("handbuch") || t.Contains("doku") || t.Contains("manual")) return "";
+            if (t.Contains("thomann") || t.Contains("shop") || t.Contains("kaufen") || t.Contains("amazon") || t.Contains("ebay")) return "";
+            if (t.Contains("youtube") || t.Contains("video")) return "";
+            return "";
+        }
+    }
+}
+
+public class DeviceDetails
+{
+    public Device Device { get; set; }
+    public List<DeviceImage> Images { get; set; } = new();
+    public List<SpecEntry> Specs { get; set; } = new();
+    public List<DeviceDocument> Documents { get; set; } = new();
+    public List<FirmwareEntry> Firmware { get; set; } = new();
+    public List<DeviceLink> Links { get; set; } = new();
+}
+
+public class InventoryStats
+{
+    public int Devices { get; set; }
+    public int Images { get; set; }
+    public int Wishlist { get; set; }
+    public int EurorackModules { get; set; }
+    public int Cases { get; set; }
+    public int TotalHp { get; set; }
+    public int DevicesWithoutLinks { get; set; }
+    public int DevicesWithoutImage { get; set; }
+    public int Documents { get; set; }
+    public int Firmware { get; set; }
+    public int FirmwareUpdates { get; set; }
+}
+
+/// <summary>Bearbeitbare Zeile im Dialog (Specs, Links, Firmware).</summary>
+public class EditRow
+{
+    public string A { get; set; } = "";
+    public string B { get; set; } = "";
+    public string C { get; set; } = "Aktuell";
+}
+
+/// <summary>Balken für die Statistik.</summary>
+public class BarItem
+{
+    public string Label { get; set; } = "";
+    public string ValueText { get; set; } = "";
+    public double Fraction { get; set; }
+    public Brush Fill { get; set; } = Brushes2.Accent;
+    public GridLength FillWidth => new(Math.Max(0.001, Fraction), GridUnitType.Star);
+    public GridLength RestWidth => new(Math.Max(0.001, 1 - Fraction), GridUnitType.Star);
+}

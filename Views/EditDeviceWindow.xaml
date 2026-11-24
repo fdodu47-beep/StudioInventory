@@ -1,0 +1,248 @@
+<Window x:Class="FUStudioInventar.Views.EditDeviceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:m="clr-namespace:FUStudioInventar.Models"
+        Title="Gerät bearbeiten" Width="980" Height="860" MinWidth="760" MinHeight="560"
+        WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="56" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="RowRemove" TargetType="Button" BasedOn="{StaticResource IconButton}">
+            <Setter Property="Content" Value="&#xE711;" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="ToolTip" Value="Zeile entfernen" />
+            <Setter Property="Margin" Value="6,0,0,0" />
+        </Style>
+        <Style x:Key="SectionHeader" TargetType="TextBlock" BasedOn="{StaticResource H2}">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="Margin" Value="0,26,0,10" />
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="{StaticResource CardBorderHoverBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="56" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Titel -->
+            <Grid Background="{StaticResource SidebarBrush}">
+                <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,0,16,0" />
+                    <TextBlock x:Name="TitleText" Text="Gerät bearbeiten" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button Style="{StaticResource CloseCaptionButton}" Content="&#xE8BB;" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Height="40" Click="Cancel_Click" />
+            </Grid>
+
+            <!-- Formular -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="30,10,30,24">
+                    <TextBlock Style="{StaticResource SectionHeader}" Text="Stammdaten" Margin="0,12,0,10" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="18" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="18" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="14" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="14" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Gerätename *" />
+                            <TextBox x:Name="NameBox" Tag="z. B. Waldorf Protein" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Hersteller" />
+                            <TextBox x:Name="ManufacturerBox" Tag="z. B. Waldorf" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Inventar-ID" />
+                            <TextBox x:Name="InventoryBox" TextChanged="InventoryBox_TextChanged" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Kategorie" />
+                            <ComboBox x:Name="CategoryBox" SelectionChanged="CategoryOrStatus_Changed" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Status" />
+                            <ComboBox x:Name="StatusBox" SelectionChanged="CategoryOrStatus_Changed" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="4">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Modultyp" />
+                            <ComboBox x:Name="ModuleTypeBox" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="4">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Anschaffungspreis / Zielpreis (€)" />
+                            <TextBox x:Name="PriceBox" Tag="z. B. 1.299,00" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="4" Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Breite (HP, Eurorack)" />
+                            <TextBox x:Name="HpBox" Tag="z. B. 12" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="4" Grid.Column="4">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Gehäuse (Eurorack)" />
+                            <TextBox x:Name="CaseBox" Tag="z. B. Rack A" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="Beschreibung" Margin="0,14,0,5" />
+                    <TextBox x:Name="DescriptionBox" Style="{StaticResource MultiLineTextBox}" MinHeight="84"
+                             Tag="Kurzbeschreibung des Geräts …" />
+
+                    <!-- Kauf & Garantie -->
+                    <TextBlock Style="{StaticResource SectionHeader}" Text="Kauf &amp; Garantie" Margin="0,22,0,10" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="18" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="18" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="14" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Seriennummer" />
+                            <TextBox x:Name="SerialBox" Tag="vom Typenschild" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Kaufdatum" />
+                            <TextBox x:Name="PurchaseDateBox" Tag="z. B. 15.04.2025 oder 04.2025" LostKeyboardFocus="PurchaseDate_LostFocus" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Garantie bis" />
+                            <TextBox x:Name="WarrantyBox" Tag="z. B. 15.04.2028" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Händler / Verkäufer" />
+                            <TextBox x:Name="DealerBox" Tag="z. B. Thomann, Reverb, privat" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Garantie berechnen ab Kaufdatum" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource SecondaryButton}" Content="2 Jahre" Padding="12,6" Click="Warranty2_Click" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="3 Jahre" Padding="12,6" Margin="8,0,0,0" Click="Warranty3_Click" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="5 Jahre" Padding="12,6" Margin="8,0,0,0" Click="Warranty5_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Style="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Text="Rechnungen und Garantiebelege in der Geräteansicht unter „Kauf &amp; Garantie → Beleg anhängen“ hinzufügen." />
+
+                    <!-- Technische Daten -->
+                    <Grid>
+                        <TextBlock Style="{StaticResource SectionHeader}" Text="Technische Daten" />
+                        <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Zeile hinzufügen" HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom" Margin="0,0,0,10" Click="AddSpec_Click" />
+                    </Grid>
+                    <ItemsControl x:Name="SpecsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="0.45*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding A, UpdateSourceTrigger=PropertyChanged}" Tag="Eigenschaft (z. B. Stimmen)" />
+                                    <TextBox Grid.Column="2" Text="{Binding B, UpdateSourceTrigger=PropertyChanged}" Tag="Wert (z. B. 8, multitimbral)" />
+                                    <Button Grid.Column="3" Style="{StaticResource RowRemove}" Click="RemoveSpec_Click" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Firmware -->
+                    <Grid>
+                        <TextBlock Style="{StaticResource SectionHeader}" Text="Firmware &amp; Software" />
+                        <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Eintrag hinzufügen" HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom" Margin="0,0,0,10" Click="AddFirmware_Click" />
+                    </Grid>
+                    <ItemsControl x:Name="FirmwareList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="0.6*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="0.7*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding A, UpdateSourceTrigger=PropertyChanged}" Tag="Komponente (Firmware, Editor …)" />
+                                    <TextBox Grid.Column="2" Text="{Binding B, UpdateSourceTrigger=PropertyChanged}" Tag="Version (z. B. v2.1.3)" />
+                                    <ComboBox Grid.Column="4" ItemsSource="{x:Static m:Catalog.FirmwareStates}" SelectedItem="{Binding C}" />
+                                    <Button Grid.Column="5" Style="{StaticResource RowRemove}" Click="RemoveFirmware_Click" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Links -->
+                    <Grid>
+                        <TextBlock Style="{StaticResource SectionHeader}" Text="Hersteller &amp; Ressourcen (Links)" />
+                        <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Link hinzufügen" HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom" Margin="0,0,0,10" Click="AddLink_Click" />
+                    </Grid>
+                    <ItemsControl x:Name="LinksList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="0.6*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding A, UpdateSourceTrigger=PropertyChanged}" Tag="Titel (z. B. Firmware Downloads)" />
+                                    <TextBox Grid.Column="2" Text="{Binding B, UpdateSourceTrigger=PropertyChanged}" Tag="https://…" />
+                                    <Button Grid.Column="3" Style="{StaticResource RowRemove}" Click="RemoveLink_Click" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Fuß -->
+            <Border Grid.Row="2" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="26,14">
+                <Grid>
+                    <Button x:Name="DeleteButton" Style="{StaticResource DangerButton}" Tag="&#xE74D;" Content="Gerät löschen"
+                            HorizontalAlignment="Left" Click="Delete_Click" />
+                    <CheckBox x:Name="LookupAfterSave" Content="Danach online recherchieren (Bilder, Daten, Preise)"
+                              HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" Visibility="Collapsed" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                        <Button Style="{StaticResource SecondaryButton}" Content="Abbrechen" Click="Cancel_Click" IsCancel="True" />
+                        <Button Style="{StaticResource PrimaryButton}" Tag="&#xE74E;" Content="Speichern" Margin="12,0,0,0" Click="Save_Click" IsDefault="True" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,158 @@
+<UserControl x:Class="FUStudioInventar.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="40,58,40,36" MaxWidth="1100" HorizontalAlignment="Left">
+            <Grid Margin="0,0,0,30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,6,26,6" />
+                <StackPanel Grid.Column="1">
+                    <TextBlock Style="{StaticResource H1}" Text="Einstellungen" />
+                    <TextBlock Style="{StaticResource Subtitle}" Text="Online-Recherche, Daten und Programminfo." />
+                </StackPanel>
+            </Grid>
+
+            <!-- KI -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,22">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE99A;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="KI-Recherche (Claude API)" />
+                        <Border x:Name="KeyState" CornerRadius="11" Padding="10,2" Margin="16,0,0,0" VerticalAlignment="Center" BorderThickness="1">
+                            <TextBlock x:Name="KeyStateText" FontSize="12.5" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" TextTrimming="None" Margin="0,0,0,16" LineHeight="20"
+                               Text="Die „Online-Recherche“ in der Gerätedetailansicht findet Wikipedia-Texte und Bilder kostenlos. Mit einem eigenen Claude-API-Key kommen technische Daten, aktuelle Neu- und Gebrauchtpreise (per Websuche, mit Quellen), Hersteller-Links und Firmware-Stände dazu. Die Abrechnung erfolgt pro Abfrage über deinen Key – typischerweise wenige Cent; Websuchen kosten zusätzlich 0,01 US-$ je Suche. Der Key wird verschlüsselt (Windows-DPAPI, nur für dein Benutzerkonto) in der lokalen Datenbank gespeichert." />
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="API-Key" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <PasswordBox x:Name="KeyBox" Height="42" />
+                        <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Tag="&#xE74E;" Content="Speichern" Margin="12,0,0,0" Click="SaveKey_Click" />
+                        <Button x:Name="TestButton" Grid.Column="2" Style="{StaticResource SecondaryButton}" Tag="&#xE703;" Content="Verbindung testen" Margin="12,0,0,0" Click="TestKey_Click" />
+                        <Button Grid.Column="3" Style="{StaticResource DangerButton}" Tag="&#xE74D;" Content="Entfernen" Margin="12,0,0,0" Click="RemoveKey_Click" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Style="{StaticResource LinkButton}" Tag="&#xE8A7;" Content="API-Key in der Claude Console erstellen" FontSize="13" Click="Console_Click" />
+                        <TextBlock x:Name="KeyMessage" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                    </StackPanel>
+
+                    <Grid Margin="0,20,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="18" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Modell" />
+                            <ComboBox x:Name="ModelBox" Height="42" SelectionChanged="Model_Changed" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Max. Websuchen pro Abfrage" />
+                            <ComboBox x:Name="SearchesBox" Height="42" SelectionChanged="Searches_Changed" />
+                        </StackPanel>
+                    </Grid>
+                    <CheckBox x:Name="WebSearchBox" Margin="0,16,0,0" Content="Websuche verwenden (empfohlen – nötig für aktuelle Preise und Links)"
+                              Checked="WebSearch_Changed" Unchecked="WebSearch_Changed" />
+                </StackPanel>
+            </Border>
+
+            <!-- Reverb -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,22" Margin="0,18,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE7BF;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="Reverb (Gebrauchtpreise &amp; Fotos)" />
+                        <Border x:Name="ReverbState" CornerRadius="11" Padding="10,2" Margin="16,0,0,0" VerticalAlignment="Center" BorderThickness="1">
+                            <TextBlock x:Name="ReverbStateText" FontSize="12.5" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" TextTrimming="None" Margin="0,0,0,16" LineHeight="20"
+                               Text="Die Suche wertet aktuelle Reverb-Angebote aus: Median und übliche Spanne der Gebrauchtpreise, günstigstes Neu-Angebot und Produktfotos. Kostenlos. Den Token erstellst du auf reverb.com unter „My Profile → API &amp; Integrations → Personal Access Tokens“ (Berechtigung „public“ genügt). Ohne Token versucht die App den öffentlichen Zugriff." />
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="Personal Access Token" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <PasswordBox x:Name="ReverbBox" Height="42" />
+                        <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Tag="&#xE74E;" Content="Speichern" Margin="12,0,0,0" Click="SaveReverb_Click" />
+                        <Button x:Name="ReverbTestButton" Grid.Column="2" Style="{StaticResource SecondaryButton}" Tag="&#xE703;" Content="Verbindung testen" Margin="12,0,0,0" Click="TestReverb_Click" />
+                        <Button Grid.Column="3" Style="{StaticResource DangerButton}" Tag="&#xE74D;" Content="Entfernen" Margin="12,0,0,0" Click="RemoveReverb_Click" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Style="{StaticResource LinkButton}" Tag="&#xE8A7;" Content="Reverb öffnen" FontSize="13" Click="ReverbSite_Click" />
+                        <TextBlock x:Name="ReverbMessage" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Daten -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="Daten" />
+                    </StackPanel>
+                    <TextBlock x:Name="DataPath" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <TextBlock x:Name="SyncHint" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                    <TextBlock x:Name="ConflictText" TextWrapping="Wrap" Margin="0,0,0,12" Foreground="#FFE0A050" Visibility="Collapsed" />
+                    <WrapPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button Style="{StaticResource PrimaryButton}" Tag="&#xE8DE;" Content="Datenordner ändern …" Click="ChangeDataDir_Click" />
+                        <Button x:Name="ResetDataDirButton" Style="{StaticResource SecondaryButton}" Tag="&#xE777;" Content="Zurück zum lokalen Standardordner" Margin="12,0,0,0" Click="ResetDataDir_Click" />
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE838;" Content="Datenordner öffnen" Click="OpenFolder_Click" />
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE9D2;" Content="Sicherung &amp; Export" Margin="12,0,0,0" Click="Stats_Click" />
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE9F9;" Content="Online-Protokoll öffnen" Margin="12,0,0,0" Click="OpenLog_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Automatische Sicherung -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE777;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="Automatische Sicherung" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20"
+                               Text="Beim Beenden wird die Datenbank in den Unterordner „Sicherungen“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (sie liegen unverändert im Datenordner)." />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <CheckBox x:Name="AutoBackupBox" Content="Beim Beenden automatisch sichern" VerticalAlignment="Center" Checked="AutoBackup_Changed" Unchecked="AutoBackup_Changed" />
+                        <TextBlock Text="Anzahl behalten:" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="28,0,10,0" />
+                        <ComboBox x:Name="KeepBox" Width="90" Height="38" SelectionChanged="Keep_Changed" />
+                    </StackPanel>
+                    <TextBlock x:Name="BackupInfo" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                    <WrapPanel>
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE74E;" Content="Jetzt sichern" Margin="0,0,12,0" Click="BackupNow_Click" />
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE7A7;" Content="Aus Sicherung wiederherstellen …" Margin="0,0,12,0" Click="Restore_Click" />
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE838;" Content="Sicherungsordner öffnen" Click="OpenBackupFolder_Click" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Über -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE946;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="Über" />
+                    </StackPanel>
+                    <TextBlock x:Name="AboutText" Style="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

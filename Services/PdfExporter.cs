@@ -1,0 +1,393 @@
+using System.Printing;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Media;
+using FUStudioInventar.Helpers;
+using FUStudioInventar.Models;
+
+namespace FUStudioInventar.Services;
+
+/// <summary>
+/// PDF-Export über den Windows-Druckdialog ("Microsoft Print to PDF" wird automatisch vorausgewählt).
+/// </summary>
+public static class PdfExporter
+{
+    private static readonly Brush Ink = Brushes2.Make("#1B2A30");
+    private static readonly Brush Muted = Brushes2.Make("#6A7C82");
+    private static readonly Brush Accent = Brushes2.Make("#13887A");
+    private static readonly Brush Line = Brushes2.Make("#D6E0E2");
+    private static readonly Brush HeadBg = Brushes2.Make("#EAF6F4");
+
+    public static void ExportDevice(DeviceDetails det)
+    {
+        var d = det.Device;
+        var doc = NewDocument();
+
+        doc.Blocks.Add(Header(d.Name, d.HeaderLine));
+
+        var img = det.Images.FirstOrDefault();
+        var bmp = img != null ? ImageLoader.Load(img.Path, 1200) : null;
+        if (bmp != null)
+        {
+            doc.Blocks.Add(new BlockUIContainer(new Image { Source = bmp, MaxHeight = 280, Stretch = Stretch.Uniform, Margin = new Thickness(0, 0, 0, 12) }));
+        }
+
+        var facts = new List<(string, string)>
+        {
+            ("Hersteller", d.Manufacturer), ("Kategorie", d.Category), ("Inventar-Nr.", d.InventoryId),
+            ("Status", d.Status), ("Modultyp", d.ModuleType), ("Anschaffungspreis", d.PriceText)
+        };
+        if (d.MarketValue.HasValue) facts.Add(("Marktwert (geschätzt)", d.MarketText.Replace("Marktwert ≈ ", "≈ ")));
+        if (d.Hp.HasValue) facts.Add(("Breite", d.HpText));
+        if (!string.IsNullOrWhiteSpace(d.CaseName)) facts.Add(("Gehäuse", d.CaseName));
+        doc.Blocks.Add(SectionTitle("Übersicht"));
+        doc.Blocks.Add(KeyValueTable(facts));
+        if (!string.IsNullOrWhiteSpace(d.Description)) doc.Blocks.Add(Text(d.Description));
+
+        if (d.HasPurchaseInfo)
+        {
+            var warranty = d.WarrantyText;
+            if (!string.IsNullOrEmpty(d.WarrantyState)) warranty += "  (" + d.WarrantyState + ")";
+            var purchase = new List<(string, string)>
+            {
+                ("Seriennummer", d.SerialText), ("Kaufdatum", d.PurchaseDateText),
+                ("Händler / Verkäufer", d.DealerText), ("Garantie", warranty)
+            };
+            var receipts = det.Documents.Where(x => x.DocType is "Rechnung" or "Garantie").Select(x => x.Title).ToList();
+            if (receipts.Count > 0) purchase.Add(("Belege", string.Join(", ", receipts)));
+            doc.Blocks.Add(SectionTitle("Kauf & Garantie"));
+            doc.Blocks.Add(KeyValueTable(purchase));
+        }
+
+        if (det.Specs.Count > 0)
+        {
+            doc.Blocks.Add(SectionTitle("Technische Daten"));
+            doc.Blocks.Add(KeyValueTable(det.Specs.Select(s => (s.Key, s.Value)).ToList()));
+        }
+
+        var notes = RichNotes.ToPlainText(d.Notes);
+        if (!string.IsNullOrWhiteSpace(notes))
+        {
+            doc.Blocks.Add(SectionTitle("Notizen"));
+            doc.Blocks.Add(Text(notes));
+        }
+
+        if (det.Documents.Count > 0)
+        {
+            doc.Blocks.Add(SectionTitle("Dokumente"));
+            doc.Blocks.Add(GridTable(new[] { "Datei", "Typ", "Größe", "Datum" }, new double[] { 3, 2, 1, 1.2 },
+                det.Documents.Select(x => new[] { x.Title, x.Meta, x.SizeText, x.DateText })));
+        }
+
+        if (det.Firmware.Count > 0)
+        {
+            doc.Blocks.Add(SectionTitle("Firmware & Software"));
+            doc.Blocks.Add(GridTable(new[] { "Komponente", "Version", "Status" }, new double[] { 3, 1.5, 1.5 },
+                det.Firmware.Select(x => new[] { x.Component, x.Version, x.State })));
+        }
+
+        if (det.Links.Count > 0)
+        {
+            doc.Blocks.Add(SectionTitle("Hersteller & Ressourcen"));
+            doc.Blocks.Add(GridTable(new[] { "Titel", "Adresse" }, new double[] { 2, 3 },
+                det.Links.Select(x => new[] { x.Title, x.Url })));
+        }
+
+        doc.Blocks.Add(Footer());
+        Print(doc, "Gerätedatenblatt – " + d.Name);
+    }
+
+    public static void ExportInventory(IList<Device> devices, string title)
+    {
+        var doc = NewDocument();
+        doc.Blocks.Add(Header(title, $"{devices.Count} Positionen  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+
+        doc.Blocks.Add(GridTable(new[] { "Inventar-ID", "Gerät", "Hersteller", "Kategorie", "Seriennr.", "Kauf", "Status", "Preis" },
+            new double[] { 1.0, 2.3, 1.4, 1.4, 1.4, 0.9, 1.1, 1.1 },
+            devices.Select(d => new[]
+            {
+                d.InventoryId, d.Name, d.Manufacturer, d.Category,
+                string.IsNullOrWhiteSpace(d.SerialNumber) ? "" : d.SerialNumber,
+                Fmt.FlexDate(d.PurchaseDate), d.Status, d.PriceText
+            })));
+
+        var sum = devices.Where(d => d.Price.HasValue).Sum(d => d.Price.Value);
+        var p = new Paragraph(new Run("Gesamtwert: " + Fmt.Price(sum))) { FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(0, 12, 0, 0), TextAlignment = TextAlignment.Right };
+        doc.Blocks.Add(p);
+        doc.Blocks.Add(Footer());
+        Print(doc, title);
+    }
+
+    // ------------------------------------------------------------------ Versicherungsliste
+
+    public sealed class InsuranceOptions
+    {
+        public string Owner { get; init; } = "";
+        public string Policy { get; init; } = "";
+        public bool Photos { get; init; } = true;
+        public bool GroupByCategory { get; init; } = true;
+        public bool MarkMissing { get; init; } = true;
+    }
+
+    private static readonly Brush Warn = Brushes2.Make("#B5651D");
+    private static readonly Brush SubBg = Brushes2.Make("#F4F8F8");
+
+    public static void ExportInsurance(IList<Device> devices, InsuranceOptions o)
+    {
+        var receipts = App.Db.GetAllDocuments()
+            .Where(x => x.DocType is "Rechnung" or "Garantie")
+            .GroupBy(x => x.DeviceId)
+            .ToDictionary(g => g.Key, g => g.Count());
+
+        double purchaseSum = devices.Sum(d => d.Price ?? 0);
+        double marketSum = devices.Sum(d => d.MarketValue ?? d.Price ?? 0);
+        int noSerial = devices.Count(d => string.IsNullOrWhiteSpace(d.SerialNumber));
+        int noDate = devices.Count(d => string.IsNullOrWhiteSpace(d.PurchaseDate));
+        int noReceipt = devices.Count(d => !receipts.ContainsKey(d.Id));
+
+        var doc = NewDocument();
+        doc.Blocks.Add(Header("Versicherungsliste Studio-Equipment",
+            $"{devices.Count} Positionen  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+
+        var head = new List<(string, string)>();
+        if (!string.IsNullOrWhiteSpace(o.Owner)) head.Add(("Versicherungsnehmer", o.Owner));
+        if (!string.IsNullOrWhiteSpace(o.Policy)) head.Add(("Versicherung / Police", o.Policy));
+        head.Add(("Anzahl Positionen", devices.Count.ToString()));
+        head.Add(("Summe Kaufpreise", Fmt.Price(purchaseSum)));
+        head.Add(("Summe Zeitwert (geschätzt)", Fmt.Price(marketSum)));
+        if (o.MarkMissing)
+            head.Add(("Fehlende Angaben", $"{noSerial} ohne Seriennummer  ·  {noDate} ohne Kaufdatum  ·  {noReceipt} ohne Beleg"));
+        doc.Blocks.Add(KeyValueTable(head));
+
+        var groups = o.GroupByCategory
+            ? devices.GroupBy(d => string.IsNullOrWhiteSpace(d.Category) ? "Ohne Kategorie" : d.Category)
+                     .OrderBy(g => g.Key, StringComparer.CurrentCultureIgnoreCase)
+                     .Select(g => (Title: g.Key, Items: g.OrderBy(d => d.InventoryId, StringComparer.OrdinalIgnoreCase).ToList()))
+                     .ToList()
+            : new List<(string Title, List<Device> Items)> { ("Alle Geräte", devices.OrderBy(d => d.InventoryId, StringComparer.OrdinalIgnoreCase).ToList()) };
+
+        foreach (var (title, items) in groups)
+        {
+            doc.Blocks.Add(SectionTitle(o.GroupByCategory ? $"{title}  ({items.Count})" : title));
+            doc.Blocks.Add(InsuranceTable(items, receipts, o));
+        }
+
+        var total = new Table { CellSpacing = 0, Margin = new Thickness(0, 14, 0, 0) };
+        total.Columns.Add(new TableColumn { Width = new GridLength(3, GridUnitType.Star) });
+        total.Columns.Add(new TableColumn { Width = new GridLength(1, GridUnitType.Star) });
+        total.Columns.Add(new TableColumn { Width = new GridLength(1, GridUnitType.Star) });
+        var tg = new TableRowGroup();
+        var tr = new TableRow { Background = HeadBg };
+        tr.Cells.Add(Cell("Gesamt", Ink, true));
+        tr.Cells.Add(RightCell("Kaufpreis " + Fmt.Price(purchaseSum), Ink, true));
+        tr.Cells.Add(RightCell("Zeitwert " + Fmt.Price(marketSum), Ink, true));
+        tg.Rows.Add(tr);
+        total.RowGroups.Add(tg);
+        doc.Blocks.Add(total);
+
+        doc.Blocks.Add(new Paragraph(new Run(
+            "Zeitwert: geschätzter Marktwert aus Online-Angeboten (Reverb u. a.) zum angegebenen Datum; " +
+            "wo keine Schätzung vorliegt, ist der Kaufpreis eingesetzt (*). Kaufbelege liegen digital vor, wo „Beleg: ja“ vermerkt ist."))
+        { FontSize = 9, Foreground = Muted, Margin = new Thickness(0, 14, 0, 0) });
+
+        if (!string.IsNullOrWhiteSpace(o.Owner))
+        {
+            doc.Blocks.Add(new Paragraph(new Run($"Ort, Datum: ______________________        Unterschrift: ______________________"))
+            { FontSize = 10.5, Margin = new Thickness(0, 34, 0, 0) });
+        }
+
+        doc.Blocks.Add(Footer());
+        Print(doc, "Versicherungsliste Studio-Equipment");
+    }
+
+    private static Table InsuranceTable(List<Device> items, Dictionary<long, int> receipts, InsuranceOptions o)
+    {
+        var t = new Table { CellSpacing = 0, Margin = new Thickness(0), FontSize = 10.5 };
+        var widths = new List<double>();
+        if (o.Photos) widths.Add(1.1);
+        widths.AddRange(new[] { 3.0, 1.7, 1.6, 1.15, 1.15 });
+        foreach (var w in widths) t.Columns.Add(new TableColumn { Width = new GridLength(w, GridUnitType.Star) });
+
+        var head = new TableRowGroup();
+        var hr = new TableRow { Background = HeadBg };
+        if (o.Photos) hr.Cells.Add(Cell("Foto", Ink, true));
+        hr.Cells.Add(Cell("Gerät", Ink, true));
+        hr.Cells.Add(Cell("Seriennummer", Ink, true));
+        hr.Cells.Add(Cell("Kauf", Ink, true));
+        hr.Cells.Add(RightCell("Kaufpreis", Ink, true));
+        hr.Cells.Add(RightCell("Zeitwert", Ink, true));
+        head.Rows.Add(hr);
+        t.RowGroups.Add(head);
+
+        var body = new TableRowGroup();
+        foreach (var d in items)
+        {
+            var r = new TableRow();
+            if (o.Photos)
+            {
+                var bmp = ImageLoader.Load(d.PrimaryImage, 240);
+                var c = new TableCell { Padding = new Thickness(4), BorderBrush = Line, BorderThickness = new Thickness(0, 0, 0, 1) };
+                if (bmp != null)
+                    c.Blocks.Add(new BlockUIContainer(new Image { Source = bmp, MaxHeight = 62, MaxWidth = 84, Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Left }));
+                else
+                    c.Blocks.Add(new Paragraph(new Run("–")) { Foreground = Muted, Margin = new Thickness(0) });
+                r.Cells.Add(c);
+            }
+
+            // Gerät: Name, Hersteller · Inventar-Nr., Status
+            var dev = new Paragraph { Margin = new Thickness(0) };
+            dev.Inlines.Add(new Run(d.Name) { FontWeight = FontWeights.SemiBold });
+            var sub = string.Join("  ·  ", new[] { d.Manufacturer, d.InventoryId }.Where(x => !string.IsNullOrWhiteSpace(x)));
+            if (sub.Length > 0) { dev.Inlines.Add(new LineBreak()); dev.Inlines.Add(new Run(sub) { Foreground = Muted, FontSize = 9.5 }); }
+            if (d.Status != Catalog.StatusInventory) { dev.Inlines.Add(new LineBreak()); dev.Inlines.Add(new Run("Status: " + d.Status) { Foreground = Warn, FontSize = 9.5 }); }
+            r.Cells.Add(Wrap(dev));
+
+            r.Cells.Add(string.IsNullOrWhiteSpace(d.SerialNumber)
+                ? Cell(o.MarkMissing ? "fehlt" : "–", o.MarkMissing ? Warn : Muted, false)
+                : Cell(d.SerialNumber, Ink, false));
+
+            var buy = new Paragraph { Margin = new Thickness(0) };
+            if (string.IsNullOrWhiteSpace(d.PurchaseDate))
+                buy.Inlines.Add(new Run(o.MarkMissing ? "Datum fehlt" : "–") { Foreground = o.MarkMissing ? Warn : Muted });
+            else buy.Inlines.Add(new Run(Fmt.FlexDate(d.PurchaseDate)));
+            if (!string.IsNullOrWhiteSpace(d.Dealer)) { buy.Inlines.Add(new LineBreak()); buy.Inlines.Add(new Run(d.Dealer) { Foreground = Muted, FontSize = 9.5 }); }
+            bool hasReceipt = receipts.ContainsKey(d.Id);
+            buy.Inlines.Add(new LineBreak());
+            buy.Inlines.Add(new Run(hasReceipt ? "Beleg: ja" : "Beleg: nein")
+                { FontSize = 9.5, Foreground = hasReceipt ? Accent : (o.MarkMissing ? Warn : Muted) });
+            r.Cells.Add(Wrap(buy));
+
+            r.Cells.Add(RightCell(d.PriceText, Ink, false));
+            var market = d.MarketValue.HasValue ? Fmt.Price(d.MarketValue) : (d.Price.HasValue ? Fmt.Price(d.Price) + " *" : "–");
+            var mPara = new Paragraph { Margin = new Thickness(0), TextAlignment = TextAlignment.Right };
+            mPara.Inlines.Add(new Run(market));
+            if (d.MarketCheckedAt.HasValue)
+            {
+                mPara.Inlines.Add(new LineBreak());
+                mPara.Inlines.Add(new Run(d.MarketCheckedAt.Value.ToString("dd.MM.yyyy")) { Foreground = Muted, FontSize = 9 });
+            }
+            r.Cells.Add(Wrap(mPara));
+            body.Rows.Add(r);
+        }
+
+        // Zwischensumme
+        if (o.GroupByCategory)
+        {
+            var sr = new TableRow { Background = SubBg };
+            int span = o.Photos ? 4 : 3;
+            var label = Cell("Zwischensumme", Ink, true);
+            label.ColumnSpan = span;
+            sr.Cells.Add(label);
+            sr.Cells.Add(RightCell(Fmt.Price(items.Sum(d => d.Price ?? 0)), Ink, true));
+            sr.Cells.Add(RightCell(Fmt.Price(items.Sum(d => d.MarketValue ?? d.Price ?? 0)), Ink, true));
+            body.Rows.Add(sr);
+        }
+        t.RowGroups.Add(body);
+        return t;
+    }
+
+    private static TableCell Wrap(Paragraph p)
+        => new(p) { Padding = new Thickness(6, 5, 6, 5), BorderBrush = Line, BorderThickness = new Thickness(0, 0, 0, 1) };
+
+    private static TableCell RightCell(string text, Brush fg, bool bold)
+    {
+        var c = Cell(text, fg, bold);
+        foreach (var b in c.Blocks.OfType<Paragraph>()) b.TextAlignment = TextAlignment.Right;
+        return c;
+    }
+
+    // ------------------------------------------------------------------
+
+    private static FlowDocument NewDocument() => new()
+    {
+        FontFamily = new FontFamily("Segoe UI"),
+        FontSize = 11.5,
+        Foreground = Ink,
+        Background = Brushes.White,
+        PagePadding = new Thickness(56),
+        ColumnGap = 0
+    };
+
+    private static Block Header(string title, string subtitle)
+    {
+        var s = new Section { Margin = new Thickness(0, 0, 0, 14), BorderBrush = Accent, BorderThickness = new Thickness(4, 0, 0, 0), Padding = new Thickness(12, 0, 0, 0) };
+        s.Blocks.Add(new Paragraph(new Run(title)) { FontSize = 24, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0) });
+        s.Blocks.Add(new Paragraph(new Run(subtitle)) { FontSize = 12, Foreground = Muted, Margin = new Thickness(0, 2, 0, 0) });
+        return s;
+    }
+
+    private static Block SectionTitle(string title)
+        => new Paragraph(new Run(title)) { FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = Accent, Margin = new Thickness(0, 16, 0, 6) };
+
+    private static Block Text(string text) => new Paragraph(new Run(text)) { Margin = new Thickness(0, 6, 0, 0), LineHeight = 17 };
+
+    private static Block Footer()
+        => new Paragraph(new Run($"FU Studio Inventar  ·  erstellt am {DateTime.Now:dd.MM.yyyy HH:mm}"))
+        { FontSize = 9, Foreground = Muted, Margin = new Thickness(0, 24, 0, 0) };
+
+    private static Table KeyValueTable(List<(string Key, string Value)> rows)
+    {
+        var t = new Table { CellSpacing = 0, Margin = new Thickness(0) };
+        t.Columns.Add(new TableColumn { Width = new GridLength(1, GridUnitType.Star) });
+        t.Columns.Add(new TableColumn { Width = new GridLength(2, GridUnitType.Star) });
+        var g = new TableRowGroup();
+        foreach (var (k, v) in rows)
+        {
+            var r = new TableRow();
+            r.Cells.Add(Cell(k, Muted, false));
+            r.Cells.Add(Cell(string.IsNullOrWhiteSpace(v) ? "–" : v, Ink, false));
+            g.Rows.Add(r);
+        }
+        t.RowGroups.Add(g);
+        return t;
+    }
+
+    private static Table GridTable(string[] headers, double[] widths, IEnumerable<string[]> rows)
+    {
+        var t = new Table { CellSpacing = 0, Margin = new Thickness(0) };
+        foreach (var w in widths) t.Columns.Add(new TableColumn { Width = new GridLength(w, GridUnitType.Star) });
+        var head = new TableRowGroup();
+        var hr = new TableRow { Background = HeadBg };
+        foreach (var h in headers) hr.Cells.Add(Cell(h, Ink, true));
+        head.Rows.Add(hr);
+        t.RowGroups.Add(head);
+        var body = new TableRowGroup();
+        foreach (var row in rows)
+        {
+            var r = new TableRow();
+            foreach (var c in row) r.Cells.Add(Cell(c ?? "", Ink, false));
+            body.Rows.Add(r);
+        }
+        t.RowGroups.Add(body);
+        return t;
+    }
+
+    private static TableCell Cell(string text, Brush fg, bool bold)
+        => new(new Paragraph(new Run(text)) { Margin = new Thickness(0), Foreground = fg, FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal })
+        {
+            Padding = new Thickness(6, 5, 6, 5),
+            BorderBrush = Line,
+            BorderThickness = new Thickness(0, 0, 0, 1)
+        };
+
+    private static void Print(FlowDocument doc, string jobName)
+    {
+        var dlg = new PrintDialog();
+        try
+        {
+            using var server = new LocalPrintServer();
+            var pdf = server.GetPrintQueues().Cast<PrintQueue>()
+                .FirstOrDefault(q => q.Name.Contains("PDF", StringComparison.OrdinalIgnoreCase));
+            if (pdf != null) dlg.PrintQueue = pdf;
+        }
+        catch { /* Standarddrucker verwenden */ }
+
+        if (dlg.ShowDialog() != true) return;
+
+        doc.PageWidth = dlg.PrintableAreaWidth;
+        doc.PageHeight = dlg.PrintableAreaHeight;
+        doc.ColumnWidth = dlg.PrintableAreaWidth;
+        dlg.PrintDocument(((IDocumentPaginatorSource)doc).DocumentPaginator, jobName);
+    }
+}

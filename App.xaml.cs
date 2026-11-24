@@ -1,0 +1,124 @@
+using System.Globalization;
+using System.Windows;
+using System.Windows.Markup;
+using System.Windows.Threading;
+using FUStudioInventar.Data;
+using FUStudioInventar.Services;
+using Microsoft.Data.Sqlite;
+
+namespace FUStudioInventar;
+
+public partial class App : Application
+{
+    public static Database Db { get; private set; }
+
+    /// <summary>Nach einer Wiederherstellung nicht sofort wieder sichern.</summary>
+    public static bool SkipAutoBackup { get; set; }
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        var de = new CultureInfo("de-DE");
+        CultureInfo.DefaultThreadCurrentCulture = de;
+        CultureInfo.DefaultThreadCurrentUICulture = de;
+        Thread.CurrentThread.CurrentCulture = de;
+        Thread.CurrentThread.CurrentUICulture = de;
+        FrameworkElement.LanguageProperty.OverrideMetadata(
+            typeof(FrameworkElement),
+            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("de-DE")));
+
+        DispatcherUnhandledException += OnUnhandled;
+
+        var dataDir = ResolveDataDir();
+        if (dataDir == null || !CheckLock(dataDir)) { StartupUri = null; Shutdown(0); return; }
+
+        try
+        {
+            Db = new Database(dataDir);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Die Datenbank konnte nicht geöffnet werden:\n\n" + ex.Message,
+                "FU Studio Inventar", MessageBoxButton.OK, MessageBoxImage.Error);
+            StartupUri = null;
+            Shutdown(1);
+            return;
+        }
+
+        InstanceLock.Acquire(Db.DataDir);
+        WarnAboutConflicts(Db.DataDir);
+
+        base.OnStartup(e);
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        if (Db != null && !SkipAutoBackup) BackupService.AutoBackupOnExit();
+        InstanceLock.Release();
+        SqliteConnection.ClearAllPools();
+        base.OnExit(e);
+    }
+
+    /// <summary>Datenordner ermitteln; ist ein gewählter Ordner (z. B. Synology Drive) nicht erreichbar, nachfragen.</summary>
+    private static string ResolveDataDir()
+    {
+        var dir = DataLocation.Current;
+        while (DataLocation.Configured != null && !Directory.Exists(dir))
+        {
+            var r = MessageBox.Show(
+                "Der Datenordner wurde nicht gefunden:\n" + dir + "\n\n" +
+                "Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.\n\n" +
+                "Ja = erneut versuchen\n" +
+                "Nein = nur für diese Sitzung den lokalen Standardordner verwenden\n" +
+                "Abbrechen = App beenden",
+                "FU Studio Inventar – Datenordner", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning);
+            if (r == MessageBoxResult.No) return DataLocation.DefaultDir;
+            if (r != MessageBoxResult.Yes) return null;
+        }
+        return dir;
+    }
+
+    /// <summary>Warnt, wenn das Inventar gerade auf einem anderen Rechner (oder doppelt) geöffnet ist.</summary>
+    private static bool CheckLock(string dataDir)
+    {
+        var info = InstanceLock.Read(dataDir);
+        if (info == null) return true;
+
+        if (info.IsThisMachine)
+        {
+            if (!InstanceLock.IsProcessAlive(info)) return true;   // verwaist (z. B. Absturz)
+            return MessageBox.Show("FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?",
+                "FU Studio Inventar", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
+        }
+
+        if (info.IsStale) return true;
+
+        var r = MessageBox.Show(
+            $"Das Inventar ist gerade auf dem Rechner „{info.Machine}“ geöffnet\n" +
+            $"(seit {info.Started:dd.MM.yyyy HH:mm}, zuletzt aktiv {info.LastSeen:HH:mm} Uhr).\n\n" +
+            "Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an " +
+            "und Änderungen können verloren gehen. Bitte die App dort zuerst schließen und warten, bis die " +
+            "Synchronisation abgeschlossen ist.\n\nTrotzdem öffnen?",
+            "FU Studio Inventar – bereits geöffnet", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+        return r == MessageBoxResult.Yes;
+    }
+
+    private static void WarnAboutConflicts(string dataDir)
+    {
+        var conflicts = DataLocation.FindConflictCopies(dataDir);
+        if (conflicts.Count == 0) return;
+        var r = MessageBox.Show(
+            "Im Datenordner liegen Konfliktkopien der Datenbank:\n\n  " + string.Join("\n  ", conflicts) + "\n\n" +
+            "Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App verwendet weiterhin „inventar.db“. " +
+            "Änderungen, die nur in einer Konfliktkopie stehen, bitte von Hand übertragen und die Kopie danach löschen " +
+            "oder umbenennen.\n\nDatenordner jetzt öffnen?",
+            "FU Studio Inventar – Synchronisationskonflikt", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        if (r == MessageBoxResult.Yes) Helpers.Shell.Open(dataDir);
+    }
+
+    private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
+    {
+        MessageBox.Show("Es ist ein Fehler aufgetreten:\n\n" + e.Exception.Message,
+            "FU Studio Inventar", MessageBoxButton.OK, MessageBoxImage.Warning);
+        e.Handled = true;
+    }
+}

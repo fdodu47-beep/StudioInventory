@@ -1,0 +1,115 @@
+# Änderungsprotokoll – FU Studio Inventar
+
+Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
+
+## 1.5.1 – 24.11.2026
+- Vorbereitung für Git/GitHub (keine Änderungen an der App): `.gitignore` (schließt Inventardaten und Sicherungen
+  aus), `.gitattributes`, GitHub-Actions-Workflow `.github/workflows/build.yml` (automatischer Build auf Windows,
+  Release mit EXE und build.log bei Versions-Tags) und `GIT-ANLEITUNG.md`.
+
+## 1.5.0 – 24.11.2026
+**Versicherungsliste** (Roadmap Priorität 1)
+- Statistik → **„Versicherungsliste (PDF)“**: Auswahl nach Status und Kategorie, optional Versicherungsnehmer und
+  Policen-Nr. (werden gemerkt).
+- PDF mit Foto, Gerät/Hersteller/Inventar-Nr., Seriennummer, Kaufdatum, Händler, Beleg ja/nein, Kaufpreis und
+  Zeitwert (Reverb-Marktwert mit Datum, sonst Kaufpreis mit *). Gruppierung nach Kategorie mit Zwischensummen,
+  Gesamtsumme, Übersicht fehlender Angaben (Seriennummer, Kaufdatum, Beleg) und Unterschriftszeile.
+
+**Automatische Sicherung** (Roadmap Priorität 1)
+- Beim Beenden wird die Datenbank nach `<Datenordner>\Sicherungen\inventar_JJJJ-MM-TT_HHMMSS.db` gesichert –
+  nur wenn sich seit der letzten Sicherung etwas geändert hat. Es werden die letzten 10 behalten (einstellbar).
+- Einstellungen → „Automatische Sicherung“: ein/aus, Anzahl, **„Jetzt sichern“**, **„Aus Sicherung
+  wiederherstellen …“** (der aktuelle Stand wird vorher als „vor Wiederherstellung“ gesichert, danach Neustart)
+  und „Sicherungsordner öffnen“.
+
+**Sonstiges**
+- CSV-Export enthält jetzt Seriennummer, Kaufdatum, Händler und Garantie.
+
+## 1.4.1 – 24.11.2026
+- PDF-Export Gerätedatenblatt: neuer Abschnitt **„Kauf & Garantie“** (Seriennummer, Kaufdatum, Händler, Garantie mit
+  Restlaufzeit, angehängte Belege).
+- PDF-Export Inventarliste: zusätzliche Spalten **Seriennummer** und **Kaufdatum**.
+
+## 1.4.0 – 24.11.2026
+**Seriennummer & Kaufbelege** (Roadmap Priorität 1)
+- Neue Felder pro Gerät: **Seriennummer, Kaufdatum, Händler/Verkäufer, Garantie bis** (Bearbeiten → „Kauf & Garantie“).
+  Datumsangaben flexibel: „15.04.2025“, „04.2025“ oder „2025“. Schaltflächen „2 / 3 / 5 Jahre“ berechnen das
+  Garantie-Ende aus dem Kaufdatum.
+- Neue Kachel **„Kauf & Garantie“** in der Geräteansicht mit Restlaufzeit der Garantie (grün / orange in den
+  letzten 3 Monaten / abgelaufen) und **„Beleg anhängen …“** für Rechnungen und Garantiebelege (PDF oder Foto);
+  Belege erscheinen zusätzlich unter Dokumente mit Typ „Rechnung“.
+- Suche im Katalog findet jetzt auch Seriennummer und Händler.
+- Einmalige Übernahme: Einträge „Gekauft: …“ aus Notizen bzw. technischen Daten werden ins Feld Kaufdatum
+  verschoben.
+
+## 1.3.0 – 24.11.2026
+**Synchronisation zwischen mehreren Rechnern (z. B. per Synology Drive)**
+- Neu: Einstellungen → **„Datenordner ändern …“**. Kopiert Datenbank, Bilder und Dokumente in einen frei wählbaren
+  Ordner (z. B. in Synology Drive) oder übernimmt ein dort bereits vorhandenes Inventar. Der bisherige Ordner bleibt
+  als Sicherung erhalten. „Zurück zum lokalen Standardordner“ ist ebenfalls möglich.
+- Die Wahl des Datenordners wird pro Rechner gespeichert (`%LOCALAPPDATA%\FUStudioInventar\datenordner.txt`).
+- Neu: **Sperrdatei** `inventar.lock` – beim Start Warnung, wenn das Inventar gerade auf einem anderen Rechner
+  (oder doppelt auf diesem) geöffnet ist.
+- Neu: **Konflikterkennung** – Hinweis beim Start und in den Einstellungen, wenn Synology Konfliktkopien der
+  Datenbank angelegt hat.
+- Bild- und Dokumentpfade werden jetzt **relativ** zum Datenordner gespeichert (bestehende Einträge werden beim
+  Start automatisch umgestellt), damit sie auf jedem Rechner funktionieren.
+- Datenbankverbindungen ohne Connection-Pool: die Datei wird nach jedem Zugriff freigegeben.
+- Ist der gewählte Datenordner nicht erreichbar, fragt die App beim Start nach.
+- Claude-API-Key und Reverb-Token werden pro Rechner gespeichert (DPAPI ist an Benutzer und Rechner gebunden);
+  vorhandene Einträge werden übernommen.
+
+## 1.2.2 – 24.11.2026
+- build.bat: prüft jetzt, ob ein **.NET SDK 8 oder neuer** installiert ist (nicht nur die Laufzeitumgebung)
+  und bricht sonst mit klarer Meldung und Download-Link ab.
+- build.bat: Fehler-Exitcodes von `dotnet` werden korrekt erkannt (vorher meldete das Skript bei fehlendem SDK
+  fälschlich „Build erfolgreich“). Eine alte EXE im Ausgabeordner wird vor dem Build entfernt und das Ergebnis
+  anschließend geprüft.
+- Keine Änderungen an der App selbst.
+
+## 1.2.1 – 23.11.2026
+- Reverb „Verbindung testen“: prüft den Token jetzt mit einer Suchanfrage (Berechtigung „public“ genügt) statt über das Konto (/my/account), das zusätzliche Berechtigungen braucht und HTTP 403 lieferte.
+- Reverb-Suche: bei 401/403 mit Token automatischer zweiter Versuch ohne Token.
+- Verständliche Fehlermeldungen mit Reverb-Begründung; Details werden in `online.log` im Datenordner protokolliert
+  (Einstellungen → „Online-Protokoll öffnen“).
+
+## 1.2.0 – 23.11.2026
+**Bessere Quellen für die Online-Recherche**
+- Neu: **Reverb** – wertet aktuelle Angebote aus: Median und übliche Spanne (25–75 %) der Gebrauchtpreise,
+  günstigstes Neu-Angebot, Links zu den Angeboten und Produktfotos. Token (kostenlos) in den Einstellungen.
+- Neu: **ModularGrid** für Eurorack-Module – Frontplattenbild, Breite (HP), Stromaufnahme (+12 V / −12 V / +5 V), Tiefe;
+  HP kann direkt ins Gerätefeld übernommen werden.
+- Marktwert-Vorschlag kombiniert die Quellen: Reverb-Median (ab 3 Angeboten) → KI-Gebrauchtpreis → Neupreis.
+- KI-Recherche sucht gezielt: Herstellerseite → Synthmania / Sequencer.de / ModularGrid → Thomann & Co. → Reverb / eBay / Kleinanzeigen.
+- Wikipedia und Wikimedia Commons nur noch als Rückfall (wenn sonst keine Beschreibung bzw. kaum Bilder gefunden werden).
+- Browser-Schnellsuche erweitert: Herstellerseite, Synthmania, Sequencer.de, ModularGrid, MIDI Guide.
+- Einstellungen: Reverb-Token speichern (verschlüsselt) und testen.
+
+## 1.1.0 – 23.11.2026
+**Neu: Online-Recherche** (Gerätedetail → „Online-Recherche“, oder direkt nach dem Anlegen eines Geräts)
+- Kostenlos: Wikipedia-Beschreibung, Bilder von Wikimedia Commons, Produktfotos von gespeicherten Hersteller-/Shop-Seiten.
+- Optional mit eigenem Claude-API-Key: KI-Recherche mit Websuche – technische Daten, aktueller Neupreis,
+  Gebrauchtpreis-Spanne (mit Quellen), Hersteller-/Download-Links, aktueller Firmware-Stand.
+- Vorschau mit Auswahl: Bilder, Beschreibung, Daten, Links und Preise werden nur nach Bestätigung übernommen.
+- Schnellsuche im Browser: Google Bilder, Thomann, Reverb, Kleinanzeigen.
+- Bilder per Adresse, aus der Zwischenablage (Strg+V) oder per Drag & Drop direkt aus dem Browser.
+- Neues Feld „Marktwert (geschätzt)“ inkl. Datum – in Detailansicht, Statistik, CSV und PDF.
+- Neue Seite „Einstellungen“: API-Key (verschlüsselt per Windows-DPAPI), Modellwahl, Websuche, Verbindungstest.
+- Datenbank wird beim ersten Start automatisch um die neuen Felder erweitert.
+
+## 1.0.3 – 23.11.2026
+- Fenster passt sich an Bildschirmgröße und Windows-Skalierung an (z. B. 1920×1080 bei 125 %) und wird mittig im Arbeitsbereich geöffnet.
+- Fenstergröße und -position werden beim Schließen gespeichert und beim nächsten Start wiederhergestellt.
+- Bearbeiten-Dialog wird bei kleiner Bildschirmhöhe ebenfalls verkleinert.
+
+## 1.0.2 – 23.11.2026
+- Build-Fehler behoben (CS0103 „File/Path/Directory nicht vorhanden“): `System.IO` wird jetzt projektweit eingebunden.
+
+## 1.0.1 – 23.11.2026
+- `nuget.config` hinzugefügt: Pakete werden von nuget.org geladen (behebt Fehler NU1101).
+- `build.bat` schreibt ein vollständiges Protokoll nach `build.log` (Version, Datum, `dotnet --info`, Build-Ausgabe).
+- Versionierung: zentrale Datei `VERSION`; Build landet in `publish\v<Version>\`.
+
+## 1.0.0 – 23.11.2026
+- Erste Version: Übersicht, Gerätekatalog, Gerätedetail, Bearbeiten-Dialog, Wishlist, Eurorack,
+  Dokumente/Firmware, Statistik mit PDF-/CSV-Export und Datenbank-Sicherung.

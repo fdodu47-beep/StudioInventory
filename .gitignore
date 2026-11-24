@@ -1,0 +1,23 @@
+# Build-Ausgaben
+bin/
+obj/
+publish/
+build.log
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Niemals einchecken: Inventardaten (Datenbank, Bilder, Belege) und Sicherungen
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.lock
+FUStudioInventar-Daten/
+Sicherungen/
+
+# Pakete älterer Versionen
+*.zip

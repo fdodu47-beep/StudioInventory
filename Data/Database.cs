@@ -1,0 +1,728 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using FUStudioInventar.Models;
+using Microsoft.Data.Sqlite;
+
+namespace FUStudioInventar.Data;
+
+/// <summary>SQLite-Datenzugriff. Datei: &lt;Datenordner&gt;\inventar.db (Standard: %LOCALAPPDATA%\FUStudioInventar).
+/// Pfade zu Bildern und Dokumenten im Datenordner werden relativ gespeichert, damit der Ordner
+/// (z. B. per Synology Drive) zwischen mehreren Rechnern synchronisiert werden kann.</summary>
+public class Database
+{
+    private const string DateFormat = "yyyy-MM-dd HH:mm:ss";
+    private readonly string _cs;
+
+    public string DataDir { get; }
+    public string DbPath { get; }
+    public string ImagesDir { get; }
+    public string FilesDir { get; }
+
+    public const string DbFileName = "inventar.db";
+    private static string _root = "";
+
+    public Database(string dataDir)
+    {
+        DataDir = Path.GetFullPath(dataDir);
+        _root = DataDir;
+        ImagesDir = Path.Combine(DataDir, "images");
+        FilesDir = Path.Combine(DataDir, "files");
+        Directory.CreateDirectory(DataDir);
+        Directory.CreateDirectory(ImagesDir);
+        Directory.CreateDirectory(FilesDir);
+        DbPath = Path.Combine(DataDir, DbFileName);
+        // Ohne Connection-Pool: die Datei wird nach jeder Abfrage freigegeben (wichtig für die Synchronisation).
+        _cs = new SqliteConnectionStringBuilder { DataSource = DbPath, Pooling = false }.ToString();
+        EnsureSchema();
+        SeedData.SeedIfEmpty(this);
+    }
+
+    // ------------------------------------------------------------ Grundlagen
+
+    private SqliteConnection Open()
+    {
+        var c = new SqliteConnection(_cs);
+        c.Open();
+        using var p = c.CreateCommand();
+        p.CommandText = "PRAGMA foreign_keys = ON;";
+        p.ExecuteNonQuery();
+        return c;
+    }
+
+    private static SqliteCommand Cmd(SqliteConnection c, SqliteTransaction tx, string sql, params (string Name, object Value)[] ps)
+    {
+        var cmd = c.CreateCommand();
+        cmd.CommandText = sql;
+        if (tx != null) cmd.Transaction = tx;
+        foreach (var (name, value) in ps)
+            cmd.Parameters.AddWithValue(name, value ?? DBNull.Value);
+        return cmd;
+    }
+
+    // ------------------------------------------------------------ Pfade (relativ zum Datenordner)
+
+    private static readonly Regex DataSubPath = new(@"[\\/](images|files)[\\/]\d+[\\/][^\\/]+$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    /// <summary>Pfad für die Datenbank: innerhalb des Datenordners relativ, sonst unverändert.</summary>
+    private static string Store(string path)
+    {
+        if (string.IsNullOrEmpty(path) || !Path.IsPathRooted(path) || string.IsNullOrEmpty(_root)) return path;
+        var full = Path.GetFullPath(path);
+        var prefix = _root.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+        return full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? full.Substring(prefix.Length) : path;
+    }
+
+    /// <summary>Gespeicherten Pfad in einen vollständigen Pfad auf diesem Rechner umwandeln.</summary>
+    private static string Resolve(string stored)
+    {
+        if (string.IsNullOrEmpty(stored)) return stored;
+        if (!Path.IsPathRooted(stored)) return Path.Combine(_root, stored);
+        if (File.Exists(stored)) return stored;
+        // Absoluter Pfad von einem anderen Rechner/Ordner: im eigenen Datenordner suchen
+        var m = DataSubPath.Match(stored);
+        if (m.Success)
+        {
+            var local = Path.Combine(_root, m.Value.TrimStart('\\', '/'));
+            if (File.Exists(local)) return local;
+        }
+        return stored;
+    }
+
+    /// <summary>Absolute Pfade, die in den Datenordner zeigen, in relative umwandeln (Migration ab 1.3.0).</summary>
+    private static void NormalizePaths(SqliteConnection c, string oldRoot = null)
+    {
+        foreach (var table in new[] { "device_images", "device_documents" })
+        {
+            var updates = new List<(long Id, string Path)>();
+            using (var q = Cmd(c, null, $"SELECT id, path FROM {table}"))
+            using (var r = q.ExecuteReader())
+                while (r.Read())
+                {
+                    var p = r.IsDBNull(1) ? "" : r.GetString(1);
+                    if (string.IsNullOrEmpty(p) || !Path.IsPathRooted(p)) continue;
+                    string rel = null;
+                    foreach (var root in new[] { _root, oldRoot })
+                    {
+                        if (string.IsNullOrEmpty(root)) continue;
+                        var prefix = root.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+                        if (p.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) { rel = p.Substring(prefix.Length); break; }
+                    }
+                    if (rel == null)
+                    {
+                        var m = DataSubPath.Match(p);
+                        if (m.Success && !File.Exists(p) && File.Exists(Path.Combine(_root, m.Value.TrimStart('\\', '/'))))
+                            rel = m.Value.TrimStart('\\', '/');
+                    }
+                    if (rel != null) updates.Add((r.GetInt64(0), rel));
+                }
+            foreach (var (id, rel) in updates)
+            {
+                using var u = Cmd(c, null, $"UPDATE {table} SET path=$p WHERE id=$id", ("$p", rel), ("$id", id));
+                u.ExecuteNonQuery();
+            }
+        }
+    }
+
+    private static string Now() => DateTime.Now.ToString(DateFormat, CultureInfo.InvariantCulture);
+    private static string D(DateTime t) => t.ToString(DateFormat, CultureInfo.InvariantCulture);
+
+    private static DateTime ParseDate(string s)
+        => DateTime.TryParseExact(s, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : DateTime.Now;
+
+    private static string S(SqliteDataReader r, string col)
+    {
+        int i = r.GetOrdinal(col);
+        return r.IsDBNull(i) ? "" : Convert.ToString(r.GetValue(i), CultureInfo.InvariantCulture);
+    }
+
+    private static long L(SqliteDataReader r, string col)
+    {
+        int i = r.GetOrdinal(col);
+        return r.IsDBNull(i) ? 0 : Convert.ToInt64(r.GetValue(i), CultureInfo.InvariantCulture);
+    }
+
+    private static double? Dbl(SqliteDataReader r, string col)
+    {
+        int i = r.GetOrdinal(col);
+        return r.IsDBNull(i) ? null : Convert.ToDouble(r.GetValue(i), CultureInfo.InvariantCulture);
+    }
+
+    private int Scalar(string sql)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, sql);
+        var o = cmd.ExecuteScalar();
+        return o is null || o is DBNull ? 0 : Convert.ToInt32(o, CultureInfo.InvariantCulture);
+    }
+
+    private void EnsureSchema()
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, @"
+CREATE TABLE IF NOT EXISTS devices(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    inventory_id TEXT NOT NULL DEFAULT '',
+    name TEXT NOT NULL,
+    manufacturer TEXT NOT NULL DEFAULT '',
+    category TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'Im Inventar',
+    module_type TEXT NOT NULL DEFAULT '',
+    price REAL NULL,
+    description TEXT NOT NULL DEFAULT '',
+    notes TEXT NOT NULL DEFAULT '',
+    notes_updated_at TEXT NULL,
+    hp INTEGER NULL,
+    case_name TEXT NOT NULL DEFAULT '',
+    is_favorite INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS device_images(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    path TEXT NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS device_specs(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    spec_key TEXT NOT NULL,
+    spec_value TEXT NOT NULL DEFAULT '',
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS device_documents(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    path TEXT NOT NULL,
+    doc_type TEXT NOT NULL DEFAULT '',
+    language TEXT NOT NULL DEFAULT '',
+    size_bytes INTEGER NOT NULL DEFAULT 0,
+    added_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS device_firmware(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    component TEXT NOT NULL,
+    version TEXT NOT NULL DEFAULT '',
+    state TEXT NOT NULL DEFAULT '',
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS device_links(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    url TEXT NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
+CREATE INDEX IF NOT EXISTS ix_images_device ON device_images(device_id);
+CREATE INDEX IF NOT EXISTS ix_docs_device ON device_documents(device_id);
+");
+        cmd.ExecuteNonQuery();
+
+        // Migrationen (neue Spalten in bestehenden Datenbanken ergänzen)
+        var cols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        using (var info = Cmd(c, null, "PRAGMA table_info(devices)"))
+        using (var r = info.ExecuteReader())
+            while (r.Read()) cols.Add(r.GetString(1));
+        if (!cols.Contains("market_value"))
+        {
+            using var alter = Cmd(c, null, "ALTER TABLE devices ADD COLUMN market_value REAL NULL; ALTER TABLE devices ADD COLUMN market_checked_at TEXT NULL;");
+            alter.ExecuteNonQuery();
+        }
+        if (!cols.Contains("serial_number"))
+        {
+            using var alter = Cmd(c, null, @"ALTER TABLE devices ADD COLUMN serial_number TEXT NOT NULL DEFAULT '';
+ALTER TABLE devices ADD COLUMN purchase_date TEXT NOT NULL DEFAULT '';
+ALTER TABLE devices ADD COLUMN dealer TEXT NOT NULL DEFAULT '';
+ALTER TABLE devices ADD COLUMN warranty_until TEXT NOT NULL DEFAULT '';");
+            alter.ExecuteNonQuery();
+            MigratePurchaseNotes(c);
+        }
+
+        NormalizePaths(c);
+    }
+
+    private static readonly Regex BoughtLine = new(@"^\s*Gekauft:\s*(\S+)\s*$", RegexOptions.IgnoreCase | RegexOptions.Multiline);
+
+    /// <summary>Einmalig (1.4.0): „Gekauft: 04.2025“ aus Notizen bzw. technischen Daten ins Feld Kaufdatum übernehmen.</summary>
+    private static void MigratePurchaseNotes(SqliteConnection c)
+    {
+        var found = new List<(long Id, string Date, string Notes)>();
+        using (var q = Cmd(c, null, @"SELECT d.id, d.notes, (SELECT spec_value FROM device_specs s WHERE s.device_id=d.id AND s.spec_key='Gekauft' LIMIT 1) AS spec
+FROM devices d"))
+        using (var r = q.ExecuteReader())
+            while (r.Read())
+            {
+                var notes = r.IsDBNull(1) ? "" : r.GetString(1);
+                var spec = r.IsDBNull(2) ? "" : r.GetString(2);
+                string raw = spec;
+                string newNotes = notes;
+                if (!notes.TrimStart().StartsWith("<", StringComparison.Ordinal))
+                {
+                    var m = BoughtLine.Match(notes);
+                    if (m.Success)
+                    {
+                        if (raw.Length == 0) raw = m.Groups[1].Value;
+                        newNotes = BoughtLine.Replace(notes, "").Replace("\r\n\r\n", "\r\n").Trim('\r', '\n', ' ');
+                    }
+                }
+                if (raw.Length > 0 && Fmt.TryParseFlexDate(raw, out var stored) && stored.Length > 0)
+                    found.Add((r.GetInt64(0), stored, newNotes));
+            }
+        foreach (var (id, date, notes) in found)
+        {
+            using var u = Cmd(c, null, @"UPDATE devices SET purchase_date=$d, notes=$n WHERE id=$id;
+DELETE FROM device_specs WHERE device_id=$id AND spec_key='Gekauft';", ("$d", date), ("$n", notes), ("$id", id));
+            u.ExecuteNonQuery();
+        }
+    }
+
+    public string GetMeta(string key)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "SELECT value FROM meta WHERE key=$k", ("$k", key));
+        return cmd.ExecuteScalar() as string;
+    }
+
+    public void SetMeta(string key, string value)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "INSERT INTO meta(key,value) VALUES($k,$v) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+            ("$k", key), ("$v", value));
+        cmd.ExecuteNonQuery();
+    }
+
+    // ------------------------------------------------------------ Geräte
+
+    private const string DeviceSelect = @"
+SELECT d.*,
+  (SELECT path FROM device_images i WHERE i.device_id=d.id ORDER BY sort_order, id LIMIT 1) AS primary_image,
+  (SELECT COUNT(*) FROM device_images i WHERE i.device_id=d.id) AS image_count,
+  (SELECT COUNT(*) FROM device_links l WHERE l.device_id=d.id) AS link_count,
+  (SELECT url FROM device_links l WHERE l.device_id=d.id ORDER BY sort_order, id LIMIT 1) AS first_url
+FROM devices d";
+
+    private static Device ReadDevice(SqliteDataReader r)
+    {
+        var nu = S(r, "notes_updated_at");
+        var hp = L(r, "hp");
+        int hpOrd = r.GetOrdinal("hp");
+        var primary = S(r, "primary_image");
+        var marketAt = S(r, "market_checked_at");
+        var firstUrl = S(r, "first_url");
+        return new Device
+        {
+            Id = L(r, "id"),
+            InventoryId = S(r, "inventory_id"),
+            Name = S(r, "name"),
+            Manufacturer = S(r, "manufacturer"),
+            Category = S(r, "category"),
+            Status = S(r, "status"),
+            ModuleType = S(r, "module_type"),
+            Price = Dbl(r, "price"),
+            Description = S(r, "description"),
+            Notes = S(r, "notes"),
+            NotesUpdatedAt = string.IsNullOrEmpty(nu) ? null : ParseDate(nu),
+            Hp = r.IsDBNull(hpOrd) ? null : (int)hp,
+            CaseName = S(r, "case_name"),
+            IsFavorite = L(r, "is_favorite") != 0,
+            CreatedAt = ParseDate(S(r, "created_at")),
+            UpdatedAt = ParseDate(S(r, "updated_at")),
+            MarketValue = Dbl(r, "market_value"),
+            SerialNumber = S(r, "serial_number"),
+            PurchaseDate = S(r, "purchase_date"),
+            Dealer = S(r, "dealer"),
+            WarrantyUntil = S(r, "warranty_until"),
+            MarketCheckedAt = string.IsNullOrEmpty(marketAt) ? null : ParseDate(marketAt),
+            PrimaryImage = string.IsNullOrEmpty(primary) ? null : Resolve(primary),
+            ImageCount = (int)L(r, "image_count"),
+            LinkCount = (int)L(r, "link_count"),
+            FirstUrl = string.IsNullOrEmpty(firstUrl) ? null : firstUrl
+        };
+    }
+
+    public List<Device> GetDevices()
+    {
+        var list = new List<Device>();
+        using var c = Open();
+        using var cmd = Cmd(c, null, DeviceSelect + " ORDER BY d.updated_at DESC");
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) list.Add(ReadDevice(r));
+        return list;
+    }
+
+    public Device GetDevice(long id)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, DeviceSelect + " WHERE d.id=$id", ("$id", id));
+        using var r = cmd.ExecuteReader();
+        return r.Read() ? ReadDevice(r) : null;
+    }
+
+    public DeviceDetails GetDetails(long id)
+    {
+        var dev = GetDevice(id);
+        if (dev == null) return null;
+        var det = new DeviceDetails { Device = dev };
+        using var c = Open();
+
+        using (var cmd = Cmd(c, null, "SELECT * FROM device_images WHERE device_id=$id ORDER BY sort_order, id", ("$id", id)))
+        using (var r = cmd.ExecuteReader())
+            while (r.Read())
+                det.Images.Add(new DeviceImage { Id = L(r, "id"), DeviceId = id, Path = Resolve(S(r, "path")), SortOrder = (int)L(r, "sort_order") });
+
+        using (var cmd = Cmd(c, null, "SELECT * FROM device_specs WHERE device_id=$id ORDER BY sort_order, id", ("$id", id)))
+        using (var r = cmd.ExecuteReader())
+            while (r.Read())
+                det.Specs.Add(new SpecEntry { Key = S(r, "spec_key"), Value = S(r, "spec_value") });
+
+        det.Documents = ReadDocuments(c, "WHERE x.device_id=$id", id);
+        det.Firmware = ReadFirmware(c, "WHERE x.device_id=$id", id);
+
+        using (var cmd = Cmd(c, null, "SELECT * FROM device_links WHERE device_id=$id ORDER BY sort_order, id", ("$id", id)))
+        using (var r = cmd.ExecuteReader())
+            while (r.Read())
+                det.Links.Add(new DeviceLink { Id = L(r, "id"), DeviceId = id, Title = S(r, "title"), Url = S(r, "url") });
+
+        return det;
+    }
+
+    /// <summary>Legt ein Gerät an oder aktualisiert es (inkl. Specs, Links, Firmware). Gibt die ID zurück.</summary>
+    public long SaveDevice(Device d, IEnumerable<SpecEntry> specs, IEnumerable<DeviceLink> links, IEnumerable<FirmwareEntry> firmware)
+    {
+        using var c = Open();
+        using var tx = c.BeginTransaction();
+        var now = Now();
+        (string, object)[] fields =
+        {
+            ("$inv", d.InventoryId ?? ""), ("$name", d.Name ?? ""), ("$man", d.Manufacturer ?? ""),
+            ("$cat", d.Category ?? ""), ("$status", d.Status ?? Catalog.StatusInventory), ("$mt", d.ModuleType ?? ""),
+            ("$price", d.Price), ("$desc", d.Description ?? ""), ("$hp", d.Hp), ("$case", d.CaseName ?? ""),
+            ("$fav", d.IsFavorite ? 1 : 0), ("$now", now), ("$id", d.Id),
+            ("$sn", d.SerialNumber ?? ""), ("$pd", d.PurchaseDate ?? ""), ("$dealer", d.Dealer ?? ""), ("$wu", d.WarrantyUntil ?? "")
+        };
+
+        if (d.Id == 0)
+        {
+            using var ins = Cmd(c, tx, @"INSERT INTO devices(inventory_id,name,manufacturer,category,status,module_type,price,description,hp,case_name,is_favorite,created_at,updated_at,serial_number,purchase_date,dealer,warranty_until)
+VALUES($inv,$name,$man,$cat,$status,$mt,$price,$desc,$hp,$case,$fav,$now,$now,$sn,$pd,$dealer,$wu); SELECT last_insert_rowid();", fields);
+            d.Id = Convert.ToInt64(ins.ExecuteScalar(), CultureInfo.InvariantCulture);
+        }
+        else
+        {
+            using var upd = Cmd(c, tx, @"UPDATE devices SET inventory_id=$inv,name=$name,manufacturer=$man,category=$cat,status=$status,
+module_type=$mt,price=$price,description=$desc,hp=$hp,case_name=$case,is_favorite=$fav,updated_at=$now,
+serial_number=$sn,purchase_date=$pd,dealer=$dealer,warranty_until=$wu WHERE id=$id", fields);
+            upd.ExecuteNonQuery();
+        }
+
+        foreach (var t in new[] { "device_specs", "device_links", "device_firmware" })
+        {
+            using var del = Cmd(c, tx, $"DELETE FROM {t} WHERE device_id=$id", ("$id", d.Id));
+            del.ExecuteNonQuery();
+        }
+
+        int i = 0;
+        foreach (var s in specs ?? Enumerable.Empty<SpecEntry>())
+        {
+            if (string.IsNullOrWhiteSpace(s.Key)) continue;
+            using var cmd = Cmd(c, tx, "INSERT INTO device_specs(device_id,spec_key,spec_value,sort_order) VALUES($id,$k,$v,$o)",
+                ("$id", d.Id), ("$k", s.Key.Trim()), ("$v", (s.Value ?? "").Trim()), ("$o", i++));
+            cmd.ExecuteNonQuery();
+        }
+        i = 0;
+        foreach (var l in links ?? Enumerable.Empty<DeviceLink>())
+        {
+            if (string.IsNullOrWhiteSpace(l.Url)) continue;
+            var url = l.Url.Trim();
+            if (!url.Contains("://")) url = "https://" + url;
+            using var cmd = Cmd(c, tx, "INSERT INTO device_links(device_id,title,url,sort_order) VALUES($id,$t,$u,$o)",
+                ("$id", d.Id), ("$t", string.IsNullOrWhiteSpace(l.Title) ? url : l.Title.Trim()), ("$u", url), ("$o", i++));
+            cmd.ExecuteNonQuery();
+        }
+        i = 0;
+        foreach (var f in firmware ?? Enumerable.Empty<FirmwareEntry>())
+        {
+            if (string.IsNullOrWhiteSpace(f.Component)) continue;
+            using var cmd = Cmd(c, tx, "INSERT INTO device_firmware(device_id,component,version,state,sort_order) VALUES($id,$c,$v,$s,$o)",
+                ("$id", d.Id), ("$c", f.Component.Trim()), ("$v", (f.Version ?? "").Trim()), ("$s", f.State ?? "Unbekannt"), ("$o", i++));
+            cmd.ExecuteNonQuery();
+        }
+
+        tx.Commit();
+        return d.Id;
+    }
+
+    /// <summary>Nur für Beispieldaten: Zeitstempel setzen.</summary>
+    public void SetTimestamps(long id, DateTime updated)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET updated_at=$u, created_at=$u WHERE id=$id", ("$u", D(updated)), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void DeleteDevice(long id)
+    {
+        using (var c = Open())
+        using (var cmd = Cmd(c, null, "DELETE FROM devices WHERE id=$id", ("$id", id)))
+            cmd.ExecuteNonQuery();
+
+        foreach (var dir in new[] { Path.Combine(ImagesDir, id.ToString(CultureInfo.InvariantCulture)), Path.Combine(FilesDir, id.ToString(CultureInfo.InvariantCulture)) })
+        {
+            try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch { /* Datei evtl. geöffnet */ }
+        }
+    }
+
+    public void Touch(long id)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET updated_at=$now WHERE id=$id", ("$now", Now()), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void SetFavorite(long id, bool fav)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET is_favorite=$f WHERE id=$id", ("$f", fav ? 1 : 0), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void UpdateNotes(long id, string notes)
+    {
+        using var c = Open();
+        var now = Now();
+        using var cmd = Cmd(c, null, "UPDATE devices SET notes=$n, notes_updated_at=$now, updated_at=$now WHERE id=$id",
+            ("$n", notes ?? ""), ("$now", now), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void MarkPurchased(long id, string newInventoryId, double? price)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET status=$s, inventory_id=$inv, price=$p, updated_at=$now WHERE id=$id",
+            ("$s", Catalog.StatusInventory), ("$inv", newInventoryId), ("$p", price), ("$now", Now()), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void UpdateMarketValue(long id, double? value)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET market_value=$v, market_checked_at=$t, updated_at=$t WHERE id=$id",
+            ("$v", value), ("$t", value.HasValue ? Now() : null), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void UpdatePrice(long id, double? price)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET price=$p, updated_at=$t WHERE id=$id", ("$p", price), ("$t", Now()), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    public string NextInventoryId(string prefix, long excludeId = 0)
+    {
+        int max = 0;
+        using var c = Open();
+        using var cmd = Cmd(c, null, "SELECT inventory_id FROM devices WHERE inventory_id LIKE $p AND id<>$x",
+            ("$p", prefix + "-%"), ("$x", excludeId));
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+        {
+            var s = r.IsDBNull(0) ? "" : r.GetString(0);
+            if (s.Length > prefix.Length + 1 && int.TryParse(s.Substring(prefix.Length + 1), out var n) && n > max) max = n;
+        }
+        return $"{prefix}-{max + 1:000}";
+    }
+
+    public List<string> GetCaseNames()
+    {
+        var list = new List<string>();
+        using var c = Open();
+        using var cmd = Cmd(c, null, "SELECT DISTINCT case_name FROM devices WHERE case_name<>'' ORDER BY case_name");
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) list.Add(r.GetString(0));
+        return list;
+    }
+
+    // ------------------------------------------------------------ Bilder
+
+    public void AddImage(long deviceId, string path)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, @"INSERT INTO device_images(device_id,path,sort_order)
+VALUES($id,$p,(SELECT IFNULL(MAX(sort_order),0)+1 FROM device_images WHERE device_id=$id));
+UPDATE devices SET updated_at=$now WHERE id=$id;", ("$id", deviceId), ("$p", Store(path)), ("$now", Now()));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void RemoveImage(DeviceImage img)
+    {
+        using (var c = Open())
+        using (var cmd = Cmd(c, null, "DELETE FROM device_images WHERE id=$id", ("$id", img.Id)))
+            cmd.ExecuteNonQuery();
+        try { if (img.Path.StartsWith(ImagesDir, StringComparison.OrdinalIgnoreCase) && File.Exists(img.Path)) File.Delete(img.Path); } catch { }
+    }
+
+    public void SetPrimaryImage(DeviceImage img)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, @"UPDATE device_images SET sort_order=(SELECT IFNULL(MIN(sort_order),0)-1 FROM device_images WHERE device_id=$d) WHERE id=$id;
+UPDATE devices SET updated_at=$now WHERE id=$d;", ("$d", img.DeviceId), ("$id", img.Id), ("$now", Now()));
+        cmd.ExecuteNonQuery();
+    }
+
+    // ------------------------------------------------------------ Dokumente & Firmware
+
+    private static List<DeviceDocument> ReadDocuments(SqliteConnection c, string where, long id)
+    {
+        var list = new List<DeviceDocument>();
+        using var cmd = Cmd(c, null, $"SELECT x.*, d.name AS device_name FROM device_documents x JOIN devices d ON d.id=x.device_id {where} ORDER BY x.added_at DESC, x.id DESC", ("$id", id));
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+            list.Add(new DeviceDocument
+            {
+                Id = L(r, "id"), DeviceId = L(r, "device_id"), DeviceName = S(r, "device_name"), Title = S(r, "title"), Path = Resolve(S(r, "path")),
+                DocType = S(r, "doc_type"), Language = S(r, "language"), SizeBytes = L(r, "size_bytes"), AddedAt = ParseDate(S(r, "added_at"))
+            });
+        return list;
+    }
+
+    private static List<FirmwareEntry> ReadFirmware(SqliteConnection c, string where, long id)
+    {
+        var list = new List<FirmwareEntry>();
+        using var cmd = Cmd(c, null, $"SELECT x.*, d.name AS device_name FROM device_firmware x JOIN devices d ON d.id=x.device_id {where} ORDER BY d.name, x.sort_order, x.id", ("$id", id));
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+            list.Add(new FirmwareEntry
+            {
+                Id = L(r, "id"), DeviceId = L(r, "device_id"), DeviceName = S(r, "device_name"),
+                Component = S(r, "component"), Version = S(r, "version"), State = S(r, "state")
+            });
+        return list;
+    }
+
+    public List<DeviceDocument> GetAllDocuments()
+    {
+        using var c = Open();
+        return ReadDocuments(c, "", 0);
+    }
+
+    public List<FirmwareEntry> GetAllFirmware()
+    {
+        using var c = Open();
+        return ReadFirmware(c, "", 0);
+    }
+
+    public void AddDocument(DeviceDocument doc)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, @"INSERT INTO device_documents(device_id,title,path,doc_type,language,size_bytes,added_at)
+VALUES($d,$t,$p,$ty,$l,$s,$a); UPDATE devices SET updated_at=$a WHERE id=$d;",
+            ("$d", doc.DeviceId), ("$t", doc.Title), ("$p", Store(doc.Path)), ("$ty", doc.DocType ?? ""), ("$l", doc.Language ?? ""),
+            ("$s", doc.SizeBytes), ("$a", D(doc.AddedAt)));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void RemoveDocument(DeviceDocument doc)
+    {
+        using (var c = Open())
+        using (var cmd = Cmd(c, null, "DELETE FROM device_documents WHERE id=$id", ("$id", doc.Id)))
+            cmd.ExecuteNonQuery();
+        try { if (doc.Path.StartsWith(FilesDir, StringComparison.OrdinalIgnoreCase) && File.Exists(doc.Path)) File.Delete(doc.Path); } catch { }
+    }
+
+    // ------------------------------------------------------------ Statistik
+
+    public InventoryStats GetStats()
+    {
+        const string inv = "status<>'Wishlist' AND status<>'Verkauft'";
+        const string euro = "category='Eurorack-Modul' AND status<>'Wishlist' AND status<>'Verkauft'";
+        return new InventoryStats
+        {
+            Devices = Scalar($"SELECT COUNT(*) FROM devices WHERE {inv}"),
+            Images = Scalar("SELECT COUNT(*) FROM device_images"),
+            Wishlist = Scalar("SELECT COUNT(*) FROM devices WHERE status='Wishlist'"),
+            EurorackModules = Scalar($"SELECT COUNT(*) FROM devices WHERE {euro}"),
+            Cases = Scalar($"SELECT COUNT(DISTINCT case_name) FROM devices WHERE {euro} AND case_name<>''"),
+            TotalHp = Scalar($"SELECT IFNULL(SUM(hp),0) FROM devices WHERE {euro}"),
+            DevicesWithoutLinks = Scalar($"SELECT COUNT(*) FROM devices d WHERE {inv} AND NOT EXISTS(SELECT 1 FROM device_links l WHERE l.device_id=d.id)"),
+            DevicesWithoutImage = Scalar($"SELECT COUNT(*) FROM devices d WHERE {inv} AND NOT EXISTS(SELECT 1 FROM device_images i WHERE i.device_id=d.id)"),
+            Documents = Scalar("SELECT COUNT(*) FROM device_documents"),
+            Firmware = Scalar("SELECT COUNT(*) FROM device_firmware"),
+            FirmwareUpdates = Scalar("SELECT COUNT(*) FROM device_firmware WHERE state='Update verfügbar'")
+        };
+    }
+
+    // ------------------------------------------------------------ Sicherung
+
+    public void BackupTo(string destination)
+    {
+        if (File.Exists(destination)) File.Delete(destination);
+        using (var src = Open())
+        using (var dst = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = destination, Pooling = false }.ToString()))
+        {
+            dst.Open();
+            src.BackupDatabase(dst);
+        }
+    }
+
+    // ------------------------------------------------------------ Datenordner wechseln
+
+    /// <summary>Anzahl der Geräte in einer anderen Inventar-Datei (nur lesend), oder -1 bei Fehler.</summary>
+    public static int CountDevicesIn(string dbFile)
+    {
+        try
+        {
+            using var c = new SqliteConnection(new SqliteConnectionStringBuilder
+                { DataSource = dbFile, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
+            c.Open();
+            using var cmd = c.CreateCommand();
+            cmd.CommandText = "SELECT COUNT(*) FROM devices";
+            return Convert.ToInt32(cmd.ExecuteScalar(), CultureInfo.InvariantCulture);
+        }
+        catch { return -1; }
+    }
+
+    /// <summary>Kopiert Datenbank, Bilder und Dokumente in einen neuen Datenordner.
+    /// Pfade in der Kopie werden relativ gespeichert. Der bisherige Ordner bleibt unverändert.</summary>
+    public void CopyDataTo(string targetDir, IProgress<string> progress = null)
+    {
+        targetDir = Path.GetFullPath(targetDir);
+        Directory.CreateDirectory(targetDir);
+        var targetDb = Path.Combine(targetDir, DbFileName);
+        if (File.Exists(targetDb)) throw new IOException("Im Zielordner liegt bereits eine inventar.db.");
+
+        foreach (var sub in new[] { "images", "files" })
+        {
+            var src = Path.Combine(DataDir, sub);
+            if (!Directory.Exists(src)) continue;
+            foreach (var file in Directory.GetFiles(src, "*", SearchOption.AllDirectories))
+            {
+                var rel = Path.GetRelativePath(DataDir, file);
+                var dest = Path.Combine(targetDir, rel);
+                Directory.CreateDirectory(Path.GetDirectoryName(dest));
+                progress?.Report(rel);
+                File.Copy(file, dest, true);
+            }
+        }
+        var log = Path.Combine(DataDir, "online.log");
+        if (File.Exists(log)) File.Copy(log, Path.Combine(targetDir, "online.log"), true);
+
+        // Datenbank zuletzt kopieren (konsistent über die SQLite-Backup-Funktion), dann Pfade umstellen
+        var tmp = targetDb + ".tmp";
+        if (File.Exists(tmp)) File.Delete(tmp);
+        BackupTo(tmp);
+        var oldRootSaved = _root;
+        try
+        {
+            _root = targetDir;
+            using var c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = tmp, Pooling = false }.ToString());
+            c.Open();
+            NormalizePaths(c, DataDir);
+        }
+        finally { _root = oldRootSaved; }
+        File.Move(tmp, targetDb);
+    }
+}

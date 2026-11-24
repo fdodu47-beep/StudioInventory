@@ -1,0 +1,279 @@
+<UserControl x:Class="FUStudioInventar.Views.CatalogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:FUStudioInventar.Views"
+             >
+    <UserControl.Resources>
+        <ItemsPanelTemplate x:Key="WrapPanelTemplate">
+            <WrapPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="StackPanelTemplate">
+            <VirtualizingStackPanel Orientation="Vertical" />
+        </ItemsPanelTemplate>
+
+        <!-- Kachel -->
+        <DataTemplate x:Key="CardTemplate">
+            <Grid Width="{Binding CardWidth, RelativeSource={RelativeSource AncestorType=v:CatalogView}}" Height="232">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Border Style="{StaticResource ImageBox}" Margin="12,12,12,0" Background="Transparent">
+                    <Grid>
+                        <TextBlock Style="{StaticResource Icon}" Text="{Binding PlaceholderGlyph}" FontSize="44" Foreground="#2C4A52"
+                                   HorizontalAlignment="Center" Visibility="{Binding PrimaryImage, Converter={StaticResource EmptyToVisible}}" />
+                        <Image Source="{Binding PrimaryImage, Converter={StaticResource Img}}" Stretch="Uniform" Margin="6,4"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Grid>
+                </Border>
+                <Button VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,8,8,0" Content="{Binding FavoriteGlyph}"
+                        Click="Favorite_Click" ToolTip="Favorit">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource IconButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <StackPanel Grid.Row="1" Margin="22,10,16,14">
+                    <TextBlock Text="{Binding Name}" Style="{StaticResource H3}" FontSize="17" />
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Border Style="{StaticResource Chip}">
+                            <TextBlock Text="{Binding Category}" FontSize="12.5" Foreground="#CFDADD" />
+                        </Border>
+                        <TextBlock Text="{Binding InventoryId, StringFormat='·  {0}'}" Style="{StaticResource Muted}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Grid Margin="0,8,0,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse Width="9" Height="9" Fill="{Binding StatusBrush}" Margin="0,0,8,0" />
+                            <TextBlock Text="{Binding Status}" FontSize="13" Foreground="{Binding StatusBrush}" />
+                        </StackPanel>
+                        <Border Style="{StaticResource PricePill}">
+                            <TextBlock Text="{Binding PriceText}" Foreground="{StaticResource PillTextBrush}" FontSize="13" />
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Zeile -->
+        <DataTemplate x:Key="RowTemplate">
+            <Grid Height="64" Margin="10,0,14,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition Width="2.4*" />
+                    <ColumnDefinition Width="1.3*" />
+                    <ColumnDefinition Width="1.2*" />
+                    <ColumnDefinition Width="1.1*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="40" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource ImageBox}" Margin="0,8">
+                    <Grid>
+                        <TextBlock Style="{StaticResource Icon}" Text="{Binding PlaceholderGlyph}" FontSize="20" Foreground="#2C4A52"
+                                   HorizontalAlignment="Center" Visibility="{Binding PrimaryImage, Converter={StaticResource EmptyToVisible}}" />
+                        <Image Source="{Binding PrimaryImage, Converter={StaticResource ImgSmall}}" Stretch="Uniform" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="16,0,8,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" Style="{StaticResource H3}" FontSize="15" />
+                    <TextBlock Text="{Binding Manufacturer}" Style="{StaticResource Muted}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="{Binding Category}" Style="{StaticResource Muted}" Foreground="#CFDADD" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3" Text="{Binding InventoryId}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="9" Height="9" Fill="{Binding StatusBrush}" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding Status}" FontSize="13" Foreground="{Binding StatusBrush}" />
+                </StackPanel>
+                <Border Grid.Column="5" Style="{StaticResource PricePill}">
+                    <TextBlock Text="{Binding PriceText}" Foreground="{StaticResource PillTextBrush}" FontSize="13" />
+                </Border>
+                <Button Grid.Column="6" HorizontalAlignment="Right" Content="{Binding FavoriteGlyph}" Click="Favorite_Click">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource IconButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </DataTemplate>
+
+        <Style x:Key="SideRowIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="30,50,26,24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="340" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Kopf -->
+        <Grid Grid.ColumnSpan="3" Margin="10,0,0,26">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,6,26,6" />
+            <StackPanel Grid.Column="1">
+                <TextBlock Style="{StaticResource H1}" Text="Gerätekatalog" />
+                <TextBlock Style="{StaticResource Subtitle}" Text="Durchsuche und verwalte dein Studioequipment." />
+            </StackPanel>
+            <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Neues Gerät"
+                    VerticalAlignment="Bottom" Click="NewDevice_Click" />
+        </Grid>
+
+        <v:StatsRow x:Name="Stats" Grid.Row="1" />
+
+        <!-- Filter -->
+        <Grid Grid.Row="2" Margin="0,22,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid>
+                <TextBox x:Name="SearchBox" Height="52" Padding="44,0,12,0" FontSize="15"
+                         Tag="Hersteller, Modell, Kategorie oder Inventar-ID suchen …" TextChanged="Filter_Changed" />
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="16" Foreground="{StaticResource TextMutedBrush}"
+                           HorizontalAlignment="Left" Margin="17,0,0,0" IsHitTestVisible="False" />
+            </Grid>
+            <ComboBox x:Name="CategoryBox" Grid.Column="1" Height="52" Margin="14,0,0,0" Tag="Kategorie" SelectionChanged="Filter_Changed" />
+            <ComboBox x:Name="StatusBox" Grid.Column="2" Height="52" Margin="14,0,0,0" Tag="Status" SelectionChanged="Filter_Changed" />
+            <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="14,0,0,0">
+                <RadioButton x:Name="GridMode" Style="{StaticResource SegmentButton}" GroupName="ViewMode" Content="&#xE8A9;"
+                             ToolTip="Kachelansicht" IsChecked="True" Checked="ViewMode_Checked" />
+                <RadioButton x:Name="ListMode" Style="{StaticResource SegmentButton}" GroupName="ViewMode" Content="&#xE8FD;"
+                             ToolTip="Listenansicht" Margin="8,0,0,0" Checked="ViewMode_Checked" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Titelzeile -->
+        <Grid Grid.Row="3" Margin="0,18,0,14">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE81E;" FontSize="22" Foreground="{StaticResource AccentSoftBrush}" Margin="4,0,14,0" />
+                <TextBlock x:Name="CountText" Style="{StaticResource H2}" Text="Geräte (0)" FontSize="22" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Text="Sortierung:" Foreground="{StaticResource TextMutedBrush}" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <ComboBox x:Name="SortBox" Width="230" Height="42" SelectionChanged="Filter_Changed" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Liste -->
+        <ListBox x:Name="DeviceList" Grid.Row="4" Style="{StaticResource PlainListBox}"
+                 ItemContainerStyle="{StaticResource CardItem}"
+                 ItemTemplate="{StaticResource CardTemplate}"
+                 ItemsPanel="{StaticResource WrapPanelTemplate}"
+                 SelectionMode="Single"
+                 SelectionChanged="DeviceList_SelectionChanged"
+                 MouseDoubleClick="DeviceList_MouseDoubleClick"
+                 SizeChanged="DeviceList_SizeChanged" />
+        <TextBlock x:Name="NoResults" Grid.Row="4" Text="Keine Geräte gefunden." Style="{StaticResource Muted}" FontSize="15"
+                   HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0" Visibility="Collapsed" />
+
+        <!-- Detailpanel rechts -->
+        <Border Grid.Column="2" Grid.Row="1" Grid.RowSpan="4" Style="{StaticResource Card}" Padding="18">
+            <Grid>
+                <TextBlock x:Name="PanelEmpty" Text="Wähle ein Gerät aus, um Details zu sehen." Style="{StaticResource Muted}"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" />
+                <Grid x:Name="DetailPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <Border Style="{StaticResource ImageBox}" Height="178" Background="Transparent">
+                            <Grid>
+                                <TextBlock Style="{StaticResource Icon}" Text="{Binding PlaceholderGlyph}" FontSize="52" Foreground="#2C4A52"
+                                           HorizontalAlignment="Center" Visibility="{Binding PrimaryImage, Converter={StaticResource EmptyToVisible}}" />
+                                <Image Source="{Binding PrimaryImage, Converter={StaticResource Img}}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                            </Grid>
+                        </Border>
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <Border Grid.Column="1" Style="{StaticResource PricePill}" VerticalAlignment="Top" Margin="8,2,0,0">
+                                <TextBlock Text="{Binding PriceText}" Foreground="{StaticResource PillTextBrush}" FontSize="14" />
+                            </Border>
+                        </Grid>
+                        <Border HorizontalAlignment="Left" Margin="0,12,0,8" CornerRadius="12" Padding="10,4" Background="#0F3A30" BorderBrush="#1E6B52" BorderThickness="1">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="9" Height="9" Fill="{Binding StatusBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Status}" FontSize="13" Foreground="#BDF2D6" />
+                            </StackPanel>
+                        </Border>
+                        <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,8,0,4" />
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="34" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="34" />
+                                <RowDefinition Height="34" />
+                                <RowDefinition Height="34" />
+                                <RowDefinition Height="34" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Style="{StaticResource SideRowIcon}" Text="&#xE8A9;" />
+                            <TextBlock Grid.Column="1" Text="Kategorie" VerticalAlignment="Center" FontSize="14" />
+                            <TextBlock Grid.Column="2" Text="{Binding Category}" VerticalAlignment="Center" FontSize="14" Foreground="#D3DEE1" />
+                            <TextBlock Grid.Row="1" Style="{StaticResource SideRowIcon}" Text="&#xE8EC;" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="Inventar-ID" VerticalAlignment="Center" FontSize="14" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding InventoryId}" VerticalAlignment="Center" FontSize="14" Foreground="#D3DEE1" />
+                            <TextBlock Grid.Row="2" Style="{StaticResource SideRowIcon}" Text="&#xE81E;" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="Modultyp" VerticalAlignment="Center" FontSize="14" />
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding ModuleType}" VerticalAlignment="Center" FontSize="14" Foreground="#D3DEE1" />
+                            <TextBlock Grid.Row="3" Style="{StaticResource SideRowIcon}" Text="&#xE9D9;" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="Hersteller" VerticalAlignment="Center" FontSize="14" />
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding Manufacturer}" VerticalAlignment="Center" FontSize="14" Foreground="#D3DEE1" />
+                        </Grid>
+                        <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,8,0,14" />
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <TextBlock Text="{Binding DisplayDescription}" TextWrapping="Wrap" FontSize="13.5" Foreground="#C4D1D4" LineHeight="20" />
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Margin="0,14,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Tag="&#xE8A7;" Content="Details öffnen" Padding="16,12" FontSize="15" Click="OpenDetails_Click" />
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B9;" Content="Bild importieren" Padding="8,10" FontSize="13" Click="ImportImage_Click" />
+                            <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Padding="8,10" FontSize="13" Click="Edit_Click" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

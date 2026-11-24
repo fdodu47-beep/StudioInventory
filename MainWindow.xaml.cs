@@ -1,0 +1,175 @@
+using System.Globalization;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using FUStudioInventar.Views;
+
+namespace FUStudioInventar;
+
+public partial class MainWindow : Window
+{
+    public static MainWindow Instance { get; private set; }
+
+    private bool _suppressNav;
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        Instance = this;
+
+        var v = Assembly.GetExecutingAssembly().GetName().Version;
+        if (v != null) VersionText.Text = $"NATIVE {v.Major}.{v.Minor}.{v.Build}  ·  SQLITE";
+
+        FitToScreen();
+        StateChanged += (_, _) => UpdateMaxState();
+        Closing += (_, _) =>
+        {
+            (ContentHost.Content as DeviceDetailView)?.SaveNotesIfDirty();
+            SaveBounds();
+        };
+        NavOverview.IsChecked = true;
+    }
+
+    // ------------------------------------------------------------ Navigation
+
+    public enum Page { Overview, Devices, Wishlist, Eurorack, Documents, Statistics, Settings }
+
+    public void Navigate(Page page)
+    {
+        RadioButton target = page switch
+        {
+            Page.Devices => NavDevices,
+            Page.Wishlist => NavWishlist,
+            Page.Eurorack => NavEurorack,
+            Page.Documents => NavDocuments,
+            Page.Statistics => NavStats,
+            Page.Settings => NavSettings,
+            _ => NavOverview
+        };
+        if (target.IsChecked == true) ShowPage(page);
+        else target.IsChecked = true;
+    }
+
+    public void OpenDevice(long id, bool startLookup = false)
+    {
+        SaveCurrent();
+        _suppressNav = true;
+        NavDevices.IsChecked = true;
+        _suppressNav = false;
+        ContentHost.Content = new DeviceDetailView(id, startLookup);
+    }
+
+    /// <summary>Öffnet den Katalog und markiert das angegebene Gerät.</summary>
+    public void OpenCatalog(long selectId = 0)
+    {
+        SaveCurrent();
+        _suppressNav = true;
+        NavDevices.IsChecked = true;
+        _suppressNav = false;
+        ContentHost.Content = new CatalogView(selectId);
+    }
+
+    private void Nav_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_suppressNav || ContentHost == null) return;
+        if (sender == NavDevices) ShowPage(Page.Devices);
+        else if (sender == NavWishlist) ShowPage(Page.Wishlist);
+        else if (sender == NavEurorack) ShowPage(Page.Eurorack);
+        else if (sender == NavDocuments) ShowPage(Page.Documents);
+        else if (sender == NavStats) ShowPage(Page.Statistics);
+        else if (sender == NavSettings) ShowPage(Page.Settings);
+        else ShowPage(Page.Overview);
+    }
+
+    private void ShowPage(Page page)
+    {
+        SaveCurrent();
+        ContentHost.Content = page switch
+        {
+            Page.Devices => new CatalogView(),
+            Page.Wishlist => new WishlistView(),
+            Page.Eurorack => new EurorackView(),
+            Page.Documents => new DocumentsView(),
+            Page.Statistics => new StatisticsView(),
+            Page.Settings => new SettingsView(),
+            _ => (object)new DashboardView()
+        };
+    }
+
+    private void SaveCurrent() => (ContentHost?.Content as DeviceDetailView)?.SaveNotesIfDirty();
+
+    // ------------------------------------------------------------ Fenstergröße
+
+    /// <summary>
+    /// Passt das Fenster an den verfügbaren Arbeitsbereich an (Auflösung, Windows-Skalierung, Taskleiste)
+    /// und stellt die zuletzt verwendete Größe/Position wieder her.
+    /// </summary>
+    private void FitToScreen()
+    {
+        var wa = SystemParameters.WorkArea;
+        MinWidth = Math.Min(MinWidth, wa.Width);
+        MinHeight = Math.Min(MinHeight, wa.Height);
+
+        if (TryRestoreBounds(wa)) return;
+
+        Width = Math.Min(Width, wa.Width);
+        Height = Math.Min(Height, wa.Height);
+        Left = wa.Left + (wa.Width - Width) / 2;
+        Top = wa.Top + (wa.Height - Height) / 2;
+    }
+
+    private bool TryRestoreBounds(Rect wa)
+    {
+        try
+        {
+            var raw = App.Db.GetMeta("window_bounds");
+            if (string.IsNullOrEmpty(raw)) return false;
+            var p = raw.Split(';').Select(x => double.Parse(x, CultureInfo.InvariantCulture)).ToArray();
+            if (p.Length < 4) return false;
+            double l = p[0], t = p[1], w = p[2], h = p[3];
+
+            // Bildschirm kann sich geändert haben → nur übernehmen, wenn es noch passt
+            var vs = new Rect(SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop,
+                              SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight);
+            if (w < MinWidth || h < MinHeight || w > vs.Width || h > vs.Height) return false;
+            if (l < vs.Left - 8 || t < vs.Top - 8 || l + w > vs.Right + 8 || t + h > vs.Bottom + 8) return false;
+
+            Left = l; Top = t; Width = w; Height = h;
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private void SaveBounds()
+    {
+        try
+        {
+            var r = WindowState == WindowState.Normal ? new Rect(Left, Top, Width, Height) : RestoreBounds;
+            if (r.IsEmpty || double.IsInfinity(r.Width)) return;
+            App.Db.SetMeta("window_bounds", string.Join(";",
+                new[] { r.Left, r.Top, r.Width, r.Height }.Select(v => Math.Round(v).ToString(CultureInfo.InvariantCulture))));
+        }
+        catch { /* nicht kritisch */ }
+    }
+
+    // ------------------------------------------------------------ Fensterknöpfe
+
+    private void UpdateMaxState()
+    {
+        bool max = WindowState == WindowState.Maximized;
+        RootBorder.Margin = max ? new Thickness(7) : new Thickness(0);
+        RootBorder.BorderThickness = max ? new Thickness(0) : new Thickness(1);
+        MaxButton.Content = max ? "" : "";
+        MaxButton.ToolTip = max ? "Verkleinern" : "Maximieren";
+    }
+
+    private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void Maximize_Click(object sender, RoutedEventArgs e)
+        => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
+}

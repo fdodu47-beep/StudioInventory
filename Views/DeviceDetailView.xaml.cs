@@ -1,0 +1,413 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media.Imaging;
+using FUStudioInventar.Helpers;
+using FUStudioInventar.Models;
+using FUStudioInventar.Services;
+
+namespace FUStudioInventar.Views;
+
+public class ThumbItem
+{
+    public DeviceImage Image { get; set; }
+    public string Path => Image?.Path;
+    public int Index { get; set; }
+    public bool IsCurrent { get; set; }
+}
+
+public partial class DeviceDetailView : UserControl
+{
+    private readonly long _id;
+    private DeviceDetails _det;
+    private int _imageIndex;
+    private bool _loadingNotes;
+    private bool _notesDirty;
+
+    public DeviceDetailView(long id, bool startLookup = false)
+    {
+        InitializeComponent();
+        _id = id;
+        Unloaded += (_, _) => SaveNotesIfDirty();
+        Load();
+        if (startLookup)
+            Loaded += OpenLookupOnce;
+    }
+
+    private void OpenLookupOnce(object sender, RoutedEventArgs e)
+    {
+        Loaded -= OpenLookupOnce;
+        Dispatcher.BeginInvoke(new Action(() => Lookup_Click(this, new RoutedEventArgs())), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+    }
+
+    // ------------------------------------------------------------ Online-Recherche
+
+    private void Lookup_Click(object sender, RoutedEventArgs e)
+    {
+        if (_det == null) return;
+        SaveNotesIfDirty();
+        var det = App.Db.GetDetails(_id);
+        if (det == null) return;
+        var w = new OnlineLookupWindow(det) { Owner = Window.GetWindow(this) };
+        if (w.ShowDialog() == true && w.Applied)
+        {
+            bool hadImages = _det.Images.Count > 0;
+            Reload();
+            if (!hadImages) { _imageIndex = 0; ShowImage(); }
+        }
+    }
+
+    private void Load()
+    {
+        _det = App.Db.GetDetails(_id);
+        if (_det == null)
+        {
+            Dispatcher.BeginInvoke(new Action(() => MainWindow.Instance.OpenCatalog()));
+            return;
+        }
+        DataContext = _det;
+
+        SpecsEmpty.Visibility = _det.Specs.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        DocsEmpty.Visibility = _det.Documents.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        bool hasPurchase = _det.Device.HasPurchaseInfo;
+        PurchaseEmpty.Visibility = hasPurchase ? Visibility.Collapsed : Visibility.Visible;
+        PurchaseGrid.Visibility = hasPurchase ? Visibility.Visible : Visibility.Collapsed;
+        var receipts = _det.Documents.Where(d => d.DocType is "Rechnung" or "Garantie").ToList();
+        ReceiptInfo.Text = receipts.Count == 0
+            ? "Kein Beleg hinterlegt."
+            : "Beleg: " + string.Join(", ", receipts.Select(d => d.Title)) + "  (unter Dokumente)";
+        FirmwareEmpty.Visibility = _det.Firmware.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        LinksEmpty.Visibility = _det.Links.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        _imageIndex = Math.Min(_imageIndex, Math.Max(0, _det.Images.Count - 1));
+        ShowImage();
+        LoadNotes();
+    }
+
+    // ------------------------------------------------------------ Bilder
+
+    private void ShowImage()
+    {
+        var imgs = _det.Images;
+        if (imgs.Count == 0)
+        {
+            MainImage.Source = null;
+            ImagePlaceholder.Visibility = Visibility.Visible;
+            Thumbs.ItemsSource = null;
+            return;
+        }
+        if (_imageIndex < 0) _imageIndex = imgs.Count - 1;
+        if (_imageIndex >= imgs.Count) _imageIndex = 0;
+
+        MainImage.Source = ImageLoader.Load(imgs[_imageIndex].Path, 1400);
+        ImagePlaceholder.Visibility = MainImage.Source == null ? Visibility.Visible : Visibility.Collapsed;
+        Thumbs.ItemsSource = imgs.Select((im, i) => new ThumbItem { Image = im, Index = i, IsCurrent = i == _imageIndex }).ToList();
+    }
+
+    private void PrevImage_Click(object sender, RoutedEventArgs e) { _imageIndex--; ShowImage(); }
+    private void NextImage_Click(object sender, RoutedEventArgs e) { _imageIndex++; ShowImage(); }
+
+    private void Thumb_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is ThumbItem t) { _imageIndex = t.Index; ShowImage(); }
+    }
+
+    private void SetPrimary_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not ThumbItem t) return;
+        App.Db.SetPrimaryImage(t.Image);
+        _imageIndex = 0;
+        Reload();
+    }
+
+    private void RemoveImage_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not ThumbItem t) return;
+        if (MessageBox.Show("Dieses Bild entfernen?", "Bild entfernen", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        MainImage.Source = null;
+        App.Db.RemoveImage(t.Image);
+        Reload();
+    }
+
+    private void ImportImage_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Gerätebilder importieren",
+            Filter = "Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*",
+            Multiselect = true
+        };
+        if (dlg.ShowDialog() == true) ImportImages(dlg.FileNames);
+    }
+
+    private void ImportImages(IEnumerable<string> files)
+    {
+        int added = 0;
+        foreach (var f in files.Where(FileStore.IsImage))
+        {
+            App.Db.AddImage(_id, FileStore.CopyImage(_id, f));
+            added++;
+        }
+        if (added == 0) return;
+        Reload();
+        _imageIndex = _det.Images.Count - 1;
+        ShowImage();
+    }
+
+    private void Image_DragOver(object sender, DragEventArgs e)
+    {
+        bool ok = e.Data.GetDataPresent(DataFormats.FileDrop) || e.Data.GetDataPresent(DataFormats.Bitmap)
+                  || e.Data.GetDataPresent("UniformResourceLocatorW") || e.Data.GetDataPresent(DataFormats.UnicodeText);
+        e.Effects = ok ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private async void Image_Drop(object sender, DragEventArgs e)
+    {
+        if (e.Data.GetData(DataFormats.FileDrop) is string[] files) { ImportImages(files); return; }
+        if (e.Data.GetData(DataFormats.Bitmap) is BitmapSource bmp) { AddImageBytes(FileStore.EncodePng(bmp), ".png"); return; }
+        var url = ReadUrl(e.Data);
+        if (url != null) await ImportFromUrlAsync(url);
+    }
+
+    private static string ReadUrl(IDataObject data)
+    {
+        try
+        {
+            string text = null;
+            if (data.GetDataPresent("UniformResourceLocatorW") && data.GetData("UniformResourceLocatorW") is MemoryStream ms)
+                text = System.Text.Encoding.Unicode.GetString(ms.ToArray()).TrimEnd('\0');
+            if (string.IsNullOrWhiteSpace(text) && data.GetDataPresent(DataFormats.UnicodeText))
+                text = data.GetData(DataFormats.UnicodeText) as string;
+            text = text?.Trim().Split('\n')[0].Trim();
+            return text != null && text.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? text : null;
+        }
+        catch { return null; }
+    }
+
+    private async Task ImportFromUrlAsync(string url)
+    {
+        ImagePlaceholder.Visibility = Visibility.Collapsed;
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(40));
+            var img = await OnlineLookup.DownloadImageAsync(url, cts.Token);
+            if (img == null)
+            {
+                var pageImg = await OnlineLookup.PageImageAsync(url, cts.Token);
+                if (pageImg != null) img = await OnlineLookup.DownloadImageAsync(pageImg, cts.Token);
+            }
+            if (img == null)
+            {
+                MessageBox.Show("Unter dieser Adresse wurde kein Bild gefunden:\n" + url, "Bild laden", MessageBoxButton.OK, MessageBoxImage.Information);
+                ShowImage();
+                return;
+            }
+            AddImageBytes(img.Bytes, img.Extension);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Bild konnte nicht geladen werden:\n" + ex.Message, "Bild laden", MessageBoxButton.OK, MessageBoxImage.Warning);
+            ShowImage();
+        }
+    }
+
+    private void AddImageBytes(byte[] bytes, string ext)
+    {
+        App.Db.AddImage(_id, FileStore.SaveImageBytes(_id, bytes, ext));
+        Reload();
+        _imageIndex = _det.Images.Count - 1;
+        ShowImage();
+    }
+
+    private async void PasteImage_Click(object sender, RoutedEventArgs e) => await PasteImageAsync();
+
+    private async Task PasteImageAsync()
+    {
+        try
+        {
+            if (Clipboard.ContainsFileDropList())
+            {
+                var files = Clipboard.GetFileDropList().Cast<string>().ToList();
+                if (files.Any(FileStore.IsImage)) { ImportImages(files); return; }
+            }
+            if (Clipboard.ContainsImage() && Clipboard.GetImage() is BitmapSource bmp)
+            {
+                AddImageBytes(FileStore.EncodePng(bmp), ".png");
+                return;
+            }
+            if (Clipboard.ContainsText())
+            {
+                var t = Clipboard.GetText().Trim();
+                if (t.StartsWith("http", StringComparison.OrdinalIgnoreCase)) { await ImportFromUrlAsync(t); return; }
+            }
+            MessageBox.Show("Die Zwischenablage enthält kein Bild und keine Bild-Adresse.", "Einfügen", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Einfügen fehlgeschlagen:\n" + ex.Message, "Einfügen", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    private async void View_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        // Strg+V außerhalb der Notizen → Bild einfügen
+        if (e.Key == Key.V && Keyboard.Modifiers == ModifierKeys.Control && !NotesBox.IsKeyboardFocusWithin
+            && Keyboard.FocusedElement is not TextBox)
+        {
+            e.Handled = true;
+            await PasteImageAsync();
+        }
+    }
+
+    // ------------------------------------------------------------ Notizen
+
+    private void LoadNotes()
+    {
+        _loadingNotes = true;
+        RichNotes.LoadInto(NotesBox.Document, _det.Device.Notes);
+        _loadingNotes = false;
+        _notesDirty = false;
+        UpdateNotesStamp();
+    }
+
+    private void UpdateNotesStamp()
+    {
+        var t = _det.Device.NotesUpdatedAt;
+        NotesStamp.Text = t.HasValue ? "Zuletzt bearbeitet: " + Fmt.Stamp(t.Value) : "";
+    }
+
+    private void Notes_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (!_loadingNotes) _notesDirty = true;
+    }
+
+    private void Notes_LostFocus(object sender, RoutedEventArgs e) => SaveNotesIfDirty();
+
+    public void SaveNotesIfDirty()
+    {
+        if (!_notesDirty || _det == null) return;
+        _notesDirty = false;
+        var xaml = RichNotes.Save(NotesBox.Document);
+        App.Db.UpdateNotes(_id, xaml);
+        _det.Device.Notes = xaml;
+        _det.Device.NotesUpdatedAt = DateTime.Now;
+        UpdateNotesStamp();
+    }
+
+    // ------------------------------------------------------------ Dokumente
+
+    private void AddDocument_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Dokumente hinzufügen",
+            Filter = "Dokumente|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx|PDF|*.pdf|Alle Dateien|*.*",
+            Multiselect = true
+        };
+        if (dlg.ShowDialog() != true) return;
+        foreach (var f in dlg.FileNames)
+            App.Db.AddDocument(FileStore.CopyDocument(_id, f));
+        Reload();
+    }
+
+    private void AddReceipt_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Rechnung / Beleg hinzufügen",
+            Filter = "Belege (PDF, Bilder)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Alle Dateien|*.*",
+            Multiselect = true
+        };
+        if (dlg.ShowDialog() != true) return;
+        foreach (var f in dlg.FileNames)
+        {
+            var doc = FileStore.CopyDocument(_id, f);
+            if (doc.DocType != "Garantie") doc.DocType = "Rechnung";
+            App.Db.AddDocument(doc);
+        }
+        Reload();
+    }
+
+    private static DeviceDocument DocOf(object sender) => (sender as FrameworkElement)?.DataContext as DeviceDocument;
+
+    private void OpenDocument_Click(object sender, RoutedEventArgs e)
+    {
+        var d = DocOf(sender);
+        if (d == null) return;
+        if (!d.Exists) { MessageBox.Show("Die Datei wurde nicht gefunden:\n" + d.Path, "Dokument", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        Shell.Open(d.Path);
+    }
+
+    private void ShowDocument_Click(object sender, RoutedEventArgs e)
+    {
+        var d = DocOf(sender);
+        if (d != null) Shell.ShowInExplorer(d.Path);
+    }
+
+    private void RemoveDocument_Click(object sender, RoutedEventArgs e)
+    {
+        var d = DocOf(sender);
+        if (d == null) return;
+        if (MessageBox.Show($"„{d.Title}“ entfernen?", "Dokument entfernen", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        App.Db.RemoveDocument(d);
+        Reload();
+    }
+
+    private void DocMenu_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button b && b.ContextMenu != null)
+        {
+            b.ContextMenu.PlacementTarget = b;
+            b.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            b.ContextMenu.IsOpen = true;
+        }
+    }
+
+    // ------------------------------------------------------------ Firmware & Links
+
+    private void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        var link = _det.Links.FirstOrDefault(l => l.Glyph == "") ?? _det.Links.FirstOrDefault();
+        if (link != null) { Shell.Open(link.Url); return; }
+        var query = Uri.EscapeDataString($"{_det.Device.Manufacturer} {_det.Device.Name} firmware update");
+        Shell.Open("https://www.google.com/search?q=" + query);
+    }
+
+    private void Link_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is DeviceLink l) Shell.Open(l.Url);
+    }
+
+    // ------------------------------------------------------------ Kopfaktionen
+
+    private void Back_Click(object sender, RoutedEventArgs e)
+    {
+        SaveNotesIfDirty();
+        MainWindow.Instance.OpenCatalog(_id);
+    }
+
+    private void Edit_Click(object sender, RoutedEventArgs e)
+    {
+        SaveNotesIfDirty();
+        var det = App.Db.GetDetails(_id);
+        if (det == null) return;
+        var w = new EditDeviceWindow(det) { Owner = Window.GetWindow(this) };
+        if (w.ShowDialog() != true) return;
+        if (w.Deleted) { _det = null; MainWindow.Instance.OpenCatalog(); return; }
+        Reload();
+    }
+
+    private void Pdf_Click(object sender, RoutedEventArgs e)
+    {
+        SaveNotesIfDirty();
+        var det = App.Db.GetDetails(_id);
+        if (det != null) PdfExporter.ExportDevice(det);
+    }
+
+    private void Reload()
+    {
+        SaveNotesIfDirty();
+        Load();
+    }
+}
