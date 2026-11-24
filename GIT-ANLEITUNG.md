@@ -18,10 +18,8 @@ und werden durch `.gitignore` zusätzlich ausgeschlossen.
 
 ## Automatischer Build (GitHub Actions)
 
-Die Workflow-Datei liegt vorerst als `github-workflow-build.yml` im Hauptordner (Ordner, die mit einem Punkt
-beginnen, konnten nicht direkt angelegt werden). Sobald das Repository mit Claude verbunden ist, verschiebt Claude
-sie nach `.github/workflows/build.yml` – damit ist der automatische Build aktiv. Alternativ selbst: auf GitHub im
-Repository **Actions → set up a workflow yourself**, Inhalt der Datei einfügen, als `build.yml` speichern.
+Der Workflow `.github/workflows/build.yml` baut die EXE bei jedem Push auf `main` (Download unter
+**Actions → Lauf → Artifacts**) und erstellt bei einem Versions-Tag (`v1.5.1`, …) ein Release.
 
 ## Danach: so läuft eine neue Version
 
