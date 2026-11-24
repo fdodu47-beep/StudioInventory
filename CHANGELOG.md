@@ -2,6 +2,12 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.10.1 – 24.11.2026
+**Übersicht: „Fällige Wartung“ kompakter**
+- Statt einer großen Liste nur noch eine schmale Leiste mit Zusammenfassung (z. B. „19 überfällig · Saitenwechsel (19)“).
+- „Anzeigen“ klappt die Liste auf (kompakte Zeilen, scrollbar); der Zustand wird gemerkt.
+- Neu: „Alle als heute erledigt eintragen …“ – z. B. wenn die Saiten tatsächlich schon gewechselt wurden.
+
 ## 1.10.0 – 24.11.2026
 **Rechnungen automatisch zuordnen**
 - Neue PDF-Rechnungen im Ordner **„Rechnungen“** (neben dem Datenordner, in den Einstellungen änderbar) werden

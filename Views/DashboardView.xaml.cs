@@ -50,12 +50,17 @@ public partial class DashboardView : UserControl
         ShowNewInvoices();
 
         var due = MaintenanceService.AllDue(30);
+        _due = due;
         DuePanel.Visibility = due.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        DueList.ItemsSource = due.Take(6).ToList();
+        DueList.ItemsSource = due;
         int overdue = due.Count(x => x.Overdue);
-        DueCount.Text = overdue > 0 ? $"{overdue} überfällig, {due.Count - overdue} in den nächsten 30 Tagen" : $"{due.Count} in den nächsten 30 Tagen";
-        DueMore.Visibility = due.Count > 6 ? Visibility.Visible : Visibility.Collapsed;
-        DueMore.Text = $"… und {due.Count - 6} weitere";
+        var parts = new List<string>();
+        if (overdue > 0) parts.Add($"{overdue} überfällig");
+        if (due.Count - overdue > 0) parts.Add($"{due.Count - overdue} in den nächsten 30 Tagen");
+        var kinds = due.GroupBy(x => x.Kind).OrderByDescending(g => g.Count())
+                       .Select(g => g.Count() == 1 ? $"{g.Key}: {g.First().Device.Name}" : $"{g.Key} ({g.Count()})");
+        DueSummary.Text = string.Join(", ", parts) + "  ·  " + string.Join(", ", kinds);
+        SetDueOpen(App.Db.GetMeta("dash_due_open") == "1");
 
         StatusList.ItemsSource = new List<StatusItem>
         {
@@ -67,6 +72,35 @@ public partial class DashboardView : UserControl
     }
 
     private List<string> _newInvoices = new();
+    private List<MaintenanceDue> _due = new();
+
+    private void SetDueOpen(bool open)
+    {
+        DueDetails.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        DueToggle.Content = open ? "Ausblenden" : "Anzeigen";
+        DueToggle.Tag = open ? "\uE70E" : "\uE70D";
+    }
+
+    private void DueToggle_Click(object sender, RoutedEventArgs e)
+    {
+        bool open = DueDetails.Visibility != Visibility.Visible;
+        SetDueOpen(open);
+        App.Db.SetMeta("dash_due_open", open ? "1" : "0");
+    }
+
+    private void DueAllDone_Click(object sender, RoutedEventArgs e)
+    {
+        if (_due.Count == 0) return;
+        var r = MessageBox.Show(Window.GetWindow(this),
+            $"Für alle {_due.Count} fälligen Wartungen einen Eintrag mit dem heutigen Datum anlegen?\n\n" +
+            "Sinnvoll, wenn z. B. die Saiten tatsächlich schon gewechselt wurden. Die Einträge lassen sich am Gerät unter „Wartung & Pflege“ wieder löschen.",
+            "Wartung erledigt", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (r != MessageBoxResult.Yes) return;
+        var today = DateTime.Today.ToString("yyyy-MM-dd");
+        foreach (var d in _due)
+            App.Db.SaveMaintenance(new MaintenanceEntry { DeviceId = d.Device.Id, Date = today, Kind = d.Kind, Details = "Als erledigt eingetragen (Übersicht)" });
+        Load();
+    }
 
     private void ShowNewInvoices()
     {

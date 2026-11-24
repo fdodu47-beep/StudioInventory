@@ -59,43 +59,57 @@
                 </Grid>
             </Border>
 
-            <!-- Fällige Wartung -->
-            <Border x:Name="DuePanel" Style="{StaticResource Card}" Padding="22,14,22,10" Margin="0,22,0,0" Visibility="Collapsed">
+            <!-- Fällige Wartung: schmale Leiste, Liste aufklappbar -->
+            <Border x:Name="DuePanel" Style="{StaticResource Card}" Padding="20,8,14,8" Margin="0,22,0,0" Visibility="Collapsed">
                 <StackPanel>
-                    <Grid Margin="0,0,0,8">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource Icon}" Text="&#xE90F;" FontSize="20" Foreground="#F5A623" Margin="0,0,14,0" />
-                            <TextBlock Style="{StaticResource H2}" Text="Fällige Wartung" />
-                            <TextBlock x:Name="DueCount" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="12,2,0,0" />
-                        </StackPanel>
+                    <Grid MinHeight="40">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE90F;" FontSize="17" Foreground="#F5A623" Margin="0,0,12,0" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="Fällige Wartung" FontSize="15.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0" />
+                        <TextBlock Grid.Column="2" x:Name="DueSummary" Style="{StaticResource Muted}" FontSize="13.5" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" />
+                        <Button Grid.Column="3" x:Name="DueToggle" Style="{StaticResource LinkButton}" Tag="&#xE70D;" Content="Anzeigen"
+                                VerticalAlignment="Center" Margin="12,0,6,0" Click="DueToggle_Click" />
                     </Grid>
-                    <ItemsControl x:Name="DueList">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <StackPanel>
-                                    <Border Height="1" Background="{StaticResource DividerBrush}" />
-                                    <Button Style="{StaticResource RowButton}" Click="Due_Click" Padding="0" ToolTip="Gerät öffnen">
-                                        <Grid Height="42">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="38" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="200" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="16" Foreground="{Binding Brush}" Margin="4,0,0,0" />
-                                            <TextBlock Grid.Column="1" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
-                                                <Run Text="{Binding Device.Name, Mode=OneWay}" />
-                                                <Run Text="{Binding Device.InventoryId, Mode=OneWay}" Foreground="{StaticResource TextMutedBrush}" FontSize="12.5" />
-                                            </TextBlock>
-                                            <TextBlock Grid.Column="2" Text="{Binding Kind}" FontSize="13.5" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="3" Text="{Binding StateText}" FontSize="13" Foreground="{Binding Brush}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                                        </Grid>
-                                    </Button>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <TextBlock x:Name="DueMore" Style="{StaticResource Muted}" FontSize="12.5" Margin="4,8,0,0" Visibility="Collapsed" />
+                    <StackPanel x:Name="DueDetails" Visibility="Collapsed" Margin="0,6,0,2">
+                        <ScrollViewer MaxHeight="232" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl x:Name="DueList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <Border Height="1" Background="{StaticResource DividerBrush}" />
+                                            <Button Style="{StaticResource RowButton}" Click="Due_Click" Padding="0" ToolTip="Gerät öffnen">
+                                                <Grid Height="34">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="32" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="170" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="14" Foreground="{Binding Brush}" Margin="4,0,0,0" />
+                                                    <TextBlock Grid.Column="1" FontSize="13.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                                        <Run Text="{Binding Device.Name, Mode=OneWay}" />
+                                                        <Run Text="{Binding Device.InventoryId, Mode=OneWay}" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                                                    </TextBlock>
+                                                    <TextBlock Grid.Column="2" Text="{Binding Kind}" FontSize="13" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding StateText}" FontSize="12.5" Foreground="{Binding Brush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                </Grid>
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <Border Height="1" Background="{StaticResource DividerBrush}" />
+                        <Button Style="{StaticResource LinkButton}" Tag="&#xE73E;" Content="Alle als heute erledigt eintragen …" FontSize="13"
+                                HorizontalAlignment="Left" Margin="4,8,0,2" Click="DueAllDone_Click"
+                                ToolTip="Trägt für jede angezeigte fällige Wartung einen Eintrag mit dem heutigen Datum ein (z. B. wenn die Saiten tatsächlich schon gewechselt wurden)." />
+                    </StackPanel>
                 </StackPanel>
             </Border>
 
