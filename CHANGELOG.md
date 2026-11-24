@@ -2,6 +2,9 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.6.1 – 24.11.2026
+- Einstellungen → Wartung & Pflege: Auswahl „Saitenwechsel erinnern alle“ zeigte „[6, 6 Monate]“ statt „6 Monate“.
+
 ## 1.6.0 – 24.11.2026
 **Wartung & Pflege** (Roadmap Priorität 2)
 - Neue Kachel **„Wartung & Pflege“** in der Geräteansicht: Einträge mit Datum, Art (Saitenwechsel, Setup,

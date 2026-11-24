@@ -30,12 +30,10 @@ public partial class SettingsView : UserControl
         KeepBox.ItemsSource = keeps;
         KeepBox.SelectedItem = keeps.Contains(BackupService.Keep) ? BackupService.Keep : 10;
         UpdateBackupInfo();
-        var intervals = new[] { 0, 3, 4, 6, 9, 12, 18, 24 };
-        StringsIntervalBox.ItemsSource = intervals.Select(n => new KeyValuePair<int, string>(n, n == 0 ? "aus" : $"{n} Monate")).ToList();
-        StringsIntervalBox.DisplayMemberPath = "Value";
-        StringsIntervalBox.SelectedValuePath = "Key";
+        var intervals = new[] { 0, 3, 4, 6, 9, 12, 18, 24 }.Select(n => new IntervalOption(n)).ToList();
+        StringsIntervalBox.ItemsSource = intervals;
         var cur = MaintenanceService.StringsDefaultMonths;
-        StringsIntervalBox.SelectedValue = intervals.Contains(cur) ? cur : 6;
+        StringsIntervalBox.SelectedItem = intervals.FirstOrDefault(o => o.Months == cur) ?? intervals.First(o => o.Months == 6);
         var v = Assembly.GetExecutingAssembly().GetName().Version;
         AboutText.Text = $"FU Studio Inventar {v?.Major}.{v?.Minor}.{v?.Build}\n" +
                          "Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.\n" +
@@ -278,8 +276,8 @@ public partial class SettingsView : UserControl
 
     private void StringsInterval_Changed(object sender, SelectionChangedEventArgs e)
     {
-        if (!_ready || StringsIntervalBox.SelectedValue is not int n) return;
-        MaintenanceService.StringsDefaultMonths = n;
+        if (!_ready || StringsIntervalBox.SelectedItem is not IntervalOption o) return;
+        MaintenanceService.StringsDefaultMonths = o.Months;
     }
 
     // ------------------------------------------------------------ Sicherung
@@ -367,4 +365,10 @@ public partial class SettingsView : UserControl
 
     private void OpenFolder_Click(object sender, RoutedEventArgs e) => Shell.Open(App.Db.DataDir);
     private void Stats_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Statistics);
+}
+
+/// <summary>Eintrag für Auswahllisten mit Monatsangabe (Anzeige über ToString, passt zur eigenen ComboBox-Vorlage).</summary>
+public sealed record IntervalOption(int Months)
+{
+    public override string ToString() => Months == 0 ? "aus" : $"{Months} Monate";
 }
