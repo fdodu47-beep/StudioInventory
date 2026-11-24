@@ -5,7 +5,9 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
 ## 1.5.1 – 24.11.2026
 - Vorbereitung für Git/GitHub (keine Änderungen an der App): `.gitignore` (schließt Inventardaten und Sicherungen
   aus), `.gitattributes`, GitHub-Actions-Workflow `.github/workflows/build.yml` (automatischer Build auf Windows,
-  Release mit EXE und build.log bei Versions-Tags) und `GIT-ANLEITUNG.md`.
+  Release mit EXE und build.log) und `GIT-ANLEITUNG.md`.
+- Releases entstehen automatisch: Gibt es für die Nummer in `VERSION` noch kein Release, legt der Build Tag und
+  Release mit EXE, build.log und den Änderungen aus diesem Protokoll an.
 
 ## 1.5.0 – 24.11.2026
 **Versicherungsliste** (Roadmap Priorität 1)

@@ -78,7 +78,7 @@ Beim ersten Start werden einige Beispielgeräte angelegt (wie in den Entwürfen)
 ## Git & automatischer Build
 
 Siehe `GIT-ANLEITUNG.md`. Der Workflow `.github/workflows/build.yml` baut die EXE bei jedem Push auf GitHub
-(Windows-Server, .NET 8) und erstellt bei einem Versions-Tag (`v1.5.0`) ein Release mit EXE und `build.log`.
+(Windows-Server, .NET 8) und legt für jede neue Nummer in `VERSION` automatisch Tag und Release mit EXE und `build.log` an.
 
 ## Projektstruktur
 

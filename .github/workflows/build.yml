@@ -1,6 +1,7 @@
 # Baut FU Studio Inventar automatisch auf einem Windows-Server von GitHub.
 # - bei jedem Push auf main: EXE + build.log als Download unter „Actions“ → Lauf → „Artifacts“
-# - bei einem Tag v1.2.3:  zusätzlich ein Release mit der EXE unter „Releases“
+# - gibt es für die Nummer in der Datei VERSION noch kein Release, legt der Build Tag (v1.2.3) und
+#   Release mit EXE, build.log und den Änderungen aus CHANGELOG.md automatisch an
 name: Build
 
 on:
@@ -63,12 +64,37 @@ jobs:
           name: FUStudioInventar_v${{ steps.ver.outputs.version }}
           path: publish/FUStudioInventar_v${{ steps.ver.outputs.version }}.exe
 
-      - name: Release erstellen (nur bei Tag)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          name: FU Studio Inventar ${{ steps.ver.outputs.version }}
-          body: Änderungen siehe CHANGELOG.md
-          files: |
-            publish/FUStudioInventar_v${{ steps.ver.outputs.version }}.exe
-            build.log
+      - name: Release anlegen (neue Versionsnummer)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $v   = "${{ steps.ver.outputs.version }}"
+          $tag = "v$v"
+          $exe = "publish/FUStudioInventar_v$v.exe"
+
+          # Änderungen dieser Version aus CHANGELOG.md
+          $lines = Get-Content CHANGELOG.md -Encoding utf8
+          $start = ($lines | Select-String -Pattern ("^## " + [regex]::Escape($v) + "\b") | Select-Object -First 1).LineNumber
+          $notes = "Änderungen siehe CHANGELOG.md"
+          if ($start) {
+            $rest = $lines[$start..($lines.Count - 1)]
+            $end  = ($rest | Select-String -Pattern '^## ' | Select-Object -First 1).LineNumber
+            $body = if ($end) { $rest[0..($end - 2)] } else { $rest }
+            $notes = ($body -join "`n").Trim()
+          }
+          Set-Content -Path release-notes.md -Value $notes -Encoding utf8
+
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            if ($env:GITHUB_REF -like 'refs/tags/*') {
+              gh release upload $tag $exe build.log --clobber
+              Write-Host "Release $tag aktualisiert."
+            } else {
+              Write-Host "Release $tag existiert bereits – kein neues Release (Versionsnummer unverändert)."
+            }
+            exit 0
+          }
+          gh release create $tag $exe build.log --target $env:GITHUB_SHA --title "FU Studio Inventar $v" --notes-file release-notes.md
+          Write-Host "Release $tag angelegt."

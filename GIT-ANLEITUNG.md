@@ -16,17 +16,20 @@ und werden durch `.gitignore` zusätzlich ausgeschlossen.
 5. In claude.ai unter **Einstellungen → Konnektoren** GitHub verbinden und dem Claude-GitHub-App Zugriff
    auf das Repository `FUStudioInventar` geben. Danach kann Claude Änderungen direkt ins Repository schreiben.
 
-## Automatischer Build (GitHub Actions)
+## Automatischer Build & Releases (GitHub Actions)
 
-Der Workflow `.github/workflows/build.yml` baut die EXE bei jedem Push auf `main` (Download unter
-**Actions → Lauf → Artifacts**) und erstellt bei einem Versions-Tag (`v1.5.1`, …) ein Release.
+Der Workflow `.github/workflows/build.yml` baut die EXE bei jedem Push auf `main`
+(Download unter **Actions → Lauf → Artifacts**).
 
-## Danach: so läuft eine neue Version
+Steht in der Datei `VERSION` eine Nummer, für die es noch kein Release gibt, legt der Build automatisch den
+Tag (z. B. `v1.6.0`) und das **Release** an – mit `FUStudioInventar_v1.6.0.exe`, `build.log` und den Änderungen
+aus `CHANGELOG.md`. Bleibt die Nummer gleich (z. B. reine Doku-Änderung), entsteht kein neues Release.
 
-1. Claude legt die Änderungen im Repository ab (Commit + Tag, z. B. `v1.6.0`).
-2. GitHub baut automatisch (Reiter **Actions**). Nach ein paar Minuten liegt unter **Releases** die fertige
-   `FUStudioInventar_v1.6.0.exe` samt `build.log` zum Download – ohne .NET SDK auf deinem PC.
-3. Wer den Code lokal haben möchte: in GitHub Desktop **Fetch origin → Pull origin**.
+## So läuft eine neue Version
+
+1. Claude lädt die Änderungen ins Repository hoch (mit neuer Nummer in `VERSION` und Eintrag in `CHANGELOG.md`).
+2. Nach wenigen Minuten liegt unter **Releases** die fertige EXE – ohne .NET SDK auf deinem PC.
+3. Code lokal aktualisieren (optional): in GitHub Desktop **Fetch origin → Pull origin**.
 
 Schlägt ein Build fehl, ist der Lauf unter **Actions** rot markiert; das Protokoll kann Claude dort selbst lesen.
 
