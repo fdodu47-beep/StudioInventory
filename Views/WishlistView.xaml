@@ -15,8 +15,11 @@
                     <TextBlock Style="{StaticResource H1}" Text="Wishlist" />
                     <TextBlock Style="{StaticResource Subtitle}" Text="Geräte, die du im Blick hast – mit Zielpreis und Händler-Link." />
                 </StackPanel>
-                <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Neuer Wunsch"
-                        VerticalAlignment="Bottom" Click="New_Click" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE71B;" Content="Von Thomann-Link" Margin="0,0,12,0"
+                            Click="NewFromThomann_Click" ToolTip="Wunsch aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)" />
+                    <Button Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Neuer Wunsch" Click="New_Click" />
+                </StackPanel>
             </Grid>
 
             <v:StatsRow x:Name="Stats" />

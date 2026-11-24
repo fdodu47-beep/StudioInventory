@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 24.11.2026 · aktuelle Version: 1.7.0
+Stand: 24.11.2026 · aktuelle Version: 1.8.0
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -15,6 +15,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
   Wer hat was seit wann; Kennzeichnung in Übersicht und Katalog, Rückgabe-Vermerk.
 - [ ] **Patches & Presets**
   Pro Synthesizer gespeicherte Sounds/SysEx-Dateien mit Notiz (z. B. „Bass für Song X“).
+
 ## Priorität 3 – Überblick & Markt
 
 - [ ] **Wertentwicklung**
@@ -35,6 +36,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 ## Erledigt
 
 - [x] Online-Recherche über Reverb, ModularGrid, Herstellerseiten und Claude API mit Websuche (1.2.0)
+- [x] Neue Geräte und Wünsche über den Thomann-Link anlegen (1.8.0)
 - [x] Studio-Plan: Patchbay, Mischpult, Audio-Interface, MIDI-Router, MIDI-Kanäle, Verbindungssuche (1.7.0)
 - [x] Wartung & Pflege mit Erinnerungen und Übersicht „Fällige Wartung“ (1.6.0)
 - [x] Versicherungsliste als PDF mit Fotos, Seriennummern, Zeitwerten und Zwischensummen (1.5.0)

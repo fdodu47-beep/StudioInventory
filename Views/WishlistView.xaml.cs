@@ -56,9 +56,13 @@ public partial class WishlistView : UserControl
         MainWindow.Instance.OpenDevice(d.Id);
     }
 
-    private void New_Click(object sender, RoutedEventArgs e)
+    private void NewFromThomann_Click(object sender, RoutedEventArgs e) => New(Services.ThomannClipboard.Url());
+
+    private void New_Click(object sender, RoutedEventArgs e) => New(null);
+
+    private void New(string thomannUrl)
     {
-        var w = new EditDeviceWindow(null, Catalog.StatusWishlist) { Owner = Window.GetWindow(this) };
+        var w = new EditDeviceWindow(null, Catalog.StatusWishlist, thomannUrl: thomannUrl) { Owner = Window.GetWindow(this) };
         if (w.ShowDialog() != true) return;
         if (w.StartLookup && w.SavedId > 0) MainWindow.Instance.OpenDevice(w.SavedId, true);
         else Load();

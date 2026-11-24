@@ -192,9 +192,13 @@ public partial class CatalogView : UserControl
         ApplyFilter();
     }
 
-    private void NewDevice_Click(object sender, RoutedEventArgs e)
+    private void NewFromThomann_Click(object sender, RoutedEventArgs e) => NewDevice(Services.ThomannClipboard.Url());
+
+    private void NewDevice_Click(object sender, RoutedEventArgs e) => NewDevice(null);
+
+    private void NewDevice(string thomannUrl)
     {
-        var w = new EditDeviceWindow(null) { Owner = Window.GetWindow(this) };
+        var w = new EditDeviceWindow(null, thomannUrl: thomannUrl) { Owner = Window.GetWindow(this) };
         if (w.ShowDialog() == true && w.SavedId > 0)
         {
             if (w.StartLookup) { MainWindow.Instance.OpenDevice(w.SavedId, true); return; }

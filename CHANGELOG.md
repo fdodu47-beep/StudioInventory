@@ -2,6 +2,16 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.8.0 – 24.11.2026
+**Neue Geräte über den Thomann-Link anlegen**
+- Geräte → **„Von Thomann-Link“** und Wishlist → **„Von Thomann-Link“**: Ein Thomann-Link in der Zwischenablage wird
+  automatisch übernommen und abgerufen. Im Dialog „Neues Gerät“ gibt es außerdem das Feld „Von Thomann übernehmen“.
+- Gelesen werden aus der Produktseite: Name, Hersteller, Preis, Kategorie (aus der Thomann-Rubrik), Beschreibung,
+  technische Daten (z. B. „Korpus: Pappel“), Thomann-Artikelnummer und das Produktfoto. Der Link wird als
+  „Bei Thomann ansehen“ gespeichert, bei gekauften Geräten ist „Thomann“ als Händler vorbelegt.
+- Alles lässt sich vor dem Speichern prüfen und ändern. Ist die Seite nicht lesbar, werden Name und Hersteller aus dem
+  Link abgeleitet und die Online-Recherche nach dem Speichern vorgeschlagen.
+
 ## 1.7.0 – 24.11.2026
 **Studio-Plan / Verkabelung** (Roadmap Priorität 2) – neuer Menüpunkt „Studio-Plan“
 - Geräte als **Patchbay**, **Mischpult**, **Audio-Interface** oder **MIDI-Router** aufnehmen („Gerät hinzufügen“) –

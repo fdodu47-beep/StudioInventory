@@ -1,7 +1,10 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Input;
+using FUStudioInventar.Helpers;
 using FUStudioInventar.Models;
+using FUStudioInventar.Services;
 
 namespace FUStudioInventar.Views;
 
@@ -19,7 +22,10 @@ public partial class EditDeviceWindow : Window
     public bool Deleted { get; private set; }
     public bool StartLookup { get; private set; }
 
-    public EditDeviceWindow(DeviceDetails existing, string presetStatus = null, string presetCategory = null)
+    private DownloadedImage _thomannImage;
+    private bool _thomannBusy;
+
+    public EditDeviceWindow(DeviceDetails existing, string presetStatus = null, string presetCategory = null, string thomannUrl = null)
     {
         InitializeComponent();
         _existing = existing;
@@ -55,6 +61,13 @@ public partial class EditDeviceWindow : Window
             _links.Add(new EditRow { A = "Herstellerseite" });
             _ready = true;
             SuggestId();
+
+            ThomannPanel.Visibility = Visibility.Visible;
+            if (thomannUrl != null)
+            {
+                ThomannUrlBox.Text = thomannUrl;
+                if (ThomannImport.IsThomannUrl(thomannUrl)) Loaded += (_, _) => ThomannFetch_Click(this, new RoutedEventArgs());
+            }
         }
         else
         {
@@ -86,7 +99,11 @@ public partial class EditDeviceWindow : Window
             _ready = true;
         }
 
-        Loaded += (_, _) => NameBox.Focus();
+        Loaded += (_, _) =>
+        {
+            if (thomannUrl != null && !ThomannImport.IsThomannUrl(thomannUrl)) ThomannUrlBox.Focus();
+            else NameBox.Focus();
+        };
     }
 
     // ------------------------------------------------------------ Inventar-ID
@@ -126,6 +143,115 @@ public partial class EditDeviceWindow : Window
     private void RemoveSpec_Click(object sender, RoutedEventArgs e) { if (RowOf(sender) is { } r) _specs.Remove(r); }
     private void RemoveFirmware_Click(object sender, RoutedEventArgs e) { if (RowOf(sender) is { } r) _firmware.Remove(r); }
     private void RemoveLink_Click(object sender, RoutedEventArgs e) { if (RowOf(sender) is { } r) _links.Remove(r); }
+
+    // ------------------------------------------------------------ Von Thomann übernehmen
+
+    private void ThomannUrl_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter) { e.Handled = true; ThomannFetch_Click(sender, e); }
+    }
+
+    private async void ThomannFetch_Click(object sender, RoutedEventArgs e)
+    {
+        if (_thomannBusy) return;
+        var url = ThomannUrlBox.Text.Trim();
+        if (!ThomannImport.IsThomannUrl(url))
+        {
+            ThomannStatus.Text = "Bitte einen Link zu einer Thomann-Produktseite einfügen (z. B. https://www.thomann.de/de/….htm).";
+            ThomannUrlBox.Focus();
+            return;
+        }
+        _thomannBusy = true;
+        ThomannFetchButton.IsEnabled = false;
+        ThomannStatus.Text = "Lade Produktseite …";
+        Mouse.OverrideCursor = Cursors.AppStarting;
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+            var p = await ThomannImport.FetchAsync(url, cts.Token);
+            Apply(p);
+
+            _thomannImage = null;
+            ThomannImageBorder.Visibility = Visibility.Collapsed;
+            foreach (var img in p.ImageUrls.Take(3))
+            {
+                ThomannStatus.Text = "Lade Produktfoto …";
+                _thomannImage = await OnlineLookup.DownloadImageAsync(img, cts.Token);
+                if (_thomannImage != null) break;
+            }
+            if (_thomannImage != null)
+            {
+                ThomannImage.Source = _thomannImage.Preview;
+                ThomannImageBorder.Visibility = Visibility.Visible;
+            }
+
+            var found = new List<string>();
+            if (p.Price.HasValue) found.Add("Preis");
+            if (p.Specs.Count > 0) found.Add($"{p.Specs.Count} technische Daten");
+            if (_thomannImage != null) found.Add("Foto");
+            ThomannStatus.Text = p.FromPage
+                ? "Übernommen: Name, Hersteller" + (found.Count > 0 ? ", " + string.Join(", ", found) : "") + ". Bitte prüfen und speichern."
+                : "Die Produktseite ließ sich nicht lesen (" + p.Problem + "). Name und Hersteller wurden aus dem Link abgeleitet – "
+                  + "„Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.";
+            LookupAfterSave.IsChecked = !p.FromPage;
+        }
+        catch (OperationCanceledException)
+        {
+            ThomannStatus.Text = "Abruf abgebrochen (Zeitüberschreitung).";
+        }
+        catch (Exception ex)
+        {
+            ThomannStatus.Text = "Abruf fehlgeschlagen: " + ex.Message;
+        }
+        finally
+        {
+            Mouse.OverrideCursor = null;
+            ThomannFetchButton.IsEnabled = true;
+            _thomannBusy = false;
+        }
+    }
+
+    /// <summary>Übernimmt die gelesenen Daten ins Formular (vorhandene Eingaben werden ersetzt).</summary>
+    private void Apply(ThomannProduct p)
+    {
+        if (!string.IsNullOrWhiteSpace(p.Name)) NameBox.Text = p.Name;
+        if (!string.IsNullOrWhiteSpace(p.Manufacturer)) ManufacturerBox.Text = p.Manufacturer;
+        if (p.Price.HasValue) PriceBox.Text = p.Price.Value.ToString("N2", Fmt.De);
+
+        if (!string.IsNullOrWhiteSpace(p.Category))
+        {
+            if (CategoryBox.ItemsSource is List<string> cats && !cats.Contains(p.Category))
+            {
+                cats.Add(p.Category);
+                CategoryBox.ItemsSource = null;
+                CategoryBox.ItemsSource = cats;
+            }
+            CategoryBox.SelectedItem = p.Category;
+        }
+        if (p.Category == Catalog.EurorackCategory) ModuleTypeBox.SelectedItem = "Eurorack";
+
+        var desc = p.Features.Count > 0 && p.Specs.Count > 0
+            ? string.Join("\n", p.Features.Take(12).Select(f => "• " + f))
+            : p.Description;
+        if (!string.IsNullOrWhiteSpace(desc)) DescriptionBox.Text = desc;
+
+        if (p.Specs.Count > 0)
+        {
+            foreach (var empty in _specs.Where(r => string.IsNullOrWhiteSpace(r.A) && string.IsNullOrWhiteSpace(r.B)).ToList()) _specs.Remove(empty);
+            foreach (var (k, v) in p.Specs.Take(30))
+                if (!_specs.Any(r => string.Equals(r.A, k, StringComparison.OrdinalIgnoreCase))) _specs.Add(new EditRow { A = k, B = v });
+        }
+        if (!string.IsNullOrWhiteSpace(p.ArticleNumber) && !_specs.Any(r => r.A == "Thomann-Artikelnr."))
+            _specs.Add(new EditRow { A = "Thomann-Artikelnr.", B = p.ArticleNumber });
+
+        foreach (var empty in _links.Where(r => string.IsNullOrWhiteSpace(r.B)).ToList()) _links.Remove(empty);
+        if (!_links.Any(r => string.Equals(r.B, p.Url, StringComparison.OrdinalIgnoreCase)))
+            _links.Insert(0, new EditRow { A = "Bei Thomann ansehen", B = p.Url });
+
+        // gekauft (nicht Wunsch): Händler vorbelegen
+        if ((StatusBox.SelectedItem as string) != Catalog.StatusWishlist && string.IsNullOrWhiteSpace(DealerBox.Text))
+            DealerBox.Text = "Thomann";
+    }
 
     // ------------------------------------------------------------ Kauf & Garantie
 
@@ -203,6 +329,17 @@ public partial class EditDeviceWindow : Window
             _firmware.Select(r => new FirmwareEntry { Component = r.A, Version = r.B, State = r.C }));
 
         StartLookup = _existing == null && LookupAfterSave.IsChecked == true;
+
+        // Produktfoto von Thomann speichern
+        if (_existing == null && _thomannImage != null)
+        {
+            try
+            {
+                var path = FileStore.SaveImageBytes(SavedId, _thomannImage.Bytes, _thomannImage.Extension);
+                App.Db.AddImage(SavedId, path);
+            }
+            catch { /* Bild ist optional */ }
+        }
         DialogResult = true;
     }
 
