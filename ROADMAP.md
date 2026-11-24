@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 24.11.2026 · aktuelle Version: 1.8.0
+Stand: 24.11.2026 · aktuelle Version: 1.9.0
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -32,6 +32,8 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
   Prüfung „passt das noch rein?“ für Module aus der Wunschliste.
 - [ ] **Excel-/CSV-Import und -Export**
   Listen (z. B. Gitarren-Tabelle) selbst einlesen; Spaltenzuordnung im Dialog; Export des gesamten Inventars.
+- [ ] **Text-PDF-Export** _(niedrige Priorität)_
+  Berichte als echtes Text-PDF statt Seitenbildern: Text markier- und durchsuchbar, kleinere Dateien.
 
 ## Erledigt
 
