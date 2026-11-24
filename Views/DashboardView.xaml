@@ -42,6 +42,23 @@
 
             <v:StatsRow x:Name="Stats" />
 
+            <!-- Neue Rechnungen -->
+            <Border x:Name="InvoicePanel" Style="{StaticResource Card}" Padding="22,14,22,14" Margin="0,22,0,0" Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="InvoiceTitle" Style="{StaticResource H2}" />
+                        <TextBlock x:Name="InvoiceFiles" Style="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Tag="&#xE8FB;" Content="Jetzt zuordnen" VerticalAlignment="Center" Click="Invoices_Click" />
+                </Grid>
+            </Border>
+
             <!-- Fällige Wartung -->
             <Border x:Name="DuePanel" Style="{StaticResource Card}" Padding="22,14,22,10" Margin="0,22,0,0" Visibility="Collapsed">
                 <StackPanel>

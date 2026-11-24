@@ -212,6 +212,35 @@ public partial class EditDeviceWindow : Window
     }
 
     /// <summary>Übernimmt die gelesenen Daten ins Formular (vorhandene Eingaben werden ersetzt).</summary>
+    /// <summary>Neues Gerät aus einer Rechnungsposition vorbelegen (Name, Hersteller, Kategorie, Preis, Kaufdaten).</summary>
+    public void PrefillFromInvoice(ParsedInvoice inv, InvoiceItem item, double? price, bool takeWarranty)
+    {
+        var known = App.Db.GetDevices().Select(d => d.Manufacturer).Where(m => !string.IsNullOrWhiteSpace(m))
+            .Distinct(StringComparer.OrdinalIgnoreCase).OrderByDescending(m => m.Length).ToList();
+        var man = known.FirstOrDefault(m => item.Name.StartsWith(m + " ", StringComparison.OrdinalIgnoreCase))
+                  ?? item.Name.Split(' ').FirstOrDefault() ?? "";
+        var p = new ThomannProduct
+        {
+            Name = item.Name.TrimEnd(' ', '…'), Manufacturer = man, Price = price,
+            Description = item.Text, ArticleNumber = inv.Vendor == "Thomann" ? item.ArticleNumber : ""
+        };
+        p.Category = ThomannImport.GuessCategory(p);
+        if (string.IsNullOrEmpty(p.Category)) p.Category = "Sonstiges";
+        Apply(p);
+        if (item.Text.Length > 0)
+            DescriptionBox.Text = item.Text.Length > 600 ? item.Text[..600].Trim() + " …" : item.Text;
+        if (inv.Vendor == "Amazon" && item.ArticleNumber.Length > 0 && !_specs.Any(r => r.A == "ASIN"))
+            _specs.Add(new EditRow { A = "ASIN", B = item.ArticleNumber });
+        if (item.IsBStock && !_specs.Any(r => r.A == "Zustand")) _specs.Add(new EditRow { A = "Zustand", B = "B-Stock" });
+        PurchaseDateBox.Text = inv.DisplayDate;
+        DealerBox.Text = inv.Dealer;
+        if (takeWarranty && DateTime.TryParseExact(inv.Date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d))
+            WarrantyBox.Text = d.AddMonths(inv.WarrantyMonths).ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
+        ThomannPanel.Visibility = Visibility.Collapsed;
+        LookupAfterSave.IsChecked = false;
+        TitleText.Text = "Neues Gerät aus " + inv.Title;
+    }
+
     private void Apply(ThomannProduct p)
     {
         if (!string.IsNullOrWhiteSpace(p.Name)) NameBox.Text = p.Name;
@@ -244,9 +273,12 @@ public partial class EditDeviceWindow : Window
         if (!string.IsNullOrWhiteSpace(p.ArticleNumber) && !_specs.Any(r => r.A == "Thomann-Artikelnr."))
             _specs.Add(new EditRow { A = "Thomann-Artikelnr.", B = p.ArticleNumber });
 
-        foreach (var empty in _links.Where(r => string.IsNullOrWhiteSpace(r.B)).ToList()) _links.Remove(empty);
-        if (!_links.Any(r => string.Equals(r.B, p.Url, StringComparison.OrdinalIgnoreCase)))
-            _links.Insert(0, new EditRow { A = "Bei Thomann ansehen", B = p.Url });
+        if (!string.IsNullOrWhiteSpace(p.Url))
+        {
+            foreach (var empty in _links.Where(r => string.IsNullOrWhiteSpace(r.B)).ToList()) _links.Remove(empty);
+            if (!_links.Any(r => string.Equals(r.B, p.Url, StringComparison.OrdinalIgnoreCase)))
+                _links.Insert(0, new EditRow { A = "Bei Thomann ansehen", B = p.Url });
+        }
 
         // gekauft (nicht Wunsch): Händler vorbelegen
         if ((StatusBox.SelectedItem as string) != Catalog.StatusWishlist && string.IsNullOrWhiteSpace(DealerBox.Text))

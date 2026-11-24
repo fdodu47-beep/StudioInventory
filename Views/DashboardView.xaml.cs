@@ -47,6 +47,8 @@ public partial class DashboardView : UserControl
         CasesNumber.Text = stats.Cases.ToString();
         HpNumber.Text = stats.TotalHp + " HP";
 
+        ShowNewInvoices();
+
         var due = MaintenanceService.AllDue(30);
         DuePanel.Visibility = due.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         DueList.ItemsSource = due.Take(6).ToList();
@@ -62,6 +64,24 @@ public partial class DashboardView : UserControl
             new() { Glyph = "", Label = "Dokumente", Value = stats.Documents.ToString(), Ok = true },
             new() { Glyph = "", Label = "Firmware-Einträge", Value = stats.Firmware.ToString(), Ok = stats.FirmwareUpdates == 0 },
         };
+    }
+
+    private List<string> _newInvoices = new();
+
+    private void ShowNewInvoices()
+    {
+        try { _newInvoices = InvoiceService.FindNew(); }
+        catch { _newInvoices = new List<string>(); }
+        InvoicePanel.Visibility = _newInvoices.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        InvoiceTitle.Text = _newInvoices.Count == 1 ? "1 neue Rechnung" : $"{_newInvoices.Count} neue Rechnungen";
+        InvoiceFiles.Text = string.Join("  ·  ", _newInvoices.Select(Path.GetFileName));
+    }
+
+    private void Invoices_Click(object sender, RoutedEventArgs e)
+    {
+        var w = new InvoiceImportWindow(_newInvoices) { Owner = Window.GetWindow(this) };
+        w.ShowDialog();
+        Load();
     }
 
     private void Device_Click(object sender, RoutedEventArgs e)

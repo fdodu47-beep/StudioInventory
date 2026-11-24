@@ -246,6 +246,12 @@ CREATE TABLE IF NOT EXISTS routing_slots(
 );
 CREATE INDEX IF NOT EXISTS ix_routing_device ON routing_slots(device_id);
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS invoice_files(
+    file_key TEXT PRIMARY KEY,
+    numbers TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT '',
+    processed_at TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS ix_images_device ON device_images(device_id);
 CREATE INDEX IF NOT EXISTS ix_docs_device ON device_documents(device_id);
 ");
@@ -553,6 +559,59 @@ serial_number=$sn,purchase_date=$pd,dealer=$dealer,warranty_until=$wu WHERE id=$
         using var c = Open();
         using var cmd = Cmd(c, null, "UPDATE devices SET market_value=$v, market_checked_at=$t, updated_at=$t WHERE id=$id",
             ("$v", value), ("$t", value.HasValue ? Now() : null), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    // ------------------------------------------------------------ Rechnungen (1.10.0)
+
+    /// <summary>Bereits verarbeitete Rechnungsdateien (Schlüssel = Pfad relativ zum Rechnungsordner, klein).</summary>
+    public HashSet<string> GetInvoiceFiles()
+    {
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        using var c = Open();
+        using var cmd = Cmd(c, null, "SELECT file_key FROM invoice_files");
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) set.Add(r.GetString(0));
+        return set;
+    }
+
+    public void MarkInvoiceFile(string key, string numbers, string status)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, @"INSERT INTO invoice_files(file_key,numbers,status,processed_at) VALUES($k,$n,$s,$t)
+ON CONFLICT(file_key) DO UPDATE SET numbers=excluded.numbers, status=excluded.status, processed_at=excluded.processed_at",
+            ("$k", key), ("$n", numbers ?? ""), ("$s", status ?? ""), ("$t", Now()));
+        cmd.ExecuteNonQuery();
+    }
+
+    /// <summary>Titel und Dateinamen aller Belege (zum Erkennen bereits zugeordneter Rechnungsnummern).</summary>
+    public string GetReceiptText()
+    {
+        var sb = new System.Text.StringBuilder();
+        using var c = Open();
+        using var cmd = Cmd(c, null, "SELECT title, path FROM device_documents WHERE doc_type='Rechnung'");
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) sb.Append(r.GetString(0)).Append(' ').Append(r.GetString(1)).Append('\n');
+        return sb.ToString();
+    }
+
+    /// <summary>Kaufdaten aus einer Rechnung übernehmen (null = Feld unverändert). Mit neuer Inventar-ID wird ein
+    /// Wunsch zum Gerät im Inventar.</summary>
+    public void ApplyPurchase(long id, string purchaseDate, string dealer, double? price, string warrantyUntil, string newInventoryId)
+    {
+        var sets = new List<string> { "updated_at=$t" };
+        var ps = new List<(string, object)> { ("$t", Now()), ("$id", id) };
+        if (!string.IsNullOrEmpty(purchaseDate)) { sets.Add("purchase_date=$pd"); ps.Add(("$pd", purchaseDate)); }
+        if (!string.IsNullOrEmpty(dealer)) { sets.Add("dealer=$dl"); ps.Add(("$dl", dealer)); }
+        if (price.HasValue && price.Value > 0) { sets.Add("price=$p"); ps.Add(("$p", price.Value)); }
+        if (!string.IsNullOrEmpty(warrantyUntil)) { sets.Add("warranty_until=$w"); ps.Add(("$w", warrantyUntil)); }
+        if (!string.IsNullOrEmpty(newInventoryId))
+        {
+            sets.Add("inventory_id=$inv"); sets.Add("status=$st");
+            ps.Add(("$inv", newInventoryId)); ps.Add(("$st", Catalog.StatusInventory));
+        }
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET " + string.Join(", ", sets) + " WHERE id=$id", ps.ToArray());
         cmd.ExecuteNonQuery();
     }
 

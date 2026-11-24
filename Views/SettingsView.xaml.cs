@@ -16,6 +16,7 @@ public partial class SettingsView : UserControl
     public SettingsView()
     {
         InitializeComponent();
+        ShowInvoiceFolder();
 
         ModelBox.ItemsSource = AppSettings.Models.Select(m => m.Label).ToList();
         int idx = Array.FindIndex(AppSettings.Models, m => m.Id == AppSettings.Model);
@@ -189,6 +190,41 @@ public partial class SettingsView : UserControl
             ? "Achtung – Konfliktkopien im Datenordner: " + string.Join(", ", conflicts) +
               ". Änderungen daraus bei Bedarf von Hand übertragen, danach die Kopien löschen."
             : "";
+    }
+
+    // ------------------------------------------------------------ Rechnungen
+
+    private void ShowInvoiceFolder()
+    {
+        var f = InvoiceService.Folder;
+        InvoiceFolderText.Text = f.Length == 0 ? "Kein Rechnungsordner festgelegt."
+            : (Directory.Exists(f) ? "Ordner: " + f : "Ordner (noch nicht vorhanden): " + f);
+    }
+
+    private void InvoicesNow_Click(object sender, RoutedEventArgs e)
+    {
+        if (!InvoiceService.FolderExists)
+        {
+            MessageBox.Show(Window.GetWindow(this), "Der Rechnungsordner existiert nicht:\n" + InvoiceService.Folder +
+                "\n\nBitte über „Ordner ändern …“ einen Ordner wählen.", "Rechnungen", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var w = new InvoiceImportWindow(InvoiceService.FindNew()) { Owner = Window.GetWindow(this) };
+        w.ShowDialog();
+    }
+
+    private void InvoiceFolder_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = "Ordner mit den PDF-Rechnungen wählen" };
+        if (InvoiceService.FolderExists) dlg.InitialDirectory = InvoiceService.Folder;
+        if (dlg.ShowDialog() != true) return;
+        InvoiceService.Folder = dlg.FolderName;
+        ShowInvoiceFolder();
+    }
+
+    private void OpenInvoiceFolder_Click(object sender, RoutedEventArgs e)
+    {
+        if (InvoiceService.FolderExists) Shell.Open(InvoiceService.Folder);
     }
 
     private void ChangeDataDir_Click(object sender, RoutedEventArgs e)

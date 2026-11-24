@@ -2,6 +2,21 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.10.0 – 24.11.2026
+**Rechnungen automatisch zuordnen**
+- Neue PDF-Rechnungen im Ordner **„Rechnungen“** (neben dem Datenordner, in den Einstellungen änderbar) werden
+  erkannt. Die Übersicht zeigt dann „Neue Rechnungen – Jetzt zuordnen“; alternativ Einstellungen → Rechnungen.
+- Gelesen werden Händler, Rechnungsnummer, Datum und alle Positionen mit Einzelpreis – Thomann (inkl. Bundles und
+  B-Stock), Amazon (auch mehrere Rechnungen/Marketplace-Händler in einer PDF) und Gear4music. Bei anderen Händlern
+  werden Datum und Rechnungsnummer erkannt und die Rechnung als Ganzes zugeordnet.
+- Für jede Position wird das passende Gerät vorgeschlagen (★); günstiges Zubehör ist auf „nicht übernehmen“
+  voreingestellt, unbekannte Geräte ab 40 € auf „Neues Gerät anlegen …“ (Dialog ist mit Name, Hersteller,
+  Kategorie, Preis, Beschreibung, Kaufdatum, Händler und Garantie vorbelegt).
+- Beim Übernehmen: PDF als Beleg an das Gerät, Kaufdatum, Händler und Preis übernehmen, Garantie ab Kaufdatum
+  (Thomann 3 Jahre, sonst 2 Jahre). Ein Wunsch aus der Wishlist wird dabei zum Gerät im Inventar.
+- Bereits zugeordnete Rechnungen (Rechnungsnummer hängt schon als Beleg an einem Gerät) werden nicht erneut angeboten;
+  „Ganze Rechnung ignorieren“ blendet eine Rechnung dauerhaft aus.
+
 ## 1.9.0 – 24.11.2026
 **PDF-Export direkt mit Vorschau** – ohne Umweg über den Microsoft-PDF-Drucker
 - Alle Berichte (Gerätedatenblatt, Inventarliste, Wishlist, Versicherungsliste, Studio-Plan, MIDI-Kanäle) öffnen

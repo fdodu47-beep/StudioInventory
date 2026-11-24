@@ -7,7 +7,9 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Priorität 1 – als Nächstes
 
-_Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
+- [ ] **Rechnungen automatisch zuordnen** _(1.10.0)_
+  Neue PDFs im Ordner „Rechnungen“ erkennen (Thomann, Amazon, Gear4music); Datum, Händler, Positionen und Preise
+  auslesen, passende Geräte vorschlagen, Beleg anhängen, Kaufdatum/Garantie setzen, neue Geräte anlegen.
 
 ## Priorität 2 – Alltag & Setup
 
@@ -34,6 +36,19 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
   Listen (z. B. Gitarren-Tabelle) selbst einlesen; Spaltenzuordnung im Dialog; Export des gesamten Inventars.
 - [ ] **Text-PDF-Export** _(niedrige Priorität)_
   Berichte als echtes Text-PDF statt Seitenbildern: Text markier- und durchsuchbar, kleinere Dateien.
+
+## Weitere Ideen
+
+- [ ] **Hersteller-Recherche automatisch:** konkrete Produktseite beim Hersteller, Handbücher und
+  Software-/Firmware-Downloads sowie YouTube-Videos zum Produkt je Gerät finden und als Links bzw. Dokumente übernehmen.
+- [ ] **Garantie-Ablauf-Hinweis:** Übersicht zeigt Geräte, deren Garantie in den nächsten 2–3 Monaten endet.
+- [ ] **Volltextsuche in Handbüchern:** z. B. „Clock Divider“ oder „SysEx Dump“ über alle Manuals suchen.
+- [ ] **Netzteile & Strom:** welches Netzteil gehört zu welchem Gerät (Volt, Ampere, Polarität); Steckdosenplan.
+- [ ] **Kabel-Inventar:** Anzahl, Typ und Länge; Abgleich mit dem Studio-Plan („Was brauche ich für dieses Setup?“).
+- [ ] **Setups speichern:** Patchbay-/Routing-Zustände unter Namen sichern und wieder abrufen.
+- [ ] **Firmware-Stand pro Gerät:** installierte Version mit Link zur Update-Seite des Herstellers.
+- [ ] **QR-Etiketten:** Aufkleber pro Gerät drucken; Scan öffnet das Datenblatt.
+- [ ] **Nur-Lese-Ansicht fürs Handy:** Inventar als Webseite auf der Synology („Hab ich das schon?“).
 
 ## Erledigt
 

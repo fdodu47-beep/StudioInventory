@@ -249,7 +249,7 @@ public static class ThomannImport
 
     // ------------------------------------------------------------ Kategorie, Beschreibung
 
-    private static string GuessCategory(ThomannProduct p)
+    public static string GuessCategory(ThomannProduct p)
     {
         var hay = (string.Join(" ", p.Breadcrumbs) + " " + p.Name + " " + p.Description).ToLowerInvariant();
         bool Has(params string[] w) => w.Any(x => hay.Contains(x));
