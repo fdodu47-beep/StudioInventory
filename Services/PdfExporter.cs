@@ -128,6 +128,95 @@ public static class PdfExporter
         Print(doc, title);
     }
 
+    // ------------------------------------------------------------------ Studio-Plan
+
+    public static void ExportRouting(Device dev, List<RoutingSlot> slots, Dictionary<long, string> names)
+    {
+        string N(long? id, string port)
+        {
+            var n = id.HasValue && names.TryGetValue(id.Value, out var x) ? x : "";
+            if (n.Length == 0) return port ?? "";
+            return string.IsNullOrWhiteSpace(port) ? n : $"{n} · {port}";
+        }
+
+        var doc = NewDocument();
+        doc.Blocks.Add(Header($"{dev.RoutingRole}: {dev.Manufacturer} {dev.Name}".Replace("  ", " "),
+            $"Belegung  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+
+        if (dev.RoutingRole == RoutingRoles.Patchbay)
+        {
+            var rows = slots.Where(s => s.SlotType == SlotTypes.Patch).OrderBy(s => s.Number)
+                .Select(s => new[] { s.Number.ToString(), s.Label, N(s.SourceDeviceId, s.SourcePort), N(s.TargetDeviceId, s.TargetPort), s.Mode, s.Notes });
+            doc.Blocks.Add(GridTable(new[] { "Nr.", "Bezeichnung", "Oben: Quelle", "Unten: Ziel", "Modus", "Notiz" },
+                new double[] { 0.5, 1.4, 2.0, 2.0, 1.4, 1.5 }, rows));
+
+            // Beschriftungsstreifen (Bezeichnungen je Reihe)
+            int cols = dev.RoutingColumns > 0 ? dev.RoutingColumns : 24;
+            var points = slots.Where(s => s.SlotType == SlotTypes.Patch).OrderBy(s => s.Number).ToList();
+            doc.Blocks.Add(SectionTitle("Beschriftung (je Reihe)"));
+            for (int start = 0; start < points.Count; start += cols)
+            {
+                var chunk = points.Skip(start).Take(cols).ToList();
+                var t = new Table { CellSpacing = 0, FontSize = 7.5, Margin = new Thickness(0, 0, 0, 8) };
+                foreach (var _ in chunk) t.Columns.Add(new TableColumn { Width = new GridLength(1, GridUnitType.Star) });
+                var g = new TableRowGroup();
+                var r1 = new TableRow();
+                var r2 = new TableRow();
+                foreach (var p in chunk)
+                {
+                    r1.Cells.Add(new TableCell(new Paragraph(new Run(p.Number.ToString())) { TextAlignment = TextAlignment.Center, Margin = new Thickness(0) })
+                        { BorderBrush = Line, BorderThickness = new Thickness(0.5), Padding = new Thickness(1), Background = HeadBg });
+                    r2.Cells.Add(new TableCell(new Paragraph(new Run(p.Label)) { TextAlignment = TextAlignment.Center, Margin = new Thickness(0) })
+                        { BorderBrush = Line, BorderThickness = new Thickness(0.5), Padding = new Thickness(1, 3, 1, 3) });
+                }
+                g.Rows.Add(r1);
+                g.Rows.Add(r2);
+                t.RowGroups.Add(g);
+                doc.Blocks.Add(t);
+            }
+        }
+        else
+        {
+            var sections = dev.RoutingRole switch
+            {
+                RoutingRoles.Mixer => new[] { (SlotTypes.Channel, "Eingangskanäle", "Quelle"), (SlotTypes.Output, "Ausgänge", "Ziel") },
+                RoutingRoles.MidiRouter => new[] { (SlotTypes.MidiIn, "MIDI-Eingänge", "Quelle"), (SlotTypes.MidiOut, "MIDI-Ausgänge", "Ziel") },
+                _ => new[] { (SlotTypes.Input, "Eingänge", "Quelle"), (SlotTypes.Output, "Ausgänge", "Ziel") }
+            };
+            foreach (var (type, title, what) in sections)
+            {
+                var list = slots.Where(s => s.SlotType == type).OrderBy(s => s.Number).ToList();
+                if (list.Count == 0) continue;
+                doc.Blocks.Add(SectionTitle(title));
+                var rows = list.Select(s => new[]
+                {
+                    s.NumberText, s.Label,
+                    SlotTypes.IsOut(type) ? N(s.TargetDeviceId, s.TargetPort) : N(s.SourceDeviceId, s.SourcePort),
+                    s.Mode, s.Notes
+                });
+                doc.Blocks.Add(GridTable(new[] { "Nr.", "Bezeichnung", what, SlotTypes.IsMidi(type) ? "Anschluss" : "Signal", "Notiz" },
+                    new double[] { 0.7, 1.6, 2.6, 1.3, 2.2 }, rows));
+            }
+        }
+
+        doc.Blocks.Add(Footer());
+        Print(doc, $"Studio-Plan {dev.Name}");
+    }
+
+    public static void ExportMidiChannels(List<Device> devices, Func<string, HashSet<int>> parse)
+    {
+        var doc = NewDocument();
+        doc.Blocks.Add(Header("MIDI-Kanäle", $"Empfangskanäle der Geräte  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+        var rows = Enumerable.Range(1, 16).Select(ch =>
+        {
+            var on = devices.Where(d => parse(d.MidiChannel).Contains(ch)).Select(d => d.Name).ToList();
+            return new[] { ch.ToString(), on.Count == 0 ? "frei" : string.Join(", ", on), on.Count > 1 ? "mehrfach" : "" };
+        });
+        doc.Blocks.Add(GridTable(new[] { "Kanal", "Gerät(e)", "Hinweis" }, new double[] { 0.6, 5.0, 1.0 }, rows));
+        doc.Blocks.Add(Footer());
+        Print(doc, "MIDI-Kanäle");
+    }
+
     // ------------------------------------------------------------------ Versicherungsliste
 
     public sealed class InsuranceOptions

@@ -32,7 +32,7 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------ Navigation
 
-    public enum Page { Overview, Devices, Wishlist, Eurorack, Documents, Statistics, Settings }
+    public enum Page { Overview, Devices, Wishlist, Eurorack, Studio, Documents, Statistics, Settings }
 
     public void Navigate(Page page)
     {
@@ -41,6 +41,7 @@ public partial class MainWindow : Window
             Page.Devices => NavDevices,
             Page.Wishlist => NavWishlist,
             Page.Eurorack => NavEurorack,
+            Page.Studio => NavStudio,
             Page.Documents => NavDocuments,
             Page.Statistics => NavStats,
             Page.Settings => NavSettings,
@@ -75,6 +76,7 @@ public partial class MainWindow : Window
         if (sender == NavDevices) ShowPage(Page.Devices);
         else if (sender == NavWishlist) ShowPage(Page.Wishlist);
         else if (sender == NavEurorack) ShowPage(Page.Eurorack);
+        else if (sender == NavStudio) ShowPage(Page.Studio);
         else if (sender == NavDocuments) ShowPage(Page.Documents);
         else if (sender == NavStats) ShowPage(Page.Statistics);
         else if (sender == NavSettings) ShowPage(Page.Settings);
@@ -89,6 +91,7 @@ public partial class MainWindow : Window
             Page.Devices => new CatalogView(),
             Page.Wishlist => new WishlistView(),
             Page.Eurorack => new EurorackView(),
+            Page.Studio => new StudioPlanView(),
             Page.Documents => new DocumentsView(),
             Page.Statistics => new StatisticsView(),
             Page.Settings => new SettingsView(),
@@ -96,7 +99,11 @@ public partial class MainWindow : Window
         };
     }
 
-    private void SaveCurrent() => (ContentHost?.Content as DeviceDetailView)?.SaveNotesIfDirty();
+    private void SaveCurrent()
+    {
+        (ContentHost?.Content as DeviceDetailView)?.SaveNotesIfDirty();
+        (ContentHost?.Content as StudioPlanView)?.SaveIfDirty();
+    }
 
     // ------------------------------------------------------------ Fenstergröße
 

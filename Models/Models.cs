@@ -245,6 +245,14 @@ public class Device : Observable
     public string Dealer { get; set; } = "";
     public string WarrantyUntil { get; set; } = "";
 
+    // Studio-Plan (ab 1.7.0)
+    /// <summary>„Patchbay“, „Mischpult“, „Audio-Interface“ oder leer.</summary>
+    public string RoutingRole { get; set; } = "";
+    /// <summary>Patchbay: Punkte pro Reihe (0 = automatisch).</summary>
+    public int RoutingColumns { get; set; }
+    /// <summary>MIDI-Empfangskanal/-kanäle, z. B. „1“, „10“, „1-4“, „1, 3“.</summary>
+    public string MidiChannel { get; set; } = "";
+
     // aus Abfragen ergänzt
     public string PrimaryImage { get; set; }
     public int ImageCount { get; set; }
@@ -536,4 +544,106 @@ public class BarItem
     public Brush Fill { get; set; } = Brushes2.Accent;
     public GridLength FillWidth => new(Math.Max(0.001, Fraction), GridUnitType.Star);
     public GridLength RestWidth => new(Math.Max(0.001, 1 - Fraction), GridUnitType.Star);
+}
+
+// ------------------------------------------------------------ Studio-Plan / Verkabelung (ab 1.7.0)
+
+public static class RoutingRoles
+{
+    public const string Patchbay = "Patchbay";
+    public const string Mixer = "Mischpult";
+    public const string Interface = "Audio-Interface";
+    public const string MidiRouter = "MIDI-Router";
+    public static readonly string[] All = { Patchbay, Mixer, Interface, MidiRouter };
+
+    public static string Glyph(string role) => role switch
+    {
+        Patchbay => "\uE8B9",
+        Mixer => "\uE9E9",
+        Interface => "\uE7F6",
+        MidiRouter => "\uE8AB",
+        _ => "\uE8F1"
+    };
+
+    public static readonly string[] PatchModes = { "Normalisiert", "Halb-normalisiert", "Durchgeschleift (Thru)", "Getrennt" };
+    public static readonly string[] InputSignals = { "Line mono", "Line stereo", "Mikrofon", "Instrument (Hi-Z)", "Digital" };
+    public static readonly string[] MidiConnectors = { "DIN 5-polig", "TRS Typ A", "TRS Typ B", "USB-Host", "USB-Gerät", "Netzwerk" };
+    public static readonly string[] OutputSignals = { "Main L/R", "Main L", "Main R", "Aux / Monitor", "Kopfhörer", "Line", "Digital" };
+}
+
+public static class SlotTypes
+{
+    public const string Patch = "patch";      // Patchbay-Punkt: oben (Quelle) → unten (Ziel)
+    public const string Channel = "channel";  // Mischpultkanal: Eingangsquelle
+    public const string Input = "input";      // Interface-Eingang: Quelle
+    public const string Output = "output";    // Ausgang (Mischpult/Interface): Ziel
+    public const string MidiIn = "midi_in";   // MIDI-Router-Eingang: Quelle
+    public const string MidiOut = "midi_out"; // MIDI-Router-Ausgang: Ziel (Route/Kanäle in den Notizen)
+
+    public static bool IsMidi(string t) => t is MidiIn or MidiOut;
+    public static bool IsOut(string t) => t is Output or MidiOut;
+}
+
+/// <summary>Auswahl eines Geräts in Listen (Anzeige über ToString – passt zur eigenen ComboBox-Vorlage).</summary>
+public sealed class DeviceChoice
+{
+    public long? Id { get; init; }
+    public string Name { get; init; } = "";
+    public override string ToString() => Name;
+}
+
+public class RoutingSlot
+{
+    public long Id { get; set; }
+    public long DeviceId { get; set; }
+    public string SlotType { get; set; } = SlotTypes.Patch;
+    public int Number { get; set; }
+    public string Label { get; set; } = "";
+    public long? SourceDeviceId { get; set; }
+    public string SourcePort { get; set; } = "";
+    public long? TargetDeviceId { get; set; }
+    public string TargetPort { get; set; } = "";
+    public string Mode { get; set; } = "";
+    public string Notes { get; set; } = "";
+
+    // ---- Hilfen für die Oberfläche
+    public List<DeviceChoice> Choices { get; set; }
+    public string[] ModeOptions => SlotType switch
+    {
+        SlotTypes.Patch => RoutingRoles.PatchModes,
+        SlotTypes.Output => RoutingRoles.OutputSignals,
+        SlotTypes.MidiIn or SlotTypes.MidiOut => RoutingRoles.MidiConnectors,
+        _ => RoutingRoles.InputSignals
+    };
+    public bool ShowSource => !SlotTypes.IsOut(SlotType);
+    public bool ShowTarget => SlotType == SlotTypes.Patch || SlotTypes.IsOut(SlotType);
+    public string NumberText => SlotType switch
+    {
+        SlotTypes.Patch => Number.ToString(),
+        SlotTypes.Channel => "K" + Number,
+        SlotTypes.Input => "E" + Number,
+        SlotTypes.MidiIn => "In " + Number,
+        SlotTypes.MidiOut => "Out " + Number,
+        _ => "A" + Number
+    };
+    public string NotesHint => SlotType switch
+    {
+        SlotTypes.MidiOut => "Route / Kanäle / Filter, z. B. In 1 → Kanal 1–4",
+        SlotTypes.MidiIn => "z. B. sendet auf Kanal 1, Clock",
+        SlotTypes.Patch => "Notiz",
+        _ => "Notiz"
+    };
+    public bool IsEmpty => string.IsNullOrWhiteSpace(Label) && SourceDeviceId == null && TargetDeviceId == null
+                           && string.IsNullOrWhiteSpace(SourcePort) && string.IsNullOrWhiteSpace(TargetPort) && string.IsNullOrWhiteSpace(Notes);
+
+    public RoutingSlot Clone() => (RoutingSlot)MemberwiseClone();
+}
+
+/// <summary>Eine Verbindung aus Sicht eines bestimmten Geräts (für die Suche „Wo hängt …?“).</summary>
+public class ConnectionInfo
+{
+    public string Direction { get; set; } = "";
+    public string OwnPort { get; set; } = "";
+    public string Where { get; set; } = "";
+    public string Detail { get; set; } = "";
 }

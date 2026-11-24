@@ -2,6 +2,23 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.7.0 – 24.11.2026
+**Studio-Plan / Verkabelung** (Roadmap Priorität 2) – neuer Menüpunkt „Studio-Plan“
+- Geräte als **Patchbay**, **Mischpult**, **Audio-Interface** oder **MIDI-Router** aufnehmen („Gerät hinzufügen“) –
+  vorhandenes Gerät (auch aus der Wishlist, z. B. zur Planung) oder direkt neu anlegen; Anzahl der Punkte/Kanäle/
+  Ein- und Ausgänge frei wählbar und später änderbar.
+- **Patchbay:** Übersicht als Frontansicht (Reihen à z. B. 24 Punkte, farbig nach Modus: normalisiert,
+  halb-normalisiert, durchgeschleift, getrennt), pro Punkt Bezeichnung, oben Quelle (Gerät · Ausgang), unten Ziel
+  (Gerät · Eingang), Modus und Notiz.
+- **Mischpult:** Kanalübersicht mit Quelle und Signalart je Kanal sowie Ausgänge (Main, Aux …) mit Ziel.
+- **Audio-Interface:** Ein- und Ausgänge mit Quelle bzw. Ziel.
+- **MIDI-Router:** MIDI-Ein- und -Ausgänge mit sendendem bzw. empfangendem Gerät, Anschlussart (DIN, TRS A/B, USB)
+  und Route/Kanäle als Notiz.
+- **MIDI-Kanäle:** Empfangskanal je Gerät („1“, „1-4“, „alle“ …) und Übersicht der Kanäle 1–16 mit Hinweis auf
+  Mehrfachbelegung.
+- **„Wo hängt …?“:** zeigt für ein Gerät alle eingetragenen Verbindungen und listet noch nicht verkabelte Geräte.
+- **PDF:** Belegung je Gerät (Patchbay zusätzlich mit Beschriftungsstreifen je Reihe) und Liste der MIDI-Kanäle.
+
 ## 1.6.1 – 24.11.2026
 - Einstellungen → Wartung & Pflege: Auswahl „Saitenwechsel erinnern alle“ zeigte „[6, 6 Monate]“ statt „6 Monate“.
 

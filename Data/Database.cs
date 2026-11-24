@@ -231,6 +231,20 @@ CREATE TABLE IF NOT EXISTS maintenance_reminders(
     PRIMARY KEY(device_id, kind)
 );
 CREATE INDEX IF NOT EXISTS ix_maint_device ON maintenance(device_id);
+CREATE TABLE IF NOT EXISTS routing_slots(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    slot_type TEXT NOT NULL,
+    number INTEGER NOT NULL,
+    label TEXT NOT NULL DEFAULT '',
+    source_device_id INTEGER NULL REFERENCES devices(id) ON DELETE SET NULL,
+    source_port TEXT NOT NULL DEFAULT '',
+    target_device_id INTEGER NULL REFERENCES devices(id) ON DELETE SET NULL,
+    target_port TEXT NOT NULL DEFAULT '',
+    mode TEXT NOT NULL DEFAULT '',
+    notes TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS ix_routing_device ON routing_slots(device_id);
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
 CREATE INDEX IF NOT EXISTS ix_images_device ON device_images(device_id);
 CREATE INDEX IF NOT EXISTS ix_docs_device ON device_documents(device_id);
@@ -245,6 +259,13 @@ CREATE INDEX IF NOT EXISTS ix_docs_device ON device_documents(device_id);
         if (!cols.Contains("market_value"))
         {
             using var alter = Cmd(c, null, "ALTER TABLE devices ADD COLUMN market_value REAL NULL; ALTER TABLE devices ADD COLUMN market_checked_at TEXT NULL;");
+            alter.ExecuteNonQuery();
+        }
+        if (!cols.Contains("routing_role"))
+        {
+            using var alter = Cmd(c, null, @"ALTER TABLE devices ADD COLUMN routing_role TEXT NOT NULL DEFAULT '';
+ALTER TABLE devices ADD COLUMN routing_cols INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE devices ADD COLUMN midi_channel TEXT NOT NULL DEFAULT '';");
             alter.ExecuteNonQuery();
         }
         if (!cols.Contains("serial_number"))
@@ -351,6 +372,9 @@ FROM devices d";
             PurchaseDate = S(r, "purchase_date"),
             Dealer = S(r, "dealer"),
             WarrantyUntil = S(r, "warranty_until"),
+            RoutingRole = S(r, "routing_role"),
+            RoutingColumns = (int)L(r, "routing_cols"),
+            MidiChannel = S(r, "midi_channel"),
             MarketCheckedAt = string.IsNullOrEmpty(marketAt) ? null : ParseDate(marketAt),
             PrimaryImage = string.IsNullOrEmpty(primary) ? null : Resolve(primary),
             ImageCount = (int)L(r, "image_count"),
@@ -772,6 +796,79 @@ VALUES($dev,$date,$kind,$det,$cost,$now); SELECT last_insert_rowid();",
 ON CONFLICT(device_id,kind) DO UPDATE SET interval_months=excluded.interval_months", ("$id", deviceId), ("$k", kind), ("$m", months.Value))
             : Cmd(c, null, "DELETE FROM maintenance_reminders WHERE device_id=$id AND kind=$k", ("$id", deviceId), ("$k", kind));
         cmd.ExecuteNonQuery();
+    }
+
+    // ------------------------------------------------------------ Studio-Plan
+
+    public void SetRoutingRole(long deviceId, string role, int columns)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET routing_role=$r, routing_cols=$c WHERE id=$id",
+            ("$r", role ?? ""), ("$c", columns), ("$id", deviceId));
+        cmd.ExecuteNonQuery();
+        if (string.IsNullOrEmpty(role))
+        {
+            using var del = Cmd(c, null, "DELETE FROM routing_slots WHERE device_id=$id", ("$id", deviceId));
+            del.ExecuteNonQuery();
+        }
+    }
+
+    public void SetMidiChannel(long deviceId, string channel)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET midi_channel=$m WHERE id=$id", ("$m", channel ?? ""), ("$id", deviceId));
+        cmd.ExecuteNonQuery();
+    }
+
+    /// <summary>Belegung eines Geräts (deviceId) oder aller Geräte (null).</summary>
+    public List<RoutingSlot> GetSlots(long? deviceId = null)
+    {
+        var list = new List<RoutingSlot>();
+        using var c = Open();
+        var sql = "SELECT * FROM routing_slots" + (deviceId.HasValue ? " WHERE device_id=$id" : "")
+                  + " ORDER BY device_id, CASE slot_type WHEN 'patch' THEN 0 WHEN 'channel' THEN 1 WHEN 'input' THEN 2 WHEN 'output' THEN 3 WHEN 'midi_in' THEN 4 ELSE 5 END, number";
+        using var cmd = deviceId.HasValue ? Cmd(c, null, sql, ("$id", deviceId.Value)) : Cmd(c, null, sql);
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+        {
+            list.Add(new RoutingSlot
+            {
+                Id = L(r, "id"),
+                DeviceId = L(r, "device_id"),
+                SlotType = S(r, "slot_type"),
+                Number = (int)L(r, "number"),
+                Label = S(r, "label"),
+                SourceDeviceId = r.IsDBNull(r.GetOrdinal("source_device_id")) ? null : L(r, "source_device_id"),
+                SourcePort = S(r, "source_port"),
+                TargetDeviceId = r.IsDBNull(r.GetOrdinal("target_device_id")) ? null : L(r, "target_device_id"),
+                TargetPort = S(r, "target_port"),
+                Mode = S(r, "mode"),
+                Notes = S(r, "notes"),
+            });
+        }
+        return list;
+    }
+
+    /// <summary>Ersetzt die komplette Belegung eines Geräts.</summary>
+    public void SaveSlots(long deviceId, IEnumerable<RoutingSlot> slots)
+    {
+        using var c = Open();
+        using var tx = c.BeginTransaction();
+        using (var del = Cmd(c, tx, "DELETE FROM routing_slots WHERE device_id=$id", ("$id", deviceId)))
+            del.ExecuteNonQuery();
+        foreach (var sl in slots)
+        {
+            using var ins = Cmd(c, tx, @"INSERT INTO routing_slots(device_id,slot_type,number,label,source_device_id,source_port,target_device_id,target_port,mode,notes)
+VALUES($dev,$t,$n,$l,$sd,$sp,$td,$tp,$m,$no)",
+                ("$dev", deviceId), ("$t", sl.SlotType), ("$n", sl.Number), ("$l", sl.Label ?? ""),
+                ("$sd", (object)sl.SourceDeviceId), ("$sp", sl.SourcePort ?? ""),
+                ("$td", (object)sl.TargetDeviceId), ("$tp", sl.TargetPort ?? ""),
+                ("$m", sl.Mode ?? ""), ("$no", sl.Notes ?? ""));
+            ins.ExecuteNonQuery();
+        }
+        using (var t = Cmd(c, tx, "UPDATE devices SET updated_at=$now WHERE id=$id", ("$now", Now()), ("$id", deviceId)))
+            t.ExecuteNonQuery();
+        tx.Commit();
     }
 
     // ------------------------------------------------------------ Datenordner wechseln

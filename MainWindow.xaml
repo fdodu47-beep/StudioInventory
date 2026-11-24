@@ -125,6 +125,7 @@
                         <RadioButton x:Name="NavDevices" Style="{StaticResource NavButton}" Tag="&#xE9E9;" Content="Geräte" Checked="Nav_Checked" />
                         <RadioButton x:Name="NavWishlist" Style="{StaticResource NavButton}" Tag="&#xEB51;" Content="Wishlist" Checked="Nav_Checked" />
                         <RadioButton x:Name="NavEurorack" Style="{StaticResource NavButton}" Tag="&#xE950;" Content="Eurorack" Checked="Nav_Checked" />
+                        <RadioButton x:Name="NavStudio" Style="{StaticResource NavButton}" Tag="&#xE8B9;" Content="Studio-Plan" Checked="Nav_Checked" />
 
                         <Border Height="1" Background="#1E343B" Margin="16,16,16,22" />
 
