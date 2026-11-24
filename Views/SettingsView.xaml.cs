@@ -30,6 +30,12 @@ public partial class SettingsView : UserControl
         KeepBox.ItemsSource = keeps;
         KeepBox.SelectedItem = keeps.Contains(BackupService.Keep) ? BackupService.Keep : 10;
         UpdateBackupInfo();
+        var intervals = new[] { 0, 3, 4, 6, 9, 12, 18, 24 };
+        StringsIntervalBox.ItemsSource = intervals.Select(n => new KeyValuePair<int, string>(n, n == 0 ? "aus" : $"{n} Monate")).ToList();
+        StringsIntervalBox.DisplayMemberPath = "Value";
+        StringsIntervalBox.SelectedValuePath = "Key";
+        var cur = MaintenanceService.StringsDefaultMonths;
+        StringsIntervalBox.SelectedValue = intervals.Contains(cur) ? cur : 6;
         var v = Assembly.GetExecutingAssembly().GetName().Version;
         AboutText.Text = $"FU Studio Inventar {v?.Major}.{v?.Minor}.{v?.Build}\n" +
                          "Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.\n" +
@@ -268,6 +274,12 @@ public partial class SettingsView : UserControl
                         "Auf dem zweiten Rechner nach der Synchronisation unter Einstellungen → „Datenordner ändern …“ denselben Ordner wählen.",
                         title, MessageBoxButton.OK, MessageBoxImage.Information);
         DataLocation.Restart();
+    }
+
+    private void StringsInterval_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_ready || StringsIntervalBox.SelectedValue is not int n) return;
+        MaintenanceService.StringsDefaultMonths = n;
     }
 
     // ------------------------------------------------------------ Sicherung

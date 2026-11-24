@@ -69,6 +69,7 @@ public partial class DeviceDetailView : UserControl
 
         SpecsEmpty.Visibility = _det.Specs.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         DocsEmpty.Visibility = _det.Documents.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        UpdateMaintenance();
         bool hasPurchase = _det.Device.HasPurchaseInfo;
         PurchaseEmpty.Visibility = hasPurchase ? Visibility.Collapsed : Visibility.Visible;
         PurchaseGrid.Visibility = hasPurchase ? Visibility.Visible : Visibility.Collapsed;
@@ -309,6 +310,42 @@ public partial class DeviceDetailView : UserControl
         foreach (var f in dlg.FileNames)
             App.Db.AddDocument(FileStore.CopyDocument(_id, f));
         Reload();
+    }
+
+    // ------------------------------------------------------------ Wartung & Pflege
+
+    private void UpdateMaintenance()
+    {
+        MaintenanceList.ItemsSource = _det.Maintenance;
+        MaintenanceEmpty.Visibility = _det.Maintenance.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        DueList.ItemsSource = _det.Device.IsWishlist ? null : MaintenanceService.ForDevice(_det);
+        var cost = _det.Maintenance.Sum(m => m.Cost ?? 0);
+        MaintenanceSum.Text = _det.Maintenance.Count == 0 ? ""
+            : $"{_det.Maintenance.Count} Einträge" + (cost > 0 ? $"  ·  Kosten gesamt {Fmt.Price(cost)}" : "");
+    }
+
+    private void AddMaintenance_Click(object sender, RoutedEventArgs e) => OpenMaintenance(null, null);
+
+    private void Maintenance_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is MaintenanceEntry m) OpenMaintenance(m, null);
+    }
+
+    private void DueDone_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is MaintenanceDue due) OpenMaintenance(null, due.Kind);
+    }
+
+    private void OpenMaintenance(MaintenanceEntry entry, string kind)
+    {
+        var w = new MaintenanceEntryWindow(_det.Device, entry, kind) { Owner = Window.GetWindow(this) };
+        if (w.ShowDialog() == true) Reload();
+    }
+
+    private void Reminders_Click(object sender, RoutedEventArgs e)
+    {
+        var w = new MaintenanceRemindersWindow(_det.Device, _det.Reminders) { Owner = Window.GetWindow(this) };
+        if (w.ShowDialog() == true) Reload();
     }
 
     private void AddReceipt_Click(object sender, RoutedEventArgs e)

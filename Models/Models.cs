@@ -95,6 +95,21 @@ public static class Fmt
         };
     }
 
+    /// <summary>Erster Tag des angegebenen Zeitraums.</summary>
+    public static DateTime? FlexDateStart(string stored)
+    {
+        if (string.IsNullOrWhiteSpace(stored)) return null;
+        var p = stored.Split('-');
+        try
+        {
+            int y = int.Parse(p[0], CultureInfo.InvariantCulture);
+            int m = p.Length > 1 ? int.Parse(p[1], CultureInfo.InvariantCulture) : 1;
+            int d = p.Length > 2 ? int.Parse(p[2], CultureInfo.InvariantCulture) : 1;
+            return new DateTime(y, m, d);
+        }
+        catch { return null; }
+    }
+
     /// <summary>Letzter Tag des angegebenen Zeitraums (für Garantie-Vergleiche).</summary>
     public static DateTime? FlexDateEnd(string stored)
     {
@@ -390,6 +405,103 @@ public class DeviceDetails
     public List<DeviceDocument> Documents { get; set; } = new();
     public List<FirmwareEntry> Firmware { get; set; } = new();
     public List<DeviceLink> Links { get; set; } = new();
+    public List<MaintenanceEntry> Maintenance { get; set; } = new();
+    public List<MaintenanceReminder> Reminders { get; set; } = new();
+}
+
+// ------------------------------------------------------------ Wartung & Pflege (ab 1.6.0)
+
+public static class MaintenanceKinds
+{
+    public const string Strings = "Saitenwechsel";
+
+    public static readonly string[] All =
+    {
+        Strings, "Setup", "Halseinstellung", "Bundpflege", "Reinigung & Pflege",
+        "Elektronik / Potis reinigen", "Batteriewechsel", "Kalibrierung", "Reparatur", "Sonstiges"
+    };
+
+    /// <summary>Arten, für die eine Erinnerung angeboten wird.</summary>
+    public static readonly string[] Remindable =
+        { Strings, "Setup", "Halseinstellung", "Reinigung & Pflege", "Batteriewechsel", "Kalibrierung" };
+
+    public static string Glyph(string kind) => kind switch
+    {
+        Strings => "\uE8D6",
+        "Setup" or "Halseinstellung" => "\uE90F",
+        "Reinigung & Pflege" or "Bundpflege" => "\uE7E6",
+        "Elektronik / Potis reinigen" => "\uE945",
+        "Batteriewechsel" => "\uE83F",
+        "Kalibrierung" => "\uE9D9",
+        "Reparatur" => "\uE90F",
+        _ => "\uE70F"
+    };
+
+    /// <summary>Saiteninstrument (für die allgemeine Saitenwechsel-Erinnerung)?</summary>
+    public static bool IsStringInstrument(Device d)
+    {
+        var c = (d.Category ?? "").ToLowerInvariant();
+        return c.Contains("gitarre") || c.Contains("guitar") || c.Contains("bass") || c.Contains("ukulele")
+               || c.Contains("banjo") || c.Contains("mandolin");
+    }
+}
+
+public class MaintenanceEntry
+{
+    public long Id { get; set; }
+    public long DeviceId { get; set; }
+    public string DeviceName { get; set; } = "";
+    /// <summary>„yyyy-MM-dd“ (oder ungenauer, siehe Fmt.TryParseFlexDate)</summary>
+    public string Date { get; set; } = "";
+    public string Kind { get; set; } = MaintenanceKinds.Strings;
+    public string Details { get; set; } = "";
+    public double? Cost { get; set; }
+
+    public string DateText => Fmt.FlexDate(Date);
+    public string CostText => Cost.HasValue ? Fmt.Price(Cost) : "";
+    public string Glyph => MaintenanceKinds.Glyph(Kind);
+    public bool HasDetails => !string.IsNullOrWhiteSpace(Details);
+    public DateTime? DateValue => Fmt.FlexDateStart(Date);
+}
+
+public class MaintenanceReminder
+{
+    public long DeviceId { get; set; }
+    public string Kind { get; set; } = "";
+    /// <summary>Intervall in Monaten; 0 = für dieses Gerät ausdrücklich keine Erinnerung.</summary>
+    public int IntervalMonths { get; set; }
+}
+
+public class MaintenanceDue
+{
+    public Device Device { get; set; }
+    public string Kind { get; set; } = "";
+    public int IntervalMonths { get; set; }
+    public DateTime? LastDone { get; set; }
+    public DateTime DueDate { get; set; }
+    public bool IsGeneral { get; set; }
+
+    public bool Overdue => DueDate.Date < DateTime.Today;
+    public bool DueSoon => !Overdue && DueDate.Date <= DateTime.Today.AddDays(30);
+    public string Glyph => MaintenanceKinds.Glyph(Kind);
+    public Brush Brush => Overdue ? Brushes2.Warning : DueSoon ? Brushes2.Info : Brushes2.Success;
+
+    public string StateText
+    {
+        get
+        {
+            if (Overdue)
+            {
+                int months = (DateTime.Today.Year - DueDate.Year) * 12 + DateTime.Today.Month - DueDate.Month;
+                return months >= 1 ? $"seit {months} Monat{(months == 1 ? "" : "en")} fällig" : "fällig";
+            }
+            if (DueSoon) return "fällig am " + DueDate.ToString("dd.MM.yyyy");
+            return "nächstes Mal " + DueDate.ToString("MM.yyyy");
+        }
+    }
+
+    public string LastText => LastDone.HasValue ? "zuletzt " + LastDone.Value.ToString("dd.MM.yyyy") : "noch kein Eintrag";
+    public string Title => $"{Kind} · alle {IntervalMonths} Monate";
 }
 
 public class InventoryStats

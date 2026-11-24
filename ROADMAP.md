@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 24.11.2026 · aktuelle Version: 1.5.1
+Stand: 24.11.2026 · aktuelle Version: 1.6.0
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -11,9 +11,6 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 
 ## Priorität 2 – Alltag & Setup
 
-- [ ] **Wartung & Pflege**
-  Wartungseinträge pro Gerät (Saitenwechsel, Setup, Halskrümmung, Saitenstärke, Firmware-Update) mit Datum.
-  Optionale Erinnerungen, z. B. „Saiten seit 6 Monaten nicht gewechselt“.
 - [ ] **Verliehen an**
   Wer hat was seit wann; Kennzeichnung in Übersicht und Katalog, Rückgabe-Vermerk.
 - [ ] **Patches & Presets**
@@ -41,6 +38,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 ## Erledigt
 
 - [x] Online-Recherche über Reverb, ModularGrid, Herstellerseiten und Claude API mit Websuche (1.2.0)
+- [x] Wartung & Pflege mit Erinnerungen und Übersicht „Fällige Wartung“ (1.6.0)
 - [x] Versicherungsliste als PDF mit Fotos, Seriennummern, Zeitwerten und Zwischensummen (1.5.0)
 - [x] Automatische Sicherung beim Beenden, Wiederherstellung über die Einstellungen (1.5.0)
 - [x] Seriennummer, Kaufdatum, Händler, Garantie und Kaufbelege; „Gekauft: …“ aus Notizen übernommen (1.4.0)

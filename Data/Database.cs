@@ -215,6 +215,22 @@ CREATE TABLE IF NOT EXISTS device_links(
     url TEXT NOT NULL,
     sort_order INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS maintenance(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    date TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    details TEXT NOT NULL DEFAULT '',
+    cost REAL NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS maintenance_reminders(
+    device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    interval_months INTEGER NOT NULL,
+    PRIMARY KEY(device_id, kind)
+);
+CREATE INDEX IF NOT EXISTS ix_maint_device ON maintenance(device_id);
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
 CREATE INDEX IF NOT EXISTS ix_images_device ON device_images(device_id);
 CREATE INDEX IF NOT EXISTS ix_docs_device ON device_documents(device_id);
@@ -366,6 +382,8 @@ FROM devices d";
         var dev = GetDevice(id);
         if (dev == null) return null;
         var det = new DeviceDetails { Device = dev };
+        det.Maintenance = GetMaintenance(id);
+        det.Reminders = GetReminders(id);
         using var c = Open();
 
         using (var cmd = Cmd(c, null, "SELECT * FROM device_images WHERE device_id=$id ORDER BY sort_order, id", ("$id", id)))
@@ -666,6 +684,94 @@ VALUES($d,$t,$p,$ty,$l,$s,$a); UPDATE devices SET updated_at=$a WHERE id=$d;",
             dst.Open();
             src.BackupDatabase(dst);
         }
+    }
+
+    // ------------------------------------------------------------ Wartung & Pflege
+
+    private static MaintenanceEntry ReadMaintenance(SqliteDataReader r) => new()
+    {
+        Id = L(r, "id"),
+        DeviceId = L(r, "device_id"),
+        DeviceName = S(r, "device_name"),
+        Date = S(r, "date"),
+        Kind = S(r, "kind"),
+        Details = S(r, "details"),
+        Cost = Dbl(r, "cost"),
+    };
+
+    /// <summary>Wartungseinträge eines Geräts (deviceId) oder aller Geräte (null), neueste zuerst.</summary>
+    public List<MaintenanceEntry> GetMaintenance(long? deviceId = null)
+    {
+        var list = new List<MaintenanceEntry>();
+        using var c = Open();
+        var sql = @"SELECT m.*, d.name AS device_name FROM maintenance m JOIN devices d ON d.id = m.device_id"
+                  + (deviceId.HasValue ? " WHERE m.device_id=$id" : "")
+                  + " ORDER BY m.date DESC, m.id DESC";
+        using var cmd = deviceId.HasValue ? Cmd(c, null, sql, ("$id", deviceId.Value)) : Cmd(c, null, sql);
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) list.Add(ReadMaintenance(r));
+        return list;
+    }
+
+    public long SaveMaintenance(MaintenanceEntry m)
+    {
+        using var c = Open();
+        if (m.Id == 0)
+        {
+            using var ins = Cmd(c, null, @"INSERT INTO maintenance(device_id,date,kind,details,cost,created_at)
+VALUES($dev,$date,$kind,$det,$cost,$now); SELECT last_insert_rowid();",
+                ("$dev", m.DeviceId), ("$date", m.Date ?? ""), ("$kind", m.Kind ?? ""), ("$det", m.Details ?? ""),
+                ("$cost", (object)m.Cost ?? DBNull.Value), ("$now", Now()));
+            m.Id = Convert.ToInt64(ins.ExecuteScalar(), CultureInfo.InvariantCulture);
+        }
+        else
+        {
+            using var up = Cmd(c, null, "UPDATE maintenance SET date=$date, kind=$kind, details=$det, cost=$cost WHERE id=$id",
+                ("$date", m.Date ?? ""), ("$kind", m.Kind ?? ""), ("$det", m.Details ?? ""),
+                ("$cost", (object)m.Cost ?? DBNull.Value), ("$id", m.Id));
+            up.ExecuteNonQuery();
+        }
+        Touch(c, m.DeviceId);
+        return m.Id;
+    }
+
+    public void DeleteMaintenance(MaintenanceEntry m)
+    {
+        using var c = Open();
+        using var del = Cmd(c, null, "DELETE FROM maintenance WHERE id=$id", ("$id", m.Id));
+        del.ExecuteNonQuery();
+        Touch(c, m.DeviceId);
+    }
+
+    private static void Touch(SqliteConnection c, long deviceId)
+    {
+        using var t = Cmd(c, null, "UPDATE devices SET updated_at=$now WHERE id=$id", ("$now", Now()), ("$id", deviceId));
+        t.ExecuteNonQuery();
+    }
+
+    /// <summary>Erinnerungen eines Geräts (deviceId) oder aller Geräte (null).</summary>
+    public List<MaintenanceReminder> GetReminders(long? deviceId = null)
+    {
+        var list = new List<MaintenanceReminder>();
+        using var c = Open();
+        var sql = "SELECT * FROM maintenance_reminders" + (deviceId.HasValue ? " WHERE device_id=$id" : "");
+        using var cmd = deviceId.HasValue ? Cmd(c, null, sql, ("$id", deviceId.Value)) : Cmd(c, null, sql);
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+            list.Add(new MaintenanceReminder { DeviceId = L(r, "device_id"), Kind = S(r, "kind"), IntervalMonths = (int)L(r, "interval_months") });
+        return list;
+    }
+
+    /// <summary>Erinnerung setzen. months = null: Eintrag entfernen (Standard gilt);
+    /// 0: ausdrücklich keine Erinnerung.</summary>
+    public void SetReminder(long deviceId, string kind, int? months)
+    {
+        using var c = Open();
+        using var cmd = months.HasValue
+            ? Cmd(c, null, @"INSERT INTO maintenance_reminders(device_id,kind,interval_months) VALUES($id,$k,$m)
+ON CONFLICT(device_id,kind) DO UPDATE SET interval_months=excluded.interval_months", ("$id", deviceId), ("$k", kind), ("$m", months.Value))
+            : Cmd(c, null, "DELETE FROM maintenance_reminders WHERE device_id=$id AND kind=$k", ("$id", deviceId), ("$k", kind));
+        cmd.ExecuteNonQuery();
     }
 
     // ------------------------------------------------------------ Datenordner wechseln

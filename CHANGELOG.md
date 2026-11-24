@@ -2,6 +2,19 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.6.0 – 24.11.2026
+**Wartung & Pflege** (Roadmap Priorität 2)
+- Neue Kachel **„Wartung & Pflege“** in der Geräteansicht: Einträge mit Datum, Art (Saitenwechsel, Setup,
+  Halseinstellung, Bundpflege, Reinigung, Elektronik, Batteriewechsel, Kalibrierung, Reparatur, Sonstiges),
+  Details (z. B. Saitenmarke/-stärke, Halskrümmung, Saitenlage) und Kosten. Klick auf einen Eintrag bearbeitet ihn.
+- Beim neuen Eintrag werden die Details vom letzten Mal derselben Art vorgeschlagen (z. B. die Saiten).
+- **Erinnerungen** pro Gerät („Erinnerungen …“): Intervall in Monaten je Wartungsart. Fälligkeit ab dem letzten
+  Eintrag, sonst ab dem Kaufdatum. „Erledigt …“ trägt die Wartung direkt mit heutigem Datum ein.
+- Allgemeine **Saitenwechsel-Erinnerung** für alle Gitarren, Bässe und Ukulelen (Einstellungen, Standard 6 Monate,
+  pro Instrument änderbar oder abschaltbar).
+- **Übersicht:** neue Kachel „Fällige Wartung“ mit allen überfälligen und in den nächsten 30 Tagen fälligen Arbeiten.
+- Gerätedatenblatt (PDF) enthält die letzten 15 Wartungseinträge.
+
 ## 1.5.1 – 24.11.2026
 - Vorbereitung für Git/GitHub (keine Änderungen an der App): `.gitignore` (schließt Inventardaten und Sicherungen
   aus), `.gitattributes`, GitHub-Actions-Workflow `.github/workflows/build.yml` (automatischer Build auf Windows,

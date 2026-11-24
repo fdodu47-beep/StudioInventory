@@ -60,6 +60,15 @@ public static class PdfExporter
             doc.Blocks.Add(KeyValueTable(purchase));
         }
 
+        if (det.Maintenance.Count > 0)
+        {
+            doc.Blocks.Add(SectionTitle("Wartung & Pflege"));
+            var rows = det.Maintenance.Take(15).Select(m => new[] { m.DateText, m.Kind, m.Details, m.CostText });
+            doc.Blocks.Add(GridTable(new[] { "Datum", "Art", "Details", "Kosten" }, new double[] { 1.1, 1.6, 4.0, 0.9 }, rows));
+            if (det.Maintenance.Count > 15)
+                doc.Blocks.Add(new Paragraph(new Run($"… und {det.Maintenance.Count - 15} ältere Einträge")) { FontSize = 9, Foreground = Muted });
+        }
+
         if (det.Specs.Count > 0)
         {
             doc.Blocks.Add(SectionTitle("Technische Daten"));

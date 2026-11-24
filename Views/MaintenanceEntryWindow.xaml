@@ -1,0 +1,72 @@
+<Window x:Class="FUStudioInventar.Views.MaintenanceEntryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Wartungseintrag" Width="600" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="56" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource CardBorderHoverBrush}" BorderThickness="1">
+        <StackPanel>
+            <Grid Height="56" Background="{StaticResource SidebarBrush}">
+                <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,0,16,0" />
+                    <TextBlock x:Name="TitleText" Text="Wartung eintragen" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button Style="{StaticResource CloseCaptionButton}" Content="&#xE8BB;" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Height="40" Click="Cancel_Click" />
+            </Grid>
+
+            <StackPanel Margin="30,20,30,22">
+                <TextBlock x:Name="DeviceText" Style="{StaticResource Muted}" Margin="0,0,0,14" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="18" />
+                        <ColumnDefinition Width="1.6*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Datum *" />
+                        <TextBox x:Name="DateBox" Tag="TT.MM.JJJJ" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Art *" />
+                        <ComboBox x:Name="KindBox" IsEditable="True" Height="40" SelectionChanged="Kind_Changed" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Details" Margin="0,14,0,0" />
+                <TextBox x:Name="DetailsBox" Style="{StaticResource MultiLineTextBox}" MinHeight="90"
+                         Tag="z. B. Saiten: D'Addario EXL110 (.010–.046), Halskrümmung 0,25 mm, Saitenlage 1,8 mm am 12. Bund" />
+
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="18" />
+                        <ColumnDefinition Width="1.6*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Kosten (optional)" />
+                        <TextBox x:Name="CostBox" Tag="z. B. 12,90" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock x:Name="ErrorText" Foreground="#F5A623" Margin="0,12,0,0" TextWrapping="Wrap" />
+
+                <Grid Margin="0,16,0,0">
+                    <Button x:Name="DeleteButton" Style="{StaticResource SecondaryButton}" Tag="&#xE74D;" Content="Löschen"
+                            HorizontalAlignment="Left" Visibility="Collapsed" Click="Delete_Click" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Style="{StaticResource SecondaryButton}" Content="Abbrechen" IsCancel="True" Click="Cancel_Click" />
+                        <Button Style="{StaticResource PrimaryButton}" Tag="&#xE74E;" Content="Speichern" Margin="12,0,0,0" IsDefault="True" Click="Save_Click" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

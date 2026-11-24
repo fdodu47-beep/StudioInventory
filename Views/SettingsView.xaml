@@ -120,6 +120,22 @@
                 </StackPanel>
             </Border>
 
+            <!-- Wartung -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE90F;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="Wartung &amp; Pflege" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20"
+                               Text="Allgemeine Erinnerung an den Saitenwechsel für alle Gitarren, Bässe und Ukulelen. In der Geräteansicht unter „Erinnerungen …“ lässt sich das pro Instrument ändern oder abschalten." />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Saitenwechsel erinnern alle" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <ComboBox x:Name="StringsIntervalBox" Width="140" Height="38" SelectionChanged="StringsInterval_Changed" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
             <!-- Automatische Sicherung -->
             <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
                 <StackPanel>

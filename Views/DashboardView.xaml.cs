@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using FUStudioInventar.Models;
+using FUStudioInventar.Services;
 
 namespace FUStudioInventar.Views;
 
@@ -46,6 +47,14 @@ public partial class DashboardView : UserControl
         CasesNumber.Text = stats.Cases.ToString();
         HpNumber.Text = stats.TotalHp + " HP";
 
+        var due = MaintenanceService.AllDue(30);
+        DuePanel.Visibility = due.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        DueList.ItemsSource = due.Take(6).ToList();
+        int overdue = due.Count(x => x.Overdue);
+        DueCount.Text = overdue > 0 ? $"{overdue} überfällig, {due.Count - overdue} in den nächsten 30 Tagen" : $"{due.Count} in den nächsten 30 Tagen";
+        DueMore.Visibility = due.Count > 6 ? Visibility.Visible : Visibility.Collapsed;
+        DueMore.Text = $"… und {due.Count - 6} weitere";
+
         StatusList.ItemsSource = new List<StatusItem>
         {
             new() { Glyph = "", Label = "Bilder vorhanden", Value = stats.Images.ToString(), Ok = stats.DevicesWithoutImage == 0 },
@@ -58,6 +67,11 @@ public partial class DashboardView : UserControl
     private void Device_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.DataContext is Device d) MainWindow.Instance.OpenDevice(d.Id);
+    }
+
+    private void Due_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is MaintenanceDue d) MainWindow.Instance.OpenDevice(d.Device.Id);
     }
 
     private void NewDevice_Click(object sender, RoutedEventArgs e)
