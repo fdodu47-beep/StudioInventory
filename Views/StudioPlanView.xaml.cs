@@ -177,7 +177,7 @@ public partial class StudioPlanView : UserControl
     private string Summary(Device dev)
     {
         int used = _slots.Count(s => s.SourceDeviceId != null || s.TargetDeviceId != null);
-        return $"{dev.RoutingRole}  ·  {dev.Manufacturer} {dev.Name}  ·  {_slots.Count} Anschlüsse, davon {used} verbunden"
+        return $"{dev.RoutingRole}  ·  {(string.IsNullOrWhiteSpace(dev.Manufacturer) || dev.Name.StartsWith(dev.Manufacturer, StringComparison.OrdinalIgnoreCase) ? dev.Name : dev.Manufacturer + " " + dev.Name)}  ·  {_slots.Count} Anschlüsse, davon {used} verbunden"
                + (dev.IsWishlist ? "  ·  (Wishlist – Planung)" : "");
     }
 

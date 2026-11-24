@@ -2,6 +2,12 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.10.2 – 24.11.2026
+**Kleinere Korrekturen**
+- Kennzahl-Kacheln (Übersicht, Geräte, Wishlist, Eurorack): Text wird bei wenig Platz verkleinert statt abgeschnitten.
+- Studio-Plan (Anzeige und PDF): Hersteller nicht mehr doppelt („Behringer Behringer RX1202FX V2“).
+- Statistik: Marktwert-Kachel kürzer („Marktwert · 16/78 recherchiert“), Details als Tooltip.
+
 ## 1.10.1 – 24.11.2026
 **Übersicht: „Fällige Wartung“ kompakter**
 - Statt einer großen Liste nur noch eine schmale Leiste mit Zusammenfassung (z. B. „19 überfällig · Saitenwechsel (19)“).

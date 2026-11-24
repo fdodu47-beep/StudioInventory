@@ -139,7 +139,7 @@ public static class PdfExporter
         }
 
         var doc = NewDocument();
-        doc.Blocks.Add(Header($"{dev.RoutingRole}: {dev.Manufacturer} {dev.Name}".Replace("  ", " "),
+        doc.Blocks.Add(Header($"{dev.RoutingRole}: {(string.IsNullOrWhiteSpace(dev.Manufacturer) || dev.Name.StartsWith(dev.Manufacturer, StringComparison.OrdinalIgnoreCase) ? dev.Name : dev.Manufacturer + " " + dev.Name)}",
             $"Belegung  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
 
         if (dev.RoutingRole == RoutingRoles.Patchbay)

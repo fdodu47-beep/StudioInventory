@@ -5,7 +5,7 @@
         <Style x:Key="StatIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
             <Setter Property="FontSize" Value="32" />
             <Setter Property="Foreground" Value="{StaticResource AccentSoftBrush}" />
-            <Setter Property="Margin" Value="28,0,24,0" />
+            <Setter Property="Margin" Value="0,0,20,0" />
         </Style>
         <Style x:Key="StatNumber" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
@@ -30,6 +30,7 @@
         </Grid.ColumnDefinitions>
 
         <Button x:Name="CardDevices" Grid.Column="0" Height="104" Style="{StaticResource CardButton}" Click="Devices_Click">
+            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="26,0,14,0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Style="{StaticResource StatIcon}" Text="&#xE81E;" />
                 <StackPanel VerticalAlignment="Center">
@@ -37,9 +38,11 @@
                     <TextBlock Style="{StaticResource StatLabel}" Text="Gerätepositionen" />
                 </StackPanel>
             </StackPanel>
+            </Viewbox>
         </Button>
 
         <Button x:Name="CardImages" Grid.Column="2" Height="104" Style="{StaticResource CardButton}" Click="Devices_Click">
+            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="26,0,14,0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Style="{StaticResource StatIcon}" Text="&#xE8B9;" />
                 <StackPanel VerticalAlignment="Center">
@@ -47,9 +50,11 @@
                     <TextBlock Style="{StaticResource StatLabel}" Text="Gerätebilder" />
                 </StackPanel>
             </StackPanel>
+            </Viewbox>
         </Button>
 
         <Button x:Name="CardWishlist" Grid.Column="4" Height="104" Style="{StaticResource CardButton}" Click="Wishlist_Click">
+            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="26,0,14,0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Style="{StaticResource StatIcon}" Text="&#xEB51;" />
                 <StackPanel VerticalAlignment="Center">
@@ -57,9 +62,11 @@
                     <TextBlock Style="{StaticResource StatLabel}" Text="Wishlist" />
                 </StackPanel>
             </StackPanel>
+            </Viewbox>
         </Button>
 
         <Button x:Name="CardEurorack" Grid.Column="6" Height="104" Style="{StaticResource CardButton}" Click="Eurorack_Click">
+            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="26,0,14,0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Style="{StaticResource StatIcon}" Text="&#xE950;" />
                 <StackPanel VerticalAlignment="Center">
@@ -67,6 +74,7 @@
                     <TextBlock Style="{StaticResource StatLabel}" Text="Eurorack-Module" />
                 </StackPanel>
             </StackPanel>
+            </Viewbox>
         </Button>
     </Grid>
 </UserControl>

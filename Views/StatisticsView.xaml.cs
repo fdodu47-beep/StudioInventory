@@ -31,9 +31,10 @@ public partial class StatisticsView : UserControl
         // Marktwert: recherchierter Wert, sonst Anschaffungspreis
         int withMarket = inv.Count(d => d.MarketValue.HasValue);
         AvgValue.Text = Fmt.Price(inv.Sum(d => d.MarketValue ?? d.Price ?? 0));
-        AvgLabel.Text = withMarket > 0
-            ? $"Marktwert (geschätzt, {withMarket} von {inv.Count} recherchiert)"
-            : "Marktwert (= Anschaffung, noch nicht recherchiert)";
+        AvgLabel.Text = withMarket > 0 ? $"Marktwert · {withMarket}/{inv.Count} recherchiert" : "Marktwert (= Anschaffung)";
+        AvgLabel.ToolTip = withMarket > 0
+            ? $"Geschätzter Marktwert: für {withMarket} von {inv.Count} Geräten recherchiert, sonst Anschaffungspreis"
+            : "Noch kein Marktwert recherchiert – es zählt der Anschaffungspreis";
         WishValue.Text = Fmt.Price(wish.Sum(d => d.Price ?? 0));
 
         // Wert nach Kategorie
