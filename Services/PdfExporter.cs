@@ -1,4 +1,3 @@
-using System.Printing;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -9,7 +8,7 @@ using FUStudioInventar.Models;
 namespace FUStudioInventar.Services;
 
 /// <summary>
-/// PDF-Export über den Windows-Druckdialog ("Microsoft Print to PDF" wird automatisch vorausgewählt).
+/// Berichte als PDF: Vorschau mit direktem PDF-Export (siehe PdfWriter) oder Drucken.
 /// </summary>
 public static class PdfExporter
 {
@@ -469,23 +468,12 @@ public static class PdfExporter
             BorderThickness = new Thickness(0, 0, 0, 1)
         };
 
+    /// <summary>Zeigt die Vorschau mit „Als PDF speichern“ (direkt, ohne Druckertreiber) und „Drucken …“.</summary>
     private static void Print(FlowDocument doc, string jobName)
     {
-        var dlg = new PrintDialog();
-        try
-        {
-            using var server = new LocalPrintServer();
-            var pdf = server.GetPrintQueues().Cast<PrintQueue>()
-                .FirstOrDefault(q => q.Name.Contains("PDF", StringComparison.OrdinalIgnoreCase));
-            if (pdf != null) dlg.PrintQueue = pdf;
-        }
-        catch { /* Standarddrucker verwenden */ }
-
-        if (dlg.ShowDialog() != true) return;
-
-        doc.PageWidth = dlg.PrintableAreaWidth;
-        doc.PageHeight = dlg.PrintableAreaHeight;
-        doc.ColumnWidth = dlg.PrintableAreaWidth;
-        dlg.PrintDocument(((IDocumentPaginatorSource)doc).DocumentPaginator, jobName);
+        var owner = Application.Current?.MainWindow; // Hauptfenster: Dialoge, die den Export auslösen, dürfen sich danach schließen
+        var w = new Views.PdfPreviewWindow(doc, jobName);
+        if (owner != null && owner.IsVisible) w.Owner = owner;
+        w.Show();
     }
 }

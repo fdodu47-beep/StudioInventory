@@ -40,6 +40,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 - [x] Studio-Plan: Patchbay, Mischpult, Audio-Interface, MIDI-Router, MIDI-Kanäle, Verbindungssuche (1.7.0)
 - [x] Wartung & Pflege mit Erinnerungen und Übersicht „Fällige Wartung“ (1.6.0)
 - [x] Versicherungsliste als PDF mit Fotos, Seriennummern, Zeitwerten und Zwischensummen (1.5.0)
+- [x] PDF-Export direkt mit Vorschau statt über den Microsoft-PDF-Drucker (1.9.0)
 - [x] Automatische Sicherung beim Beenden, Wiederherstellung über die Einstellungen (1.5.0)
 - [x] Seriennummer, Kaufdatum, Händler, Garantie und Kaufbelege; „Gekauft: …“ aus Notizen übernommen (1.4.0)
 - [x] Synchronisation zwischen mehreren Rechnern über einen wählbaren Datenordner, z. B. Synology Drive (1.3.0)

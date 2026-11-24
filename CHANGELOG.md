@@ -2,6 +2,16 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.9.0 – 24.11.2026
+**PDF-Export direkt mit Vorschau** – ohne Umweg über den Microsoft-PDF-Drucker
+- Alle Berichte (Gerätedatenblatt, Inventarliste, Wishlist, Versicherungsliste, Studio-Plan, MIDI-Kanäle) öffnen
+  jetzt eine **Vorschau** mit allen Seiten (A4) und Zoom-Regler.
+- **„Als PDF speichern …“** schreibt die PDF-Datei direkt – Dateiname ist vorbelegt (Berichtsname + Datum), der
+  zuletzt benutzte Ordner wird gemerkt. Danach „PDF öffnen“ bzw. „Ordner öffnen“.
+- **„Drucken …“** steht in der Vorschau weiterhin für den Papierdruck zur Verfügung.
+- Hinweis: Die Seiten werden als hochauflösende Bilder (200 dpi) eingebettet – der Text ist daher im PDF nicht
+  markier- oder durchsuchbar.
+
 ## 1.8.0 – 24.11.2026
 **Neue Geräte über den Thomann-Link anlegen**
 - Geräte → **„Von Thomann-Link“** und Wishlist → **„Von Thomann-Link“**: Ein Thomann-Link in der Zwischenablage wird
