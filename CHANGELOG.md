@@ -2,6 +2,14 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.11.1 – 25.11.2026
+**Gerätedetails: Kopf neu angeordnet**
+- Der Gerätename steht jetzt in voller Breite (lange Namen brechen um statt abgeschnitten zu werden);
+  die Aktionen (Bearbeiten, Online-Recherche, Kleinanzeigen, Bild importieren, PDF) stehen darunter und
+  rutschen bei schmalem Fenster in eine zweite Zeile.
+- Übersicht-Kachel: Hersteller, Kategorie, Inventar-Nr. und Preis/Marktwert brechen bei Platzmangel um,
+  statt abgeschnitten zu werden.
+
 ## 1.11.0 – 25.11.2026
 **Kleinanzeigen-Suche**
 - Wishlist: neuer Button **„Kleinanzeigen“** je Wunsch – öffnet die deutschlandweite Suche auf kleinanzeigen.de

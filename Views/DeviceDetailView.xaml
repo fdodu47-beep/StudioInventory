@@ -10,13 +10,14 @@
         </Style>
         <Style x:Key="FactLabel" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
             <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
         </Style>
         <Style x:Key="FactValue" TargetType="TextBlock">
             <Setter Property="FontSize" Value="16" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Margin" Value="0,2,0,0" />
-            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
         <Style x:Key="FactIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
             <Setter Property="FontSize" Value="24" />
@@ -34,37 +35,31 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!-- ===== Kopf ===== -->
-            <Grid Margin="0,0,0,22">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel>
-                    <Button Style="{StaticResource LinkButton}" Tag="&#xE72B;" Content="Zurück zum Gerätekatalog" Foreground="{StaticResource TextMutedBrush}"
-                            HorizontalAlignment="Left" Click="Back_Click" Margin="-4,0,0,10" />
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,4,22,4" />
-                        <StackPanel Grid.Column="1">
-                            <TextBlock Style="{StaticResource H1}" Text="{Binding Device.Name}" TextTrimming="CharacterEllipsis" />
-                            <TextBlock Style="{StaticResource Subtitle}" Text="{Binding Device.HeaderLine}" />
-                        </StackPanel>
-                    </Grid>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,24,0,0">
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE774;" Content="Online-Recherche" Click="Lookup_Click"
+            <!-- ===== Kopf: Name in voller Breite, Aktionen darunter ===== -->
+            <StackPanel Margin="0,0,0,22">
+                <Button Style="{StaticResource LinkButton}" Tag="&#xE72B;" Content="Zurück zum Gerätekatalog" Foreground="{StaticResource TextMutedBrush}"
+                        HorizontalAlignment="Left" Click="Back_Click" Margin="-4,0,0,10" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,4,22,4" />
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Style="{StaticResource H1}" Text="{Binding Device.Name}" TextWrapping="Wrap" ToolTip="{Binding Device.Name}" />
+                        <TextBlock Style="{StaticResource Subtitle}" Text="{Binding Device.HeaderLine}" />
+                    </StackPanel>
+                </Grid>
+                <WrapPanel Margin="26,18,0,0">
+                    <Button Style="{StaticResource PrimaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Margin="0,0,12,8" Click="Edit_Click" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE774;" Content="Online-Recherche" Margin="0,0,12,8" Click="Lookup_Click"
                             ToolTip="Bilder, Beschreibung, technische Daten und Preise online suchen" />
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Kleinanzeigen" Margin="14,0,0,0" Click="Kleinanzeigen_Click"
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Kleinanzeigen" Margin="0,0,12,8" Click="Kleinanzeigen_Click"
                             ToolTip="Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise" />
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B9;" Content="Bild importieren" Margin="14,0,0,0" Click="ImportImage_Click" />
-                    <Button Style="{StaticResource PrimaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Margin="14,0,0,0" Click="Edit_Click" />
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xEA90;" Content="Als PDF exportieren" Margin="14,0,0,0" Click="Pdf_Click" />
-                </StackPanel>
-            </Grid>
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B9;" Content="Bild importieren" Margin="0,0,12,8" Click="ImportImage_Click" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xEA90;" Content="Als PDF exportieren" Margin="0,0,12,8" Click="Pdf_Click" />
+                </WrapPanel>
+            </StackPanel>
 
             <!-- ===== Mittelteil ===== -->
             <Grid Grid.Row="1">
@@ -214,39 +209,39 @@
                                     <ColumnDefinition Width="1" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
+                                <DockPanel LastChildFill="True" Margin="0,0,8,0">
                                     <TextBlock Style="{StaticResource FactIcon}" Text="&#xE80F;" />
                                     <StackPanel>
                                         <TextBlock Style="{StaticResource FactLabel}" Text="Hersteller" />
                                         <TextBlock Style="{StaticResource FactValue}" Text="{Binding Device.Manufacturer}" />
                                     </StackPanel>
-                                </StackPanel>
+                                </DockPanel>
                                 <Border Grid.Column="1" Background="{StaticResource DividerBrush}" />
-                                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="14,0,8,0">
+                                <DockPanel Grid.Column="2" LastChildFill="True" Margin="14,0,8,0">
                                     <TextBlock Style="{StaticResource FactIcon}" Text="&#xE9D9;" />
                                     <StackPanel>
                                         <TextBlock Style="{StaticResource FactLabel}" Text="Kategorie" />
                                         <TextBlock Style="{StaticResource FactValue}" Text="{Binding Device.Category}" />
                                     </StackPanel>
-                                </StackPanel>
+                                </DockPanel>
                                 <Border Grid.Column="3" Background="{StaticResource DividerBrush}" />
-                                <StackPanel Grid.Column="4" Orientation="Horizontal" Margin="14,0,8,0">
+                                <DockPanel Grid.Column="4" LastChildFill="True" Margin="14,0,8,0">
                                     <TextBlock Style="{StaticResource FactIcon}" Text="&#xED14;" />
                                     <StackPanel>
                                         <TextBlock Style="{StaticResource FactLabel}" Text="Inventar-Nr." />
                                         <TextBlock Style="{StaticResource FactValue}" Text="{Binding Device.InventoryId}" />
                                     </StackPanel>
-                                </StackPanel>
+                                </DockPanel>
                                 <Border Grid.Column="5" Background="{StaticResource DividerBrush}" />
-                                <StackPanel Grid.Column="6" Orientation="Horizontal" Margin="14,0,0,0">
+                                <DockPanel Grid.Column="6" LastChildFill="True" Margin="14,0,0,0">
                                     <TextBlock Style="{StaticResource FactIcon}" Text="&#xE8EC;" />
                                     <StackPanel>
-                                        <TextBlock Style="{StaticResource FactLabel}" Text="Anschaffungspreis" />
+                                        <TextBlock Style="{StaticResource FactLabel}" Text="Preis" />
                                         <TextBlock Style="{StaticResource FactValue}" Text="{Binding Device.PriceText}" />
-                                        <TextBlock Text="{Binding Device.MarketText}" FontSize="12" Foreground="{StaticResource AccentSoftBrush}" Margin="0,2,0,0"
+                                        <TextBlock Text="{Binding Device.MarketText}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource AccentSoftBrush}" Margin="0,2,0,0"
                                                    Visibility="{Binding Device.MarketText, Converter={StaticResource NotEmptyToVisible}}" />
                                     </StackPanel>
-                                </StackPanel>
+                                </DockPanel>
                             </Grid>
                         </StackPanel>
                     </Border>
