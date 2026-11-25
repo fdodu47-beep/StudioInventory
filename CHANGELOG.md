@@ -2,6 +2,11 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.14.1 – 25.11.2026
+- Korrektur: Beim Start von 1.14.0 kam „Die Angabe eines Werts für System.Windows.StaticResourceExtension führte zu
+  einer Ausnahme“ – die Schriftdefinitionen waren beim Auslagern der Farben mit verschoben worden. Sie stehen wieder
+  in der Theme-Datei; alle Ressourcen-Verweise wurden automatisch gegengeprüft.
+
 ## 1.14.0 – 25.11.2026
 **Skins**
 - Fünf Farbschemata, umschaltbar unter **Einstellungen → Erscheinungsbild** (wirkt sofort, ohne Neustart):

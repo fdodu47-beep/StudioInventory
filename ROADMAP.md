@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 25.11.2026 · aktuelle Version: 1.14.0
+Stand: 25.11.2026 · aktuelle Version: 1.14.1
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.

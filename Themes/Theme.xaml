@@ -2,6 +2,11 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:h="clr-namespace:FUStudioInventar.Helpers">
 
+    <!-- ============ Schriften ============ -->
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+
     <!-- ============ Konverter ============ -->
     <h:PathToImageConverter x:Key="Img" DecodeWidth="520" />
     <h:PathToImageConverter x:Key="ImgSmall" DecodeWidth="200" />
