@@ -2,6 +2,19 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.13.0 – 25.11.2026
+**Verkaufsliste**
+- Neuer Bereich **„Verkauf“** in der Navigation: Geräte zum Verkauf mit Bild, Kaufpreis/-datum, Marktwert,
+  Restgarantie und deinem Preis (direkt editierbar). Kennzahlen: Anzahl, Summe deiner Preise, Erlös.
+- **Preisvorschlag**: aktuelle Gebrauchtpreise bei Reverb (Median, übliche Spanne, Neupreis); der Median wird als
+  Marktwert gespeichert und – falls noch kein Preis eingetragen ist – als Preis übernommen (auf 5 € gerundet).
+- **Anzeigentext …**: Titel (max. 65 Zeichen) und Beschreibung aus den Gerätedaten – Zustand, Lieferumfang,
+  Eckdaten, Kaufdatum/Händler, Rechnung, Restgarantie, Preis (VB/Festpreis), Übergabe und Ausschluss der
+  Sachmängelhaftung. Kopieren per Klick, Kleinanzeigen öffnen; mit API-Key optional „Mit KI formulieren“.
+- **Verkauft …**: Erlös und Datum erfassen; das Gerät erhält den Status „Verkauft“ und erscheint unter „Verkauft“
+  mit Gewinn/Verlust gegenüber dem Kaufpreis („Rückgängig“ möglich).
+- Gerätedetails: Button **„Verkaufen“**; im Katalog und in den Details erscheint der Status „Zu verkaufen“.
+
 ## 1.12.0 – 25.11.2026
 **Hersteller-Recherche**
 - Neuer Button **„Hersteller-Recherche“** in den Gerätedetails. Mit Claude-API-Key (Websuche) findet die App:

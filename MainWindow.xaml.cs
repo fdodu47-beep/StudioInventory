@@ -32,7 +32,7 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------ Navigation
 
-    public enum Page { Overview, Devices, Wishlist, Eurorack, Studio, Documents, Statistics, Settings }
+    public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Documents, Statistics, Settings }
 
     public void Navigate(Page page)
     {
@@ -40,6 +40,7 @@ public partial class MainWindow : Window
         {
             Page.Devices => NavDevices,
             Page.Wishlist => NavWishlist,
+            Page.Sale => NavSale,
             Page.Eurorack => NavEurorack,
             Page.Studio => NavStudio,
             Page.Documents => NavDocuments,
@@ -75,6 +76,7 @@ public partial class MainWindow : Window
         if (_suppressNav || ContentHost == null) return;
         if (sender == NavDevices) ShowPage(Page.Devices);
         else if (sender == NavWishlist) ShowPage(Page.Wishlist);
+        else if (sender == NavSale) ShowPage(Page.Sale);
         else if (sender == NavEurorack) ShowPage(Page.Eurorack);
         else if (sender == NavStudio) ShowPage(Page.Studio);
         else if (sender == NavDocuments) ShowPage(Page.Documents);
@@ -90,6 +92,7 @@ public partial class MainWindow : Window
         {
             Page.Devices => new CatalogView(),
             Page.Wishlist => new WishlistView(),
+            Page.Sale => new SaleView(),
             Page.Eurorack => new EurorackView(),
             Page.Studio => new StudioPlanView(),
             Page.Documents => new DocumentsView(),

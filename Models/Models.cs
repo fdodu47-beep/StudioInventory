@@ -253,6 +253,23 @@ public class Device : Observable
     /// <summary>MIDI-Empfangskanal/-kanäle, z. B. „1“, „10“, „1-4“, „1, 3“.</summary>
     public string MidiChannel { get; set; } = "";
 
+    // Verkauf (ab 1.13.0)
+    public bool ForSale { get; set; }
+    public double? AskingPrice { get; set; }
+    /// <summary>Neuwertig, Sehr gut, Gut, Gebrauchsspuren, Defekt / Bastlerware.</summary>
+    public string SaleCondition { get; set; } = "";
+    /// <summary>Lieferumfang/Zubehör für die Anzeige.</summary>
+    public string SaleExtras { get; set; } = "";
+    public string SaleShipping { get; set; } = "";
+    public bool SaleNegotiable { get; set; } = true;
+    public string SaleText { get; set; } = "";
+    public string SaleListedAt { get; set; } = "";
+    public double? SoldPrice { get; set; }
+    public string SoldDate { get; set; } = "";
+
+    public string DisplayStatus => ForSale && Status == Catalog.StatusInventory ? "Zu verkaufen" : Status;
+    public Brush DisplayStatusBrush => ForSale && Status == Catalog.StatusInventory ? Brushes2.Warning : StatusBrush;
+
     // aus Abfragen ergänzt
     public string PrimaryImage { get; set; }
     public int ImageCount { get; set; }

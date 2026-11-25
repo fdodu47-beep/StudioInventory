@@ -42,6 +42,16 @@ public partial class DeviceDetailView : UserControl
 
     // ------------------------------------------------------------ Online-Recherche
 
+    private void Sell_Click(object sender, RoutedEventArgs e)
+    {
+        if (_det == null) return;
+        var d = _det.Device;
+        if (d.IsWishlist || d.Status == Catalog.StatusSold) return;
+        SaveNotesIfDirty();
+        if (!d.ForSale) App.Db.SetForSale(_id, true);
+        MainWindow.Instance?.Navigate(MainWindow.Page.Sale);
+    }
+
     private void ManufacturerResearch_Click(object sender, RoutedEventArgs e)
     {
         if (_det == null) return;
@@ -75,6 +85,9 @@ public partial class DeviceDetailView : UserControl
             return;
         }
         DataContext = _det;
+        var dev = _det.Device;
+        SellButton.Visibility = dev.IsWishlist || dev.Status == Catalog.StatusSold ? Visibility.Collapsed : Visibility.Visible;
+        SellButton.Content = dev.ForSale ? "In der Verkaufsliste" : "Verkaufen";
 
         SpecsEmpty.Visibility = _det.Specs.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         DocsEmpty.Visibility = _det.Documents.Count == 0 ? Visibility.Visible : Visibility.Collapsed;

@@ -58,6 +58,8 @@
                             ToolTip="Herstellerseite, Handbücher (PDF), Software-/Firmware-Downloads und YouTube-Videos finden" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Kleinanzeigen" Margin="0,0,12,8" Click="Kleinanzeigen_Click"
                             ToolTip="Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise" />
+                    <Button x:Name="SellButton" Style="{StaticResource SecondaryButton}" Tag="&#xE8C7;" Content="Verkaufen" Margin="0,0,12,8" Click="Sell_Click"
+                            ToolTip="Auf die Verkaufsliste setzen – mit Preisvorschlag und Anzeigentext" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B9;" Content="Bild importieren" Margin="0,0,12,8" Click="ImportImage_Click" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xEA90;" Content="Als PDF exportieren" Margin="0,0,12,8" Click="Pdf_Click" />
                 </WrapPanel>
@@ -194,8 +196,8 @@
                                 </StackPanel>
                                 <Border HorizontalAlignment="Right" CornerRadius="14" Padding="12,5" Background="#0F3A30" BorderBrush="#2ECC71" BorderThickness="1">
                                     <StackPanel Orientation="Horizontal">
-                                        <Ellipse Width="10" Height="10" Fill="{Binding Device.StatusBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                        <TextBlock Text="{Binding Device.Status}" FontSize="14" Foreground="#CFF5E1" />
+                                        <Ellipse Width="10" Height="10" Fill="{Binding Device.DisplayStatusBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Device.DisplayStatus}" FontSize="14" Foreground="#CFF5E1" />
                                     </StackPanel>
                                 </Border>
                             </Grid>

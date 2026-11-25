@@ -284,6 +284,21 @@ ALTER TABLE devices ADD COLUMN warranty_until TEXT NOT NULL DEFAULT '';");
             MigratePurchaseNotes(c);
         }
 
+        if (!cols.Contains("for_sale"))
+        {
+            using var alter = Cmd(c, null, @"ALTER TABLE devices ADD COLUMN for_sale INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE devices ADD COLUMN asking_price REAL NULL;
+ALTER TABLE devices ADD COLUMN sale_condition TEXT NOT NULL DEFAULT '';
+ALTER TABLE devices ADD COLUMN sale_extras TEXT NOT NULL DEFAULT '';
+ALTER TABLE devices ADD COLUMN sale_shipping TEXT NOT NULL DEFAULT '';
+ALTER TABLE devices ADD COLUMN sale_negotiable INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE devices ADD COLUMN sale_text TEXT NOT NULL DEFAULT '';
+ALTER TABLE devices ADD COLUMN sale_listed_at TEXT NOT NULL DEFAULT '';
+ALTER TABLE devices ADD COLUMN sold_price REAL NULL;
+ALTER TABLE devices ADD COLUMN sold_date TEXT NOT NULL DEFAULT '';");
+            alter.ExecuteNonQuery();
+        }
+
         NormalizePaths(c);
     }
 
@@ -381,6 +396,16 @@ FROM devices d";
             RoutingRole = S(r, "routing_role"),
             RoutingColumns = (int)L(r, "routing_cols"),
             MidiChannel = S(r, "midi_channel"),
+            ForSale = L(r, "for_sale") != 0,
+            AskingPrice = Dbl(r, "asking_price"),
+            SaleCondition = S(r, "sale_condition"),
+            SaleExtras = S(r, "sale_extras"),
+            SaleShipping = S(r, "sale_shipping"),
+            SaleNegotiable = L(r, "sale_negotiable") != 0,
+            SaleText = S(r, "sale_text"),
+            SaleListedAt = S(r, "sale_listed_at"),
+            SoldPrice = Dbl(r, "sold_price"),
+            SoldDate = S(r, "sold_date"),
             MarketCheckedAt = string.IsNullOrEmpty(marketAt) ? null : ParseDate(marketAt),
             PrimaryImage = string.IsNullOrEmpty(primary) ? null : Resolve(primary),
             ImageCount = (int)L(r, "image_count"),
@@ -559,6 +584,53 @@ serial_number=$sn,purchase_date=$pd,dealer=$dealer,warranty_until=$wu WHERE id=$
         using var c = Open();
         using var cmd = Cmd(c, null, "UPDATE devices SET market_value=$v, market_checked_at=$t, updated_at=$t WHERE id=$id",
             ("$v", value), ("$t", value.HasValue ? Now() : null), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    // ------------------------------------------------------------ Verkauf (1.13.0)
+
+    /// <summary>Gerät auf die Verkaufsliste setzen bzw. davon entfernen.</summary>
+    public void SetForSale(long id, bool forSale)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, @"UPDATE devices SET for_sale=$f,
+  sale_listed_at=CASE WHEN $f=1 AND sale_listed_at='' THEN $d ELSE sale_listed_at END, updated_at=$t WHERE id=$id",
+            ("$f", forSale ? 1 : 0), ("$d", DateTime.Today.ToString("yyyy-MM-dd")), ("$t", Now()), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void SaveSaleInfo(long id, double? askingPrice, string condition, string extras, string shipping, bool negotiable, string text)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, @"UPDATE devices SET asking_price=$p, sale_condition=$c, sale_extras=$e, sale_shipping=$s,
+  sale_negotiable=$n, sale_text=$x, updated_at=$t WHERE id=$id",
+            ("$p", askingPrice), ("$c", condition ?? ""), ("$e", extras ?? ""), ("$s", shipping ?? ""), ("$n", negotiable ? 1 : 0),
+            ("$x", text ?? ""), ("$t", Now()), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void SetAskingPrice(long id, double? price)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET asking_price=$p, updated_at=$t WHERE id=$id", ("$p", price), ("$t", Now()), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    /// <summary>Als verkauft markieren (Status „Verkauft“, Erlös und Datum).</summary>
+    public void MarkSold(long id, double? price, string date)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET status=$st, for_sale=0, sold_price=$p, sold_date=$d, updated_at=$t WHERE id=$id",
+            ("$st", Catalog.StatusSold), ("$p", price), ("$d", date ?? ""), ("$t", Now()), ("$id", id));
+        cmd.ExecuteNonQuery();
+    }
+
+    /// <summary>Verkauf rückgängig: wieder im Inventar und auf der Verkaufsliste.</summary>
+    public void UndoSold(long id)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE devices SET status=$st, for_sale=1, sold_price=NULL, sold_date='', updated_at=$t WHERE id=$id",
+            ("$st", Catalog.StatusInventory), ("$t", Now()), ("$id", id));
         cmd.ExecuteNonQuery();
     }
 

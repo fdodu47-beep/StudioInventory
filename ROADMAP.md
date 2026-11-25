@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 25.11.2026 · aktuelle Version: 1.12.0
+Stand: 25.11.2026 · aktuelle Version: 1.13.0
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -22,8 +22,6 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
   Kaufpreis vs. Marktwert über die Zeit (Verlauf der Reverb-Abfragen speichern), Diagramm in der Statistik.
 - [ ] **Wunschliste mit Preisalarm**
   Thomann-/Reverb-Preise der Wunschliste regelmäßig prüfen, Hinweis bei Preissenkung.
-- [ ] **Verkaufsliste**
-  Status „zu verkaufen“, Preisvorschlag aus Reverb, generierter Anzeigentext.
 
 ## Priorität 4 – später
 
@@ -48,6 +46,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 
 ## Erledigt
 
+- [x] Verkaufsliste: Status „Zu verkaufen“, Preisvorschlag aus Reverb, Anzeigentext, Erlös und Verkaufs-Historie (1.13.0)
 - [x] Hersteller-Recherche: Produktseite, Handbuch-PDFs, Software-/Firmware-Downloads, YouTube-Videos (1.12.0)
 - [x] Kleinanzeigen-Suche (deutschlandweit) für Wishlist und Gerätedetails (1.11.0)
 - [x] Rechnungen automatisch zuordnen: Thomann, Amazon, Gear4music; Geräte-Vorschläge, Beleg, Kaufdatum, Garantie (1.10.0)

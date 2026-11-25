@@ -48,8 +48,8 @@
                     </StackPanel>
                     <Grid Margin="0,8,0,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="9" Height="9" Fill="{Binding StatusBrush}" Margin="0,0,8,0" />
-                            <TextBlock Text="{Binding Status}" FontSize="13" Foreground="{Binding StatusBrush}" />
+                            <Ellipse Width="9" Height="9" Fill="{Binding DisplayStatusBrush}" Margin="0,0,8,0" />
+                            <TextBlock Text="{Binding DisplayStatus}" FontSize="13" Foreground="{Binding DisplayStatusBrush}" />
                         </StackPanel>
                         <Border Style="{StaticResource PricePill}">
                             <TextBlock Text="{Binding PriceText}" Foreground="{StaticResource PillTextBrush}" FontSize="13" />
@@ -85,8 +85,8 @@
                 <TextBlock Grid.Column="2" Text="{Binding Category}" Style="{StaticResource Muted}" Foreground="#CFDADD" VerticalAlignment="Center" />
                 <TextBlock Grid.Column="3" Text="{Binding InventoryId}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
                 <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Ellipse Width="9" Height="9" Fill="{Binding StatusBrush}" Margin="0,0,8,0" />
-                    <TextBlock Text="{Binding Status}" FontSize="13" Foreground="{Binding StatusBrush}" />
+                    <Ellipse Width="9" Height="9" Fill="{Binding DisplayStatusBrush}" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding DisplayStatus}" FontSize="13" Foreground="{Binding DisplayStatusBrush}" />
                 </StackPanel>
                 <Border Grid.Column="5" Style="{StaticResource PricePill}">
                     <TextBlock Text="{Binding PriceText}" Foreground="{StaticResource PillTextBrush}" FontSize="13" />
@@ -228,8 +228,8 @@
                         </Grid>
                         <Border HorizontalAlignment="Left" Margin="0,12,0,8" CornerRadius="12" Padding="10,4" Background="#0F3A30" BorderBrush="#1E6B52" BorderThickness="1">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="9" Height="9" Fill="{Binding StatusBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{Binding Status}" FontSize="13" Foreground="#BDF2D6" />
+                                <Ellipse Width="9" Height="9" Fill="{Binding DisplayStatusBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding DisplayStatus}" FontSize="13" Foreground="#BDF2D6" />
                             </StackPanel>
                         </Border>
                         <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,8,0,4" />
