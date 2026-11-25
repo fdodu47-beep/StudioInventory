@@ -82,6 +82,8 @@
                                 <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE7BF;" Content="Shop" Click="Shop_Click"
                                             Visibility="{Binding HasUrl, Converter={StaticResource BoolToVis}}" ToolTip="{Binding FirstUrl}" />
+                                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Kleinanzeigen" Margin="10,0,0,0" Click="Kleinanzeigen_Click"
+                                            ToolTip="Gebrauchtangebote bei kleinanzeigen.de suchen (deutschlandweit)" />
                                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Margin="10,0,0,0" Click="Edit_Click" />
                                     <Button Style="{StaticResource PrimaryButton}" Tag="&#xE73E;" Content="Gekauft" Margin="10,0,0,0" Click="Bought_Click"
                                             ToolTip="Ins Inventar übernehmen" />

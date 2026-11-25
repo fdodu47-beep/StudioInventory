@@ -58,6 +58,8 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,24,0,0">
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE774;" Content="Online-Recherche" Click="Lookup_Click"
                             ToolTip="Bilder, Beschreibung, technische Daten und Preise online suchen" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Kleinanzeigen" Margin="14,0,0,0" Click="Kleinanzeigen_Click"
+                            ToolTip="Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B9;" Content="Bild importieren" Margin="14,0,0,0" Click="ImportImage_Click" />
                     <Button Style="{StaticResource PrimaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Margin="14,0,0,0" Click="Edit_Click" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xEA90;" Content="Als PDF exportieren" Margin="14,0,0,0" Click="Pdf_Click" />
@@ -82,6 +84,7 @@
                                         <MenuItem Header="Bild aus Zwischenablage einfügen (Strg+V)" Click="PasteImage_Click" />
                                         <MenuItem Header="Bilder importieren …" Click="ImportImage_Click" />
                                         <MenuItem Header="Online-Recherche …" Click="Lookup_Click" />
+                                        <MenuItem Header="Bei Kleinanzeigen suchen" Click="Kleinanzeigen_Click" />
                                     </ContextMenu>
                                 </Border.ContextMenu>
                                 <Grid>

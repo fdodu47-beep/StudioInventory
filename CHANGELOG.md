@@ -2,6 +2,12 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.11.0 – 25.11.2026
+**Kleinanzeigen-Suche**
+- Wishlist: neuer Button **„Kleinanzeigen“** je Wunsch – öffnet die deutschlandweite Suche auf kleinanzeigen.de
+  (Hersteller + Modell, z. B. „behringer-x-air-xr18“) im Browser.
+- Gerätedetails: derselbe Button, z. B. um Gebrauchtpreise eigener Geräte zu vergleichen.
+
 ## 1.10.2 – 24.11.2026
 **Kleinere Korrekturen**
 - Kennzahl-Kacheln (Übersicht, Geräte, Wishlist, Eurorack): Text wird bei wenig Platz verkleinert statt abgeschnitten.

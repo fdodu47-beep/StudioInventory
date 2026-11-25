@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 24.11.2026 · aktuelle Version: 1.10.0
+Stand: 25.11.2026 · aktuelle Version: 1.11.0
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -50,6 +50,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Kleinanzeigen-Suche (deutschlandweit) für Wishlist und Gerätedetails (1.11.0)
 - [x] Rechnungen automatisch zuordnen: Thomann, Amazon, Gear4music; Geräte-Vorschläge, Beleg, Kaufdatum, Garantie (1.10.0)
 - [x] PDF-Export direkt mit Vorschau statt über den Microsoft-PDF-Drucker (1.9.0)
 - [x] Online-Recherche über Reverb, ModularGrid, Herstellerseiten und Claude API mit Websuche (1.2.0)

@@ -424,6 +424,11 @@ public partial class DeviceDetailView : UserControl
         MainWindow.Instance.OpenCatalog(_id);
     }
 
+    private void Kleinanzeigen_Click(object sender, RoutedEventArgs e)
+    {
+        if (_det?.Device is { } d) Shell.OpenKleinanzeigen(d.Manufacturer, d.Name);
+    }
+
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
         SaveNotesIfDirty();

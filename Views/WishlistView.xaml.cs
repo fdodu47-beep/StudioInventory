@@ -36,6 +36,11 @@ public partial class WishlistView : UserControl
         if (Of(sender) is { } d) Shell.Open(d.FirstUrl);
     }
 
+    private void Kleinanzeigen_Click(object sender, RoutedEventArgs e)
+    {
+        if (Of(sender) is { } d) Shell.OpenKleinanzeigen(d.Manufacturer, d.Name);
+    }
+
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
         if (Of(sender) is not { } d) return;

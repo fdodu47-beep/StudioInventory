@@ -70,6 +70,17 @@ public class EmptyToVisibilityConverter : IValueConverter
 
 public static class Shell
 {
+    /// <summary>Kleinanzeigen-Suche (deutschlandweit) im Browser öffnen, z. B. „Behringer X Air XR18“ → kleinanzeigen.de/s-behringer-x-air-xr18/k0.</summary>
+    public static void OpenKleinanzeigen(string manufacturer, string name)
+    {
+        var q = (name ?? "").Trim();
+        if (!string.IsNullOrWhiteSpace(manufacturer) && !q.StartsWith(manufacturer.Trim(), StringComparison.OrdinalIgnoreCase))
+            q = manufacturer.Trim() + " " + q;
+        var slug = System.Text.RegularExpressions.Regex.Replace(q.ToLowerInvariant(), @"[^a-z0-9äöüß]+", "-").Trim('-');
+        if (slug.Length == 0) return;
+        Open("https://www.kleinanzeigen.de/s-" + Uri.EscapeDataString(slug) + "/k0");
+    }
+
     public static void Open(string target)
     {
         if (string.IsNullOrWhiteSpace(target)) return;
