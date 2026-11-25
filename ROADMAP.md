@@ -1,15 +1,13 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 25.11.2026 · aktuelle Version: 1.11.0
+Stand: 25.11.2026 · aktuelle Version: 1.12.0
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
 
 ## Priorität 1 – als Nächstes
 
-- [ ] **Hersteller-Recherche automatisch**
-  Konkrete Produktseite beim Hersteller, Handbücher, Software-/Firmware-Downloads und YouTube-Videos zum Produkt
-  je Gerät finden und als Links bzw. Dokumente übernehmen.
+_Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 
 ## Priorität 2 – Alltag & Setup
 
@@ -50,6 +48,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Hersteller-Recherche: Produktseite, Handbuch-PDFs, Software-/Firmware-Downloads, YouTube-Videos (1.12.0)
 - [x] Kleinanzeigen-Suche (deutschlandweit) für Wishlist und Gerätedetails (1.11.0)
 - [x] Rechnungen automatisch zuordnen: Thomann, Amazon, Gear4music; Geräte-Vorschläge, Beleg, Kaufdatum, Garantie (1.10.0)
 - [x] PDF-Export direkt mit Vorschau statt über den Microsoft-PDF-Drucker (1.9.0)

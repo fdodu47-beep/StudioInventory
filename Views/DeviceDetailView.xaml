@@ -54,6 +54,8 @@
                     <Button Style="{StaticResource PrimaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Margin="0,0,12,8" Click="Edit_Click" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE774;" Content="Online-Recherche" Margin="0,0,12,8" Click="Lookup_Click"
                             ToolTip="Bilder, Beschreibung, technische Daten und Preise online suchen" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8F1;" Content="Hersteller-Recherche" Margin="0,0,12,8" Click="ManufacturerResearch_Click"
+                            ToolTip="Herstellerseite, Handbücher (PDF), Software-/Firmware-Downloads und YouTube-Videos finden" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Kleinanzeigen" Margin="0,0,12,8" Click="Kleinanzeigen_Click"
                             ToolTip="Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B9;" Content="Bild importieren" Margin="0,0,12,8" Click="ImportImage_Click" />

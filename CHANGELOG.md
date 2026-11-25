@@ -2,6 +2,18 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.12.0 – 25.11.2026
+**Hersteller-Recherche**
+- Neuer Button **„Hersteller-Recherche“** in den Gerätedetails. Mit Claude-API-Key (Websuche) findet die App:
+  offizielle Produktseite und Support-Seite, Handbücher (DE/EN, bevorzugt als PDF), Software-/Firmware-Downloads
+  mit Versionsnummer und bis zu 5 YouTube-Videos (Test, Demo, Tutorial).
+- Alle gefundenen Links werden geprüft: nicht vorhandene Seiten werden aussortiert, YouTube-Videos über oEmbed
+  mit echtem Titel und Kanal angezeigt. Bereits gespeicherte Links sind markiert.
+- Auswahl per Häkchen: als Link am Gerät speichern; Handbuch-PDFs auf Wunsch herunterladen und unter Dokumente
+  ablegen; ist eine installierte Firmware-Version eingetragen, wird der Status (aktuell / Update verfügbar) gesetzt.
+- Ohne API-Key: fertige Suchen für den Browser (YouTube, ManualsLib, Handbuch-PDF, Herstellerseite, Firmware);
+  die YouTube-Suche lässt sich als Link am Gerät speichern.
+
 ## 1.11.1 – 25.11.2026
 **Gerätedetails: Kopf neu angeordnet**
 - Der Gerätename steht jetzt in voller Breite (lange Namen brechen um statt abgeschnitten zu werden);

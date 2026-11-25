@@ -42,6 +42,15 @@ public partial class DeviceDetailView : UserControl
 
     // ------------------------------------------------------------ Online-Recherche
 
+    private void ManufacturerResearch_Click(object sender, RoutedEventArgs e)
+    {
+        if (_det == null) return;
+        SaveNotesIfDirty();
+        var w = new ManufacturerResearchWindow(_id) { Owner = Window.GetWindow(this) };
+        w.ShowDialog();
+        if (w.Changed) Reload();
+    }
+
     private void Lookup_Click(object sender, RoutedEventArgs e)
     {
         if (_det == null) return;

@@ -353,24 +353,44 @@ public static class ClaudeResearch
 
     public static async Task<ResearchResult> ResearchAsync(string manufacturer, string name, string category, CancellationToken ct)
     {
+        var prompt = BuildPrompt(manufacturer, name, category, AppSettings.WebSearch);
+        var ans = await AskAsync(prompt, AppSettings.WebSearch, AppSettings.MaxSearches, ct);
+        var result = new ResearchResult { InputTokens = ans.InputTokens, OutputTokens = ans.OutputTokens, SearchCount = ans.SearchCount };
+        result.Sources.AddRange(ans.Sources);
+        ParseJson(ans.Text, result);
+        return result;
+    }
+
+    /// <summary>Antwort einer Claude-Anfrage (Text, gefundene Quellen, Verbrauch).</summary>
+    public class Answer
+    {
+        public string Text { get; set; } = "";
+        public List<(string Title, string Url)> Sources { get; } = new();
+        public int InputTokens { get; set; }
+        public int OutputTokens { get; set; }
+        public int SearchCount { get; set; }
+    }
+
+    /// <summary>Eine Anfrage an Claude, optional mit Websuche (inkl. Fortsetzung bei „pause_turn“).</summary>
+    public static async Task<Answer> AskAsync(string prompt, bool webSearch, int maxSearches, CancellationToken ct, int maxTokens = 4096)
+    {
         var apiKey = AppSettings.ApiKey;
         if (string.IsNullOrWhiteSpace(apiKey)) throw new ClaudeException("Kein API-Key hinterlegt (Einstellungen).");
 
-        var prompt = BuildPrompt(manufacturer, name, category, AppSettings.WebSearch);
         var messages = new JsonArray { new JsonObject { ["role"] = "user", ["content"] = prompt } };
-        var result = new ResearchResult();
+        var result = new Answer();
         var text = new StringBuilder();
         var sourceUrls = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        for (int round = 0; round < 4; round++)
+        for (int round = 0; round < 5; round++)
         {
             var body = new JsonObject
             {
                 ["model"] = AppSettings.Model,
-                ["max_tokens"] = 4096,
+                ["max_tokens"] = maxTokens,
                 ["messages"] = JsonNode.Parse(messages.ToJsonString())
             };
-            if (AppSettings.WebSearch)
+            if (webSearch)
             {
                 body["tools"] = new JsonArray
                 {
@@ -378,7 +398,7 @@ public static class ClaudeResearch
                     {
                         ["type"] = "web_search_20250305",
                         ["name"] = "web_search",
-                        ["max_uses"] = AppSettings.MaxSearches,
+                        ["max_uses"] = maxSearches,
                         ["user_location"] = new JsonObject
                         {
                             ["type"] = "approximate", ["country"] = "DE", ["timezone"] = "Europe/Berlin"
@@ -411,12 +431,12 @@ public static class ClaudeResearch
                     text.Append(block["text"]?.GetValue<string>());
                     if (block["citations"] is JsonArray cits)
                         foreach (var cit in cits)
-                            AddSource(result, sourceUrls, cit?["title"]?.GetValue<string>(), cit?["url"]?.GetValue<string>());
+                            AddSource(result.Sources, sourceUrls, cit?["title"]?.GetValue<string>(), cit?["url"]?.GetValue<string>());
                 }
                 else if (type == "web_search_tool_result" && block["content"] is JsonArray hits)
                 {
                     foreach (var hit in hits)
-                        AddSource(result, sourceUrls, hit?["title"]?.GetValue<string>(), hit?["url"]?.GetValue<string>());
+                        AddSource(result.Sources, sourceUrls, hit?["title"]?.GetValue<string>(), hit?["url"]?.GetValue<string>());
                 }
             }
 
@@ -427,15 +447,14 @@ public static class ClaudeResearch
             }
             break;
         }
-
-        ParseJson(text.ToString(), result);
+        result.Text = text.ToString();
         return result;
     }
 
-    private static void AddSource(ResearchResult r, HashSet<string> seen, string title, string url)
+    private static void AddSource(List<(string Title, string Url)> list, HashSet<string> seen, string title, string url)
     {
         if (string.IsNullOrWhiteSpace(url) || !seen.Add(url)) return;
-        r.Sources.Add((string.IsNullOrWhiteSpace(title) ? url : title, url));
+        list.Add((string.IsNullOrWhiteSpace(title) ? url : title, url));
     }
 
     private static string BuildPrompt(string manufacturer, string name, string category, bool web)
@@ -519,7 +538,7 @@ Höchstens 14 Einträge in specs. Nur URLs, die du tatsächlich gefunden hast.";
             foreach (var u in iu) { var s = Str(u); if (s.StartsWith("http", StringComparison.OrdinalIgnoreCase)) r.ImageUrls.Add(s); }
     }
 
-    private static string Str(JsonNode n)
+    internal static string Str(JsonNode n)
     {
         if (n is not JsonValue v) return "";
         return v.TryGetValue<string>(out var s) ? (s ?? "").Trim() : v.ToJsonString().Trim('"');
@@ -538,7 +557,7 @@ Höchstens 14 Einträge in specs. Nur URLs, die du tatsächlich gefunden hast.";
         return null;
     }
 
-    private static async Task<string> ErrorText(HttpResponseMessage resp)
+    internal static async Task<string> ErrorText(HttpResponseMessage resp)
     {
         string msg = "";
         try
