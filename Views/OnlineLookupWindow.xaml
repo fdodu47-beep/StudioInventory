@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Online-Recherche" Width="1060" Height="880" MinWidth="760" MinHeight="520"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
@@ -17,12 +17,12 @@
         </Style>
         <Style x:Key="SectionIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
             <Setter Property="FontSize" Value="19" />
-            <Setter Property="Foreground" Value="{StaticResource AccentSoftBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentSoftBrush}" />
             <Setter Property="Margin" Value="0,0,12,0" />
         </Style>
     </Window.Resources>
 
-    <Border BorderBrush="{StaticResource CardBorderHoverBrush}" BorderThickness="1">
+    <Border BorderBrush="{DynamicResource CardBorderHoverBrush}" BorderThickness="1">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="56" />
@@ -32,18 +32,18 @@
             </Grid.RowDefinitions>
 
             <!-- Titel -->
-            <Grid Background="{StaticResource SidebarBrush}">
+            <Grid Background="{DynamicResource SidebarBrush}">
                 <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
-                    <Border Width="4" Height="24" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,0,16,0" />
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,0,16,0" />
                     <TextBlock Text="Online-Recherche" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
-                    <TextBlock x:Name="DeviceText" FontSize="15" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="14,2,0,0" />
+                    <TextBlock x:Name="DeviceText" FontSize="15" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="14,2,0,0" />
                 </StackPanel>
                 <Button Style="{StaticResource CloseCaptionButton}" Content="&#xE8BB;" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Height="40" Click="Cancel_Click" />
             </Grid>
 
             <!-- Suchleiste -->
-            <Border Grid.Row="1" Padding="26,18,26,12" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,0,0,1">
+            <Border Grid.Row="1" Padding="26,18,26,12" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,0,1">
                 <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -61,7 +61,7 @@
                                 Margin="12,0,0,0" Click="StopSearch_Click" Visibility="Collapsed" />
                     </Grid>
                     <ProgressBar x:Name="Busy" Height="3" Margin="0,10,0,0" IsIndeterminate="True" Visibility="Hidden"
-                                 Foreground="{StaticResource AccentBrush}" Background="#13272E" BorderThickness="0" />
+                                 Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource TrackBrush}" BorderThickness="0" />
                     <TextBlock x:Name="StatusText" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0" />
                     <WrapPanel Margin="0,4,0,0">
                         <TextBlock Text="Im Browser:" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,6,0" />
@@ -103,13 +103,13 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Width="186" Margin="0,0,12,12" CornerRadius="10" BorderThickness="2" Background="#0B171C" Padding="6">
+                                        <Border Width="186" Margin="0,0,12,12" CornerRadius="10" BorderThickness="2" Background="{DynamicResource ImageBgBrush}" Padding="6">
                                             <Border.Style>
                                                 <Style TargetType="Border">
-                                                    <Setter Property="BorderBrush" Value="#1C3640" />
+                                                    <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -121,7 +121,7 @@
                                                 <Grid Margin="2,6,2,0">
                                                     <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Label}" FontSize="12" />
                                                 </Grid>
-                                                <TextBlock Text="{Binding SizeText}" FontSize="11" Foreground="{StaticResource TextFaintBrush}" Margin="30,0,0,0" />
+                                                <TextBlock Text="{Binding SizeText}" FontSize="11" Foreground="{DynamicResource TextFaintBrush}" Margin="30,0,0,0" />
                                             </StackPanel>
                                         </Border>
                                     </DataTemplate>
@@ -205,13 +205,13 @@
                                 <TextBlock Text="Reverb – aktuelle Angebote (Angebotspreise, keine Verkaufspreise)" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
                                 <WrapPanel>
                                     <Border Style="{StaticResource PricePill}" Padding="14,6" Margin="0,0,12,8" HorizontalAlignment="Left">
-                                        <TextBlock x:Name="ReverbMedianText" Foreground="{StaticResource PillTextBrush}" FontSize="14" />
+                                        <TextBlock x:Name="ReverbMedianText" Foreground="{DynamicResource PillTextBrush}" FontSize="14" />
                                     </Border>
                                     <Border Style="{StaticResource PricePill}" Padding="14,6" Margin="0,0,12,8" HorizontalAlignment="Left">
-                                        <TextBlock x:Name="ReverbRangeText" Foreground="{StaticResource PillTextBrush}" FontSize="14" />
+                                        <TextBlock x:Name="ReverbRangeText" Foreground="{DynamicResource PillTextBrush}" FontSize="14" />
                                     </Border>
                                     <Border x:Name="ReverbNewPill" Style="{StaticResource PricePill}" Padding="14,6" Margin="0,0,12,8" HorizontalAlignment="Left">
-                                        <TextBlock x:Name="ReverbNewText" Foreground="{StaticResource PillTextBrush}" FontSize="14" />
+                                        <TextBlock x:Name="ReverbNewText" Foreground="{DynamicResource PillTextBrush}" FontSize="14" />
                                     </Border>
                                 </WrapPanel>
                                 <ItemsControl x:Name="ReverbList">
@@ -231,10 +231,10 @@
                                 <TextBlock Text="KI-Recherche (Websuche)" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
                                 <WrapPanel>
                                     <Border Style="{StaticResource PricePill}" Padding="14,6" Margin="0,0,12,8" HorizontalAlignment="Left">
-                                        <TextBlock x:Name="NewPriceText" Foreground="{StaticResource PillTextBrush}" FontSize="14" />
+                                        <TextBlock x:Name="NewPriceText" Foreground="{DynamicResource PillTextBrush}" FontSize="14" />
                                     </Border>
                                     <Border Style="{StaticResource PricePill}" Padding="14,6" Margin="0,0,12,8" HorizontalAlignment="Left">
-                                        <TextBlock x:Name="UsedPriceText" Foreground="{StaticResource PillTextBrush}" FontSize="14" />
+                                        <TextBlock x:Name="UsedPriceText" Foreground="{DynamicResource PillTextBrush}" FontSize="14" />
                                     </Border>
                                 </WrapPanel>
                                 <ItemsControl x:Name="PriceSourcesList" Margin="0,2,0,8">
@@ -303,7 +303,7 @@
             </ScrollViewer>
 
             <!-- Fuß -->
-            <Border Grid.Row="3" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="26,14">
+            <Border Grid.Row="3" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Padding="26,14">
                 <Grid>
                     <TextBlock x:Name="CostText" Style="{StaticResource Muted}" VerticalAlignment="Center" FontSize="12" Margin="0,0,320,0" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

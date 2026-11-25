@@ -5,8 +5,8 @@
         Width="1640" Height="960" MinWidth="1100" MinHeight="660"
         WindowStartupLocation="Manual"
         WindowStyle="None" ResizeMode="CanResize"
-        Background="{StaticResource BgBrush}"
-        Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextBrush}"
         FontFamily="{StaticResource UiFont}"
         Icon="Assets/app.ico"
         UseLayoutRounding="True"
@@ -17,7 +17,7 @@
                       CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
-    <Border x:Name="RootBorder" BorderBrush="#16292F" BorderThickness="1">
+    <Border x:Name="RootBorder" BorderBrush="{DynamicResource WindowBorderBrush}" BorderThickness="1">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="272" />
@@ -26,15 +26,7 @@
 
             <!-- ===== Hintergrund-Dekor (Kopfbereich mit Reglern) ===== -->
             <Grid Grid.Column="1" Height="300" VerticalAlignment="Top" IsHitTestVisible="False" ClipToBounds="True">
-                <Rectangle>
-                    <Rectangle.Fill>
-                        <RadialGradientBrush Center="0.82,0.0" GradientOrigin="0.82,0.0" RadiusX="0.55" RadiusY="1.1">
-                            <GradientStop Color="#3322B8A4" Offset="0" />
-                            <GradientStop Color="#1014504A" Offset="0.45" />
-                            <GradientStop Color="#000A1418" Offset="1" />
-                        </RadialGradientBrush>
-                    </Rectangle.Fill>
-                </Rectangle>
+                <Rectangle Fill="{DynamicResource HeaderGlowBrush}" />
                 <Canvas Width="760" Height="240" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.75">
                     <Canvas.OpacityMask>
                         <RadialGradientBrush Center="0.75,0.2" GradientOrigin="0.75,0.2" RadiusX="0.75" RadiusY="0.95">
@@ -44,17 +36,9 @@
                     </Canvas.OpacityMask>
                     <Canvas.Resources>
                         <Style TargetType="Ellipse">
-                            <Setter Property="Stroke" Value="#22323A" />
+                            <Setter Property="Stroke" Value="{DynamicResource KnobStrokeBrush}" />
                             <Setter Property="StrokeThickness" Value="1.5" />
-                            <Setter Property="Fill">
-                                <Setter.Value>
-                                    <RadialGradientBrush GradientOrigin="0.35,0.25" Center="0.45,0.4" RadiusX="0.7" RadiusY="0.7">
-                                        <GradientStop Color="#4A5459" Offset="0" />
-                                        <GradientStop Color="#1A2226" Offset="0.55" />
-                                        <GradientStop Color="#0A1013" Offset="1" />
-                                    </RadialGradientBrush>
-                                </Setter.Value>
-                            </Setter>
+                            <Setter Property="Fill" Value="{DynamicResource KnobBrush}" />
                         </Style>
                     </Canvas.Resources>
                     <Ellipse Canvas.Left="250" Canvas.Top="70" Width="74" Height="74" />
@@ -64,20 +48,20 @@
                     <Ellipse Canvas.Left="300" Canvas.Top="165" Width="58" Height="58" />
                     <Ellipse Canvas.Left="420" Canvas.Top="150" Width="64" Height="64" />
                     <Ellipse Canvas.Left="700" Canvas.Top="110" Width="66" Height="66" />
-                    <Rectangle Canvas.Left="286" Canvas.Top="78" Width="3" Height="18" Fill="#C8D2D6" RadiusX="1.5" RadiusY="1.5" />
-                    <Rectangle Canvas.Left="402" Canvas.Top="46" Width="3" Height="20" Fill="#C8D2D6" RadiusX="1.5" RadiusY="1.5" />
-                    <Rectangle Canvas.Left="634" Canvas.Top="28" Width="3" Height="22" Fill="#C8D2D6" RadiusX="1.5" RadiusY="1.5" />
-                    <Rectangle Canvas.Left="520" Canvas.Top="170" Width="64" Height="24" RadiusX="5" RadiusY="5" Fill="#6040E8D0">
+                    <Rectangle Canvas.Left="286" Canvas.Top="78" Width="3" Height="18" Fill="{DynamicResource KnobMarkBrush}" RadiusX="1.5" RadiusY="1.5" />
+                    <Rectangle Canvas.Left="402" Canvas.Top="46" Width="3" Height="20" Fill="{DynamicResource KnobMarkBrush}" RadiusX="1.5" RadiusY="1.5" />
+                    <Rectangle Canvas.Left="634" Canvas.Top="28" Width="3" Height="22" Fill="{DynamicResource KnobMarkBrush}" RadiusX="1.5" RadiusY="1.5" />
+                    <Rectangle Canvas.Left="520" Canvas.Top="170" Width="64" Height="24" RadiusX="5" RadiusY="5" Fill="{DynamicResource LedBrush}">
                         <Rectangle.Effect>
                             <BlurEffect Radius="6" />
                         </Rectangle.Effect>
                     </Rectangle>
-                    <Rectangle Canvas.Left="600" Canvas.Top="160" Width="64" Height="24" RadiusX="5" RadiusY="5" Fill="#5030D8C0">
+                    <Rectangle Canvas.Left="600" Canvas.Top="160" Width="64" Height="24" RadiusX="5" RadiusY="5" Fill="{DynamicResource LedBrush}">
                         <Rectangle.Effect>
                             <BlurEffect Radius="6" />
                         </Rectangle.Effect>
                     </Rectangle>
-                    <Rectangle Canvas.Left="680" Canvas.Top="200" Width="64" Height="24" RadiusX="5" RadiusY="5" Fill="#4040E8D0">
+                    <Rectangle Canvas.Left="680" Canvas.Top="200" Width="64" Height="24" RadiusX="5" RadiusY="5" Fill="{DynamicResource LedBrush}">
                         <Rectangle.Effect>
                             <BlurEffect Radius="6" />
                         </Rectangle.Effect>
@@ -88,36 +72,29 @@
             </Grid>
 
             <!-- ===== Sidebar ===== -->
-            <Border Grid.Column="0" Background="{StaticResource SidebarBrush}" BorderBrush="#14262C" BorderThickness="0,0,1,0">
+            <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,1,0">
                 <Grid>
                     <!-- Wellen-Dekor -->
                     <Canvas Height="220" VerticalAlignment="Bottom" IsHitTestVisible="False" ClipToBounds="True" Opacity="0.85">
-                        <Path Stroke="#5534D3BA" StrokeThickness="1.4" Data="M -10,120 C 60,60 120,170 190,110 S 260,40 290,70" />
-                        <Path Stroke="#4434D3BA" StrokeThickness="1.2" Data="M -10,130 C 60,72 125,178 192,122 S 262,54 290,84" />
-                        <Path Stroke="#3634D3BA" StrokeThickness="1.0" Data="M -10,140 C 62,84 128,186 194,134 S 264,68 290,98" />
-                        <Path Stroke="#2A34D3BA" StrokeThickness="1.0" Data="M -10,150 C 64,96 131,194 196,146 S 266,82 290,112" />
-                        <Path Stroke="#2034D3BA" StrokeThickness="1.0" Data="M -10,160 C 66,108 134,202 198,158 S 268,96 290,126" />
-                        <Path Stroke="#1834D3BA" StrokeThickness="1.0" Data="M -10,170 C 68,120 137,210 200,170 S 270,110 290,140" />
-                        <Path Data="M -10,175 C 68,125 137,215 200,175 S 270,115 290,145 L 290,230 L -10,230 Z">
-                            <Path.Fill>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                    <GradientStop Color="#1A1FA090" Offset="0" />
-                                    <GradientStop Color="#000C1A1F" Offset="1" />
-                                </LinearGradientBrush>
-                            </Path.Fill>
-                        </Path>
+                        <Path Stroke="{DynamicResource WaveBrush}" Opacity="0.33" StrokeThickness="1.4" Data="M -10,120 C 60,60 120,170 190,110 S 260,40 290,70" />
+                        <Path Stroke="{DynamicResource WaveBrush}" Opacity="0.27" StrokeThickness="1.2" Data="M -10,130 C 60,72 125,178 192,122 S 262,54 290,84" />
+                        <Path Stroke="{DynamicResource WaveBrush}" Opacity="0.21" StrokeThickness="1.0" Data="M -10,140 C 62,84 128,186 194,134 S 264,68 290,98" />
+                        <Path Stroke="{DynamicResource WaveBrush}" Opacity="0.16" StrokeThickness="1.0" Data="M -10,150 C 64,96 131,194 196,146 S 266,82 290,112" />
+                        <Path Stroke="{DynamicResource WaveBrush}" Opacity="0.125" StrokeThickness="1.0" Data="M -10,160 C 66,108 134,202 198,158 S 268,96 290,126" />
+                        <Path Stroke="{DynamicResource WaveBrush}" Opacity="0.094" StrokeThickness="1.0" Data="M -10,170 C 68,120 137,210 200,170 S 270,110 290,140" />
+                        <Path Data="M -10,175 C 68,125 137,215 200,175 S 270,115 290,145 L 290,230 L -10,230 Z" Fill="{DynamicResource SidebarGlowBrush}" />
                     </Canvas>
 
                     <StackPanel Margin="18,26,18,0">
                         <!-- Logo -->
                         <StackPanel Orientation="Horizontal" Margin="14,0,0,40">
-                            <Border Width="46" Height="46" CornerRadius="10" Background="{StaticResource LogoBrush}">
-                                <TextBlock Text="FU" FontSize="20" FontWeight="Bold" Foreground="#082024"
+                            <Border Width="46" Height="46" CornerRadius="10" Background="{DynamicResource LogoBrush}">
+                                <TextBlock Text="FU" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource OnAccentBrush}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="F R E D   U R B" FontSize="17" FontWeight="SemiBold" />
-                                <TextBlock Text="S T U D I O   I N V E N T A R" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,3,0,0" />
+                                <TextBlock Text="S T U D I O   I N V E N T A R" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,3,0,0" />
                             </StackPanel>
                         </StackPanel>
 
@@ -128,7 +105,7 @@
                         <RadioButton x:Name="NavEurorack" Style="{StaticResource NavButton}" Tag="&#xE950;" Content="Eurorack" Checked="Nav_Checked" />
                         <RadioButton x:Name="NavStudio" Style="{StaticResource NavButton}" Tag="&#xE8B9;" Content="Studio-Plan" Checked="Nav_Checked" />
 
-                        <Border Height="1" Background="#1E343B" Margin="16,16,16,22" />
+                        <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,16,16,22" />
 
                         <RadioButton x:Name="NavDocuments" Style="{StaticResource NavButton}" Tag="&#xE8A5;" Content="Dokumente  ·  Firmware" Checked="Nav_Checked" />
                         <RadioButton x:Name="NavStats" Style="{StaticResource NavButton}" Tag="&#xE9D2;" Content="Statistik  ·  PDF" Checked="Nav_Checked" />
@@ -142,9 +119,9 @@
 
             <!-- ===== Titelleiste rechts ===== -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                <TextBlock x:Name="VersionText" Text="NATIVE 1.0.0  ·  SQLITE" FontSize="12" Foreground="{StaticResource TextMutedBrush}"
+                <TextBlock x:Name="VersionText" Text="NATIVE 1.0.0  ·  SQLITE" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
                            VerticalAlignment="Center" Margin="0,0,10,0" />
-                <Ellipse Width="9" Height="9" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,18,0"
+                <Ellipse Width="9" Height="9" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,18,0"
                          ToolTip="Datenbank verbunden" WindowChrome.IsHitTestVisibleInChrome="True" />
                 <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="Minimize_Click" ToolTip="Minimieren" />
                 <Button x:Name="MaxButton" Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="Maximize_Click" ToolTip="Maximieren" />

@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Wartungseintrag" Width="600" SizeToContent="Height"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
@@ -11,11 +11,11 @@
         <WindowChrome CaptionHeight="56" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
-    <Border BorderBrush="{StaticResource CardBorderHoverBrush}" BorderThickness="1">
+    <Border BorderBrush="{DynamicResource CardBorderHoverBrush}" BorderThickness="1">
         <StackPanel>
-            <Grid Height="56" Background="{StaticResource SidebarBrush}">
+            <Grid Height="56" Background="{DynamicResource SidebarBrush}">
                 <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
-                    <Border Width="4" Height="24" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,0,16,0" />
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,0,16,0" />
                     <TextBlock x:Name="TitleText" Text="Wartung eintragen" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button Style="{StaticResource CloseCaptionButton}" Content="&#xE8BB;" HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -56,7 +56,7 @@
                     </StackPanel>
                 </Grid>
 
-                <TextBlock x:Name="ErrorText" Foreground="#F5A623" Margin="0,12,0,0" TextWrapping="Wrap" />
+                <TextBlock x:Name="ErrorText" Foreground="{DynamicResource WarningBrush}" Margin="0,12,0,0" TextWrapping="Wrap" />
 
                 <Grid Margin="0,16,0,0">
                     <Button x:Name="DeleteButton" Style="{StaticResource SecondaryButton}" Tag="&#xE74D;" Content="Löschen"

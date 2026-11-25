@@ -10,7 +10,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,6,26,6" />
+                <Border Width="4" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,6,26,6" />
                 <StackPanel Grid.Column="1">
                     <TextBlock Style="{StaticResource H1}" Text="Eurorack" />
                     <TextBlock Style="{StaticResource Subtitle}" Text="Deine Module nach Gehäuse – mit Breite in HP." />
@@ -33,7 +33,7 @@
                             <StackPanel>
                                 <Grid Margin="0,0,0,14">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE950;" FontSize="22" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE950;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                                         <TextBlock Style="{StaticResource H2}" Text="{Binding Name}" />
                                     </StackPanel>
                                     <TextBlock Text="{Binding Summary}" Style="{StaticResource Muted}" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center" />
@@ -60,7 +60,7 @@
                                                                     <Image Source="{Binding PrimaryImage, Converter={StaticResource ImgSmall}}" Stretch="UniformToFill" />
                                                                 </Grid>
                                                             </Border>
-                                                            <TextBlock Text="{Binding HpText}" FontSize="11" Foreground="{StaticResource TextMutedBrush}"
+                                                            <TextBlock Text="{Binding HpText}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"
                                                                        HorizontalAlignment="Center" Margin="0,5,0,0" />
                                                         </StackPanel>
                                                     </Button>
@@ -87,10 +87,10 @@
                                                         <TextBlock Grid.Column="1" Text="{Binding Manufacturer}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
                                                         <TextBlock Grid.Column="2" Text="{Binding InventoryId}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
                                                         <TextBlock Grid.Column="3" Text="{Binding HpText}" FontSize="14" VerticalAlignment="Center" />
-                                                        <TextBlock Grid.Column="4" Text="{Binding PriceText}" FontSize="14" VerticalAlignment="Center" Foreground="{StaticResource PillTextBrush}" />
+                                                        <TextBlock Grid.Column="4" Text="{Binding PriceText}" FontSize="14" VerticalAlignment="Center" Foreground="{DynamicResource PillTextBrush}" />
                                                     </Grid>
                                                 </Button>
-                                                <Border Height="1" Background="{StaticResource DividerBrush}" />
+                                                <Border Height="1" Background="{DynamicResource DividerBrush}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>

@@ -27,6 +27,7 @@ public partial class App : Application
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("de-DE")));
 
         DispatcherUnhandledException += OnUnhandled;
+        Services.SkinManager.ApplySaved();
 
         var dataDir = ResolveDataDir();
         if (dataDir == null || !CheckLock(dataDir)) { StartupUri = null; Shutdown(0); return; }

@@ -3,17 +3,17 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Verkauft" Width="520"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize" SizeToContent="Height"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="56" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
-    <Border BorderBrush="{StaticResource CardBorderHoverBrush}" BorderThickness="1">
+    <Border BorderBrush="{DynamicResource CardBorderHoverBrush}" BorderThickness="1">
         <StackPanel>
-            <Grid Height="56" Background="{StaticResource SidebarBrush}">
+            <Grid Height="56" Background="{DynamicResource SidebarBrush}">
                 <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
-                    <Border Width="4" Height="24" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,0,16,0" />
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,0,16,0" />
                     <TextBlock Text="Verkauft" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
             </Grid>
@@ -26,7 +26,7 @@
                 <TextBlock Style="{StaticResource Muted}" FontSize="12.5" TextWrapping="Wrap" Margin="0,14,0,0"
                            Text="Das Gerät bekommt den Status „Verkauft“ und zählt nicht mehr zum Inventar, Studio-Plan oder zur Versicherungsliste. Daten, Bilder und Belege bleiben erhalten." />
             </StackPanel>
-            <Border Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="30,14" Margin="0,12,0,0">
+            <Border Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Padding="30,14" Margin="0,12,0,0">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Style="{StaticResource SecondaryButton}" Content="Abbrechen" IsCancel="True" />
                     <Button Style="{StaticResource PrimaryButton}" Tag="&#xE73E;" Content="Als verkauft markieren" Margin="12,0,0,0" IsDefault="True" Click="Ok_Click" />

@@ -204,12 +204,16 @@ public static class Catalog
 
 public static class Brushes2
 {
-    public static readonly Brush Success = Make("#2ECC71");
-    public static readonly Brush Warning = Make("#F5A623");
+    // Farben kommen aus dem aktiven Skin (Themes/Colors.*.xaml); Werte in Klammern nur als Rückfall.
+    public static Brush Success => Res("SuccessBrush", "#2ECC71");
+    public static Brush Warning => Res("WarningBrush", "#F5A623");
     public static readonly Brush Info = Make("#5AA9F0");
-    public static readonly Brush Accent = Make("#34D3BA");
-    public static readonly Brush Grey = Make("#7C8F95");
-    public static readonly Brush Danger = Make("#E5534B");
+    public static Brush Accent => Res("AccentBrush", "#34D3BA");
+    public static Brush Grey => Res("TextMutedBrush", "#7C8F95");
+    public static Brush Danger => Res("DangerBrush", "#E5534B");
+
+    private static Brush Res(string key, string fallback) =>
+        System.Windows.Application.Current?.TryFindResource(key) as Brush ?? Make(fallback);
 
     public static Brush Make(string hex)
     {
@@ -322,9 +326,9 @@ public class Device : Observable
         {
             var end = Fmt.FlexDateEnd(WarrantyUntil);
             if (!end.HasValue) return Brushes.Transparent;
-            if (end.Value.Date < DateTime.Today) return new SolidColorBrush(Color.FromRgb(0x9A, 0xA8, 0xAD));
-            if (end.Value.Date < DateTime.Today.AddMonths(3)) return new SolidColorBrush(Color.FromRgb(0xF5, 0xA6, 0x23));
-            return new SolidColorBrush(Color.FromRgb(0x2E, 0xCC, 0x71));
+            if (end.Value.Date < DateTime.Today) return Brushes2.Grey;
+            if (end.Value.Date < DateTime.Today.AddMonths(3)) return Brushes2.Warning;
+            return Brushes2.Success;
         }
     }
 

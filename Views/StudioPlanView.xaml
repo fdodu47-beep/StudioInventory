@@ -5,7 +5,7 @@
         <!-- Eine Zeile der Belegung -->
         <DataTemplate x:Key="SlotRow">
             <StackPanel>
-                <Border Height="1" Background="{StaticResource DividerBrush}" />
+                <Border Height="1" Background="{DynamicResource DividerBrush}" />
                 <Grid Margin="0,6">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="64" />
@@ -45,7 +45,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,6,26,6" />
+                <Border Width="4" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,6,26,6" />
                 <StackPanel Grid.Column="1">
                     <TextBlock Style="{StaticResource H1}" Text="Studio-Plan" />
                     <TextBlock Style="{StaticResource Subtitle}" Text="Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router – und welche MIDI-Kanäle belegt sind." />

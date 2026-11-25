@@ -9,7 +9,7 @@
         </Style>
         <Style x:Key="KpiLabel" TargetType="TextBlock">
             <Setter Property="FontSize" Value="14" />
-            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
             <Setter Property="Margin" Value="0,2,0,0" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         </Style>
@@ -21,8 +21,8 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="110" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="{Binding Label}" FontSize="13.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#D3DEE1" />
-                <Border Grid.Column="1" Height="12" CornerRadius="6" Background="#13272E" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Label}" FontSize="13.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextSoftBrush}" />
+                <Border Grid.Column="1" Height="12" CornerRadius="6" Background="{DynamicResource TrackBrush}" VerticalAlignment="Center">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="{Binding FillWidth}" />
@@ -43,7 +43,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,6,26,6" />
+                <Border Width="4" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,6,26,6" />
                 <StackPanel Grid.Column="1">
                     <TextBlock Style="{StaticResource H1}" Text="Statistik &amp; Export" />
                     <TextBlock Style="{StaticResource Subtitle}" Text="Werte, Verteilung und Inventarliste als PDF oder CSV." />
@@ -61,10 +61,10 @@
                     <ColumnDefinition Width="18" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Style="{StaticResource Card}" Background="{StaticResource SelectedCardBrush}" BorderBrush="{StaticResource AccentBrush}" Padding="24,18">
+                <Border Style="{StaticResource Card}" Background="{DynamicResource SelectedCardBrush}" BorderBrush="{DynamicResource AccentBrush}" Padding="24,18">
                     <StackPanel>
                         <TextBlock x:Name="TotalValue" Style="{StaticResource KpiNumber}" Text="0 €" />
-                        <TextBlock Style="{StaticResource KpiLabel}" Text="Gesamtwert Inventar" Foreground="#C9D6D9" />
+                        <TextBlock Style="{StaticResource KpiLabel}" Text="Gesamtwert Inventar" Foreground="{DynamicResource TextSoftBrush}" />
                     </StackPanel>
                 </Border>
                 <Border Grid.Column="2" Style="{StaticResource Card}" Padding="24,18">
@@ -97,7 +97,7 @@
                 <Border Style="{StaticResource Card}" Padding="22,16,22,10" VerticalAlignment="Top">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8A9;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8A9;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                             <TextBlock Style="{StaticResource H2}" Text="Wert nach Kategorie" />
                         </StackPanel>
                         <ItemsControl x:Name="CategoryBars" ItemTemplate="{StaticResource BarTemplate}" />
@@ -107,7 +107,7 @@
                     <Border Style="{StaticResource Card}" Padding="22,16,22,10">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                                <TextBlock Style="{StaticResource Icon}" Text="&#xE80F;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE80F;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                                 <TextBlock Style="{StaticResource H2}" Text="Geräte nach Hersteller" />
                             </StackPanel>
                             <ItemsControl x:Name="ManufacturerBars" ItemTemplate="{StaticResource BarTemplate}" />
@@ -116,7 +116,7 @@
                     <Border Style="{StaticResource Card}" Padding="22,16,22,10" Margin="0,18,0,0">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                                <TextBlock Style="{StaticResource Icon}" Text="&#xE9D9;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE9D9;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                                 <TextBlock Style="{StaticResource H2}" Text="Status" />
                             </StackPanel>
                             <ItemsControl x:Name="StatusBars" ItemTemplate="{StaticResource BarTemplate}" />
@@ -129,7 +129,7 @@
             <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,18,0,0">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xEDE1;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xEDE1;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                         <TextBlock Style="{StaticResource H2}" Text="Export &amp; Sicherung" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,16"

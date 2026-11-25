@@ -2,6 +2,14 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.14.0 – 25.11.2026
+**Skins**
+- Fünf Farbschemata, umschaltbar unter **Einstellungen → Erscheinungsbild** (wirkt sofort, ohne Neustart):
+  **Studio Teal** (bisheriges Design), **Hell (Tageslicht)**, **Vintage Amp**, **Synthwave** und **Aluminium**.
+- Die Wahl gilt pro Rechner. PDF-Berichte bleiben unabhängig vom Skin hell und druckfreundlich.
+- Technisch: alle Farben liegen in `Themes/Colors.<Skin>.xaml`; feste Farben in Ansichten und Code wurden durch
+  Skin-Farben ersetzt. Texte erreichen in allen Skins ein Kontrastverhältnis von mindestens 4,5 : 1.
+
 ## 1.13.0 – 25.11.2026
 **Verkaufsliste**
 - Neuer Bereich **„Verkauf“** in der Navigation: Geräte zum Verkauf mit Bild, Kaufpreis/-datum, Marktwert,

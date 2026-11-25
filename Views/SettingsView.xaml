@@ -8,18 +8,31 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,6,26,6" />
+                <Border Width="4" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,6,26,6" />
                 <StackPanel Grid.Column="1">
                     <TextBlock Style="{StaticResource H1}" Text="Einstellungen" />
-                    <TextBlock Style="{StaticResource Subtitle}" Text="Online-Recherche, Daten und Programminfo." />
+                    <TextBlock Style="{StaticResource Subtitle}" Text="Erscheinungsbild, Online-Recherche, Daten und Programminfo." />
                 </StackPanel>
             </Grid>
+
+            <!-- Erscheinungsbild -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,16" Margin="0,0,0,18">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE790;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="Erscheinungsbild" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,14"
+                               Text="Skin wählen – die Oberfläche färbt sich sofort um. Die Wahl gilt für diesen Rechner; PDF-Berichte bleiben hell und druckfreundlich." />
+                    <WrapPanel x:Name="SkinPanel" />
+                </StackPanel>
+            </Border>
 
             <!-- KI -->
             <Border Style="{StaticResource Card}" Padding="24,18,24,22">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE99A;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE99A;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                         <TextBlock Style="{StaticResource H2}" Text="KI-Recherche (Claude API)" />
                         <Border x:Name="KeyState" CornerRadius="11" Padding="10,2" Margin="16,0,0,0" VerticalAlignment="Center" BorderThickness="1">
                             <TextBlock x:Name="KeyStateText" FontSize="12.5" />
@@ -70,7 +83,7 @@
             <Border Style="{StaticResource Card}" Padding="24,18,24,22" Margin="0,18,0,0">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE7BF;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE7BF;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                         <TextBlock Style="{StaticResource H2}" Text="Reverb (Gebrauchtpreise &amp; Fotos)" />
                         <Border x:Name="ReverbState" CornerRadius="11" Padding="10,2" Margin="16,0,0,0" VerticalAlignment="Center" BorderThickness="1">
                             <TextBlock x:Name="ReverbStateText" FontSize="12.5" />
@@ -102,12 +115,12 @@
             <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                         <TextBlock Style="{StaticResource H2}" Text="Daten" />
                     </StackPanel>
                     <TextBlock x:Name="DataPath" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8" />
                     <TextBlock x:Name="SyncHint" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" />
-                    <TextBlock x:Name="ConflictText" TextWrapping="Wrap" Margin="0,0,0,12" Foreground="#FFE0A050" Visibility="Collapsed" />
+                    <TextBlock x:Name="ConflictText" TextWrapping="Wrap" Margin="0,0,0,12" Foreground="{DynamicResource WarningBrush}" Visibility="Collapsed" />
                     <WrapPanel Orientation="Horizontal" Margin="0,0,0,12">
                         <Button Style="{StaticResource PrimaryButton}" Tag="&#xE8DE;" Content="Datenordner ändern …" Click="ChangeDataDir_Click" />
                         <Button x:Name="ResetDataDirButton" Style="{StaticResource SecondaryButton}" Tag="&#xE777;" Content="Zurück zum lokalen Standardordner" Margin="12,0,0,0" Click="ResetDataDir_Click" />
@@ -124,12 +137,12 @@
             <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                         <TextBlock Style="{StaticResource H2}" Text="Rechnungen" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20"
                                Text="Neue PDF-Rechnungen in diesem Ordner werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen." />
-                    <TextBlock x:Name="InvoiceFolderText" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                    <TextBlock x:Name="InvoiceFolderText" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
                     <WrapPanel>
                         <Button Style="{StaticResource PrimaryButton}" Tag="&#xE8A5;" Content="Rechnungen jetzt zuordnen …" Margin="0,0,12,0" Click="InvoicesNow_Click" />
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8DE;" Content="Ordner ändern …" Margin="0,0,12,0" Click="InvoiceFolder_Click" />
@@ -142,13 +155,13 @@
             <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE90F;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE90F;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                         <TextBlock Style="{StaticResource H2}" Text="Wartung &amp; Pflege" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20"
                                Text="Allgemeine Erinnerung an den Saitenwechsel für alle Gitarren, Bässe und Ukulelen. In der Geräteansicht unter „Erinnerungen …“ lässt sich das pro Instrument ändern oder abschalten." />
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Saitenwechsel erinnern alle" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <TextBlock Text="Saitenwechsel erinnern alle" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
                         <ComboBox x:Name="StringsIntervalBox" Width="140" Height="38" SelectionChanged="StringsInterval_Changed" />
                     </StackPanel>
                 </StackPanel>
@@ -158,14 +171,14 @@
             <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE777;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE777;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                         <TextBlock Style="{StaticResource H2}" Text="Automatische Sicherung" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20"
                                Text="Beim Beenden wird die Datenbank in den Unterordner „Sicherungen“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (sie liegen unverändert im Datenordner)." />
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                         <CheckBox x:Name="AutoBackupBox" Content="Beim Beenden automatisch sichern" VerticalAlignment="Center" Checked="AutoBackup_Changed" Unchecked="AutoBackup_Changed" />
-                        <TextBlock Text="Anzahl behalten:" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="28,0,10,0" />
+                        <TextBlock Text="Anzahl behalten:" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="28,0,10,0" />
                         <ComboBox x:Name="KeepBox" Width="90" Height="38" SelectionChanged="Keep_Changed" />
                     </StackPanel>
                     <TextBlock x:Name="BackupInfo" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" />
@@ -181,7 +194,7 @@
             <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE946;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE946;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                         <TextBlock Style="{StaticResource H2}" Text="Über" />
                     </StackPanel>
                     <TextBlock x:Name="AboutText" Style="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" />

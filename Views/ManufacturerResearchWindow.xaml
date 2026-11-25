@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Hersteller-Recherche" Width="1040" Height="880" MinWidth="820" MinHeight="480"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
@@ -11,7 +11,7 @@
         <WindowChrome CaptionHeight="56" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
-    <Border BorderBrush="{StaticResource CardBorderHoverBrush}" BorderThickness="1">
+    <Border BorderBrush="{DynamicResource CardBorderHoverBrush}" BorderThickness="1">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="56" />
@@ -20,9 +20,9 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Grid Background="{StaticResource SidebarBrush}">
+            <Grid Background="{DynamicResource SidebarBrush}">
                 <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
-                    <Border Width="4" Height="24" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,0,16,0" />
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,0,16,0" />
                     <TextBlock x:Name="TitleText" Text="Hersteller-Recherche" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button Style="{StaticResource CloseCaptionButton}" Content="&#xE8BB;" HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -36,7 +36,7 @@
                 <StackPanel x:Name="ResultsPanel" Margin="30,6,30,12" />
             </ScrollViewer>
 
-            <Border Grid.Row="3" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="30,14">
+            <Border Grid.Row="3" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Padding="30,14">
                 <Grid>
                     <TextBlock x:Name="CostText" Style="{StaticResource Muted}" FontSize="12.5" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,320,0" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">

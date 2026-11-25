@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="PDF-Vorschau" Width="1000" Height="900" MinWidth="640" MinHeight="480"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="{StaticResource UiFont}" ShowInTaskbar="True" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
@@ -11,7 +11,7 @@
         <WindowChrome CaptionHeight="56" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
-    <Border BorderBrush="{StaticResource CardBorderHoverBrush}" BorderThickness="1">
+    <Border BorderBrush="{DynamicResource CardBorderHoverBrush}" BorderThickness="1">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="56" />
@@ -19,9 +19,9 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <Grid Background="{StaticResource SidebarBrush}">
+            <Grid Background="{DynamicResource SidebarBrush}">
                 <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
-                    <Border Width="4" Height="24" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,0,16,0" />
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,0,16,0" />
                     <TextBlock x:Name="TitleText" Text="PDF-Vorschau" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button Style="{StaticResource CloseCaptionButton}" Content="&#xE8BB;" HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -29,7 +29,7 @@
             </Grid>
 
             <!-- Werkzeugleiste -->
-            <Border Grid.Row="1" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,1" Padding="22,10">
+            <Border Grid.Row="1" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,1" Padding="22,10">
                 <Grid>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock x:Name="PageInfo" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,24,0" />
@@ -46,7 +46,7 @@
             </Border>
 
             <!-- Seiten -->
-            <ScrollViewer Grid.Row="2" x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Background="#0B1418">
+            <ScrollViewer Grid.Row="2" x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Background="{DynamicResource ImageBgBrush}">
                 <StackPanel x:Name="Pages" HorizontalAlignment="Center" Margin="0,24,0,24">
                     <StackPanel.LayoutTransform>
                         <ScaleTransform x:Name="Zoom" ScaleX="0.9" ScaleY="0.9" />
@@ -56,7 +56,7 @@
 
             <!-- Meldung nach dem Speichern -->
             <Border x:Name="SavedBar" Grid.Row="2" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,22"
-                    Background="{StaticResource CardBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" CornerRadius="10"
+                    Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" CornerRadius="10"
                     Padding="18,10" Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock x:Name="SavedText" VerticalAlignment="Center" Margin="0,0,18,0" MaxWidth="520" TextTrimming="CharacterEllipsis" />

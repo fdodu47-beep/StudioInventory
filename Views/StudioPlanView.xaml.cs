@@ -217,7 +217,7 @@ public partial class StudioPlanView : UserControl
             foreach (var p in points) grid.Children.Add(PatchCell(p));
             panel.Children.Add(new Border
             {
-                Background = new SolidColorBrush(Color.FromRgb(0x07, 0x0D, 0x10)), BorderBrush = (Brush)FindResource("CardBorderBrush"),
+                Background = (Brush)FindResource("ImageBgBrush"), BorderBrush = (Brush)FindResource("CardBorderBrush"),
                 BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(6), Child = grid
             });
             var legend = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
@@ -269,7 +269,7 @@ public partial class StudioPlanView : UserControl
         {
             Margin = new Thickness(2), Padding = new Thickness(4, 4, 4, 5), MinHeight = 74, CornerRadius = new CornerRadius(5),
             BorderThickness = new Thickness(1), BorderBrush = used ? ModeBrush(p.Mode) : (Brush)FindResource("CardBorderBrush"),
-            Background = new SolidColorBrush(Color.FromRgb(0x0D, 0x1C, 0x22)),
+            Background = (Brush)FindResource("InputBrush"),
             ToolTip = $"Punkt {p.Number}{(string.IsNullOrWhiteSpace(p.Label) ? "" : " – " + p.Label)}\nOben: {(top.Length > 0 ? top : "–")}\nUnten: {(bottom.Length > 0 ? bottom : "–")}\n{p.Mode}"
                       + (string.IsNullOrWhiteSpace(p.Notes) ? "" : "\n" + p.Notes),
             Child = sp
@@ -290,7 +290,7 @@ public partial class StudioPlanView : UserControl
         {
             Width = 132, MinHeight = 92, Margin = new Thickness(0, 0, 8, 8), Padding = new Thickness(9, 7, 9, 7), CornerRadius = new CornerRadius(6),
             BorderThickness = new Thickness(1), BorderBrush = used ? Brushes2.Accent : (Brush)FindResource("CardBorderBrush"),
-            Background = new SolidColorBrush(Color.FromRgb(0x0D, 0x1C, 0x22)),
+            Background = (Brush)FindResource("InputBrush"),
             ToolTip = $"{s.NumberText} {s.Label}\n{(s.ShowSource ? "Quelle" : "Ziel")}: {(used ? other : "–")}" + (string.IsNullOrWhiteSpace(s.Notes) ? "" : "\n" + s.Notes),
             Child = sp
         };
@@ -402,7 +402,7 @@ public partial class StudioPlanView : UserControl
             grid.Children.Add(new Border
             {
                 Margin = new Thickness(3), Padding = new Thickness(9, 7, 9, 8), MinHeight = 78, CornerRadius = new CornerRadius(6),
-                BorderThickness = new Thickness(1), BorderBrush = brush, Background = new SolidColorBrush(Color.FromRgb(0x0D, 0x1C, 0x22)), Child = sp
+                BorderThickness = new Thickness(1), BorderBrush = brush, Background = (Brush)FindResource("InputBrush"), Child = sp
             });
         }
         over.Children.Add(grid);

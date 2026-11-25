@@ -4,7 +4,7 @@
         xmlns:m="clr-namespace:FUStudioInventar.Models"
         Title="Gerät bearbeiten" Width="980" Height="860" MinWidth="760" MinHeight="560"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
@@ -25,7 +25,7 @@
         </Style>
     </Window.Resources>
 
-    <Border BorderBrush="{StaticResource CardBorderHoverBrush}" BorderThickness="1">
+    <Border BorderBrush="{DynamicResource CardBorderHoverBrush}" BorderThickness="1">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="56" />
@@ -34,9 +34,9 @@
             </Grid.RowDefinitions>
 
             <!-- Titel -->
-            <Grid Background="{StaticResource SidebarBrush}">
+            <Grid Background="{DynamicResource SidebarBrush}">
                 <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
-                    <Border Width="4" Height="24" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,0,16,0" />
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,0,16,0" />
                     <TextBlock x:Name="TitleText" Text="Gerät bearbeiten" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button Style="{StaticResource CloseCaptionButton}" Content="&#xE8BB;" HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -67,7 +67,7 @@
                                 <TextBlock x:Name="ThomannStatus" Style="{StaticResource Muted}" FontSize="12.5" TextWrapping="Wrap" Margin="0,8,0,0"
                                            Text="Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto werden übernommen und können vor dem Speichern geändert werden." />
                             </StackPanel>
-                            <Border Grid.Column="1" Width="110" Height="110" Margin="16,0,0,0" CornerRadius="8" Background="{StaticResource ImageBgBrush}"
+                            <Border Grid.Column="1" Width="110" Height="110" Margin="16,0,0,0" CornerRadius="8" Background="{DynamicResource ImageBgBrush}"
                                     x:Name="ThomannImageBorder" Visibility="Collapsed">
                                 <Image x:Name="ThomannImage" Stretch="Uniform" Margin="6" RenderOptions.BitmapScalingMode="HighQuality" />
                             </Border>
@@ -258,14 +258,14 @@
             </ScrollViewer>
 
             <!-- Fuß -->
-            <Border Grid.Row="2" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="26,14">
+            <Border Grid.Row="2" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Padding="26,14">
                 <Grid>
                     <Button x:Name="DeleteButton" Style="{StaticResource DangerButton}" Tag="&#xE74D;" Content="Gerät löschen"
                             HorizontalAlignment="Left" Click="Delete_Click" />
                     <CheckBox x:Name="LookupAfterSave" Content="Danach online recherchieren (Bilder, Daten, Preise)"
                               HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" Visibility="Collapsed" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" VerticalAlignment="Center" Margin="0,0,16,0" />
                         <Button Style="{StaticResource SecondaryButton}" Content="Abbrechen" Click="Cancel_Click" IsCancel="True" />
                         <Button Style="{StaticResource PrimaryButton}" Tag="&#xE74E;" Content="Speichern" Margin="12,0,0,0" Click="Save_Click" IsDefault="True" />
                     </StackPanel>

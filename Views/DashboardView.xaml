@@ -6,7 +6,7 @@
         <Style x:Key="StatusRowLabel" TargetType="TextBlock">
             <Setter Property="FontSize" Value="14" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Foreground" Value="#D3DEE1" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSoftBrush}" />
         </Style>
         <Style x:Key="StatusRowNumber" TargetType="TextBlock">
             <Setter Property="FontSize" Value="15" />
@@ -17,7 +17,7 @@
         </Style>
         <Style x:Key="StatusRowIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
             <Setter Property="FontSize" Value="18" />
-            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
         </Style>
     </UserControl.Resources>
 
@@ -31,7 +31,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,6,26,6" />
+                <Border Width="4" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,6,26,6" />
                 <StackPanel Grid.Column="1">
                     <TextBlock Style="{StaticResource H1}" Text="Mein Studio" />
                     <TextBlock Style="{StaticResource Subtitle}" Text="Deine Instrumente und Studioausstattung auf einen Blick." />
@@ -50,7 +50,7 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="20" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" VerticalAlignment="Center" />
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" VerticalAlignment="Center" />
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock x:Name="InvoiceTitle" Style="{StaticResource H2}" />
                         <TextBlock x:Name="InvoiceFiles" Style="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
@@ -69,7 +69,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE90F;" FontSize="17" Foreground="#F5A623" Margin="0,0,12,0" VerticalAlignment="Center" />
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE90F;" FontSize="17" Foreground="{DynamicResource WarningBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="1" Text="Fällige Wartung" FontSize="15.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0" />
                         <TextBlock Grid.Column="2" x:Name="DueSummary" Style="{StaticResource Muted}" FontSize="13.5" VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis" />
@@ -82,7 +82,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel>
-                                            <Border Height="1" Background="{StaticResource DividerBrush}" />
+                                            <Border Height="1" Background="{DynamicResource DividerBrush}" />
                                             <Button Style="{StaticResource RowButton}" Click="Due_Click" Padding="0" ToolTip="Gerät öffnen">
                                                 <Grid Height="34">
                                                     <Grid.ColumnDefinitions>
@@ -94,9 +94,9 @@
                                                     <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="14" Foreground="{Binding Brush}" Margin="4,0,0,0" />
                                                     <TextBlock Grid.Column="1" FontSize="13.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
                                                         <Run Text="{Binding Device.Name, Mode=OneWay}" />
-                                                        <Run Text="{Binding Device.InventoryId, Mode=OneWay}" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                                                        <Run Text="{Binding Device.InventoryId, Mode=OneWay}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
                                                     </TextBlock>
-                                                    <TextBlock Grid.Column="2" Text="{Binding Kind}" FontSize="13" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding Kind}" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                                                     <TextBlock Grid.Column="3" Text="{Binding StateText}" FontSize="12.5" Foreground="{Binding Brush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                                 </Grid>
                                             </Button>
@@ -105,7 +105,7 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </ScrollViewer>
-                        <Border Height="1" Background="{StaticResource DividerBrush}" />
+                        <Border Height="1" Background="{DynamicResource DividerBrush}" />
                         <Button Style="{StaticResource LinkButton}" Tag="&#xE73E;" Content="Alle als heute erledigt eintragen …" FontSize="13"
                                 HorizontalAlignment="Left" Margin="4,8,0,2" Click="DueAllDone_Click"
                                 ToolTip="Trägt für jede angezeigte fällige Wartung einen Eintrag mit dem heutigen Datum ein (z. B. wenn die Saiten tatsächlich schon gewechselt wurden)." />
@@ -116,7 +116,7 @@
             <!-- Zuletzt bearbeitet -->
             <Grid Margin="0,30,0,16">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource Icon}" Text="&#xE823;" FontSize="22" Foreground="{StaticResource AccentSoftBrush}" Margin="4,0,14,0" />
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE823;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="4,0,14,0" />
                     <TextBlock Style="{StaticResource H2}" Text="Zuletzt bearbeitet" FontSize="22" />
                 </StackPanel>
                 <Button Style="{StaticResource LinkButton}" Content="Alle Geräte öffnen  →" HorizontalAlignment="Right" Click="AllDevices_Click" />
@@ -148,7 +148,7 @@
                                 <Border Style="{StaticResource ImageBox}">
                                     <Grid>
                                         <TextBlock Style="{StaticResource Icon}" Text="{Binding PlaceholderGlyph}" FontSize="42"
-                                                   Foreground="#2C4A52" HorizontalAlignment="Center"
+                                                   Foreground="{DynamicResource PlaceholderBrush}" HorizontalAlignment="Center"
                                                    Visibility="{Binding PrimaryImage, Converter={StaticResource EmptyToVisible}}" />
                                         <Image Source="{Binding PrimaryImage, Converter={StaticResource Img}}" Stretch="Uniform"
                                                RenderOptions.BitmapScalingMode="HighQuality" Margin="4" />
@@ -164,7 +164,7 @@
                                         <TextBlock Style="{StaticResource Muted}" Text="{Binding Subtitle}" Margin="0,4,0,0" />
                                     </StackPanel>
                                     <Border Grid.Column="1" Style="{StaticResource TimePill}" Margin="8,0,0,0">
-                                        <TextBlock Text="{Binding UpdatedText}" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" />
+                                        <TextBlock Text="{Binding UpdatedText}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
                                     </Border>
                                 </Grid>
                             </Grid>
@@ -188,12 +188,12 @@
                     <StackPanel>
                         <Grid Margin="0,0,0,12">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource Icon}" Text="&#xEB51;" FontSize="22" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xEB51;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                                 <TextBlock Style="{StaticResource H2}" Text="Wishlist Highlights" />
                             </StackPanel>
                             <Button Style="{StaticResource LinkButton}" Content="Zur Wishlist  →" HorizontalAlignment="Right" Click="Wishlist_Click" />
                         </Grid>
-                        <Border Height="1" Background="{StaticResource DividerBrush}" />
+                        <Border Height="1" Background="{DynamicResource DividerBrush}" />
                         <TextBlock x:Name="WishlistEmpty" Text="Deine Wishlist ist leer." Style="{StaticResource Muted}" Margin="0,16" Visibility="Collapsed" />
                         <ItemsControl x:Name="WishList">
                             <ItemsControl.ItemTemplate>
@@ -208,7 +208,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <Border Style="{StaticResource ImageBox}" Height="56">
                                                     <Grid>
-                                                        <TextBlock Style="{StaticResource Icon}" Text="{Binding PlaceholderGlyph}" FontSize="22" Foreground="#2C4A52"
+                                                        <TextBlock Style="{StaticResource Icon}" Text="{Binding PlaceholderGlyph}" FontSize="22" Foreground="{DynamicResource PlaceholderBrush}"
                                                                    HorizontalAlignment="Center" Visibility="{Binding PrimaryImage, Converter={StaticResource EmptyToVisible}}" />
                                                         <Image Source="{Binding PrimaryImage, Converter={StaticResource ImgSmall}}" Stretch="Uniform" />
                                                     </Grid>
@@ -218,11 +218,11 @@
                                                     <TextBlock Text="{Binding Category}" Style="{StaticResource Muted}" Margin="0,3,0,0" />
                                                 </StackPanel>
                                                 <Border Grid.Column="2" Style="{StaticResource PricePill}" Margin="0,0,4,0">
-                                                    <TextBlock Text="{Binding PriceText}" Foreground="{StaticResource PillTextBrush}" FontSize="13" />
+                                                    <TextBlock Text="{Binding PriceText}" Foreground="{DynamicResource PillTextBrush}" FontSize="13" />
                                                 </Border>
                                             </Grid>
                                         </Button>
-                                        <Border Height="1" Background="{StaticResource DividerBrush}" />
+                                        <Border Height="1" Background="{DynamicResource DividerBrush}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -235,7 +235,7 @@
                     <StackPanel>
                         <Grid Margin="0,0,0,14">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource Icon}" Text="&#xE950;" FontSize="22" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE950;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                                 <TextBlock Style="{StaticResource H2}" Text="Eurorack Überblick" />
                             </StackPanel>
                             <Button Style="{StaticResource LinkButton}" Content="Alle Module  →" HorizontalAlignment="Right" Click="Eurorack_Click" />
@@ -280,12 +280,12 @@
                                 <TextBlock x:Name="ModulesNumber" Text="0" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" />
                                 <TextBlock Text="Module" Style="{StaticResource Muted}" HorizontalAlignment="Center" />
                             </StackPanel>
-                            <Border Grid.Column="1" Background="{StaticResource DividerBrush}" />
+                            <Border Grid.Column="1" Background="{DynamicResource DividerBrush}" />
                             <StackPanel Grid.Column="2" HorizontalAlignment="Center">
                                 <TextBlock x:Name="CasesNumber" Text="0" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" />
                                 <TextBlock Text="Gehäuse" Style="{StaticResource Muted}" HorizontalAlignment="Center" />
                             </StackPanel>
-                            <Border Grid.Column="3" Background="{StaticResource DividerBrush}" />
+                            <Border Grid.Column="3" Background="{DynamicResource DividerBrush}" />
                             <StackPanel Grid.Column="4" HorizontalAlignment="Center">
                                 <TextBlock x:Name="HpNumber" Text="0 HP" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" />
                                 <TextBlock Text="Gesamtbreite" Style="{StaticResource Muted}" HorizontalAlignment="Center" />
@@ -298,14 +298,14 @@
                 <Border Grid.Column="4" Style="{StaticResource Card}" Padding="20,16,20,10">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;" FontSize="22" Foreground="{StaticResource AccentSoftBrush}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                             <TextBlock Style="{StaticResource H2}" Text="Datenstatus" />
                         </StackPanel>
                         <ItemsControl x:Name="StatusList">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel>
-                                        <Border Height="1" Background="{StaticResource DividerBrush}" />
+                                        <Border Height="1" Background="{DynamicResource DividerBrush}" />
                                         <Grid Height="46">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="44" />

@@ -1,0 +1,106 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Skin: Hell (Tageslicht) -->
+    <Color x:Key="AccentColor">#0B7F70</Color>
+
+    <SolidColorBrush x:Key="BgBrush" Color="#F2F5F6" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#E6ECEE" />
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CardHoverBrush" Color="#F1F7F7" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#D3DEE1" />
+    <SolidColorBrush x:Key="CardBorderHoverBrush" Color="#8FC7BE" />
+    <SolidColorBrush x:Key="InputBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ImageBgBrush" Color="#EDF2F3" />
+    <SolidColorBrush x:Key="PopupBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="DividerBrush" Color="#E0E7E9" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#0B7F70" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#0B7366" />
+    <SolidColorBrush x:Key="AccentDimBrush" Color="#D5F1EC" />
+    <SolidColorBrush x:Key="TextBrush" Color="#14262C" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#566C73" />
+    <SolidColorBrush x:Key="TextFaintBrush" Color="#76898F" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#1C8C4C" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#9A5C00" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#C0352D" />
+    <SolidColorBrush x:Key="PillBgBrush" Color="#DCF3EF" />
+    <SolidColorBrush x:Key="PillBorderBrush" Color="#8CD1C6" />
+    <SolidColorBrush x:Key="PillTextBrush" Color="#0A5A50" />
+    <SolidColorBrush x:Key="ChipBrush" Color="#E4ECEE" />
+    <SolidColorBrush x:Key="TextSoftBrush" Color="#2C434A" />
+    <SolidColorBrush x:Key="PlaceholderBrush" Color="#B3C4C8" />
+    <SolidColorBrush x:Key="TrackBrush" Color="#E2EBED" />
+    <SolidColorBrush x:Key="OkPillBgBrush" Color="#DDF4E6" />
+    <SolidColorBrush x:Key="OkPillBorderBrush" Color="#7AC79A" />
+    <SolidColorBrush x:Key="OkPillTextBrush" Color="#155F35" />
+    <SolidColorBrush x:Key="FileBadgeBgBrush" Color="#FBE4E2" />
+    <SolidColorBrush x:Key="FileBadgeBorderBrush" Color="#E2A29C" />
+    <SolidColorBrush x:Key="FileBadgeTextBrush" Color="#AE3128" />
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#082024" />
+    <SolidColorBrush x:Key="WindowBorderBrush" Color="#C6D3D6" />
+    <SolidColorBrush x:Key="TimePillBgBrush" Color="#EDF2F3" />
+    <SolidColorBrush x:Key="TimePillBorderBrush" Color="#D3DEE1" />
+    <SolidColorBrush x:Key="PrimaryBorderBrush" Color="#0B7F70" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="DangerBgBrush" Color="#FCE8E6" />
+    <SolidColorBrush x:Key="DangerBorderBrush" Color="#EBB1AC" />
+    <SolidColorBrush x:Key="DangerTextBrush" Color="#AE2A22" />
+    <SolidColorBrush x:Key="ButtonHoverBrush" Color="#E2F1EE" />
+    <SolidColorBrush x:Key="ButtonHover2Brush" Color="#E5EFF1" />
+    <SolidColorBrush x:Key="ItemHoverBrush" Color="#E9F2F3" />
+    <SolidColorBrush x:Key="NavHoverBrush" Color="#DCE8EA" />
+    <SolidColorBrush x:Key="AccentBorderBrush" Color="#0B7F70" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#A6BBC0" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#C3D1D4" />
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#A4B7BC" />
+    <SolidColorBrush x:Key="HoverOverlayBrush" Color="#0D000000" />
+    <SolidColorBrush x:Key="PressOverlayBrush" Color="#1A000000" />
+    <SolidColorBrush x:Key="KnobStrokeBrush" Color="#B5C4C8" />
+    <SolidColorBrush x:Key="KnobMarkBrush" Color="#3D4E54" />
+    <SolidColorBrush x:Key="LedBrush" Color="#5029C2AD" />
+    <SolidColorBrush x:Key="WaveBrush" Color="#1FA391" />
+
+    <LinearGradientBrush x:Key="CardGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFFFFF" Offset="0" />
+        <GradientStop Color="#F6F9FA" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SelectedCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#D8F2ED" Offset="0" />
+        <GradientStop Color="#C6EAE3" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="NavSelectedBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#CDEEE8" Offset="0" />
+        <GradientStop Color="#BEE6DF" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="PrimaryButtonBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#0C7D6D" Offset="0" />
+        <GradientStop Color="#0A6559" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LogoBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#55E6CC" Offset="0" />
+        <GradientStop Color="#1A9E8E" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="AccentBarBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#3FD9C2" Offset="0" />
+        <GradientStop Color="#0E8A79" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SidebarGlowBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1A29C2AD" Offset="0" />
+        <GradientStop Color="#00E6ECEE" Offset="1" />
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="ImageBoxBrush" Center="0.5,0.45" RadiusX="0.7" RadiusY="0.8" GradientOrigin="0.5,0.4">
+        <GradientStop Color="#FFFFFF" Offset="0" />
+        <GradientStop Color="#E6EDEF" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="HeaderGlowBrush" Center="0.82,0.0" GradientOrigin="0.82,0.0" RadiusX="0.55" RadiusY="1.1">
+        <GradientStop Color="#3329C2AD" Offset="0" />
+        <GradientStop Color="#1029C2AD" Offset="0.45" />
+        <GradientStop Color="#00F2F5F6" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="KnobBrush" GradientOrigin="0.35,0.25" Center="0.45,0.4" RadiusX="0.7" RadiusY="0.7">
+        <GradientStop Color="#FFFFFF" Offset="0" />
+        <GradientStop Color="#D7E0E3" Offset="0.55" />
+        <GradientStop Color="#A9B8BD" Offset="1" />
+    </RadialGradientBrush>
+</ResourceDictionary>

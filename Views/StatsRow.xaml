@@ -4,7 +4,7 @@
     <UserControl.Resources>
         <Style x:Key="StatIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
             <Setter Property="FontSize" Value="32" />
-            <Setter Property="Foreground" Value="{StaticResource AccentSoftBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentSoftBrush}" />
             <Setter Property="Margin" Value="0,0,20,0" />
         </Style>
         <Style x:Key="StatNumber" TargetType="TextBlock">
@@ -14,7 +14,7 @@
         </Style>
         <Style x:Key="StatLabel" TargetType="TextBlock">
             <Setter Property="FontSize" Value="15" />
-            <Setter Property="Foreground" Value="#C9D6D9" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSoftBrush}" />
         </Style>
     </UserControl.Resources>
 

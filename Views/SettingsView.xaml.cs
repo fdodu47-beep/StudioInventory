@@ -17,6 +17,7 @@ public partial class SettingsView : UserControl
     {
         InitializeComponent();
         ShowInvoiceFolder();
+        BuildSkins();
 
         ModelBox.ItemsSource = AppSettings.Models.Select(m => m.Label).ToList();
         int idx = Array.FindIndex(AppSettings.Models, m => m.Id == AppSettings.Model);
@@ -190,6 +191,62 @@ public partial class SettingsView : UserControl
             ? "Achtung – Konfliktkopien im Datenordner: " + string.Join(", ", conflicts) +
               ". Änderungen daraus bei Bedarf von Hand übertragen, danach die Kopien löschen."
             : "";
+    }
+
+    // ------------------------------------------------------------ Skins
+
+    private static System.Windows.Media.SolidColorBrush B(string hex) =>
+        new((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(hex));
+
+    private void BuildSkins()
+    {
+        SkinPanel.Children.Clear();
+        foreach (var skin in SkinManager.All)
+        {
+            bool active = skin.Id == SkinManager.Current;
+            var preview = new Border { Width = 176, Height = 96, CornerRadius = new CornerRadius(8), Background = B(skin.Bg), ClipToBounds = true };
+            var canvas = new Grid { Margin = new Thickness(10) };
+            canvas.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(34) });
+            canvas.ColumnDefinitions.Add(new ColumnDefinition());
+            var side = new StackPanel();
+            side.Children.Add(new Border { Height = 12, CornerRadius = new CornerRadius(3), Background = B(skin.Accent), Margin = new Thickness(0, 0, 6, 6) });
+            for (int i = 0; i < 3; i++) side.Children.Add(new Border { Height = 6, CornerRadius = new CornerRadius(2), Background = B(skin.Text), Opacity = 0.35, Margin = new Thickness(0, 0, 10, 6) });
+            canvas.Children.Add(side);
+            var card = new Border { Background = B(skin.Card), CornerRadius = new CornerRadius(5), Padding = new Thickness(8) };
+            var lines = new StackPanel();
+            lines.Children.Add(new Border { Height = 7, Width = 70, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(2), Background = B(skin.Text), Margin = new Thickness(0, 0, 0, 7) });
+            lines.Children.Add(new Border { Height = 5, Width = 90, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(2), Background = B(skin.Text), Opacity = 0.45, Margin = new Thickness(0, 0, 0, 5) });
+            lines.Children.Add(new Border { Height = 5, Width = 60, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(2), Background = B(skin.Text), Opacity = 0.45, Margin = new Thickness(0, 0, 0, 9) });
+            lines.Children.Add(new Border { Height = 12, Width = 46, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(3), Background = B(skin.Accent) });
+            card.Child = lines;
+            Grid.SetColumn(card, 1);
+            canvas.Children.Add(card);
+            preview.Child = canvas;
+
+            var label = new StackPanel { Margin = new Thickness(2, 10, 2, 0) };
+            var title = new TextBlock { Text = (active ? "✓ " : "") + skin.Name, FontSize = 14, FontWeight = active ? FontWeights.SemiBold : FontWeights.Normal };
+            title.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            label.Children.Add(title);
+            var desc = new TextBlock { Text = skin.Description, FontSize = 12, TextWrapping = TextWrapping.Wrap, MaxWidth = 176 };
+            desc.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+            label.Children.Add(desc);
+
+            var content = new StackPanel();
+            content.Children.Add(preview);
+            content.Children.Add(label);
+            var frame = new Border { Child = content, Padding = new Thickness(8), CornerRadius = new CornerRadius(12), BorderThickness = new Thickness(2),
+                                     Margin = new Thickness(0, 0, 14, 10), Cursor = System.Windows.Input.Cursors.Hand, Background = System.Windows.Media.Brushes.Transparent,
+                                     ToolTip = active ? "Aktiver Skin" : "Diesen Skin verwenden" };
+            frame.SetResourceReference(Border.BorderBrushProperty, active ? "AccentBrush" : "CardBorderBrush");
+            var id = skin.Id;
+            frame.MouseLeftButtonUp += (_, _) =>
+            {
+                if (id == SkinManager.Current) return;
+                SkinManager.Apply(id);
+                MainWindow.Instance?.ReloadPage();
+            };
+            SkinPanel.Children.Add(frame);
+        }
     }
 
     // ------------------------------------------------------------ Rechnungen

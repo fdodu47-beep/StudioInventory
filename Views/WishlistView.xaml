@@ -10,7 +10,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,6,26,6" />
+                <Border Width="4" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,6,26,6" />
                 <StackPanel Grid.Column="1">
                     <TextBlock Style="{StaticResource H1}" Text="Wishlist" />
                     <TextBlock Style="{StaticResource Subtitle}" Text="Geräte, die du im Blick hast – mit Zielpreis und Händler-Link." />
@@ -26,13 +26,13 @@
 
             <Grid Margin="0,30,0,16">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource Icon}" Text="&#xEB51;" FontSize="22" Foreground="{StaticResource AccentSoftBrush}" Margin="4,0,14,0" />
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xEB51;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="4,0,14,0" />
                     <TextBlock x:Name="CountText" Style="{StaticResource H2}" Text="Wünsche (0)" FontSize="22" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <TextBlock Text="Gesamt:" Foreground="{StaticResource TextMutedBrush}" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBlock Text="Gesamt:" Foreground="{DynamicResource TextMutedBrush}" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0" />
                     <Border Style="{StaticResource PricePill}" Padding="14,5">
-                        <TextBlock x:Name="TotalText" Text="0,00 €" Foreground="{StaticResource PillTextBrush}" FontSize="15" FontWeight="SemiBold" />
+                        <TextBlock x:Name="TotalText" Text="0,00 €" Foreground="{DynamicResource PillTextBrush}" FontSize="15" FontWeight="SemiBold" />
                     </Border>
                 </StackPanel>
             </Grid>
@@ -55,7 +55,7 @@
                                 <Button Style="{StaticResource RowButton}" Padding="0" Click="Open_Click">
                                     <Border Style="{StaticResource ImageBox}" Height="88">
                                         <Grid>
-                                            <TextBlock Style="{StaticResource Icon}" Text="{Binding PlaceholderGlyph}" FontSize="30" Foreground="#2C4A52"
+                                            <TextBlock Style="{StaticResource Icon}" Text="{Binding PlaceholderGlyph}" FontSize="30" Foreground="{DynamicResource PlaceholderBrush}"
                                                        HorizontalAlignment="Center" Visibility="{Binding PrimaryImage, Converter={StaticResource EmptyToVisible}}" />
                                             <Image Source="{Binding PrimaryImage, Converter={StaticResource Img}}" Stretch="Uniform" Margin="4" />
                                         </Grid>
@@ -64,20 +64,20 @@
                                 <StackPanel Grid.Column="1" Margin="22,0,12,0" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold" />
-                                        <TextBlock Text="&#xEB52;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource AccentBrush}"
+                                        <TextBlock Text="&#xEB52;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{DynamicResource AccentBrush}"
                                                    Margin="10,0,0,0" VerticalAlignment="Center" ToolTip="Favorit"
                                                    Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVis}}" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                                         <Border Style="{StaticResource Chip}">
-                                            <TextBlock Text="{Binding Category}" FontSize="12.5" Foreground="#CFDADD" />
+                                            <TextBlock Text="{Binding Category}" FontSize="12.5" Foreground="{DynamicResource TextSoftBrush}" />
                                         </Border>
                                         <TextBlock Text="{Binding Manufacturer}" Style="{StaticResource Muted}" Margin="12,0,0,0" VerticalAlignment="Center" />
                                     </StackPanel>
                                     <TextBlock Text="{Binding UpdatedText, StringFormat='hinzugefügt / geändert {0}'}" Style="{StaticResource Muted}" FontSize="12" Margin="0,8,0,0" />
                                 </StackPanel>
                                 <Border Grid.Column="2" Style="{StaticResource PricePill}" Margin="0,0,20,0" Padding="14,5">
-                                    <TextBlock Text="{Binding PriceText}" Foreground="{StaticResource PillTextBrush}" FontSize="15" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding PriceText}" Foreground="{DynamicResource PillTextBrush}" FontSize="15" FontWeight="SemiBold" />
                                 </Border>
                                 <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE7BF;" Content="Shop" Click="Shop_Click"

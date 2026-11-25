@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Erinnerungen" Width="560" SizeToContent="Height"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
@@ -11,11 +11,11 @@
         <WindowChrome CaptionHeight="56" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
-    <Border BorderBrush="{StaticResource CardBorderHoverBrush}" BorderThickness="1">
+    <Border BorderBrush="{DynamicResource CardBorderHoverBrush}" BorderThickness="1">
         <StackPanel>
-            <Grid Height="56" Background="{StaticResource SidebarBrush}">
+            <Grid Height="56" Background="{DynamicResource SidebarBrush}">
                 <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
-                    <Border Width="4" Height="24" CornerRadius="2" Background="{StaticResource AccentBarBrush}" Margin="0,0,16,0" />
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,0,16,0" />
                     <TextBlock Text="Wartungs-Erinnerungen" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button Style="{StaticResource CloseCaptionButton}" Content="&#xE8BB;" HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -28,7 +28,7 @@
                            Text="Intervall in Monaten eintragen. Leer = keine Erinnerung. Gezählt wird ab dem letzten Eintrag dieser Art, sonst ab dem Kaufdatum." />
                 <StackPanel x:Name="Rows" />
                 <TextBlock x:Name="GeneralHint" Style="{StaticResource Muted}" FontSize="12.5" TextWrapping="Wrap" Margin="0,8,0,0" />
-                <TextBlock x:Name="ErrorText" Foreground="#F5A623" Margin="0,10,0,0" TextWrapping="Wrap" />
+                <TextBlock x:Name="ErrorText" Foreground="{DynamicResource WarningBrush}" Margin="0,10,0,0" TextWrapping="Wrap" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
                     <Button Style="{StaticResource SecondaryButton}" Content="Abbrechen" IsCancel="True" Click="Cancel_Click" />
                     <Button Style="{StaticResource PrimaryButton}" Tag="&#xE74E;" Content="Speichern" Margin="12,0,0,0" IsDefault="True" Click="Save_Click" />

@@ -52,6 +52,11 @@ public partial class MainWindow : Window
         else target.IsChecked = true;
     }
 
+    private Page _page = Page.Overview;
+
+    /// <summary>Aktuelle Seite neu aufbauen (z. B. nach Skin-Wechsel, damit im Code erzeugte Elemente neue Farben bekommen).</summary>
+    public void ReloadPage() => ShowPage(_page);
+
     public void OpenDevice(long id, bool startLookup = false)
     {
         SaveCurrent();
@@ -87,6 +92,7 @@ public partial class MainWindow : Window
 
     private void ShowPage(Page page)
     {
+        _page = page;
         SaveCurrent();
         ContentHost.Content = page switch
         {
