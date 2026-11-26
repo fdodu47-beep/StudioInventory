@@ -49,6 +49,7 @@ public partial class App : Application
         }
 
         InstanceLock.Acquire(Db.DataDir);
+        BackupService.MigrateFolder();
         WarnAboutConflicts(Db.DataDir);
         InitFileLibrary();
 
@@ -67,6 +68,11 @@ public partial class App : Application
     private static string ResolveDataDir()
     {
         var dir = DataLocation.Current;
+        if (DataLocation.Configured != null && DataLocation.FindRenamed(dir) is string renamed)
+        {
+            DataLocation.Set(renamed);   // Ordner wurde umbenannt (z. B. „FUStudioInventar-Daten“ → „Data“)
+            dir = renamed;
+        }
         while (DataLocation.Configured != null && !Directory.Exists(dir))
         {
             var r = Dlg.Show(

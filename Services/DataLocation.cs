@@ -34,6 +34,33 @@ public static class DataLocation
 
     public static string Current => Configured ?? DefaultDir;
 
+    /// <summary>Neuer Name des Datenordners im Projektordner (bis 1.20: „FUStudioInventar-Daten“).</summary>
+    public const string DataFolderName = "Data";
+    private static readonly string[] OldDataFolderNames = { "FUStudioInventar-Daten" };
+
+    /// <summary>
+    /// Wurde der Datenordner umbenannt (z. B. „FUStudioInventar-Daten“ → „Data“, auch per Synchronisation von einem
+    /// anderen Rechner), wird der neue Ordner gefunden und die lokale Einstellung angepasst.
+    /// </summary>
+    public static string FindRenamed(string dir)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(dir) || Directory.Exists(dir)) return null;
+            var parent = Path.GetDirectoryName(Path.GetFullPath(dir).TrimEnd('\\', '/'));
+            if (parent == null || !Directory.Exists(parent)) return null;
+            var name = Path.GetFileName(Path.GetFullPath(dir).TrimEnd('\\', '/'));
+            foreach (var candidate in new[] { DataFolderName }.Concat(OldDataFolderNames))
+            {
+                if (string.Equals(candidate, name, StringComparison.OrdinalIgnoreCase)) continue;
+                var alt = Path.Combine(parent, candidate);
+                if (File.Exists(Path.Combine(alt, "inventar.db"))) return alt;
+            }
+        }
+        catch { }
+        return null;
+    }
+
     public static bool IsDefault(string dir) =>
         string.Equals(Path.GetFullPath(dir).TrimEnd('\\'), Path.GetFullPath(DefaultDir).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
 

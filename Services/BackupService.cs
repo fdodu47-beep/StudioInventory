@@ -4,12 +4,32 @@ namespace FUStudioInventar.Services;
 
 /// <summary>
 /// Automatische Sicherung der Datenbank: beim Beenden wird eine datierte Kopie in
-/// &lt;Datenordner&gt;\Sicherungen abgelegt (nur wenn sich seit der letzten Sicherung etwas geändert hat).
+/// &lt;Datenordner&gt;\Backups abgelegt (nur wenn sich seit der letzten Sicherung etwas geändert hat).
 /// Es werden die letzten N Sicherungen behalten.
 /// </summary>
 public static class BackupService
 {
-    public const string FolderName = "Sicherungen";
+    public const string FolderName = "Backups";
+    private const string OldFolderName = "Sicherungen";
+
+    /// <summary>Bis 1.20: Unterordner „Sicherungen“ – einmalig in „Backups“ umbenennen bzw. zusammenführen.</summary>
+    public static void MigrateFolder()
+    {
+        try
+        {
+            var old = Path.Combine(App.Db.DataDir, OldFolderName);
+            if (!Directory.Exists(old)) return;
+            var target = Folder;
+            if (!Directory.Exists(target)) { Directory.Move(old, target); return; }
+            foreach (var f in Directory.GetFiles(old))
+            {
+                var dest = Path.Combine(target, Path.GetFileName(f));
+                if (!File.Exists(dest)) File.Move(f, dest);
+            }
+            if (!Directory.EnumerateFileSystemEntries(old).Any()) Directory.Delete(old);
+        }
+        catch { /* z. B. Datei gerade gesperrt – beim nächsten Start erneut */ }
+    }
     private const string Prefix = "inventar_";
 
     public static string Folder => Path.Combine(App.Db.DataDir, FolderName);

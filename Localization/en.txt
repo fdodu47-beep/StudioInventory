@@ -1160,3 +1160,7 @@ vor {0} Tagen	{0} days ago
 gestern	yesterday
 Heute, {0}	Today, {0}
 Gestern, {0}	Yesterday, {0}
+Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	This folder can be synced e.g. via Synology Drive. Please only have the app open on one computer at a time and wait for the sync to finish before starting it on the other computer.
+Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen. Auf dem zweiten Rechner anschließend denselben Ordner auswählen.	Syncing with another computer: choose a folder in Synology Drive (or OneDrive, Dropbox …) as data folder. Then select the same folder on the second computer.
+Beim Beenden wird die Datenbank in den Unterordner „Backups“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).	On exit, the database is copied to the "Backups" subfolder of the data folder – only if something changed since the last backup. Images and documents are not included (images are in the data folder, documents in the storage folders next to it).
+Letzte Sicherung: {0} Uhr  ·  {1} Sicherung(en) im Ordner „{2}“	Last backup: {0}  ·  {1} backup(s) in the folder "{2}"

@@ -2,6 +2,13 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.21.0 – 26.11.2026
+- Ordnernamen vereinheitlicht: Der Datenordner heißt jetzt **Data** (bisher „FUStudioInventar-Daten“), die
+  Datenbank-Sicherungen liegen in **Data\Backups** (bisher „Sicherungen“), der Quellcode im Ordner **Source**.
+  Die App findet einen umbenannten Datenordner selbst und passt die Einstellung des Rechners an (wichtig für den
+  zweiten Rechner nach der Synchronisation); „Sicherungen“ wird beim Start nach „Backups“ übernommen.
+- Englisch: fehlende Texte im Abschnitt „Data“ der Einstellungen ergänzt.
+
 ## 1.20.3 – 26.11.2026
 - Englisch: relative Zeitangaben („vor 1 Std.“ → „1 h ago“ usw.) werden übersetzt.
 
