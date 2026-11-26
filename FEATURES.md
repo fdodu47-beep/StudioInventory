@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 26.11.2026 · Version 1.20.0
+Stand: 26.11.2026 · Version 1.20.3
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -33,7 +33,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 
 | Funktion | Kurzbeschreibung |
 |---|---|
-| **Dateiablage** | Rechnungen, Manuals, Software, Presets, Samples, Firmware und Treiber liegen in gleichnamigen Ordnern neben dem Datenordner (Unterordner erlaubt); die Datenbank speichert nur Verweise. Ordner in den Einstellungen änderbar. |
+| **Dateiablage** | Rechnungen, Manuals, Software, Presets, Samples, Firmware und Treiber liegen in gleichnamigen Ordnern neben dem Datenordner (Unterordner erlaubt); die Datenbank speichert nur Verweise. Alle sieben Ordner sind in den Einstellungen unter „Ablageordner“ änderbar. |
 | **Start-Scan** | Neue Dateien in den Ablageordnern werden beim Start erkannt und automatisch dem passenden Gerät bzw. der Software zugeordnet; unklare Fälle im Dialog „Neue Dateien zuordnen“. |
 | **Rechnungen zuordnen** | Neue PDF-Rechnungen (Thomann, Amazon, Gear4music u. a.) werden gelesen, Positionen Geräten zugeordnet; Beleg, Kaufdatum, Händler, Preis und Garantie werden übernommen. |
 | **Dokumente & Firmware** | Alle Handbücher, Belege und Firmware-Stände des Studios auf einer Seite, durchsuchbar. |
@@ -56,5 +56,5 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Synchronisation** | Datenordner frei wählbar (z. B. Synology Drive); Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
 | **Automatische Sicherung** | Sicherung beim Beenden (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
 | **Skins** | Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium – live umschaltbar, pro Rechner. |
-| **Sprache** | Deutsch oder Englisch, pro Rechner; gespeicherte Daten bleiben deutsch und werden übersetzt angezeigt. |
+| **Sprache** | Deutsch oder Englisch, pro Rechner (Neustart). Übersetzt werden Oberfläche, Meldungen und PDF-Berichte; gespeicherte Daten bleiben deutsch und werden übersetzt angezeigt. Wörterbuch: `Localization/en.txt`. |
 | **Fenster** | Dialoge passen sich automatisch an die Bildschirmhöhe an. |

@@ -2,6 +2,9 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.20.3 – 26.11.2026
+- Englisch: relative Zeitangaben („vor 1 Std.“ → „1 h ago“ usw.) werden übersetzt.
+
 ## 1.20.2 – 26.11.2026
 - Englische Oberfläche greift jetzt: Die Übersetzung lief bisher nur für das Hauptfenster (WPF meldet „Loaded“
   nicht an alle Elemente). Jetzt werden nach jeder Layout-Änderung alle Fenster, Popups und Menüs durchlaufen.

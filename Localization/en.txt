@@ -1154,3 +1154,9 @@ Rechnungsimport	Invoice import
 Neue PDF-Rechnungen im Ablageordner „Rechnungen“ (siehe unten) werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.	New PDF invoices in the storage folder "Rechnungen" (see below) are recognised (Thomann, Amazon, Gear4music; other dealers with date and invoice number). The overview then shows "New invoices" – devices are suggested; receipt, purchase date, dealer, price and warranty are taken over.
 Bitte unter „Ablageordner“ einen Ordner wählen.	Please choose a folder under "Storage folders".
 Aktiv: {0}	Active: {0}
+vor {0} Min.	{0} min ago
+vor {0} Std.	{0} h ago
+vor {0} Tagen	{0} days ago
+gestern	yesterday
+Heute, {0}	Today, {0}
+Gestern, {0}	Yesterday, {0}
