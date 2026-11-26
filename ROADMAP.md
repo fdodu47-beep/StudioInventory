@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 26.11.2026 · aktuelle Version: 1.17.2
+Stand: 26.11.2026 · aktuelle Version: 1.18.0
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -35,7 +35,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 
 ## Weitere Ideen
 
-- [ ] **Software: Installierte Plugins einlesen:** VST3-/CLAP-Ordner bzw. Lizenz-Manager auf dem Studio-PC scannen und fehlende Einträge vorschlagen.
+- [ ] **Software: Installierte Plugins einlesen:** VST3-/CLAP-Ordner bzw. Lizenz-Manager auf pc-mucke/pc-athome scannen und fehlende Einträge vorschlagen.
 - [ ] **Software: Wert in der Statistik:** Lizenzwert und Abo-Kosten in der Statistik und im Versicherungsbericht ausweisen.
 
 - [ ] **Garantie-Ablauf-Hinweis:** Übersicht zeigt Geräte, deren Garantie in den nächsten 2–3 Monaten endet.
@@ -49,6 +49,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 
 ## Erledigt
 
+- [x] Dateiablage: Rechnungen, Manuals und Software nur noch in den gleichnamigen Ordnern im Projektordner (DB mit Verweisen), Start-Scan mit automatischer Zuordnung (1.18.0)
 - [x] Software-Verwaltung: DAW, Plugins, Libraries, Editoren mit Lizenz, Abo-Hinweisen, Installation, Belegen und PDF-Checkliste Neuinstallation (1.17.0)
 - [x] Eurorack: Rack in festen Reihen, Module per Drag & Drop verschieben, virtuelles Rack „Nicht eingebaut“ (1.15.0/1.16.0)
 - [x] Skins: Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium – live umschaltbar (1.14.0)
