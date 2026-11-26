@@ -2,6 +2,15 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.19.0 – 26.11.2026
+- Dateiablage um die Ordner **Presets**, **Samples**, **Firmware** und **Treiber** erweitert (neben dem Datenordner,
+  Unterordner erlaubt). Neue Dateien darin werden beim Start wie bei Manuals erkannt: Passt der Datei- oder
+  Ordnername eindeutig zu einem Gerät (z. B. „Presets\Waldorf Protein\…“) oder einer Software, wird verknüpft –
+  sonst steht die Datei unter „Neue Dateien“ zur Zuordnung (Gerät oder Software wählbar).
+- Neue Dokumenttypen Presets, Samples, Firmware und Treiber (aus dem Ordner bzw. der Dateiendung: .syx/.mid →
+  Presets, .uf2/.bin/.hex → Firmware, .wav/.aif → Samples). Über das Programm hinzugefügte Dateien dieser Typen
+  landen im passenden Ordner.
+
 ## 1.18.0 – 26.11.2026
 **Dateiablage im Projektordner**
 - Rechnungen, Handbücher und Software liegen nur noch in den Ordnern **Rechnungen**, **Manuals** und **Software**

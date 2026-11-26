@@ -15,6 +15,15 @@ public partial class LibraryAssignWindow : Window
     private List<DeviceChoice> _devices;
     private List<Software> _software;
 
+    /// <summary>Ziel im Auswahlfeld: Gerät oder Software.</summary>
+    private sealed class Target
+    {
+        public long? DeviceId { get; init; }
+        public long? SoftwareId { get; init; }
+        public string Name { get; init; } = "";
+        public override string ToString() => Name;
+    }
+
     public bool Changed { get; private set; }
 
     public LibraryAssignWindow()
@@ -42,7 +51,7 @@ public partial class LibraryAssignWindow : Window
             ListPanel.Children.Add(new TextBlock { Text = "Alle Dateien sind zugeordnet.", Style = (Style)FindResource("Muted"), FontSize = 14.5, Margin = new Thickness(0, 10, 0, 0) });
             return;
         }
-        foreach (var grp in items.GroupBy(i => i.Kind).OrderBy(g => g.Key == FileLibrary.KindManuals ? 0 : 1))
+        foreach (var grp in items.GroupBy(i => i.Kind).OrderBy(g => Array.IndexOf(FileLibrary.AllKinds, g.Key)))
         {
             ListPanel.Children.Add(new TextBlock { Text = $"{grp.Key}  ({grp.Count()})", Style = (Style)FindResource("H2"), FontSize = 17, Margin = new Thickness(0, 14, 0, 8) });
             var card = new Border { Style = (Style)FindResource("Card"), Padding = new Thickness(0, 4, 0, 4) };
@@ -76,9 +85,12 @@ public partial class LibraryAssignWindow : Window
         g.Children.Add(name);
 
         var box = new ComboBox { Height = 40, VerticalAlignment = VerticalAlignment.Center };
-        if (u.Kind == FileLibrary.KindManuals)
+        if (u.Kind != FileLibrary.KindSoftware)
         {
-            box.ItemsSource = _devices;
+            var list = new List<Target> { new() { Name = "– Gerät oder Software wählen –" } };
+            list.AddRange(_devices.Where(d => d.Id.HasValue).Select(d => new Target { DeviceId = d.Id, Name = d.Name }));
+            list.AddRange(_software.OrderBy(x => x.Name, StringComparer.CurrentCultureIgnoreCase).Select(x => new Target { SoftwareId = x.Id, Name = "Software: " + x.Name }));
+            box.ItemsSource = list;
             box.SelectedIndex = 0;
         }
         else
@@ -105,10 +117,12 @@ public partial class LibraryAssignWindow : Window
 
     private void Assign(FileLibrary.Unassigned u, object target)
     {
-        if (u.Kind == FileLibrary.KindManuals)
+        if (u.Kind != FileLibrary.KindSoftware)
         {
-            if (target is not DeviceChoice { Id: long devId }) { MessageBox.Show("Bitte zuerst ein Gerät wählen.", "Zuordnen", MessageBoxButton.OK, MessageBoxImage.Information); return; }
-            App.Db.AddDocument(FileLibrary.Doc(devId, u.Path));
+            if (target is Target { DeviceId: long devId }) App.Db.AddDocument(FileLibrary.Doc(devId, u.Path));
+            else if (target is Target { SoftwareId: long sId })
+                App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = sId, Title = u.FileName, Path = u.Path, DocType = FileStore.Describe(u.Path).DocType, AddedAt = DateTime.Now });
+            else { MessageBox.Show("Bitte zuerst ein Gerät oder eine Software wählen.", "Zuordnen", MessageBoxButton.OK, MessageBoxImage.Information); return; }
         }
         else if (target is string s && s == NewSoftware)
         {
@@ -134,7 +148,6 @@ public partial class LibraryAssignWindow : Window
         Render();
     }
 
-    private void OpenManuals_Click(object sender, RoutedEventArgs e) { Directory.CreateDirectory(FileLibrary.Manuals); Shell.Open(FileLibrary.Manuals); }
-    private void OpenSoftware_Click(object sender, RoutedEventArgs e) { Directory.CreateDirectory(FileLibrary.Software); Shell.Open(FileLibrary.Software); }
+    private void OpenFolder_Click(object sender, RoutedEventArgs e) => Shell.Open(FileLibrary.ProjectRoot);
     private void Close_Click(object sender, RoutedEventArgs e) => DialogResult = Changed;
 }

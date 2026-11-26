@@ -332,7 +332,7 @@ public partial class DeviceDetailView : UserControl
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
             Title = "Dokumente hinzufügen",
-            Filter = "Dokumente|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx|PDF|*.pdf|Alle Dateien|*.*",
+            Filter = "Dokumente, Presets, Firmware, Treiber|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Alle Dateien|*.*",
             Multiselect = true
         };
         if (dlg.ShowDialog() != true) return;

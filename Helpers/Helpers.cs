@@ -153,8 +153,17 @@ public static class FileStore
     {
         var name = Path.GetFileName(file);
         var lower = (Services.FileLibrary.Relative(file) ?? name).ToLowerInvariant();
+        var ext = Path.GetExtension(lower);
         string type = "Dokument";
-        if (lower.Contains("rechnung") || lower.Contains("invoice") || lower.Contains("beleg") || lower.Contains("quittung")) type = "Rechnung";
+        var kind = Services.FileLibrary.KindOf(file);
+        var byFolder = Services.FileLibrary.DocTypeForKind(kind);
+        if (byFolder != null) type = byFolder;
+        else if (kind == Services.FileLibrary.KindInvoices) type = lower.Contains("garantie") || lower.Contains("warranty") ? "Garantie" : "Rechnung";
+        else if (ext is ".syx" or ".mid" or ".prg" or ".fxp" or ".fxb" or ".vstpreset" or ".nmsv" or ".h2p") type = "Presets";
+        else if (ext is ".uf2" or ".hex" or ".fw" or ".bin" or ".dfu" or ".upd") type = "Firmware";
+        else if (ext is ".wav" or ".aif" or ".aiff" or ".flac") type = "Samples";
+        else if (lower.Contains("treiber") || lower.Contains("driver") || lower.Contains("usbmidi") || lower.Contains("asio")) type = "Treiber";
+        else if (lower.Contains("rechnung") || lower.Contains("invoice") || lower.Contains("beleg") || lower.Contains("quittung")) type = "Rechnung";
         else if (lower.Contains("garantie") || lower.Contains("warranty")) type = "Garantie";
         else if (lower.Contains("quick") || lower.Contains("kurz") || lower.Contains("rapida")) type = "Kurzanleitung";
         else if (lower.Contains("reference") || lower.Contains("referenz")) type = "Referenz";

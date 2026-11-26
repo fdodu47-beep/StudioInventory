@@ -15,6 +15,14 @@ public static class FileLibrary
     public const string KindInvoices = "Rechnungen";
     public const string KindManuals = "Manuals";
     public const string KindSoftware = "Software";
+    public const string KindPresets = "Presets";
+    public const string KindSamples = "Samples";
+    public const string KindFirmware = "Firmware";
+    public const string KindDrivers = "Treiber";
+
+    /// <summary>Ordner, deren Dateien Geräten (bzw. Software) zugeordnet werden – alle außer Rechnungen und Software.</summary>
+    public static readonly string[] DeviceKinds = { KindManuals, KindPresets, KindSamples, KindFirmware, KindDrivers };
+    public static readonly string[] AllKinds = { KindInvoices, KindManuals, KindSoftware, KindPresets, KindSamples, KindFirmware, KindDrivers };
 
     public static string ProjectRoot => Directory.GetParent(App.Db.DataDir.TrimEnd('\\', '/'))?.FullName ?? App.Db.DataDir;
     public static string Invoices => InvoiceService.Folder is { Length: > 0 } f ? f : Path.Combine(ProjectRoot, KindInvoices);
@@ -25,17 +33,48 @@ public static class FileLibrary
     {
         KindInvoices => Invoices,
         KindSoftware => Software,
+        KindPresets or KindSamples or KindFirmware or KindDrivers => Path.Combine(ProjectRoot, kind),
         _ => Manuals
     };
 
+    /// <summary>Ordner, in dem eine Datei liegt (null = außerhalb der Ablage).</summary>
+    public static string KindOf(string path)
+    {
+        foreach (var k in AllKinds)
+            if (IsUnder(path, FolderFor(k))) return k;
+        return null;
+    }
+
+    /// <summary>Dokumenttyp, der zu einem Ablageordner gehört (null = aus dem Dateinamen ableiten).</summary>
+    public static string DocTypeForKind(string kind) => kind switch
+    {
+        KindPresets => "Presets",
+        KindSamples => "Samples",
+        KindFirmware => "Firmware",
+        KindDrivers => "Treiber",
+        _ => null
+    };
+
     /// <summary>Ablageordner für einen Dokumenttyp von Geräten.</summary>
-    public static string KindForDocType(string docType) => docType is "Rechnung" or "Garantie" ? KindInvoices : KindManuals;
+    public static string KindForDocType(string docType) => docType switch
+    {
+        "Rechnung" or "Garantie" => KindInvoices,
+        "Presets" => KindPresets,
+        "Samples" => KindSamples,
+        "Firmware" => KindFirmware,
+        "Treiber" => KindDrivers,
+        _ => KindManuals
+    };
 
     /// <summary>Ablageordner für Dokumente einer Software (Rechnung → Rechnungen, Handbuch → Manuals, sonst Software).</summary>
     public static string KindForSoftwareDoc(string docType) => docType switch
     {
         "Rechnung" => KindInvoices,
         "Handbuch" => KindManuals,
+        "Presets" => KindPresets,
+        "Samples" => KindSamples,
+        "Treiber" => KindDrivers,
+        "Firmware" => KindFirmware,
         _ => KindSoftware
     };
 
@@ -46,8 +85,7 @@ public static class FileLibrary
         return Path.GetFullPath(path).StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
     }
 
-    public static bool IsInLibrary(string path) =>
-        IsUnder(path, Invoices) || IsUnder(path, Manuals) || IsUnder(path, Software);
+    public static bool IsInLibrary(string path) => KindOf(path) != null;
 
     /// <summary>
     /// Datei in die Ablage übernehmen: liegt sie schon in Rechnungen/Manuals/Software, bleibt sie, wo sie ist.
@@ -151,7 +189,7 @@ public static class FileLibrary
 
         // Index der Ablage nach Größe → Hash (nur bei Bedarf berechnet)
         var bySize = new Dictionary<long, List<string>>();
-        foreach (var folder in new[] { Invoices, Manuals, Software })
+        foreach (var folder in AllKinds.Select(FolderFor).Distinct(StringComparer.OrdinalIgnoreCase))
             foreach (var f in SafeFiles(folder))
             {
                 try
@@ -242,7 +280,7 @@ public static class FileLibrary
     public static string LastScanMessage { get; private set; } = "";
 
     /// <summary>
-    /// Manuals- und Software-Ordner durchsuchen. Neue Dateien, die eindeutig zu einem Gerät bzw. einer Software
+    /// Ablageordner (außer Rechnungen) durchsuchen. Neue Dateien, die eindeutig zu einem Gerät bzw. einer Software
     /// passen, werden automatisch verknüpft; der Rest steht in <see cref="Pending"/> zur Zuordnung bereit.
     /// </summary>
     public static void Scan()
@@ -259,17 +297,27 @@ public static class FileLibrary
         var pending = new List<Unassigned>();
         var auto = new List<string>();
 
-        foreach (var f in SafeFiles(Manuals))
-        {
-            if (referenced.Contains(f) || ignored.Contains(f)) continue;
-            var dev = MatchDevice(Relative(f), devices);
-            if (dev != null)
+        foreach (var kind in DeviceKinds)
+            foreach (var f in SafeFiles(FolderFor(kind)))
             {
-                App.Db.AddDocument(Doc(dev.Id, f));
-                auto.Add($"{System.IO.Path.GetFileName(f)} → {dev.Name}");
+                if (referenced.Contains(f) || ignored.Contains(f)) continue;
+                var rel = Relative(f);
+                var dev = MatchDevice(rel, devices);
+                if (dev != null)
+                {
+                    App.Db.AddDocument(Doc(dev.Id, f));
+                    auto.Add($"{System.IO.Path.GetFileName(f)} → {dev.Name}");
+                    continue;
+                }
+                var sw = MatchSoftware(rel, software);
+                if (sw != null)
+                {
+                    App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = sw.Id, Title = System.IO.Path.GetFileName(f), Path = f, DocType = Helpers.FileStore.Describe(f).DocType, AddedAt = DateTime.Now });
+                    auto.Add($"{System.IO.Path.GetFileName(f)} → {sw.Name}");
+                    continue;
+                }
+                pending.Add(new Unassigned { Path = f, Kind = kind });
             }
-            else pending.Add(new Unassigned { Path = f, Kind = KindManuals });
-        }
 
         foreach (var f in SafeFiles(Software))
         {
