@@ -189,11 +189,13 @@ public static class Loc
     /// </summary>
     private static void Install()
     {
-        LayoutProbe.LayoutUpdated += (_, _) => _dirty = true;
+        // Synchron nach jedem Layout-Durchgang – noch bevor WPF das Bild zeichnet. So erscheinen neue Seiten,
+        // Dialoge und Zeilen gleich auf Englisch, ohne kurz die deutschen Texte zu zeigen.
+        LayoutProbe.LayoutUpdated += (_, _) => WalkAll();
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler((s, _) => WalkAll()), true);
         EventManager.RegisterClassHandler(typeof(FrameworkElement), FrameworkElement.ToolTipOpeningEvent, new ToolTipEventHandler(OnToolTip), true);
         _timer = new System.Windows.Threading.DispatcherTimer(System.Windows.Threading.DispatcherPriority.Background)
-        { Interval = TimeSpan.FromMilliseconds(120) };
+        { Interval = TimeSpan.FromMilliseconds(400) };   // Sicherheitsnetz (z. B. Popups ohne eigenen Layout-Durchgang)
         _timer.Tick += (_, _) => { if (_dirty) WalkAll(); };
         _timer.Start();
     }
@@ -232,8 +234,26 @@ public static class Loc
     }
 
 
+    private static readonly DependencyProperty SeenProperty =
+        DependencyProperty.RegisterAttached("LocSeen", typeof(object), typeof(Loc), new PropertyMetadata(null));
+
+    /// <summary>Wert, der zuletzt geprüft wurde – unverändert = nichts zu tun (schneller Durchlauf).</summary>
+    private static object Key(FrameworkElement fe) => fe switch
+    {
+        TextBlock tb => tb.Text,
+        TextBox box => box.Tag,
+        PasswordBox pb => pb.Tag,
+        HeaderedItemsControl h => h.Header,
+        HeaderedContentControl hc => hc.Header,
+        Window w => w.Title,
+        ContentControl c => c.Content,
+        _ => null
+    };
+
     private static void Apply(FrameworkElement fe)
     {
+        var key = Key(fe);
+        if (key != null && ReferenceEquals(fe.GetValue(SeenProperty), key)) return;   // Tooltips: siehe OnToolTip
         Handled++;
         try
         {
@@ -263,6 +283,8 @@ public static class Loc
                     TranslateProp(cc, ContentControl.ContentProperty);
                     break;
             }
+            var after = Key(fe);
+            if (after != null) fe.SetValue(SeenProperty, after);
         }
         catch (Exception ex)
         {

@@ -2,6 +2,10 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.21.2 – 26.11.2026
+- Englisch: Beim Wechsel der Bereiche blitzten kurz die deutschen Texte auf. Die Übersetzung läuft jetzt direkt im
+  Layout-Durchgang, bevor das Bild gezeichnet wird; bereits geprüfte Elemente werden übersprungen.
+
 ## 1.21.1 – 26.11.2026
 - Kontextmenüs (z. B. „…“ bei Dokumenten und Bildern) zeigten nur Kästchen: Sie erbten die Symbolschrift ihres
   Buttons. Menüs verwenden jetzt immer die normale Schrift.
