@@ -2,6 +2,17 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.16.0 – 26.11.2026
+**Eurorack: Module verschieben & virtuelles Rack**
+- Module lassen sich mit der Maus verschieben: an eine andere Stelle, in eine andere Reihe oder in ein anderes
+  Gehäuse. Die Position wird gespeichert (pro Modul Gehäuse, Reihe und Platz). Passt ein Modul nicht mehr in die
+  Reihe, kommt ein Hinweis mit den freien HP.
+- Neues **virtuelles Rack „Nicht eingebaut“** für Module, die gerade nicht im Gehäuse stecken – Module einfach
+  hinein- oder wieder herausziehen. Erfasste Gehäuse werden auch angezeigt, wenn sie leer sind.
+- Leere Reihen eines Gehäuses sind als Ablagefläche sichtbar.
+- Ändert man im Bearbeiten-Dialog das Gehäuse, wird das Modul dort automatisch einsortiert.
+- Daten: OXI Instruments Pipe MKII als Eurorack-Modul (6 HP) eingeordnet – liegt im virtuellen Rack.
+
 ## 1.15.0 – 26.11.2026
 **Eurorack-Rackansicht & Navigation**
 - Die Module stehen jetzt in festen Reihen in der echten Gehäusebreite (Eurorack Go: 2 Reihen à 140 HP,

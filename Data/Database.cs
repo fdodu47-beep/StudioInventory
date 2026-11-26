@@ -141,6 +141,13 @@ public class Database
         return r.IsDBNull(i) ? 0 : Convert.ToInt64(r.GetValue(i), CultureInfo.InvariantCulture);
     }
 
+    private static int? NInt(SqliteDataReader r, string col)
+    {
+        int o;
+        try { o = r.GetOrdinal(col); } catch { return null; }
+        return r.IsDBNull(o) ? null : (int)r.GetInt64(o);
+    }
+
     private static double? Dbl(SqliteDataReader r, string col)
     {
         int i = r.GetOrdinal(col);
@@ -284,6 +291,12 @@ ALTER TABLE devices ADD COLUMN warranty_until TEXT NOT NULL DEFAULT '';");
             MigratePurchaseNotes(c);
         }
 
+        if (!cols.Contains("rack_row"))
+        {
+            using var alter = Cmd(c, null, "ALTER TABLE devices ADD COLUMN rack_row INTEGER NULL; ALTER TABLE devices ADD COLUMN rack_pos INTEGER NULL;");
+            alter.ExecuteNonQuery();
+        }
+
         if (!cols.Contains("for_sale"))
         {
             using var alter = Cmd(c, null, @"ALTER TABLE devices ADD COLUMN for_sale INTEGER NOT NULL DEFAULT 0;
@@ -396,6 +409,8 @@ FROM devices d";
             RoutingRole = S(r, "routing_role"),
             RoutingColumns = (int)L(r, "routing_cols"),
             MidiChannel = S(r, "midi_channel"),
+            RackRow = NInt(r, "rack_row"),
+            RackPos = NInt(r, "rack_pos"),
             ForSale = L(r, "for_sale") != 0,
             AskingPrice = Dbl(r, "asking_price"),
             SaleCondition = S(r, "sale_condition"),
@@ -486,7 +501,9 @@ VALUES($inv,$name,$man,$cat,$status,$mt,$price,$desc,$hp,$case,$fav,$now,$now,$s
         else
         {
             using var upd = Cmd(c, tx, @"UPDATE devices SET inventory_id=$inv,name=$name,manufacturer=$man,category=$cat,status=$status,
-module_type=$mt,price=$price,description=$desc,hp=$hp,case_name=$case,is_favorite=$fav,updated_at=$now,
+module_type=$mt,price=$price,description=$desc,hp=$hp,
+rack_row=CASE WHEN case_name=$case THEN rack_row ELSE NULL END,rack_pos=CASE WHEN case_name=$case THEN rack_pos ELSE NULL END,
+case_name=$case,is_favorite=$fav,updated_at=$now,
 serial_number=$sn,purchase_date=$pd,dealer=$dealer,warranty_until=$wu WHERE id=$id", fields);
             upd.ExecuteNonQuery();
         }
@@ -585,6 +602,22 @@ serial_number=$sn,purchase_date=$pd,dealer=$dealer,warranty_until=$wu WHERE id=$
         using var cmd = Cmd(c, null, "UPDATE devices SET market_value=$v, market_checked_at=$t, updated_at=$t WHERE id=$id",
             ("$v", value), ("$t", value.HasValue ? Now() : null), ("$id", id));
         cmd.ExecuteNonQuery();
+    }
+
+    // ------------------------------------------------------------ Eurorack-Plätze (1.16.0)
+
+    /// <summary>Gehäuse, Reihe und Position mehrerer Module in einem Rutsch speichern (leeres Gehäuse = nicht eingebaut).</summary>
+    public void SaveRackLayout(IEnumerable<(long Id, string CaseName, int Row, int Pos)> items)
+    {
+        using var c = Open();
+        using var tx = c.BeginTransaction();
+        foreach (var it in items)
+        {
+            using var cmd = Cmd(c, tx, "UPDATE devices SET case_name=$c, rack_row=$r, rack_pos=$p, updated_at=$t WHERE id=$id",
+                ("$c", it.CaseName ?? ""), ("$r", it.Row), ("$p", it.Pos), ("$t", Now()), ("$id", it.Id));
+            cmd.ExecuteNonQuery();
+        }
+        tx.Commit();
     }
 
     // ------------------------------------------------------------ Verkauf (1.13.0)

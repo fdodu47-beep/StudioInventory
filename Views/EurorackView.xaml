@@ -26,71 +26,9 @@
                            Style="{StaticResource Muted}" TextWrapping="Wrap" HorizontalAlignment="Center" />
             </Border>
 
-            <ItemsControl x:Name="Groups" Margin="0,10,0,0">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Style="{StaticResource Card}" Margin="0,16,0,0" Padding="20,16,20,18">
-                            <StackPanel>
-                                <Grid Margin="0,0,0,14">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE950;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
-                                        <TextBlock Style="{StaticResource H2}" Text="{Binding Name}" />
-                                    </StackPanel>
-                                    <TextBlock Text="{Binding Summary}" Style="{StaticResource Muted}" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center" />
-                                </Grid>
-
-                                <!-- Rack: feste Reihen in Gehäusebreite; bei wenig Platz wird das ganze Rack verkleinert -->
-                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
-                                    <Border CornerRadius="8" Background="#070D10" BorderBrush="#1A2A30" BorderThickness="1" Padding="10,8,10,2">
-                                        <ItemsControl ItemsSource="{Binding Rows}" Width="{Binding RackWidth}">
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                                        <ItemsControl ItemsSource="{Binding Modules}">
-                                                            <ItemsControl.ItemsPanel>
-                                                                <ItemsPanelTemplate>
-                                                                    <StackPanel Orientation="Horizontal" />
-                                                                </ItemsPanelTemplate>
-                                                            </ItemsControl.ItemsPanel>
-                                                            <ItemsControl.ItemTemplate>
-                                                                <DataTemplate>
-                                                                    <Button Style="{StaticResource RowButton}" Width="{Binding RackWidth}" Padding="0"
-                                                                            Click="Module_Click" ToolTip="{Binding Name}">
-                                                                        <StackPanel Margin="1,0">
-                                                                            <Border CornerRadius="3" Background="#C9CED0" BorderBrush="#8E989C" BorderThickness="1" Height="190" ClipToBounds="True">
-                                                                                <Grid>
-                                                                                    <TextBlock Text="{Binding Name}" Foreground="#2A3236" FontSize="10.5" FontWeight="SemiBold"
-                                                                                               TextWrapping="Wrap" TextAlignment="Center" Margin="3,8" VerticalAlignment="Top"
-                                                                                               Visibility="{Binding PrimaryImage, Converter={StaticResource EmptyToVisible}}" />
-                                                                                    <Image Source="{Binding PrimaryImage, Converter={StaticResource ImgSmall}}" Stretch="UniformToFill" />
-                                                                                </Grid>
-                                                                            </Border>
-                                                                            <TextBlock Text="{Binding HpText}" FontSize="11" Foreground="#8E989C"
-                                                                                       HorizontalAlignment="Center" Margin="0,5,0,0" />
-                                                                        </StackPanel>
-                                                                    </Button>
-                                                                </DataTemplate>
-                                                            </ItemsControl.ItemTemplate>
-                                                        </ItemsControl>
-                                                        <!-- freie HP am Ende der Reihe -->
-                                                        <Border Width="{Binding FreeWidth}" Height="190" VerticalAlignment="Top" Margin="0,0,0,0"
-                                                                BorderBrush="#1A2A30" BorderThickness="1" CornerRadius="3" Visibility="{Binding FreeVisibility}">
-                                                            <TextBlock Text="{Binding FreeText}" Foreground="#5D747B" FontSize="11" HorizontalAlignment="Center"
-                                                                       VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
-                                                        </Border>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
-                                    </Border>
-                                </Viewbox>
-                                <TextBlock Text="{Binding Hint}" Style="{StaticResource Muted}" FontSize="12.5" Margin="2,10,0,0" TextWrapping="Wrap"
-                                           Visibility="{Binding HintVisibility}" />
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <TextBlock Style="{StaticResource Muted}" FontSize="13" Margin="2,18,0,0" TextWrapping="Wrap"
+                       Text="Module mit der Maus an eine andere Stelle, in eine andere Reihe, ein anderes Gehäuse oder ins virtuelle Rack „Nicht eingebaut“ ziehen. Klick öffnet die Details." />
+            <StackPanel x:Name="Groups" Margin="0,4,0,0" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>

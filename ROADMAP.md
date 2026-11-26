@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 26.11.2026 · aktuelle Version: 1.15.0
+Stand: 26.11.2026 · aktuelle Version: 1.16.0
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -46,6 +46,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 
 ## Erledigt
 
+- [x] Eurorack: Rack in festen Reihen, Module per Drag & Drop verschieben, virtuelles Rack „Nicht eingebaut“ (1.15.0/1.16.0)
 - [x] Skins: Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium – live umschaltbar (1.14.0)
 - [x] Verkaufsliste: Status „Zu verkaufen“, Preisvorschlag aus Reverb, Anzeigentext, Erlös und Verkaufs-Historie (1.13.0)
 - [x] Hersteller-Recherche: Produktseite, Handbuch-PDFs, Software-/Firmware-Downloads, YouTube-Videos (1.12.0)

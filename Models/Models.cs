@@ -257,6 +257,10 @@ public class Device : Observable
     /// <summary>MIDI-Empfangskanal/-kanäle, z. B. „1“, „10“, „1-4“, „1, 3“.</summary>
     public string MidiChannel { get; set; } = "";
 
+    // Platz im Eurorack-Gehäuse (ab 1.16.0): Reihe (0-basiert) und Position in der Reihe; null = automatisch
+    public int? RackRow { get; set; }
+    public int? RackPos { get; set; }
+
     // Verkauf (ab 1.13.0)
     public bool ForSale { get; set; }
     public double? AskingPrice { get; set; }
