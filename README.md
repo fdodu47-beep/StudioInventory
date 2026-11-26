@@ -50,14 +50,24 @@ Standard: `%LOCALAPPDATA%\FUStudioInventar\` – änderbar unter Einstellungen �
 
 - `inventar.db` – SQLite-Datenbank
 - `images\<Geräte-ID>\` – importierte Bilder (Kopien)
-- `files\<Geräte-ID>\` – importierte Dokumente (Kopien)
-- `Sicherungen\` – automatische Sicherungen der Datenbank (beim Beenden, die letzten 10)
+- `Backups\` – automatische Sicherungen der Datenbank (beim Beenden, die letzten 10)
+
+Dokumente liegen nicht im Datenordner, sondern in den Ablageordnern daneben (einstellbar unter
+Einstellungen → Ablageordner):
+
+```
+FUStudioInventar\
+  Data\         Datenordner (Datenbank, Bilder, Backups)
+  Rechnungen\   Manuals\   Software\   Presets\   Samples\   Firmware\   Treiber\
+  Programm\     FUStudioInventar.exe + build.log
+  Source\       Quellcode (wird nach jedem Build aktualisiert)
+```
 - `inventar.lock` – zeigt an, auf welchem Rechner die App gerade geöffnet ist
 
 ## Synchronisation zwischen mehreren Rechnern (z. B. Synology Drive)
 
 1. Auf dem Rechner mit den aktuellen Daten: Einstellungen → **Datenordner ändern …** → einen leeren Ordner in
-   Synology Drive wählen (z. B. `SynologyDrive\Mucke\FUStudioInventar-Daten`). Datenbank, Bilder und Dokumente
+   Synology Drive wählen (z. B. `SynologyDrive\Mucke\FUStudioInventar\Data`). Datenbank, Bilder und Dokumente
    werden dorthin kopiert, der alte Ordner bleibt als Sicherung erhalten.
 2. Warten, bis Synology Drive fertig synchronisiert hat.
 3. Auf dem zweiten Rechner: Einstellungen → **Datenordner ändern …** → denselben Ordner wählen →

@@ -1,7 +1,7 @@
 # Git & GitHub für FU Studio Inventar
 
-Dieser Ordner („Quellcode“) ist die Arbeitskopie des Projekts. Er enthält **nur Programmcode** –
-die Inventardaten (Datenbank, Bilder, Belege, Sicherungen) liegen getrennt in `FUStudioInventar-Daten`
+Dieser Ordner („Source“) ist die Arbeitskopie des Projekts. Er enthält **nur Programmcode** –
+die Inventardaten (Datenbank, Bilder, Backups) liegen getrennt in `Data`
 und werden durch `.gitignore` zusätzlich ausgeschlossen.
 
 ## Einmalig einrichten (mit GitHub Desktop)
@@ -9,7 +9,7 @@ und werden durch `.gitignore` zusätzlich ausgeschlossen.
 1. Kostenloses Konto auf https://github.com anlegen (falls noch nicht vorhanden).
 2. **GitHub Desktop** installieren: https://desktop.github.com – beim ersten Start mit dem GitHub-Konto anmelden.
 3. In GitHub Desktop: **File → Add local repository …** → diesen Ordner wählen
-   (`SynologyDrive\Mucke\FUStudioInventar\Quellcode`).
+   (`SynologyDrive\Mucke\FUStudioInventar\Source`).
    Es erscheint „This directory does not appear to be a Git repository“ → **create a repository** anklicken →
    Name `FUStudioInventar`, sonst alles lassen → **Create repository**.
 4. Oben **Publish repository** → Häkchen bei **Keep this code private** lassen → **Publish repository**.
@@ -39,7 +39,7 @@ Schlägt ein Build fehl, ist der Lauf unter **Actions** rot markiert; das Protok
 
 ## Hinweise
 
-- Nicht auf zwei Rechnern gleichzeitig im Quellcode-Ordner arbeiten (Synology synchronisiert auch den
+- Nicht auf zwei Rechnern gleichzeitig im Source-Ordner arbeiten (Synology synchronisiert auch den
   versteckten `.git`-Ordner).
 - Ältere Versionen findest du in GitHub Desktop unter **History**; jede Version ist mit einem Tag
   (`v1.5.0`, `v1.6.0`, …) markiert.
