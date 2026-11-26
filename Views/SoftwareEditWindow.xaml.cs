@@ -23,12 +23,20 @@ public partial class SoftwareEditWindow : Window
 
     /// <param name="id">0 = neue Software</param>
     /// <param name="deviceId">optional: bei neuer Software direkt mit diesem Gerät verknüpfen</param>
-    public SoftwareEditWindow(long id, long? deviceId = null)
+    public SoftwareEditWindow(long id, long? deviceId = null, string installer = null, string name = null, string version = null)
     {
         InitializeComponent();
         _sw = id > 0 ? App.Db.GetSoftware(id) : null;
         _isNew = _sw == null;
-        var s = _sw ?? new Software { DeviceId = deviceId };
+        var s = _sw ?? new Software
+        {
+            DeviceId = deviceId,
+            InstallerPath = installer ?? "",
+            Name = name ?? "",
+            Version = version ?? "",
+            Status = "Aktiv",
+            InstalledOn = ""
+        };
 
         TitleText.Text = _isNew ? "Neue Software" : s.Name;
         DeleteButton.Visibility = _isNew ? Visibility.Collapsed : Visibility.Visible;
@@ -179,7 +187,7 @@ public partial class SoftwareEditWindow : Window
             Title = "Installer auswählen",
             Filter = "Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*"
         };
-        var start = !string.IsNullOrWhiteSpace(InstallerBox.Text) ? Path.GetDirectoryName(InstallerBox.Text) : Path.Combine(App.Db.DataDir, "..", "Software");
+        var start = !string.IsNullOrWhiteSpace(InstallerBox.Text) ? Path.GetDirectoryName(InstallerBox.Text) : Services.FileLibrary.Software;
         try { if (start != null && Directory.Exists(start)) dlg.InitialDirectory = Path.GetFullPath(start); } catch { }
         if (dlg.ShowDialog(this) == true)
         {
@@ -231,7 +239,7 @@ public partial class SoftwareEditWindow : Window
         foreach (var d in _docs.Where(d => !_removedDocs.Contains(d.Id)))
             DocsPanel.Children.Add(DocRow(d.Title, d.DocType, d.Path, () => { _removedDocs.Add(d.Id); RenderDocs(); }));
         foreach (var p in _pendingDocs.ToList())
-            DocsPanel.Children.Add(DocRow(Path.GetFileName(p), GuessDocType(p) + " · wird beim Speichern kopiert", p, () => { _pendingDocs.Remove(p); RenderDocs(); }));
+            DocsPanel.Children.Add(DocRow(Path.GetFileName(p), GuessDocType(p) + " · wird beim Speichern abgelegt", p, () => { _pendingDocs.Remove(p); RenderDocs(); }));
         NoDocs.Visibility = DocsPanel.Children.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -332,6 +340,11 @@ public partial class SoftwareEditWindow : Window
         s.InstallPath = InstallPathBox.Text.Trim();
         s.SizeGb = size;
         s.InstallerPath = InstallerBox.Text.Trim().Trim('"');
+        if (s.InstallerPath.Length > 0 && File.Exists(s.InstallerPath) && !Services.FileLibrary.IsInLibrary(s.InstallerPath))
+        {
+            try { s.InstallerPath = Services.FileLibrary.Place(s.InstallerPath, Services.FileLibrary.KindSoftware); }
+            catch (Exception ex) { ShowError("Installer konnte nicht in den Ordner Software kopiert werden: " + ex.Message); return; }
+        }
         s.DownloadUrl = DownloadBox.Text.Trim();
         s.Requirements = RequirementsBox.Text.Trim();
         s.Notes = NotesBox.Text.TrimEnd();
@@ -343,19 +356,11 @@ public partial class SoftwareEditWindow : Window
         {
             var id = App.Db.SaveSoftware(s, links);
             foreach (var d in _removedDocs) App.Db.RemoveSoftwareDocument(d);
-            if (_pendingDocs.Count > 0)
+            foreach (var src in _pendingDocs)
             {
-                var dir = Path.Combine(App.Db.FilesDir, "sw" + id.ToString(CultureInfo.InvariantCulture));
-                Directory.CreateDirectory(dir);
-                foreach (var src in _pendingDocs)
-                {
-                    var fn = Path.GetFileName(src);
-                    var dest = Path.Combine(dir, fn);
-                    int n = 2;
-                    while (File.Exists(dest)) dest = Path.Combine(dir, Path.GetFileNameWithoutExtension(fn) + $" ({n++})" + Path.GetExtension(fn));
-                    File.Copy(src, dest, false);
-                    App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = id, Title = fn, Path = dest, DocType = GuessDocType(src), AddedAt = DateTime.Now });
-                }
+                var type = GuessDocType(src);
+                var dest = Services.FileLibrary.Place(src, Services.FileLibrary.KindForSoftwareDoc(type));
+                App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = id, Title = Path.GetFileName(dest), Path = dest, DocType = type, AddedAt = DateTime.Now });
             }
             DialogResult = true;
         }
@@ -368,7 +373,7 @@ public partial class SoftwareEditWindow : Window
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
         if (_sw == null) return;
-        var r = MessageBox.Show($"„{_sw.Name}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben im Datenordner).",
+        var r = MessageBox.Show($"„{_sw.Name}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben in Rechnungen, Manuals bzw. Software).",
             "Software löschen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
         if (r != MessageBoxResult.Yes) return;
         App.Db.DeleteSoftware(_sw.Id);

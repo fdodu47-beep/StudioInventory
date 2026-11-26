@@ -2,6 +2,24 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.18.0 – 26.11.2026
+**Dateiablage im Projektordner**
+- Rechnungen, Handbücher und Software liegen nur noch in den Ordnern **Rechnungen**, **Manuals** und **Software**
+  neben dem Datenordner (Unterordner erlaubt). Die Datenbank speichert nur den Verweis (relativ, z. B.
+  „..\Manuals\Protein_Manual.pdf“) – keine Kopien mehr in „FUStudioInventar-Daten\files“.
+- Einmalige Umstellung beim ersten Start: Die bisherigen Kopien im Datenordner werden mit den inhaltsgleichen
+  Originalen in Rechnungen/Manuals verknüpft bzw. dorthin verschoben; danach werden die Kopien gelöscht.
+  Vorher wird eine Sicherung der Datenbank angelegt („…_vor-dateiablage“).
+- Über das Programm hinzugefügte Dateien landen direkt in der Ablage: Belege/Garantie → Rechnungen,
+  Handbücher und andere Dokumente → Manuals, Software-Belege → Rechnungen, Keyfiles/Lizenzen/Installer → Software.
+  Liegt dieselbe Datei dort schon, wird sie verwendet statt doppelt abgelegt. Zugeordnete Rechnungen aus dem
+  Rechnungsimport werden direkt verknüpft; Handbuch-Downloads der Hersteller-Recherche landen in Manuals.
+- Beim Programmstart werden neue Dateien in Manuals und Software erkannt: Passt der Dateiname (inkl. Unterordner)
+  eindeutig zu einem Gerät bzw. einer Software, wird die Datei automatisch verknüpft. Alles andere zeigt die
+  Übersicht als „Neue Dateien“ – im Dialog einem Gerät/einer Software zuordnen, als neue Software anlegen
+  (Name und Version aus dem Dateinamen) oder ignorieren. Neue Rechnungen laufen wie bisher über den Rechnungsimport.
+- Entfernen eines Dokuments löscht nur den Verweis, nie die Datei in der Ablage.
+
 ## 1.17.2 – 26.11.2026
 - Software: Rechner heißen jetzt „pc-mucke“, „pc-athome“ und „Laptop“ (bisherige Einträge „Studio-PC“ werden
   automatisch zu „pc-mucke“). Der Rechner, an dem du gerade arbeitest, ist als „(dieser Rechner)“ markiert und

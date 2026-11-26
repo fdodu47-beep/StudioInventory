@@ -133,7 +133,7 @@
                         <TextBlock Style="{StaticResource H2}" Text="Export &amp; Sicherung" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,16"
-                               Text="PDF-Export nutzt den Windows-Drucker „Microsoft Print to PDF“ (wird automatisch vorausgewählt). Die Sicherung enthält die komplette Datenbank; Bilder und Dokumente liegen im Datenordner." />
+                               Text="PDF-Export nutzt den Windows-Drucker „Microsoft Print to PDF“ (wird automatisch vorausgewählt). Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ordnern Rechnungen, Manuals und Software." />
                     <WrapPanel>
                         <Button Style="{StaticResource PrimaryButton}" Tag="&#xEA90;" Content="Inventarliste als PDF" Margin="0,0,12,10" Click="PdfInventory_Click" />
                         <Button Style="{StaticResource PrimaryButton}" Tag="&#xE83D;" Content="Versicherungsliste (PDF)" Margin="0,0,12,10" Click="PdfInsurance_Click" />

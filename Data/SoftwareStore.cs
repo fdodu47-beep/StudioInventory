@@ -171,4 +171,56 @@ device_id=$dev,notes=$notes,updated_at=$now WHERE id=$id", p);
         using var cmd = Cmd(c, null, "DELETE FROM software_documents WHERE id=$id", ("$id", docId));
         cmd.ExecuteNonQuery();
     }
+
+    // ------------------------------------------------------------ Dateiablage (Rechnungen / Manuals / Software)
+
+    public List<SoftwareDocument> GetAllSoftwareDocuments()
+    {
+        var list = new List<SoftwareDocument>();
+        using var c = Open();
+        using var cmd = Cmd(c, null, "SELECT * FROM software_documents");
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+            list.Add(new SoftwareDocument { Id = L(r, "id"), SoftwareId = L(r, "software_id"), Title = S(r, "title"), Path = Resolve(S(r, "path")), DocType = S(r, "doc_type"), AddedAt = ParseDate(S(r, "added_at")) });
+        return list;
+    }
+
+    public void SetDocumentPath(long docId, string path)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE device_documents SET path=$p WHERE id=$id", ("$p", Store(path)), ("$id", docId));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void SetSoftwareDocumentPath(long docId, string path)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE software_documents SET path=$p WHERE id=$id", ("$p", Store(path)), ("$id", docId));
+        cmd.ExecuteNonQuery();
+    }
+
+    public void SetInstallerPath(long softwareId, string path)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "UPDATE software SET installer_path=$p WHERE id=$id", ("$p", StoreLoose(path)), ("$id", softwareId));
+        cmd.ExecuteNonQuery();
+    }
+
+    /// <summary>Vom Nutzer als „nicht zuordnen“ markierte Dateien (Pfad relativ zum Datenordner).</summary>
+    public HashSet<string> GetIgnoredFiles()
+    {
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        using var c = Open();
+        using var cmd = Cmd(c, null, "SELECT path FROM library_ignored");
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) set.Add(Resolve(r.GetString(0)));
+        return set;
+    }
+
+    public void IgnoreFile(string path)
+    {
+        using var c = Open();
+        using var cmd = Cmd(c, null, "INSERT OR REPLACE INTO library_ignored(path,ignored_at) VALUES($p,$a)", ("$p", Store(path)), ("$a", Now()));
+        cmd.ExecuteNonQuery();
+    }
 }

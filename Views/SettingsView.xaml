@@ -175,7 +175,7 @@
                         <TextBlock Style="{StaticResource H2}" Text="Automatische Sicherung" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20"
-                               Text="Beim Beenden wird die Datenbank in den Unterordner „Sicherungen“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (sie liegen unverändert im Datenordner)." />
+                               Text="Beim Beenden wird die Datenbank in den Unterordner „Sicherungen“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben)." />
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                         <CheckBox x:Name="AutoBackupBox" Content="Beim Beenden automatisch sichern" VerticalAlignment="Center" Checked="AutoBackup_Changed" Unchecked="AutoBackup_Changed" />
                         <TextBlock Text="Anzahl behalten:" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="28,0,10,0" />

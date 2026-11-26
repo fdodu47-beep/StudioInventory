@@ -63,20 +63,28 @@ public partial class Database
 
     private static readonly Regex DataSubPath = new(@"[\\/](images|files)[\\/]\d+[\\/][^\\/]+$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-    /// <summary>Pfad für die Datenbank: innerhalb des Datenordners relativ, sonst unverändert.</summary>
-    private static string Store(string path)
+    /// <summary>Pfad für die Datenbank: innerhalb des Datenordners relativ; im Projektordner (Rechnungen, Manuals,
+    /// Software …) relativ mit „..\“; sonst unverändert.</summary>
+    internal static string Store(string path)
     {
         if (string.IsNullOrEmpty(path) || !Path.IsPathRooted(path) || string.IsNullOrEmpty(_root)) return path;
         var full = Path.GetFullPath(path);
         var prefix = _root.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
-        return full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? full.Substring(prefix.Length) : path;
+        if (full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return full.Substring(prefix.Length);
+        var parent = Directory.GetParent(_root.TrimEnd('\\', '/'))?.FullName;
+        if (parent != null)
+        {
+            var pprefix = parent.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+            if (full.StartsWith(pprefix, StringComparison.OrdinalIgnoreCase)) return Path.GetRelativePath(_root, full);
+        }
+        return path;
     }
 
     /// <summary>Gespeicherten Pfad in einen vollständigen Pfad auf diesem Rechner umwandeln.</summary>
-    private static string Resolve(string stored)
+    internal static string Resolve(string stored)
     {
         if (string.IsNullOrEmpty(stored)) return stored;
-        if (!Path.IsPathRooted(stored)) return Path.Combine(_root, stored);
+        if (!Path.IsPathRooted(stored)) return Path.GetFullPath(Path.Combine(_root, stored));
         if (File.Exists(stored)) return stored;
         // Absoluter Pfad von einem anderen Rechner/Ordner: im eigenen Datenordner suchen
         var m = DataSubPath.Match(stored);
@@ -301,6 +309,10 @@ CREATE TABLE IF NOT EXISTS software_links(
     title TEXT NOT NULL DEFAULT '',
     url TEXT NOT NULL,
     sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS library_ignored(
+    path TEXT PRIMARY KEY,
+    ignored_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS invoice_files(
     file_key TEXT PRIMARY KEY,

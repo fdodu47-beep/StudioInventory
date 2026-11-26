@@ -59,6 +59,23 @@
                 </Grid>
             </Border>
 
+            <!-- Dateiablage: neue Dateien in Manuals/Software, Hinweise vom Start -->
+            <Border x:Name="FilesPanel" Style="{StaticResource Card}" Padding="20,8,14,8" Margin="0,22,0,0" Visibility="Collapsed">
+                <Grid MinHeight="40">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" FontSize="17" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" x:Name="FilesTitle" Text="Neue Dateien" FontSize="15.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0" />
+                    <TextBlock Grid.Column="2" x:Name="FilesSummary" Style="{StaticResource Muted}" FontSize="13.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <Button Grid.Column="3" x:Name="FilesButton" Style="{StaticResource LinkButton}" Tag="&#xE8FB;" Content="Zuordnen"
+                            VerticalAlignment="Center" Margin="12,0,6,0" Click="Files_Click" />
+                </Grid>
+            </Border>
+
             <!-- Software: Abo-Verlängerungen / Kündigungsfristen, schmale Leiste -->
             <Border x:Name="SwPanel" Style="{StaticResource Card}" Padding="20,8,14,8" Margin="0,22,0,0" Visibility="Collapsed">
                 <Grid MinHeight="40">

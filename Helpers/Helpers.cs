@@ -102,7 +102,7 @@ public static class Shell
     }
 }
 
-/// <summary>Kopiert importierte Dateien in den Datenordner der App.</summary>
+/// <summary>Bilder in den Datenordner der App; Dokumente in die Ablage im Projektordner (siehe FileLibrary).</summary>
 public static class FileStore
 {
     public static readonly string[] ImageExtensions = { ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".tif", ".tiff", ".webp" };
@@ -137,40 +137,38 @@ public static class FileStore
         return ms.ToArray();
     }
 
-    public static DeviceDocument CopyDocument(long deviceId, string source)
+    /// <summary>Dokument in die Ablage übernehmen (Rechnungen bzw. Manuals im Projektordner, keine Kopie im Datenordner).</summary>
+    public static DeviceDocument CopyDocument(long deviceId, string source, string forceType = null)
     {
-        var dir = Path.Combine(App.Db.FilesDir, deviceId.ToString(CultureInfo.InvariantCulture));
-        Directory.CreateDirectory(dir);
-        var name = Path.GetFileName(source);
-        var dest = Path.Combine(dir, name);
-        int n = 2;
-        while (File.Exists(dest))
-            dest = Path.Combine(dir, Path.GetFileNameWithoutExtension(name) + $" ({n++})" + Path.GetExtension(name));
-        File.Copy(source, dest, false);
+        var doc = Describe(source);
+        if (forceType != null) doc.DocType = forceType;
+        doc.Path = Services.FileLibrary.Place(source, Services.FileLibrary.KindForDocType(doc.DocType));
+        doc.DeviceId = deviceId;
+        try { doc.SizeBytes = new FileInfo(doc.Path).Length; } catch { }
+        return doc;
+    }
 
-        var lower = name.ToLowerInvariant();
+    /// <summary>Dokumenttyp und Sprache aus dem Dateinamen (inkl. Unterordner) ableiten.</summary>
+    public static DeviceDocument Describe(string file)
+    {
+        var name = Path.GetFileName(file);
+        var lower = (Services.FileLibrary.Relative(file) ?? name).ToLowerInvariant();
         string type = "Dokument";
-        if (lower.Contains("bedienung") || lower.Contains("anleitung") || lower.Contains("manual") || lower.Contains("handbuch") || lower.Contains("user")) type = "Handbuch";
+        if (lower.Contains("rechnung") || lower.Contains("invoice") || lower.Contains("beleg") || lower.Contains("quittung")) type = "Rechnung";
+        else if (lower.Contains("garantie") || lower.Contains("warranty")) type = "Garantie";
+        else if (lower.Contains("quick") || lower.Contains("kurz") || lower.Contains("rapida")) type = "Kurzanleitung";
         else if (lower.Contains("reference") || lower.Contains("referenz")) type = "Referenz";
         else if (lower.Contains("sound") || lower.Contains("preset") || lower.Contains("patch")) type = "Preset-Übersicht";
-        else if (lower.Contains("rechnung") || lower.Contains("invoice") || lower.Contains("beleg") || lower.Contains("quittung")) type = "Rechnung";
-        else if (lower.Contains("quick") || lower.Contains("kurz")) type = "Kurzanleitung";
-        else if (lower.Contains("garantie") || lower.Contains("warranty")) type = "Garantie";
+        else if (lower.Contains("bedienung") || lower.Contains("anleitung") || lower.Contains("manual") || lower.Contains("handbuch") || lower.Contains("user")
+                 || lower.Contains("guide") || Path.GetExtension(lower) == ".pdf") type = "Handbuch";
 
         string lang = "";
-        if (lower.Contains("_de") || lower.Contains("-de") || lower.Contains("deutsch") || lower.Contains("german")) lang = "Deutsch";
+        if (lower.Contains("_de") || lower.Contains("-de") || lower.Contains(" de ") || lower.Contains(" de.") || lower.Contains("deutsch") || lower.Contains("german")) lang = "Deutsch";
         else if (lower.Contains("_en") || lower.Contains("-en") || lower.Contains("english") || lower.Contains("englisch")) lang = "Englisch";
 
-        return new DeviceDocument
-        {
-            DeviceId = deviceId,
-            Title = name,
-            Path = dest,
-            DocType = type,
-            Language = lang,
-            SizeBytes = new FileInfo(dest).Length,
-            AddedAt = DateTime.Now
-        };
+        long size = 0;
+        try { size = new FileInfo(file).Length; } catch { }
+        return new DeviceDocument { Title = name, Path = file, DocType = type, Language = lang, SizeBytes = size, AddedAt = DateTime.Now };
     }
 }
 

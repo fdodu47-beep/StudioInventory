@@ -281,7 +281,7 @@
                         <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Datei hinzufügen" HorizontalAlignment="Right"
                                 VerticalAlignment="Bottom" Margin="0,0,0,10" Click="AddDoc_Click" />
                     </Grid>
-                    <TextBlock x:Name="NoDocs" Style="{StaticResource Muted}" FontSize="13.5" Text="Rechnung, Lizenzzertifikat, Keyfile, Handbuch-PDF … (wird in den Datenordner kopiert)" />
+                    <TextBlock x:Name="NoDocs" Style="{StaticResource Muted}" FontSize="13.5" Text="Rechnung, Lizenzzertifikat, Keyfile, Handbuch-PDF … (Ablage in Rechnungen, Manuals bzw. Software)" />
                     <StackPanel x:Name="DocsPanel" />
 
                     <!-- Notizen -->

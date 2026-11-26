@@ -250,15 +250,14 @@ Antworte AUSSCHLIESSLICH mit einem JSON-Objekt (kein Markdown) mit genau diesen 
         var bytes = await resp.Content.ReadAsByteArrayAsync(ct);
         if (bytes.Length < 5 || bytes[0] != '%' || bytes[1] != 'P' || bytes[2] != 'D' || bytes[3] != 'F') return false;
 
-        var dir = Path.Combine(App.Db.FilesDir, deviceId.ToString(CultureInfo.InvariantCulture));
-        Directory.CreateDirectory(dir);
         var name = Path.GetFileName(new Uri(f.Url).LocalPath);
         if (string.IsNullOrWhiteSpace(name) || !name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)) name = "Handbuch.pdf";
-        name = Regex.Replace(Uri.UnescapeDataString(name), @"[\\/:*?""<>|]+", "-");
-        var dest = Path.Combine(dir, name);
-        int n = 2;
-        while (File.Exists(dest)) dest = Path.Combine(dir, $"{Path.GetFileNameWithoutExtension(name)} ({n++}).pdf");
-        await File.WriteAllBytesAsync(dest, bytes, ct);
+        name = Uri.UnescapeDataString(name);
+        var dev = App.Db.GetDetails(deviceId)?.Device;
+        // generische Namen um den Gerätenamen ergänzen, damit die Datei im Ordner Manuals auffindbar bleibt
+        if (dev != null && FileLibrary.MatchDevice(name, new[] { dev }) == null)
+            name = $"{dev.Name} - {name}";
+        var dest = await FileLibrary.PlaceBytesAsync(bytes, FileLibrary.KindManuals, name, ct);
 
         var title = f.Title.Length > 0 ? f.Title : "Handbuch";
         App.Db.AddDocument(new DeviceDocument

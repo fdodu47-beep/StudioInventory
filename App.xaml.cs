@@ -49,6 +49,7 @@ public partial class App : Application
 
         InstanceLock.Acquire(Db.DataDir);
         WarnAboutConflicts(Db.DataDir);
+        InitFileLibrary();
 
         base.OnStartup(e);
     }
@@ -135,4 +136,27 @@ public partial class App : Application
         if (w.Top < wa.Top) w.Top = wa.Top;
         if (w.Left + w.Width > wa.Right) w.Left = Math.Max(wa.Left, wa.Right - w.Width);
     }
+
+    /// <summary>Dateiablage: einmalig Kopien aus dem Datenordner übernehmen, dann neue Dateien in Manuals/Software ermitteln.</summary>
+    private static void InitFileLibrary()
+    {
+        try
+        {
+            if (Db.GetMeta("library_migrated") != "1" && Directory.Exists(Db.FilesDir) && Directory.EnumerateFiles(Db.FilesDir, "*", SearchOption.AllDirectories).Any())
+            {
+                try { BackupService.Create("vor-dateiablage"); } catch { }
+                LibraryMessage = FileLibrary.MigrateFromDataFolder() ?? "";
+            }
+            else if (Db.GetMeta("library_migrated") != "1")
+                Db.SetMeta("library_migrated", "1");
+            FileLibrary.Scan();
+        }
+        catch (Exception ex)
+        {
+            LibraryMessage = "Dateiablage konnte nicht geprüft werden: " + ex.Message;
+        }
+    }
+
+    /// <summary>Hinweis vom Programmstart zur Dateiablage (Übernahme aus dem Datenordner).</summary>
+    public static string LibraryMessage { get; set; } = "";
 }

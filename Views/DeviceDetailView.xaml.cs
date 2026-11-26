@@ -388,8 +388,8 @@ public partial class DeviceDetailView : UserControl
         if (dlg.ShowDialog() != true) return;
         foreach (var f in dlg.FileNames)
         {
-            var doc = FileStore.CopyDocument(_id, f);
-            if (doc.DocType != "Garantie") doc.DocType = "Rechnung";
+            var guess = FileStore.Describe(f).DocType;
+            var doc = FileStore.CopyDocument(_id, f, guess == "Garantie" ? "Garantie" : "Rechnung");
             App.Db.AddDocument(doc);
         }
         Reload();

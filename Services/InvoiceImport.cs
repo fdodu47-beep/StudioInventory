@@ -425,20 +425,13 @@ public static class InvoiceService
         AttachReceipt(inv, device.Id);
     }
 
-    /// <summary>PDF als Beleg in den Datenordner kopieren (einmal pro Gerät und Rechnung).</summary>
+    /// <summary>Rechnungs-PDF als Beleg am Gerät verknüpfen (einmal pro Gerät und Rechnung).</summary>
     public static void AttachReceipt(ParsedInvoice inv, long deviceId)
     {
         var existing = App.Db.GetDetails(deviceId)?.Documents ?? new List<DeviceDocument>();
         if (inv.Number.Length > 0 && existing.Any(x => x.Title.Contains(inv.Number, StringComparison.OrdinalIgnoreCase))) return;
-        var dir = Path.Combine(App.Db.FilesDir, deviceId.ToString(CultureInfo.InvariantCulture));
-        Directory.CreateDirectory(dir);
-        var baseName = "Rechnung_" + (inv.Vendor.Length > 0 && inv.Vendor != "Thomann" ? inv.Vendor + "_" : "")
-                       + (inv.Number.Length > 0 ? inv.Number : Path.GetFileNameWithoutExtension(inv.FilePath));
-        baseName = Regex.Replace(baseName, @"[\\/:*?""<>|]+", "-");
-        var dest = Path.Combine(dir, baseName + ".pdf");
-        int n = 2;
-        while (File.Exists(dest)) dest = Path.Combine(dir, $"{baseName} ({n++}).pdf");
-        File.Copy(inv.FilePath, dest);
+        // Original im Rechnungsordner verknüpfen (keine Kopie); liegt die Datei woanders, wird sie dorthin kopiert
+        var dest = FileLibrary.Place(inv.FilePath, FileLibrary.KindInvoices);
         App.Db.AddDocument(new DeviceDocument
         {
             DeviceId = deviceId, Title = inv.Title, Path = dest, DocType = "Rechnung", Language = "Deutsch",

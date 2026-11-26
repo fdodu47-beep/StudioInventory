@@ -48,6 +48,7 @@ public partial class DashboardView : UserControl
         HpNumber.Text = stats.TotalHp + " HP";
 
         ShowNewInvoices();
+        ShowNewFiles();
 
         // Software: nur Abos (Verlängerung/Kündigung) – Registrierungen etc. stehen auf der Software-Seite
         var swNotes = SoftwareView.Notices(App.Db.GetSoftware()).Where(n => n.Sw.IsSubscription && n.Text.StartsWith("Abo")).ToList();
@@ -144,4 +145,30 @@ public partial class DashboardView : UserControl
     private void Eurorack_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Eurorack);
 
     private void SwOpen_Click(object sender, RoutedEventArgs e) => MainWindow.Instance?.Navigate(MainWindow.Page.Software);
+
+    private void ShowNewFiles()
+    {
+        var pending = FileLibrary.Pending;
+        var info = string.Join("  ·  ", new[] { App.LibraryMessage, FileLibrary.LastScanMessage }.Where(x => !string.IsNullOrWhiteSpace(x)));
+        FilesPanel.Visibility = pending.Count > 0 || info.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        FilesTitle.Text = pending.Count == 0 ? "Dateiablage" : pending.Count == 1 ? "1 neue Datei" : $"{pending.Count} neue Dateien";
+        FilesSummary.Text = pending.Count > 0
+            ? string.Join("  ·  ", pending.Select(p => p.FileName)) + (info.Length > 0 ? "  ·  " + info : "")
+            : info;
+        FilesSummary.ToolTip = FilesSummary.Text;
+        FilesButton.Content = pending.Count > 0 ? "Zuordnen" : "OK";
+    }
+
+    private void Files_Click(object sender, RoutedEventArgs e)
+    {
+        if (FileLibrary.Pending.Count == 0)
+        {
+            App.LibraryMessage = "";
+            FileLibrary.ClearMessage();
+            ShowNewFiles();
+            return;
+        }
+        new LibraryAssignWindow { Owner = Window.GetWindow(this) }.ShowDialog();
+        ShowNewFiles();
+    }
 }
