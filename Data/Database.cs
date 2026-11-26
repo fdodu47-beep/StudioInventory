@@ -8,7 +8,7 @@ namespace FUStudioInventar.Data;
 /// <summary>SQLite-Datenzugriff. Datei: &lt;Datenordner&gt;\inventar.db (Standard: %LOCALAPPDATA%\FUStudioInventar).
 /// Pfade zu Bildern und Dokumenten im Datenordner werden relativ gespeichert, damit der Ordner
 /// (z. B. per Synology Drive) zwischen mehreren Rechnern synchronisiert werden kann.</summary>
-public class Database
+public partial class Database
 {
     private const string DateFormat = "yyyy-MM-dd HH:mm:ss";
     private readonly string _cs;
@@ -253,6 +253,55 @@ CREATE TABLE IF NOT EXISTS routing_slots(
 );
 CREATE INDEX IF NOT EXISTS ix_routing_device ON routing_slots(device_id);
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS software(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    manufacturer TEXT NOT NULL DEFAULT '',
+    type TEXT NOT NULL DEFAULT '',
+    format TEXT NOT NULL DEFAULT '',
+    category TEXT NOT NULL DEFAULT '',
+    version TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'Aktiv',
+    license_type TEXT NOT NULL DEFAULT '',
+    license_key TEXT NOT NULL DEFAULT '',
+    license_manager TEXT NOT NULL DEFAULT '',
+    account_email TEXT NOT NULL DEFAULT '',
+    activations_total INTEGER NULL,
+    activations_used INTEGER NULL,
+    transferable INTEGER NOT NULL DEFAULT 0,
+    subscription_renewal TEXT NOT NULL DEFAULT '',
+    subscription_cost_year REAL NULL,
+    cancel_notice_days INTEGER NULL,
+    purchase_date TEXT NOT NULL DEFAULT '',
+    dealer TEXT NOT NULL DEFAULT '',
+    price REAL NULL,
+    free_updates_until TEXT NOT NULL DEFAULT '',
+    installed_on TEXT NOT NULL DEFAULT '',
+    install_path TEXT NOT NULL DEFAULT '',
+    size_gb REAL NULL,
+    download_url TEXT NOT NULL DEFAULT '',
+    installer_path TEXT NOT NULL DEFAULT '',
+    requirements TEXT NOT NULL DEFAULT '',
+    device_id INTEGER NULL,
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS software_documents(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    software_id INTEGER NOT NULL REFERENCES software(id) ON DELETE CASCADE,
+    title TEXT NOT NULL DEFAULT '',
+    path TEXT NOT NULL,
+    doc_type TEXT NOT NULL DEFAULT '',
+    added_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS software_links(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    software_id INTEGER NOT NULL REFERENCES software(id) ON DELETE CASCADE,
+    title TEXT NOT NULL DEFAULT '',
+    url TEXT NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
 CREATE TABLE IF NOT EXISTS invoice_files(
     file_key TEXT PRIMARY KEY,
     numbers TEXT NOT NULL DEFAULT '',

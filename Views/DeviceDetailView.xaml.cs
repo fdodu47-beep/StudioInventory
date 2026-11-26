@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using FUStudioInventar.Helpers;
 using FUStudioInventar.Models;
@@ -103,7 +104,9 @@ public partial class DeviceDetailView : UserControl
         ReceiptInfo.Text = receipts.Count == 0
             ? "Kein Beleg hinterlegt."
             : "Beleg: " + string.Join(", ", receipts.Select(d => d.Title)) + "  (unter Dokumente)";
-        FirmwareEmpty.Visibility = _det.Firmware.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var sws = App.Db.GetSoftwareForDevice(_det.Device.Id);
+        FirmwareEmpty.Visibility = _det.Firmware.Count == 0 && sws.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        RenderSoftware(sws);
         LinksEmpty.Visibility = _det.Links.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
         _imageIndex = Math.Min(_imageIndex, Math.Max(0, _det.Images.Count - 1));
@@ -478,5 +481,47 @@ public partial class DeviceDetailView : UserControl
     {
         SaveNotesIfDirty();
         Load();
+    }
+
+    // ------------------------------------------------------------ verknüpfte Software
+
+    private void RenderSoftware(List<Software> sws)
+    {
+        SwList.Children.Clear();
+        foreach (var sw in sws)
+        {
+            SwList.Children.Add(new Border { Height = 1, Background = (Brush)FindResource("DividerBrush") });
+            var g = new Grid { Height = 48, Cursor = System.Windows.Input.Cursors.Hand, Background = Brushes.Transparent, ToolTip = "Software bearbeiten" };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(38) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.Children.Add(new TextBlock { Style = (Style)FindResource("Icon"), Text = sw.TypeGlyph, FontSize = 18, Foreground = (Brush)FindResource("TextMutedBrush"), Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+            var n = new TextBlock { Text = sw.Name, FontSize = 14, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+            Grid.SetColumn(n, 1); g.Children.Add(n);
+            var v = new TextBlock { Text = string.IsNullOrWhiteSpace(sw.Version) ? "" : sw.Version, FontSize = 14, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 14, 0) };
+            Grid.SetColumn(v, 2); g.Children.Add(v);
+            var pill = new Border { CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3, 10, 3), BorderThickness = new Thickness(1), BorderBrush = sw.StatusBrush, VerticalAlignment = VerticalAlignment.Center };
+            pill.Child = new TextBlock { Text = sw.Status, FontSize = 12.5, Foreground = sw.StatusBrush };
+            Grid.SetColumn(pill, 3); g.Children.Add(pill);
+            var id = sw.Id;
+            g.MouseLeftButtonUp += (_, _) => EditSoftware(id);
+            SwList.Children.Add(g);
+        }
+    }
+
+    private void EditSoftware(long id)
+    {
+        var w = new SoftwareEditWindow(id) { Owner = Window.GetWindow(this) };
+        if (w.ShowDialog() == true) RenderSoftware(App.Db.GetSoftwareForDevice(_det.Device.Id));
+    }
+
+    private void AddSoftware_Click(object sender, RoutedEventArgs e)
+    {
+        var w = new SoftwareEditWindow(0, _det.Device.Id) { Owner = Window.GetWindow(this) };
+        if (w.ShowDialog() != true) return;
+        var sws = App.Db.GetSoftwareForDevice(_det.Device.Id);
+        FirmwareEmpty.Visibility = _det.Firmware.Count == 0 && sws.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        RenderSoftware(sws);
     }
 }

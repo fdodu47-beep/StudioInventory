@@ -2,6 +2,24 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.17.0 – 26.11.2026
+**Software-Verwaltung**
+- Neuer Bereich **Software** in der Navigation: DAW, Plugin-Instrumente und -Effekte, Sample-Libraries,
+  Editoren/Librarians, Treiber und Utilities – nach Typ gruppiert, mit Suche und Filtern (Typ, Status, Rechner).
+- Kennzahlen: Anzahl, Kaufwert der Lizenzen, Abo-Kosten pro Jahr, noch nicht registrierte Lizenzen.
+- Je Software: Hersteller, Version, Format (VST3/AU/AAX/CLAP …), Kategorie, Status, zugehöriges Gerät;
+  Lizenz mit Lizenzverwaltung (iLok, Native Access …), Konto-E-Mail, Schlüssel (verdeckt, Anzeigen/Kopieren),
+  Aktivierungen genutzt/max., übertragbar; bei Abos Verlängerung, Kosten/Jahr und Kündigungsfrist;
+  Kauf (Datum, Händler, Preis, kostenlose Updates bis); Installation (Rechner, Pfad, Größe, Installer-Datei,
+  Download-Seite, Systemanforderungen); Links, Belege/Dokumente und Notizen. Passwörter werden bewusst nicht gespeichert.
+- Hinweise „Zu beachten“: Abos, die sich in den nächsten 60 Tagen verlängern (mit spätestem Kündigungstermin),
+  abgelaufene Abos, unregistrierte Lizenzen, auslaufende kostenlose Updates. Abo-Hinweise auch als schmale
+  Leiste auf der Übersicht.
+- **Checkliste Neuinstallation** als PDF (alle Software oder je Rechner): erst die Lizenz-Manager und Konten,
+  dann je Typ Software, Version, Lizenz (Schlüssel nur maskiert), Aktivierungen, Installer/Download zum Abhaken.
+- Gerätedetails: Unter „Firmware & Software“ erscheint die verknüpfte Software; „Software verknüpfen“ legt
+  direkt einen Eintrag für das Gerät an.
+
 ## 1.16.1 – 26.11.2026
 - Geräte: Die Listenansicht ist jetzt Standard (Kachelansicht weiter umschaltbar; die Wahl gilt bis zum Beenden).
 

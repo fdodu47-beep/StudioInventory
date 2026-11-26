@@ -441,6 +441,10 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                        <!-- verknüpfte Software (Software-Verwaltung) -->
+                        <StackPanel x:Name="SwList" />
+                        <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Software verknüpfen" HorizontalAlignment="Left" FontSize="13"
+                                Margin="2,10,0,2" Click="AddSoftware_Click" ToolTip="Editor, Librarian, Treiber oder Soundset in der Software-Verwaltung anlegen" />
                     </StackPanel>
                 </Border>
 

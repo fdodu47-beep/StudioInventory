@@ -104,6 +104,7 @@
                         <RadioButton x:Name="NavSale" Style="{StaticResource NavButton}" Tag="&#xE8C7;" Content="Verkauf" Checked="Nav_Checked" Click="Nav_Click" />
                         <RadioButton x:Name="NavEurorack" Style="{StaticResource NavButton}" Tag="&#xE950;" Content="Eurorack" Checked="Nav_Checked" Click="Nav_Click" />
                         <RadioButton x:Name="NavStudio" Style="{StaticResource NavButton}" Tag="&#xE8B9;" Content="Studio-Plan" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavSoftware" Style="{StaticResource NavButton}" Tag="&#xE74C;" Content="Software" Checked="Nav_Checked" Click="Nav_Click" />
 
                         <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,16,16,22" />
 

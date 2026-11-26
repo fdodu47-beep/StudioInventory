@@ -32,7 +32,7 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------ Navigation
 
-    public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Documents, Statistics, Settings }
+    public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Software, Documents, Statistics, Settings }
 
     private RadioButton NavFor(Page page) => page switch
         {
@@ -41,6 +41,7 @@ public partial class MainWindow : Window
             Page.Sale => NavSale,
             Page.Eurorack => NavEurorack,
             Page.Studio => NavStudio,
+            Page.Software => NavSoftware,
             Page.Documents => NavDocuments,
             Page.Statistics => NavStats,
             Page.Settings => NavSettings,
@@ -55,6 +56,7 @@ public partial class MainWindow : Window
         Page.Sale => "Zurück zur Verkaufsliste",
         Page.Eurorack => "Zurück zur Rackansicht",
         Page.Studio => "Zurück zum Studio-Plan",
+        Page.Software => "Zurück zur Software",
         Page.Documents => "Zurück zu Dokumente & Firmware",
         Page.Statistics => "Zurück zur Statistik",
         Page.Settings => "Zurück zu den Einstellungen",
@@ -109,6 +111,7 @@ public partial class MainWindow : Window
         else if (sender == NavSale) ShowPage(Page.Sale);
         else if (sender == NavEurorack) ShowPage(Page.Eurorack);
         else if (sender == NavStudio) ShowPage(Page.Studio);
+        else if (sender == NavSoftware) ShowPage(Page.Software);
         else if (sender == NavDocuments) ShowPage(Page.Documents);
         else if (sender == NavStats) ShowPage(Page.Statistics);
         else if (sender == NavSettings) ShowPage(Page.Settings);
@@ -126,6 +129,7 @@ public partial class MainWindow : Window
             Page.Sale => new SaleView(),
             Page.Eurorack => new EurorackView(),
             Page.Studio => new StudioPlanView(),
+            Page.Software => new SoftwareView(),
             Page.Documents => new DocumentsView(),
             Page.Statistics => new StatisticsView(),
             Page.Settings => new SettingsView(),

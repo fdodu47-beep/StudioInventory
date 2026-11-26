@@ -49,6 +49,11 @@ public partial class DashboardView : UserControl
 
         ShowNewInvoices();
 
+        // Software: nur Abos (Verlängerung/Kündigung) – Registrierungen etc. stehen auf der Software-Seite
+        var swNotes = SoftwareView.Notices(App.Db.GetSoftware()).Where(n => n.Sw.IsSubscription && n.Text.StartsWith("Abo")).ToList();
+        SwPanel.Visibility = swNotes.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        SwSummary.Text = string.Join("  ·  ", swNotes.Select(n => n.Sw.Name + ": " + n.Text));
+
         var due = MaintenanceService.AllDue(30);
         _due = due;
         DuePanel.Visibility = due.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -137,4 +142,6 @@ public partial class DashboardView : UserControl
     private void AllDevices_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Devices);
     private void Wishlist_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Wishlist);
     private void Eurorack_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Eurorack);
+
+    private void SwOpen_Click(object sender, RoutedEventArgs e) => MainWindow.Instance?.Navigate(MainWindow.Page.Software);
 }

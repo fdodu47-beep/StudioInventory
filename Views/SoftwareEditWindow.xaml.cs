@@ -1,0 +1,348 @@
+using System.Collections.ObjectModel;
+using System.Globalization;
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using FUStudioInventar.Helpers;
+using FUStudioInventar.Models;
+using Microsoft.Win32;
+
+namespace FUStudioInventar.Views;
+
+/// <summary>Software anlegen / bearbeiten.</summary>
+public partial class SoftwareEditWindow : Window
+{
+    private readonly Software _sw;
+    private readonly bool _isNew;
+    private readonly ObservableCollection<EditRow> _links = new();
+    private readonly List<SoftwareDocument> _docs = new();
+    private readonly List<string> _pendingDocs = new();
+    private readonly List<long> _removedDocs = new();
+    private readonly Dictionary<string, CheckBox> _pcs = new();
+
+    /// <param name="id">0 = neue Software</param>
+    /// <param name="deviceId">optional: bei neuer Software direkt mit diesem Gerät verknüpfen</param>
+    public SoftwareEditWindow(long id, long? deviceId = null)
+    {
+        InitializeComponent();
+        _sw = id > 0 ? App.Db.GetSoftware(id) : null;
+        _isNew = _sw == null;
+        var s = _sw ?? new Software { DeviceId = deviceId };
+
+        TitleText.Text = _isNew ? "Neue Software" : s.Name;
+        DeleteButton.Visibility = _isNew ? Visibility.Collapsed : Visibility.Visible;
+
+        TypeBox.ItemsSource = SoftwareCatalog.Types;
+        FormatBox.ItemsSource = SoftwareCatalog.Formats.Where(f => f != "").ToList();
+        StatusBox.ItemsSource = SoftwareCatalog.Statuses;
+        LicenseTypeBox.ItemsSource = SoftwareCatalog.LicenseTypes;
+        ManagerBox.ItemsSource = SoftwareCatalog.Managers.Where(m => m != "").ToList();
+
+        var devices = App.Db.GetDevices()
+            .Where(d => !d.IsWishlist && (d.Status != Catalog.StatusSold || d.Id == s.DeviceId))
+            .OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase)
+            .Select(d => new DeviceChoice { Id = d.Id, Name = d.Name }).ToList();
+        devices.Insert(0, new DeviceChoice { Id = null, Name = "– kein Gerät –" });
+        DeviceBox.ItemsSource = devices;
+        DeviceBox.SelectedItem = devices.FirstOrDefault(d => d.Id == s.DeviceId) ?? devices[0];
+
+        var installed = SoftwareView.InstalledList(s).ToList();
+        foreach (var pc in SoftwareCatalog.Computers.Concat(installed).Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var cb = new CheckBox { Content = pc, Margin = new Thickness(0, 4, 26, 4), IsChecked = installed.Contains(pc, StringComparer.OrdinalIgnoreCase) };
+            _pcs[pc] = cb;
+            PcPanel.Children.Add(cb);
+        }
+
+        NameBox.Text = s.Name;
+        ManufacturerBox.Text = s.Manufacturer;
+        VersionBox.Text = s.Version;
+        TypeBox.SelectedItem = SoftwareCatalog.Types.Contains(s.Type) ? s.Type : "Sonstiges";
+        FormatBox.Text = s.Format;
+        StatusBox.SelectedItem = SoftwareCatalog.Statuses.Contains(s.Status) ? s.Status : "Aktiv";
+        CategoryBox.Text = s.Category;
+
+        ManagerBox.Text = s.LicenseManager;
+        LicenseTypeBox.SelectedItem = SoftwareCatalog.LicenseTypes.Contains(s.LicenseType) ? s.LicenseType : "Kauf";
+        ActUsedBox.Text = s.ActivationsUsed?.ToString(CultureInfo.InvariantCulture) ?? "";
+        ActTotalBox.Text = s.ActivationsTotal?.ToString(CultureInfo.InvariantCulture) ?? "";
+        KeyHidden.Password = s.LicenseKey;
+        KeyBox.Text = s.LicenseKey;
+        AccountBox.Text = s.AccountEmail;
+        TransferableBox.IsChecked = s.Transferable;
+        RenewalBox.Text = Fmt.FlexDate(s.SubscriptionRenewal);
+        AboCostBox.Text = s.SubscriptionCostYear?.ToString("0.00", Fmt.De) ?? "";
+        NoticeBox.Text = s.CancelNoticeDays?.ToString(CultureInfo.InvariantCulture) ?? "";
+
+        PurchaseBox.Text = Fmt.FlexDate(s.PurchaseDate);
+        DealerBox.Text = s.Dealer;
+        PriceBox.Text = s.Price?.ToString("0.00", Fmt.De) ?? "";
+        UpdatesBox.Text = Fmt.FlexDate(s.FreeUpdatesUntil);
+
+        InstallPathBox.Text = s.InstallPath;
+        SizeBox.Text = s.SizeGb?.ToString("0.##", Fmt.De) ?? "";
+        InstallerBox.Text = s.InstallerPath;
+        DownloadBox.Text = s.DownloadUrl;
+        RequirementsBox.Text = s.Requirements;
+        NotesBox.Text = s.Notes;
+
+        if (!_isNew)
+        {
+            foreach (var l in App.Db.GetSoftwareLinks(s.Id)) _links.Add(new EditRow { A = l.Title, B = l.Url });
+            _docs.AddRange(App.Db.GetSoftwareDocuments(s.Id));
+        }
+        LinksList.ItemsSource = _links;
+        _links.CollectionChanged += (_, _) => NoLinks.Visibility = _links.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        NoLinks.Visibility = _links.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        RenderDocs();
+        UpdateAbo();
+
+        Loaded += (_, _) => { NameBox.Focus(); NameBox.CaretIndex = NameBox.Text.Length; };
+    }
+
+    // ------------------------------------------------------------ Lizenz
+
+    private void LicenseType_Changed(object sender, SelectionChangedEventArgs e) => UpdateAbo();
+
+    private void UpdateAbo()
+    {
+        if (AboPanel == null) return;
+        AboPanel.Visibility = (LicenseTypeBox.SelectedItem as string) == "Abo" ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private string CurrentKey => KeyBox.Visibility == Visibility.Visible ? KeyBox.Text : KeyHidden.Password;
+
+    private void ShowKey_Click(object sender, RoutedEventArgs e)
+    {
+        if (KeyBox.Visibility == Visibility.Visible)
+        {
+            KeyHidden.Password = KeyBox.Text;
+            KeyBox.Visibility = Visibility.Collapsed;
+            KeyHidden.Visibility = Visibility.Visible;
+            ShowKeyButton.Content = "";
+        }
+        else
+        {
+            KeyBox.Text = KeyHidden.Password;
+            KeyHidden.Visibility = Visibility.Collapsed;
+            KeyBox.Visibility = Visibility.Visible;
+            ShowKeyButton.Content = "";
+        }
+    }
+
+    private void CopyKey_Click(object sender, RoutedEventArgs e)
+    {
+        var k = CurrentKey;
+        if (string.IsNullOrWhiteSpace(k)) return;
+        try { Clipboard.SetText(k); ErrorText.Foreground = (Brush)FindResource("TextMutedBrush"); ErrorText.Text = "Schlüssel kopiert"; }
+        catch { /* Zwischenablage belegt */ }
+    }
+
+    // ------------------------------------------------------------ Installation
+
+    private void BrowseInstaller_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OpenFileDialog
+        {
+            Title = "Installer auswählen",
+            Filter = "Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*"
+        };
+        var start = !string.IsNullOrWhiteSpace(InstallerBox.Text) ? Path.GetDirectoryName(InstallerBox.Text) : Path.Combine(App.Db.DataDir, "..", "Software");
+        try { if (start != null && Directory.Exists(start)) dlg.InitialDirectory = Path.GetFullPath(start); } catch { }
+        if (dlg.ShowDialog(this) == true)
+        {
+            InstallerBox.Text = dlg.FileName;
+            // Version aus dem Dateinamen übernehmen, wenn noch leer (z. B. OXI_Desktop_v2.1.0_Installer.exe)
+            if (string.IsNullOrWhiteSpace(VersionBox.Text))
+            {
+                var m = System.Text.RegularExpressions.Regex.Match(Path.GetFileName(dlg.FileName), @"v?(\d+\.\d+(?:\.\d+){0,2})");
+                if (m.Success) VersionBox.Text = m.Groups[1].Value;
+            }
+        }
+    }
+
+    private void ShowInstaller_Click(object sender, RoutedEventArgs e)
+    {
+        var p = InstallerBox.Text.Trim();
+        if (File.Exists(p)) Shell.ShowInExplorer(p);
+        else ShowError("Installer nicht gefunden.");
+    }
+
+    private void OpenDownload_Click(object sender, RoutedEventArgs e)
+    {
+        var u = DownloadBox.Text.Trim();
+        if (u.StartsWith("http", StringComparison.OrdinalIgnoreCase)) Shell.Open(u);
+    }
+
+    // ------------------------------------------------------------ Links
+
+    private void AddLink_Click(object sender, RoutedEventArgs e) => _links.Add(new EditRow());
+
+    private void RemoveLink_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is EditRow r) _links.Remove(r);
+    }
+
+    // ------------------------------------------------------------ Dokumente
+
+    private void AddDoc_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OpenFileDialog { Title = "Beleg / Dokument hinzufügen", Multiselect = true, Filter = "Alle Dateien (*.*)|*.*" };
+        if (dlg.ShowDialog(this) != true) return;
+        _pendingDocs.AddRange(dlg.FileNames);
+        RenderDocs();
+    }
+
+    private void RenderDocs()
+    {
+        DocsPanel.Children.Clear();
+        foreach (var d in _docs.Where(d => !_removedDocs.Contains(d.Id)))
+            DocsPanel.Children.Add(DocRow(d.Title, d.DocType, d.Path, () => { _removedDocs.Add(d.Id); RenderDocs(); }));
+        foreach (var p in _pendingDocs.ToList())
+            DocsPanel.Children.Add(DocRow(Path.GetFileName(p), GuessDocType(p) + " · wird beim Speichern kopiert", p, () => { _pendingDocs.Remove(p); RenderDocs(); }));
+        NoDocs.Visibility = DocsPanel.Children.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private UIElement DocRow(string title, string type, string path, Action remove)
+    {
+        var g = new Grid { Margin = new Thickness(0, 0, 0, 6) };
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var open = new Button { Style = (Style)FindResource("LinkButton"), HorizontalAlignment = HorizontalAlignment.Left, ToolTip = path };
+        var sp = new StackPanel { Orientation = Orientation.Horizontal };
+        sp.Children.Add(new TextBlock { Style = (Style)FindResource("Icon"), Text = "", Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center });
+        sp.Children.Add(new TextBlock { Text = title, VerticalAlignment = VerticalAlignment.Center });
+        sp.Children.Add(new TextBlock { Text = "   " + type, Style = (Style)FindResource("Muted"), FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center });
+        open.Content = sp;
+        open.Click += (_, _) => { if (File.Exists(path)) Shell.Open(path); else ShowError("Datei nicht gefunden."); };
+        g.Children.Add(open);
+        var rm = new Button { Style = (Style)FindResource("RowRemove") };
+        rm.Click += (_, _) => remove();
+        Grid.SetColumn(rm, 2);
+        g.Children.Add(rm);
+        return g;
+    }
+
+    private static string GuessDocType(string file)
+    {
+        var l = Path.GetFileName(file).ToLowerInvariant();
+        if (l.Contains("rechnung") || l.Contains("invoice") || l.Contains("receipt") || l.Contains("beleg") || l.Contains("order")) return "Rechnung";
+        if (l.Contains("licen") || l.Contains("lizenz") || l.Contains("serial") || l.EndsWith(".key")) return "Lizenz";
+        if (l.Contains("manual") || l.Contains("handbuch") || l.Contains("anleitung") || l.Contains("guide")) return "Handbuch";
+        return "Dokument";
+    }
+
+    // ------------------------------------------------------------ Speichern
+
+    private void ShowError(string msg)
+    {
+        ErrorText.Foreground = (Brush)FindResource("DangerBrush");
+        ErrorText.Text = msg;
+    }
+
+    private static bool TryInt(string t, out int? v)
+    {
+        v = null;
+        t = (t ?? "").Trim();
+        if (t == "") return true;
+        if (int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out var i) && i >= 0) { v = i; return true; }
+        return false;
+    }
+
+    private static bool TryDate(string t, out string stored)
+    {
+        stored = "";
+        t = (t ?? "").Trim();
+        return t == "" || Fmt.TryParseFlexDate(t, out stored);
+    }
+
+    private void Save_Click(object sender, RoutedEventArgs e)
+    {
+        var name = NameBox.Text.Trim();
+        if (name == "") { ShowError("Bitte einen Namen eingeben."); NameBox.Focus(); return; }
+        if (!Fmt.TryParsePrice(PriceBox.Text, out var price)) { ShowError("Preis ist keine gültige Zahl."); PriceBox.Focus(); return; }
+        if (!Fmt.TryParsePrice(AboCostBox.Text, out var aboCost)) { ShowError("Abo-Kosten sind keine gültige Zahl."); AboCostBox.Focus(); return; }
+        if (!Fmt.TryParsePrice(SizeBox.Text, out var size)) { ShowError("Größe ist keine gültige Zahl."); SizeBox.Focus(); return; }
+        if (!TryInt(ActUsedBox.Text, out var used) || !TryInt(ActTotalBox.Text, out var total)) { ShowError("Aktivierungen bitte als ganze Zahlen."); return; }
+        if (!TryInt(NoticeBox.Text, out var notice)) { ShowError("Kündigungsfrist bitte in Tagen."); NoticeBox.Focus(); return; }
+        if (!TryDate(PurchaseBox.Text, out var purchase)) { ShowError("Kaufdatum nicht erkannt (TT.MM.JJJJ)."); PurchaseBox.Focus(); return; }
+        if (!TryDate(UpdatesBox.Text, out var updates)) { ShowError("Datum „Updates bis“ nicht erkannt."); UpdatesBox.Focus(); return; }
+        if (!TryDate(RenewalBox.Text, out var renewal)) { ShowError("Verlängerungsdatum nicht erkannt."); RenewalBox.Focus(); return; }
+
+        var s = _sw ?? new Software();
+        s.Name = name;
+        s.Manufacturer = ManufacturerBox.Text.Trim();
+        s.Version = VersionBox.Text.Trim();
+        s.Type = TypeBox.SelectedItem as string ?? "Sonstiges";
+        s.Format = (FormatBox.Text ?? "").Trim();
+        s.Status = StatusBox.SelectedItem as string ?? "Aktiv";
+        s.Category = CategoryBox.Text.Trim();
+        s.DeviceId = (DeviceBox.SelectedItem as DeviceChoice)?.Id;
+
+        s.LicenseManager = (ManagerBox.Text ?? "").Trim();
+        s.LicenseType = LicenseTypeBox.SelectedItem as string ?? "Kauf";
+        s.LicenseKey = CurrentKey.Trim();
+        s.AccountEmail = AccountBox.Text.Trim();
+        s.ActivationsUsed = used;
+        s.ActivationsTotal = total;
+        s.Transferable = TransferableBox.IsChecked == true;
+        s.SubscriptionRenewal = renewal;
+        s.SubscriptionCostYear = aboCost;
+        s.CancelNoticeDays = notice;
+
+        s.PurchaseDate = purchase;
+        s.Dealer = DealerBox.Text.Trim();
+        s.Price = price;
+        s.FreeUpdatesUntil = updates;
+
+        s.InstalledOn = string.Join(",", _pcs.Where(kv => kv.Value.IsChecked == true).Select(kv => kv.Key));
+        s.InstallPath = InstallPathBox.Text.Trim();
+        s.SizeGb = size;
+        s.InstallerPath = InstallerBox.Text.Trim().Trim('"');
+        s.DownloadUrl = DownloadBox.Text.Trim();
+        s.Requirements = RequirementsBox.Text.Trim();
+        s.Notes = NotesBox.Text.TrimEnd();
+
+        var links = _links.Where(l => !string.IsNullOrWhiteSpace(l.B))
+            .Select(l => new SoftwareLink { Title = string.IsNullOrWhiteSpace(l.A) ? l.B.Trim() : l.A.Trim(), Url = l.B.Trim() });
+
+        try
+        {
+            var id = App.Db.SaveSoftware(s, links);
+            foreach (var d in _removedDocs) App.Db.RemoveSoftwareDocument(d);
+            if (_pendingDocs.Count > 0)
+            {
+                var dir = Path.Combine(App.Db.FilesDir, "sw" + id.ToString(CultureInfo.InvariantCulture));
+                Directory.CreateDirectory(dir);
+                foreach (var src in _pendingDocs)
+                {
+                    var fn = Path.GetFileName(src);
+                    var dest = Path.Combine(dir, fn);
+                    int n = 2;
+                    while (File.Exists(dest)) dest = Path.Combine(dir, Path.GetFileNameWithoutExtension(fn) + $" ({n++})" + Path.GetExtension(fn));
+                    File.Copy(src, dest, false);
+                    App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = id, Title = fn, Path = dest, DocType = GuessDocType(src), AddedAt = DateTime.Now });
+                }
+            }
+            DialogResult = true;
+        }
+        catch (Exception ex)
+        {
+            ShowError("Speichern fehlgeschlagen: " + ex.Message);
+        }
+    }
+
+    private void Delete_Click(object sender, RoutedEventArgs e)
+    {
+        if (_sw == null) return;
+        var r = MessageBox.Show($"„{_sw.Name}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben im Datenordner).",
+            "Software löschen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+        if (r != MessageBoxResult.Yes) return;
+        App.Db.DeleteSoftware(_sw.Id);
+        DialogResult = true;
+    }
+
+    private void Cancel_Click(object sender, RoutedEventArgs e) => DialogResult = false;
+}

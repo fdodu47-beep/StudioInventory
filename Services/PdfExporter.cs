@@ -216,6 +216,62 @@ public static class PdfExporter
         Print(doc, "MIDI-Kanäle");
     }
 
+    // ------------------------------------------------------------------ Software-Checkliste
+
+    /// <summary>Checkliste für die Neuinstallation eines Rechners: je Software Installer, Lizenzverwaltung, Konto und Aktivierungen.
+    /// Lizenzschlüssel werden bewusst nur maskiert gedruckt.</summary>
+    public static void ExportSoftwareChecklist(IList<Software> list, string computer)
+    {
+        var items = list.Where(s => s.Status is not ("Verkauft" or "Abgelaufen"))
+            .Where(s => string.IsNullOrEmpty(computer) || (s.InstalledOn ?? "").Split(',').Select(x => x.Trim()).Contains(computer, StringComparer.OrdinalIgnoreCase))
+            .ToList();
+        var doc = NewDocument();
+        doc.Blocks.Add(Header("Checkliste Neuinstallation" + (string.IsNullOrEmpty(computer) ? "" : " – " + computer),
+            $"{items.Count} Programme  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+
+        var managers = items.Select(s => s.LicenseManager).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().OrderBy(m => m).ToList();
+        if (managers.Count > 0)
+        {
+            doc.Blocks.Add(SectionTitle("Zuerst installieren: Lizenz-Manager & Konten"));
+            doc.Blocks.Add(GridTable(new[] { "☐", "Verwaltung", "Konto", "Programme" }, new double[] { 0.3, 2.2, 2.2, 1.0 },
+                managers.Select(m => new[]
+                {
+                    "☐", m,
+                    string.Join(", ", items.Where(s => s.LicenseManager == m && !string.IsNullOrWhiteSpace(s.AccountEmail)).Select(s => s.AccountEmail).Distinct()),
+                    items.Count(s => s.LicenseManager == m).ToString()
+                })));
+        }
+
+        foreach (var grp in items.GroupBy(s => s.Type).OrderBy(g => Array.IndexOf(SoftwareCatalog.Types, g.Key)))
+        {
+            doc.Blocks.Add(SectionTitle(grp.Key));
+            doc.Blocks.Add(GridTable(new[] { "☐", "Software", "Version", "Lizenz / Verwaltung", "Aktiv.", "Installer / Download" },
+                new double[] { 0.3, 2.0, 0.8, 2.0, 0.6, 2.6 },
+                grp.OrderBy(s => s.Name).Select(s => new[]
+                {
+                    "☐",
+                    s.Name + (string.IsNullOrWhiteSpace(s.Manufacturer) ? "" : "\n" + s.Manufacturer),
+                    s.Version,
+                    s.LicenseType + (string.IsNullOrWhiteSpace(s.LicenseManager) ? "" : "\n" + s.LicenseManager)
+                        + (string.IsNullOrWhiteSpace(s.LicenseKey) ? "" : "\nKey: " + MaskKey(s.LicenseKey)),
+                    s.ActivationsTotal is > 0 ? $"{s.ActivationsUsed ?? 0}/{s.ActivationsTotal}" : "",
+                    string.Join("\n", new[] { string.IsNullOrWhiteSpace(s.InstallerPath) ? "" : System.IO.Path.GetFileName(s.InstallerPath), s.DownloadUrl }
+                        .Where(x => !string.IsNullOrWhiteSpace(x)))
+                })));
+        }
+
+        doc.Blocks.Add(Text("Tipp: Vor dem Plattmachen des alten Rechners Aktivierungen freigeben (iLok, Native Access, Herstellerkonten), damit sie auf dem neuen Rechner wieder zur Verfügung stehen. Lizenzschlüssel stehen vollständig in der App."));
+        doc.Blocks.Add(Footer());
+        Print(doc, "Checkliste Neuinstallation");
+    }
+
+    public static string MaskKey(string key)
+    {
+        key = (key ?? "").Trim();
+        if (key.Length <= 6) return new string('•', key.Length);
+        return key[..4] + new string('•', Math.Min(12, key.Length - 8)) + key[^4..];
+    }
+
     // ------------------------------------------------------------------ Versicherungsliste
 
     public sealed class InsuranceOptions
@@ -460,8 +516,20 @@ public static class PdfExporter
         return t;
     }
 
+    private static Paragraph Lines(string text)
+    {
+        var p = new Paragraph();
+        var parts = (text ?? "").Split('\n');
+        for (int i = 0; i < parts.Length; i++)
+        {
+            if (i > 0) p.Inlines.Add(new LineBreak());
+            p.Inlines.Add(new Run(parts[i]));
+        }
+        return p;
+    }
+
     private static TableCell Cell(string text, Brush fg, bool bold)
-        => new(new Paragraph(new Run(text)) { Margin = new Thickness(0), Foreground = fg, FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal })
+        => new(Lines(text).With(p => { p.Margin = new Thickness(0); p.Foreground = fg; p.FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal; }))
         {
             Padding = new Thickness(6, 5, 6, 5),
             BorderBrush = Line,
@@ -476,4 +544,9 @@ public static class PdfExporter
         if (owner != null && owner.IsVisible) w.Owner = owner;
         w.Show();
     }
+}
+
+internal static class ParagraphExt
+{
+    public static Paragraph With(this Paragraph p, Action<Paragraph> a) { a(p); return p; }
 }
