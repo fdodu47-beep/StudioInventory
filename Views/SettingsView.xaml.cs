@@ -461,12 +461,6 @@ public partial class SettingsView : UserControl
 
     private void OpenFolder_Click(object sender, RoutedEventArgs e) => Shell.Open(App.Db.DataDir);
     private void Stats_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Statistics);
-}
-
-/// <summary>Eintrag für Auswahllisten mit Monatsangabe (Anzeige über ToString, passt zur eigenen ComboBox-Vorlage).</summary>
-public sealed record IntervalOption(int Months)
-{
-    public override string ToString() => Months == 0 ? "aus" : $"{Months} Monate";
 
     // ------------------------------------------------------------ Sprache
 
@@ -529,4 +523,11 @@ public sealed record IntervalOption(int Months)
             FolderList.Children.Add(g);
         }
     }
+}
+
+/// <summary>Eintrag für Auswahllisten mit Monatsangabe (Anzeige über ToString, passt zur eigenen ComboBox-Vorlage).</summary>
+public sealed record IntervalOption(int Months)
+{
+    public override string ToString() => Months == 0 ? "aus" : $"{Months} Monate";
+
 }

@@ -1148,3 +1148,5 @@ Export	Export
 ·   vor Wiederherstellung	·   before restore
 {0} fällig	{0} due
 Thomann-Artikelnr.	Thomann item no.
+aus	off
+{0} Monate	{0} months
