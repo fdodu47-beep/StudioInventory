@@ -153,7 +153,7 @@ public partial class DeviceDetailView : UserControl
     private void RemoveImage_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.DataContext is not ThumbItem t) return;
-        if (MessageBox.Show("Dieses Bild entfernen?", "Bild entfernen", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (Dlg.Show("Dieses Bild entfernen?", "Bild entfernen", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         MainImage.Source = null;
         App.Db.RemoveImage(t.Image);
         Reload();
@@ -163,8 +163,8 @@ public partial class DeviceDetailView : UserControl
     {
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Gerätebilder importieren",
-            Filter = "Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*",
+            Title = Loc.T("Gerätebilder importieren"),
+            Filter = Loc.T("Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*"),
             Multiselect = true
         };
         if (dlg.ShowDialog() == true) ImportImages(dlg.FileNames);
@@ -229,7 +229,7 @@ public partial class DeviceDetailView : UserControl
             }
             if (img == null)
             {
-                MessageBox.Show("Unter dieser Adresse wurde kein Bild gefunden:\n" + url, "Bild laden", MessageBoxButton.OK, MessageBoxImage.Information);
+                Dlg.Show("Unter dieser Adresse wurde kein Bild gefunden:\n" + url, "Bild laden", MessageBoxButton.OK, MessageBoxImage.Information);
                 ShowImage();
                 return;
             }
@@ -237,7 +237,7 @@ public partial class DeviceDetailView : UserControl
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Bild konnte nicht geladen werden:\n" + ex.Message, "Bild laden", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dlg.Show("Bild konnte nicht geladen werden:\n" + ex.Message, "Bild laden", MessageBoxButton.OK, MessageBoxImage.Warning);
             ShowImage();
         }
     }
@@ -271,11 +271,11 @@ public partial class DeviceDetailView : UserControl
                 var t = Clipboard.GetText().Trim();
                 if (t.StartsWith("http", StringComparison.OrdinalIgnoreCase)) { await ImportFromUrlAsync(t); return; }
             }
-            MessageBox.Show("Die Zwischenablage enthält kein Bild und keine Bild-Adresse.", "Einfügen", MessageBoxButton.OK, MessageBoxImage.Information);
+            Dlg.Show("Die Zwischenablage enthält kein Bild und keine Bild-Adresse.", "Einfügen", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Einfügen fehlgeschlagen:\n" + ex.Message, "Einfügen", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dlg.Show("Einfügen fehlgeschlagen:\n" + ex.Message, "Einfügen", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -331,8 +331,8 @@ public partial class DeviceDetailView : UserControl
     {
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Dokumente hinzufügen",
-            Filter = "Dokumente, Presets, Firmware, Treiber|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Alle Dateien|*.*",
+            Title = Loc.T("Dokumente hinzufügen"),
+            Filter = Loc.T("Dokumente, Presets, Firmware, Treiber|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Alle Dateien|*.*"),
             Multiselect = true
         };
         if (dlg.ShowDialog() != true) return;
@@ -381,8 +381,8 @@ public partial class DeviceDetailView : UserControl
     {
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Rechnung / Beleg hinzufügen",
-            Filter = "Belege (PDF, Bilder)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Alle Dateien|*.*",
+            Title = Loc.T("Rechnung / Beleg hinzufügen"),
+            Filter = Loc.T("Belege (PDF, Bilder)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Alle Dateien|*.*"),
             Multiselect = true
         };
         if (dlg.ShowDialog() != true) return;
@@ -401,7 +401,7 @@ public partial class DeviceDetailView : UserControl
     {
         var d = DocOf(sender);
         if (d == null) return;
-        if (!d.Exists) { MessageBox.Show("Die Datei wurde nicht gefunden:\n" + d.Path, "Dokument", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        if (!d.Exists) { Dlg.Show("Die Datei wurde nicht gefunden:\n" + d.Path, "Dokument", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
         Shell.Open(d.Path);
     }
 
@@ -415,7 +415,7 @@ public partial class DeviceDetailView : UserControl
     {
         var d = DocOf(sender);
         if (d == null) return;
-        if (MessageBox.Show($"„{d.Title}“ entfernen?", "Dokument entfernen", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (Dlg.Show($"„{d.Title}“ entfernen?", "Dokument entfernen", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         App.Db.RemoveDocument(d);
         Reload();
     }

@@ -2,6 +2,17 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.20.0 – 26.11.2026
+**Englische Oberfläche & einstellbare Ablageordner**
+- Neue Einstellung **Sprache / Language** (Einstellungen → Erscheinungsbild): Deutsch oder Englisch, gilt pro
+  Rechner, die App startet dafür neu. Übersetzt werden Menüs, Seiten, Dialoge, Meldungen, Tooltips, Platzhalter
+  und PDF-Berichte. Gespeicherte Daten (Kategorien, Status, Dokumenttypen …) bleiben deutsch in der Datenbank und
+  werden nur übersetzt angezeigt – beide Sprachen arbeiten mit derselben Datenbank. Der Anzeigentext für
+  Kleinanzeigen bleibt deutsch. Die Übersetzungen stehen in `Localization/en.txt`.
+- Neuer Abschnitt **Ablageordner** in den Einstellungen: Manuals, Software, Presets, Samples, Firmware und Treiber
+  lassen sich auf beliebige Ordner legen (gespeichert relativ zum Datenordner, damit es auf allen Rechnern passt);
+  „Standard“ setzt zurück. Der Rechnungsordner bleibt im Abschnitt „Rechnungen“ einstellbar.
+
 ## 1.19.0 – 26.11.2026
 - Dateiablage um die Ordner **Presets**, **Samples**, **Firmware** und **Treiber** erweitert (neben dem Datenordner,
   Unterordner erlaubt). Neue Dateien darin werden beim Start wie bei Manuals erkannt: Passt der Datei- oder

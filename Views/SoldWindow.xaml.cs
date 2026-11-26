@@ -2,6 +2,8 @@ using System.Globalization;
 using System.Windows;
 using FUStudioInventar.Models;
 
+using FUStudioInventar.Services;
+
 namespace FUStudioInventar.Views;
 
 public partial class SoldWindow : Window
@@ -26,7 +28,7 @@ public partial class SoldWindow : Window
         {
             if (!double.TryParse(t, NumberStyles.Number, Fmt.De, out var p) || p < 0)
             {
-                MessageBox.Show(this, "Bitte einen gültigen Preis eingeben.", "Verkauft", MessageBoxButton.OK, MessageBoxImage.Warning);
+                Dlg.Show(this, "Bitte einen gültigen Preis eingeben.", "Verkauft", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             price = p;
@@ -34,7 +36,7 @@ public partial class SoldWindow : Window
         string date = "";
         if (DateBox.Text.Trim().Length > 0 && !Fmt.TryParseFlexDate(DateBox.Text.Trim(), out date))
         {
-            MessageBox.Show(this, "Bitte ein Datum wie 25.11.2026 eingeben.", "Verkauft", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dlg.Show(this, "Bitte ein Datum wie 25.11.2026 eingeben.", "Verkauft", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         App.Db.MarkSold(_d.Id, price, date);

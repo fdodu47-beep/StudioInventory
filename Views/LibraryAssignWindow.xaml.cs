@@ -122,7 +122,7 @@ public partial class LibraryAssignWindow : Window
             if (target is Target { DeviceId: long devId }) App.Db.AddDocument(FileLibrary.Doc(devId, u.Path));
             else if (target is Target { SoftwareId: long sId })
                 App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = sId, Title = u.FileName, Path = u.Path, DocType = FileStore.Describe(u.Path).DocType, AddedAt = DateTime.Now });
-            else { MessageBox.Show("Bitte zuerst ein Gerät oder eine Software wählen.", "Zuordnen", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+            else { Dlg.Show("Bitte zuerst ein Gerät oder eine Software wählen.", "Zuordnen", MessageBoxButton.OK, MessageBoxImage.Information); return; }
         }
         else if (target is string s && s == NewSoftware)
         {

@@ -27,6 +27,7 @@ public partial class App : Application
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("de-DE")));
 
         DispatcherUnhandledException += OnUnhandled;
+        Loc.Init();
         // Kein Fenster höher als der freie Bildschirm (sonst verschwindet die Fußleiste mit „Speichern“ hinter der Taskleiste)
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(FitToWorkArea));
         Services.SkinManager.ApplySaved();
@@ -40,7 +41,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Die Datenbank konnte nicht geöffnet werden:\n\n" + ex.Message,
+            Dlg.Show("Die Datenbank konnte nicht geöffnet werden:\n\n" + ex.Message,
                 "FU Studio Inventar", MessageBoxButton.OK, MessageBoxImage.Error);
             StartupUri = null;
             Shutdown(1);
@@ -68,7 +69,7 @@ public partial class App : Application
         var dir = DataLocation.Current;
         while (DataLocation.Configured != null && !Directory.Exists(dir))
         {
-            var r = MessageBox.Show(
+            var r = Dlg.Show(
                 "Der Datenordner wurde nicht gefunden:\n" + dir + "\n\n" +
                 "Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.\n\n" +
                 "Ja = erneut versuchen\n" +
@@ -90,13 +91,13 @@ public partial class App : Application
         if (info.IsThisMachine)
         {
             if (!InstanceLock.IsProcessAlive(info)) return true;   // verwaist (z. B. Absturz)
-            return MessageBox.Show("FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?",
+            return Dlg.Show("FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?",
                 "FU Studio Inventar", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
         }
 
         if (info.IsStale) return true;
 
-        var r = MessageBox.Show(
+        var r = Dlg.Show(
             $"Das Inventar ist gerade auf dem Rechner „{info.Machine}“ geöffnet\n" +
             $"(seit {info.Started:dd.MM.yyyy HH:mm}, zuletzt aktiv {info.LastSeen:HH:mm} Uhr).\n\n" +
             "Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an " +
@@ -110,7 +111,7 @@ public partial class App : Application
     {
         var conflicts = DataLocation.FindConflictCopies(dataDir);
         if (conflicts.Count == 0) return;
-        var r = MessageBox.Show(
+        var r = Dlg.Show(
             "Im Datenordner liegen Konfliktkopien der Datenbank:\n\n  " + string.Join("\n  ", conflicts) + "\n\n" +
             "Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App verwendet weiterhin „inventar.db“. " +
             "Änderungen, die nur in einer Konfliktkopie stehen, bitte von Hand übertragen und die Kopie danach löschen " +
@@ -121,7 +122,7 @@ public partial class App : Application
 
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        MessageBox.Show("Es ist ein Fehler aufgetreten:\n\n" + e.Exception.Message,
+        Dlg.Show("Es ist ein Fehler aufgetreten:\n\n" + e.Exception.Message,
             "FU Studio Inventar", MessageBoxButton.OK, MessageBoxImage.Warning);
         e.Handled = true;
     }

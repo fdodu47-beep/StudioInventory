@@ -2,6 +2,8 @@ using System.Windows;
 using System.Windows.Controls;
 using FUStudioInventar.Models;
 
+using FUStudioInventar.Services;
+
 namespace FUStudioInventar.Views;
 
 /// <summary>Gerät als Patchbay / Mischpult / Audio-Interface / MIDI-Router einrichten oder die Anzahl der Anschlüsse ändern.</summary>
@@ -151,7 +153,7 @@ public partial class RoutingSetupWindow : Window
         int want2 = role == RoutingRoles.Patchbay ? 0 : n2;
 
         var lost = slots.Where(s => (s.SlotType == t1 && s.Number > n1) || (s.SlotType == t2 && s.Number > want2)).Where(s => !s.IsEmpty).ToList();
-        if (lost.Count > 0 && MessageBox.Show($"{lost.Count} belegte Einträge fallen durch die kleinere Anzahl weg. Trotzdem übernehmen?",
+        if (lost.Count > 0 && Dlg.Show($"{lost.Count} belegte Einträge fallen durch die kleinere Anzahl weg. Trotzdem übernehmen?",
                 "Studio-Plan", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
 
         var result = new List<RoutingSlot>();
@@ -190,7 +192,7 @@ public partial class RoutingSetupWindow : Window
 
     private void Remove_Click(object sender, RoutedEventArgs e)
     {
-        if (MessageBox.Show($"„{_existing.Name}“ aus dem Studio-Plan entfernen? Die eingetragene Belegung wird gelöscht – das Gerät selbst bleibt erhalten.",
+        if (Dlg.Show($"„{_existing.Name}“ aus dem Studio-Plan entfernen? Die eingetragene Belegung wird gelöscht – das Gerät selbst bleibt erhalten.",
                 "Studio-Plan", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
         App.Db.SetRoutingRole(_existing.Id, "", 0);
         Removed = true;

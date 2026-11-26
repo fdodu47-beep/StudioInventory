@@ -1,0 +1,1150 @@
+# FU Studio Inventar – English UI texts
+# Format: German<TAB>English. {0}, {1} … are placeholders. \n = line break. Lines starting with # are comments.
+# --- Navigation / main window
+Übersicht	Overview
+Geräte	Devices
+Wishlist	Wishlist
+Verkauf	Sales
+Eurorack	Eurorack
+Studio-Plan	Studio plan
+Software	Software
+Dokumente  ·  Firmware	Documents  ·  Firmware
+Statistik  ·  PDF	Statistics  ·  PDF
+Einstellungen	Settings
+Datenbank verbunden	Database connected
+Maximieren	Maximize
+Minimieren	Minimize
+Verkleinern	Restore
+Schließen	Close
+Zurück zum Gerätekatalog	Back to device catalog
+Zurück zur Übersicht	Back to overview
+Zurück zur Wishlist	Back to wishlist
+Zurück zur Verkaufsliste	Back to sales list
+Zurück zur Rackansicht	Back to rack view
+Zurück zum Studio-Plan	Back to studio plan
+Zurück zur Software	Back to software
+Zurück zu Dokumente & Firmware	Back to documents & firmware
+Zurück zur Statistik	Back to statistics
+Zurück zu den Einstellungen	Back to settings
+# --- Catalog values (stored in German, shown translated)
+Im Inventar	In inventory
+Verliehen	Lent out
+In Reparatur	In repair
+Verkauft	Sold
+Drum-Synthesizer	Drum synthesizer
+Drum-Computer	Drum machine
+Eurorack-Modul	Eurorack module
+Eurorack-Gehäuse	Eurorack case
+Effektgerät	Effects unit
+Mikrofon	Microphone
+Kopfhörer	Headphones
+Kabel & Zubehör	Cables & accessories
+Sonstiges	Other
+E-Gitarre	Electric guitar
+Akustikgitarre	Acoustic guitar
+Gitarrenverstärker	Guitar amplifier
+MIDI-Interface	MIDI interface
+Studiomöbel & Racks	Studio furniture & racks
+Tischgerät	Desktop unit
+19"-Rackgerät	19" rack unit
+Zubehör	Accessory
+Instrument	Instrument
+Aktuell	Up to date
+Update verfügbar	Update available
+Unbekannt	Unknown
+Saitenwechsel	String change
+Halseinstellung	Neck adjustment
+Bundpflege	Fret care
+Reinigung & Pflege	Cleaning & care
+Elektronik / Potis reinigen	Clean electronics / pots
+Batteriewechsel	Battery change
+Kalibrierung	Calibration
+Reparatur	Repair
+Mischpult	Mixing desk
+Normalisiert	Normalled
+Halb-normalisiert	Half-normalled
+Durchgeschleift (Thru)	Thru
+Getrennt	Isolated
+Instrument (Hi-Z)	Instrument (Hi-Z)
+DIN 5-polig	5-pin DIN
+TRS Typ A	TRS type A
+TRS Typ B	TRS type B
+USB-Gerät	USB device
+Netzwerk	Network
+Kopfhörer	Headphones
+Rechnung	Invoice
+Handbuch	Manual
+Kurzanleitung	Quick guide
+Referenz	Reference
+Preset-Übersicht	Preset list
+Dokument	Document
+Garantie	Warranty
+Treiber	Drivers
+Deutsch	German
+Englisch	English
+Mehrsprachig	Multilingual
+Neuwertig	Like new
+Sehr gut	Very good
+Gut	Good
+Gebrauchsspuren	Signs of use
+Defekt / Bastlerware	Defective / for parts
+Abholung oder Versand	Pickup or shipping
+Nur Abholung	Pickup only
+Nur Versand	Shipping only
+# --- Software catalog
+Plugin-Instrument	Plugin instrument
+Plugin-Effekt	Plugin effect
+Sample-Library	Sample library
+Editor / Librarian	Editor / librarian
+Kauf	Purchase
+Abo	Subscription
+Kostenlos	Free
+Bundle-Beigabe	Bundle extra
+Crossgrade / Upgrade	Crossgrade / upgrade
+Herstellerkonto	Manufacturer account
+Ableton-Konto	Ableton account
+Seriennummer / Keyfile	Serial number / keyfile
+Aktiv	Active
+Nicht installiert	Not installed
+Nicht registriert	Not registered
+Abgelaufen	Expired
+nicht installiert	not installed
+Abo abgelaufen am {0}	Subscription expired on {0}
+verlängert sich am {0} (in {1} Tagen){2}	renews on {0} (in {1} days){2}
+Laptop	Laptop
+# --- Skins
+Dunkel mit Türkis – das Original	Dark with turquoise – the original
+Gebürstetes Grau mit kühlem Blau	Brushed grey with cool blue
+Hell	Light
+Hell (Tageslicht)	Light (daylight)
+Helle Flächen, dunkle Schrift	Light surfaces, dark text
+Nachtviolett mit Neon-Pink und Cyan	Night violet with neon pink and cyan
+Tolex-Braun, Creme und warmes Orange	Tolex brown, cream and warm orange
+Aktiver Skin	Active skin
+Diesen Skin verwenden	Use this skin
+# --- Common
+Abbrechen	Cancel
+Speichern	Save
+Bearbeiten	Edit
+Löschen	Delete
+Entfernen	Remove
+Öffnen	Open
+Hinzufügen	Add
+Übernehmen	Apply
+übernehmen	apply
+Fertig	Done
+Später	Later
+Kopieren	Copy
+Einfügen	Paste
+Suchen	Search
+Suche	Search
+Stopp	Stop
+Anzeigen	Show
+Ausblenden	Hide
+Ignorieren	Ignore
+Zuordnen	Assign
+Rückgängig	Undo
+Durchsuchen …	Browse …
+Im Explorer anzeigen	Show in Explorer
+Im Explorer zeigen	Show in Explorer
+Im Browser öffnen	Open in browser
+Link hinzufügen	Add link
+Zeile hinzufügen	Add row
+Zeile entfernen	Remove row
+Datei hinzufügen	Add file
+Datei öffnen	Open file
+Datei nicht gefunden.	File not found.
+Ordner öffnen	Open folder
+Ordner:	Folder:
+Hinweis:	Note:
+Fehler:	Error:
+Name *	Name *
+Name	Name
+Hersteller	Manufacturer
+Kategorie	Category
+Status	Status
+Preis	Price
+Preis (€)	Price (€)
+Preis €	Price €
+Preis in €	Price in €
+Datum	Date
+Datum *	Date *
+Version	Version
+Titel	Title
+Text	Text
+Details	Details
+Notizen	Notes
+Notiz	Note
+Beschreibung	Description
+Format	Format
+Typ	Type
+Links	Links
+Gesamt	Total
+Gesamt:	Total:
+Summe	Sum
+Kosten	Costs
+Anzahl	Count
+Gerät	Device
+Gerät(e)	Device(s)
+Händler	Dealer
+Seriennummer	Serial number
+Kaufdatum	Purchase date
+Inventar-ID	Inventory ID
+Inventar-Nr.	Inventory no.
+Modultyp	Module type
+Favorit	Favourite
+Kategorien	Categories
+Optionen	Options
+Daten	Data
+Bilder	Images
+Dokumente	Documents
+Preise	Prices
+Quelle	Source
+Ziel	Target
+Eingang	Input
+Ausgang	Output
+Eingänge	Inputs
+Ausgänge	Outputs
+Kanal	Channel
+Signal	Signal
+Modus	Mode
+Breite	Width
+Größe	Size
+Foto	Photo
+Konto	Account
+Verwaltung	Management
+Hinweis	Note
+Programme	Programs
+Komponente	Component
+Adresse	Address
+Zustand	Condition
+Übergabe	Handover
+Shop	Shop
+Gekauft	Bought
+Module	Modules
+Gehäuse	Cases
+Gesamtbreite	Total width
+Zoom	Zoom
+TT.MM.JJJJ	DD.MM.YYYY
+TT.MM.JJJJ oder MM.JJJJ	DD.MM.YYYY or MM.YYYY
+Heute,	Today,
+Gestern,	Yesterday,
+gerade eben	just now
+noch kein Eintrag	no entry yet
+fällig	due
+fällig am	due on
+nächstes Mal	next time
+läuft diesen Monat ab	expires this month
+Marktwert ≈	Market value ≈
+Noch keine Beschreibung hinterlegt.	No description yet.
+1 Gerät	1 device
+Alle Dateien	All files
+# --- Dashboard
+Mein Studio	My studio
+Deine Instrumente und Studioausstattung auf einen Blick.	Your instruments and studio gear at a glance.
+Zuletzt bearbeitet	Recently edited
+Alle Geräte öffnen  →	Open all devices  →
+Wishlist Highlights	Wishlist highlights
+Deine Wishlist ist leer.	Your wishlist is empty.
+Zur Wishlist  →	To wishlist  →
+Eurorack Überblick	Eurorack overview
+Alle Module  →	All modules  →
+Noch keine Module erfasst.	No modules yet.
+Noch keine Geräte erfasst.	No devices yet.
+Lege dein erstes Instrument an – Bilder, Handbücher und Firmware kannst du danach ergänzen.	Add your first instrument – images, manuals and firmware can be added afterwards.
+Neues Gerät anlegen	Add new device
+Datenstatus	Data status
+Bilder vorhanden	Images present
+Fehlende Links	Missing links
+Firmware-Einträge	Firmware entries
+Fällige Wartung	Maintenance due
+Alle als heute erledigt eintragen …	Mark all as done today …
+Trägt für jede angezeigte fällige Wartung einen Eintrag mit dem heutigen Datum ein (z. B. wenn die Saiten tatsächlich schon gewechselt wurden).	Adds an entry with today's date for every maintenance shown as due (e.g. if the strings have actually been changed already).
+Gerät öffnen	Open device
+Jetzt zuordnen	Assign now
+1 neue Rechnung	1 new invoice
+{0} neue Rechnungen	{0} new invoices
+1 neue Datei	1 new file
+{0} neue Dateien	{0} new files
+Neue Dateien	New files
+Dateiablage	File storage
+OK	OK
+Zur Software	To software
+Wartung erledigt	Maintenance done
+Als erledigt eingetragen (Übersicht)	Marked as done (overview)
+Für alle {0} fälligen Wartungen einen Eintrag mit dem heutigen Datum anlegen?	Add an entry with today's date for all {0} due maintenance items?
+Sinnvoll, wenn z. B. die Saiten tatsächlich schon gewechselt wurden. Die Einträge lassen sich am Gerät unter „Wartung & Pflege“ wieder löschen.	Useful if e.g. the strings have actually been changed already. The entries can be deleted on the device under "Maintenance & care".
+{0} überfällig	{0} overdue
+{0} in den nächsten 30 Tagen	{0} in the next 30 days
+Automatisch zugeordnet: {0}	Assigned automatically: {0}
+{0} Dokumente aus dem Datenordner übernommen ({1} mit vorhandener Datei in Rechnungen/Manuals verknüpft, {2} dorthin verschoben).	{0} documents taken over from the data folder ({1} linked to existing files in Rechnungen/Manuals, {2} moved there).
+Dateiablage konnte nicht geprüft werden: {0}	File storage could not be checked: {0}
+Abo verlängert sich am {0}{1} – in {2} Tagen{3}	Subscription renews on {0}{1} – in {2} days{3}
+Abo abgelaufen am {0} – verlängern oder Status anpassen	Subscription expired on {0} – renew or change status
+noch nicht registriert / freigeschaltet	not yet registered / activated
+kostenlose Updates nur noch bis {0}	free updates only until {0}
+  ·  Kündigungsfrist bereits verstrichen	  ·  cancellation deadline already passed
+  ·  kündigen bis {0}	  ·  cancel by {0}
+# --- Catalog
+Gerätekatalog	Device catalog
+Durchsuche und verwalte dein Studioequipment.	Browse and manage your studio equipment.
+Hersteller, Modell, Kategorie oder Inventar-ID suchen …	Search manufacturer, model, category or inventory ID …
+Neues Gerät	New device
+Von Thomann-Link	From Thomann link
+Neues Gerät aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)	Create a new device from a Thomann product page (a link in the clipboard is used)
+Kachelansicht	Tile view
+Listenansicht	List view
+Sortierung:	Sort:
+Geräte (0)	Devices (0)
+Geräte ({0})	Devices ({0})
+Keine Geräte gefunden.	No devices found.
+Wähle ein Gerät aus, um Details zu sehen.	Select a device to see details.
+Details öffnen	Open details
+Bild importieren	Import image
+Alle Kategorien	All categories
+Alle Status	All statuses
+Favoriten zuerst	Favourites first
+Name (A–Z)	Name (A–Z)
+Preis (absteigend)	Price (descending)
+Preis (aufsteigend)	Price (ascending)
+Gerätebilder importieren	Import device images
+# --- Device details
+Online-Recherche	Online research
+Online-Recherche …	Online research …
+Bilder, Beschreibung, technische Daten und Preise online suchen	Search images, description, specs and prices online
+Hersteller-Recherche	Manufacturer research
+Herstellerseite, Handbücher (PDF), Software-/Firmware-Downloads und YouTube-Videos finden	Find manufacturer page, manuals (PDF), software/firmware downloads and YouTube videos
+Kleinanzeigen	Kleinanzeigen
+Bei Kleinanzeigen suchen	Search Kleinanzeigen
+Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise	Search offers on kleinanzeigen.de (all of Germany) – e.g. for used prices
+Verkaufen	Sell
+Auf die Verkaufsliste setzen – mit Preisvorschlag und Anzeigentext	Put on the sales list – with price suggestion and ad text
+In der Verkaufsliste	On the sales list
+Als PDF exportieren	Export as PDF
+Als Hauptbild festlegen	Set as main image
+Bild entfernen	Remove image
+Bilder importieren …	Import images …
+Bild aus Zwischenablage einfügen (Strg+V)	Paste image from clipboard (Ctrl+V)
+Vorheriges Bild	Previous image
+Nächstes Bild	Next image
+Noch kein Bild – „Online-Recherche“, Bild hierher ziehen (auch aus dem Browser) oder Strg+V	No image yet – "Online research", drag an image here (also from the browser) or Ctrl+V
+wird automatisch gespeichert	saved automatically
+Fett (Strg+B)	Bold (Ctrl+B)
+Kursiv (Strg+I)	Italic (Ctrl+I)
+Unterstrichen (Strg+U)	Underline (Ctrl+U)
+Aufzählung	Bullets
+Nummerierung	Numbering
+Technische Daten	Specifications
+Noch keine technischen Daten – über „Bearbeiten“ ergänzen.	No specifications yet – add them via "Edit".
+Kauf & Garantie	Purchase & warranty
+Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie über „Bearbeiten“ ergänzen.	No purchase data yet – add serial number, purchase date, dealer and warranty via "Edit".
+Beleg anhängen …	Attach receipt …
+Rechnung oder Garantiebeleg (PDF, Foto …) zu diesem Gerät hinzufügen	Add an invoice or warranty receipt (PDF, photo …) to this device
+Rechnung / Beleg hinzufügen	Add invoice / receipt
+Kein Beleg hinterlegt.	No receipt stored.
+Beleg:	Receipt:
+(unter Dokumente)	(under documents)
+Dokument hinzufügen	Add document
+Dokumente hinzufügen	Add documents
+Dokument entfernen	Remove document
+Handbücher, Rechnungen oder Preset-Listen hinzufügen (PDF & Co.).	Add manuals, invoices or preset lists (PDF & co.).
+Firmware & Software	Firmware & software
+Auf Updates prüfen  ⟳	Check for updates  ⟳
+Öffnet die Download-Seite des Herstellers	Opens the manufacturer's download page
+Firmware-Stände über „Bearbeiten“ eintragen.	Enter firmware versions via "Edit".
+Software verknüpfen	Link software
+Editor, Librarian, Treiber oder Soundset in der Software-Verwaltung anlegen	Create an editor, librarian, driver or sound set in software management
+Software bearbeiten	Edit software
+Hersteller & Ressourcen	Manufacturer & resources
+Herstellerseite, Handbuch-Download oder Shop über „Bearbeiten“ verlinken.	Link the manufacturer page, manual download or shop via "Edit".
+Zum Kopieren markieren	Select to copy
+Wartung & Pflege	Maintenance & care
+Eintrag hinzufügen	Add entry
+Wartung mit heutigem Datum eintragen	Add maintenance with today's date
+Erledigt …	Done …
+Erinnerungen …	Reminders …
+Intervalle für Saitenwechsel, Setup usw. festlegen	Set intervals for string changes, setup etc.
+Noch keine Wartung eingetragen – z. B. Saitenwechsel, Setup oder Reinigung über „Eintrag hinzufügen“.	No maintenance recorded yet – e.g. string change, setup or cleaning via "Add entry".
+  ·  Kosten gesamt {0}	  ·  total costs {0}
+Zuletzt bearbeitet: {0}	Last edited: {0}
+Bild laden	Load image
+Bild konnte nicht geladen werden: {0}	Image could not be loaded: {0}
+Die Datei wurde nicht gefunden: {0}	The file was not found: {0}
+Die Zwischenablage enthält kein Bild und keine Bild-Adresse.	The clipboard contains no image and no image address.
+Dieses Bild entfernen?	Remove this image?
+Einfügen fehlgeschlagen: {0}	Paste failed: {0}
+Unter dieser Adresse wurde kein Bild gefunden: {0}	No image was found at this address: {0}
+Konnte nicht geöffnet werden: {0}	Could not be opened: {0}
+Händler / Verkäufer	Dealer / seller
+Garantie bis	Warranty until
+# --- Edit device
+Gerät bearbeiten	Edit device
+Bearbeiten – {0}	Edit – {0}
+Neues Gerät aus {0}	New device from {0}
+Stammdaten	Basic data
+Gerätename *	Device name *
+z. B. Waldorf Protein	e.g. Waldorf Protein
+z. B. Waldorf	e.g. Waldorf
+Anschaffungspreis / Zielpreis (€)	Purchase price / target price (€)
+Breite (HP, Eurorack)	Width (HP, Eurorack)
+Gehäuse (Eurorack)	Case (Eurorack)
+z. B. Rack A	e.g. Rack A
+Kurzbeschreibung des Geräts …	Short description of the device …
+vom Typenschild	from the rating plate
+z. B. 15.04.2025 oder 04.2025	e.g. 15.04.2025 or 04.2025
+z. B. Thomann, Reverb, privat	e.g. Thomann, Reverb, private
+Garantie berechnen ab Kaufdatum	Calculate warranty from purchase date
+2 Jahre	2 years
+3 Jahre	3 years
+5 Jahre	5 years
+Rechnungen und Garantiebelege in der Geräteansicht unter „Kauf & Garantie → Beleg anhängen“ hinzufügen.	Add invoices and warranty receipts in the device view under "Purchase & warranty → Attach receipt".
+Eigenschaft (z. B. Stimmen)	Property (e.g. voices)
+Wert (z. B. 8, multitimbral)	Value (e.g. 8, multitimbral)
+Komponente (Firmware, Editor …)	Component (firmware, editor …)
+Version (z. B. v2.1.3)	Version (e.g. v2.1.3)
+Hersteller & Ressourcen (Links)	Manufacturer & resources (links)
+Titel (z. B. Firmware Downloads)	Title (e.g. firmware downloads)
+Gerät löschen	Delete device
+Danach online recherchieren (Bilder, Daten, Preise)	Research online afterwards (images, data, prices)
+Von Thomann übernehmen – Link zur Produktseite einfügen	Take over from Thomann – paste the product page link
+Daten abrufen	Fetch data
+Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto werden übernommen und können vor dem Speichern geändert werden.	Name, manufacturer, category, price, description, specifications and product photo are taken over and can be changed before saving.
+Bitte einen Gerätenamen eingeben.	Please enter a device name.
+Bitte einen Link zu einer Thomann-Produktseite einfügen (z. B. https://www.thomann.de/de/….htm).	Please paste a link to a Thomann product page (e.g. https://www.thomann.de/de/….htm).
+Bitte zuerst das Kaufdatum eintragen.	Please enter the purchase date first.
+Garantiedatum ungültig (z. B. 15.04.2028).	Invalid warranty date (e.g. 15.04.2028).
+HP muss eine ganze Zahl sein.	HP must be a whole number.
+Kaufdatum ungültig (z. B. 15.04.2025, 04.2025 oder 2025).	Invalid purchase date (e.g. 15.04.2025, 04.2025 or 2025).
+Preis ist ungültig.	Invalid price.
+Lade Produktseite …	Loading product page …
+Lade Produktfoto …	Loading product photo …
+Abruf abgebrochen (Zeitüberschreitung).	Fetch cancelled (timeout).
+Abruf fehlgeschlagen: {0}	Fetch failed: {0}
+„{0}“ wirklich löschen?\n\nBilder, Dokumente, Firmware-Einträge und Links dieses Geräts werden ebenfalls entfernt.	Really delete "{0}"?\n\nImages, documents, firmware entries and links of this device will be removed as well.
+„Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.	"Research online after saving" adds image, data and price.
+# --- Documents
+Dokumente & Firmware	Documents & firmware
+Alle Handbücher, Belege und Firmware-Stände deines Studios an einem Ort.	All manuals, receipts and firmware versions of your studio in one place.
+Dokumente, Geräte oder Firmware suchen …	Search documents, devices or firmware …
+Dokumente (0)	Documents (0)
+Dokumente ({0})	Documents ({0})
+Firmware & Software (0)	Firmware & software (0)
+Firmware & Software ({0})	Firmware & software ({0})
+Keine Dokumente. Dokumente fügst du in der Detailansicht eines Geräts hinzu.	No documents. Add documents in a device's detail view.
+Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein.	No firmware entries. Enter firmware versions via "Edit" on the device.
+# --- Eurorack
+Deine Module nach Gehäuse – mit Breite in HP.	Your modules by case – with width in HP.
+Neues Modul	New module
+Module mit der Maus an eine andere Stelle, in eine andere Reihe, ein anderes Gehäuse oder ins virtuelle Rack „Nicht eingebaut“ ziehen. Klick öffnet die Details.	Drag modules with the mouse to another position, row, case or into the virtual rack "Not installed". A click opens the details.
+Noch keine Eurorack-Module erfasst. Lege mit „Neues Modul“ dein erstes Modul an (Kategorie „Eurorack-Modul“, HP und Gehäuse angeben).	No Eurorack modules yet. Create your first module with "New module" (category "Eurorack module", enter HP and case).
+Nicht eingebaut	Not installed
+  ·  virtuelles Rack für Module, die gerade nicht im Gehäuse stecken	  ·  virtual rack for modules not currently in a case
+Passt nicht	Doesn't fit
+„{0}“ braucht {1} HP – in dieser Reihe sind nur noch {2} HP frei.	"{0}" needs {1} HP – only {2} HP are free in this row.
+Tipp: Platz schaffen, indem du ein anderes Modul nach „Nicht eingebaut“ oder in eine andere Reihe ziehst.	Tip: make room by dragging another module to "Not installed" or into another row.
+Gehäusebreite unbekannt – angezeigt in Reihen à 84 HP. Tipp: beim Gehäuse unter Technische Daten z. B. „Breite: 2x 140 HP“ eintragen.	Case width unknown – shown in rows of 84 HP. Tip: enter e.g. "Breite: 2x 140 HP" in the case's specifications.
+Mehr Reihen als das Gehäuse hat ({0}) – bitte Module umsortieren oder nach „Nicht eingebaut“ ziehen.	More rows than the case has ({0}) – please rearrange modules or drag them to "Not installed".
+{0} von {1} HP	{0} of {1} HP
+{0} HP frei	{0} HP free
+# --- Wishlist
+Geräte, die du im Blick hast – mit Zielpreis und Händler-Link.	Devices you have your eye on – with target price and dealer link.
+Neuer Wunsch	New wish
+Wunsch aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)	Create a wish from a Thomann product page (a link in the clipboard is used)
+Deine Wishlist ist leer. Lege mit „Neuer Wunsch“ einen Eintrag an.	Your wishlist is empty. Add an entry with "New wish".
+Ins Inventar übernehmen	Move to inventory
+Gebrauchtangebote bei kleinanzeigen.de suchen (deutschlandweit)	Search used offers on kleinanzeigen.de (all of Germany)
+# --- Sales
+Geräte, die du verkaufen möchtest – mit Preisvorschlag aus Reverb und fertigem Anzeigentext.	Devices you want to sell – with price suggestion from Reverb and ready-made ad text.
+Gerät hinzufügen …	Add device …
+zum Verkauf	for sale
+Summe deiner Preise	Sum of your prices
+Summe deiner Preise ({0} ohne Preis)	Sum of your prices ({0} without price)
+Erlös verkaufter Geräte	Revenue from sold devices
+Zum Verkauf (0)	For sale (0)
+Zum Verkauf ({0})	For sale ({0})
+Verkauft (0)	Sold (0)
+Verkauft ({0})	Sold ({0})
+Noch nichts auf der Verkaufsliste. Über „Gerät hinzufügen …“ oder in den Gerätedetails mit „Verkaufen“ ein Gerät aufnehmen.	Nothing on the sales list yet. Add a device via "Add device …" or with "Sell" in the device details.
+Gerätedetails öffnen	Open device details
+Gerät zum Verkauf hinzufügen	Add device for sale
+Dein Preis	Your price
+Preisvorschlag	Price suggestion
+Erlös	Revenue
+Erlös ({0} verkauft)	Revenue ({0} sold)
+Erlös ({0} verkauft, {1} ggü. Kaufpreis)	Revenue ({0} sold, {1} vs. purchase price)
+Anzeigentext …	Ad text …
+Anzeigentext für Kleinanzeigen & Co. erzeugen und kopieren	Generate and copy ad text for Kleinanzeigen & co.
+Verkauft …	Sold …
+Als verkauft markieren (Erlös und Datum)	Mark as sold (revenue and date)
+Nicht mehr verkaufen	Stop selling
+Aktuelle Gebrauchtpreise bei Reverb abfragen (Median und übliche Spanne)	Query current used prices on Reverb (median and usual range)
+Vergleichsangebote bei kleinanzeigen.de ansehen	View comparable offers on kleinanzeigen.de
+Frage Reverb ab …	Querying Reverb …
+Reverb-Abfrage nicht möglich: {0}	Reverb query not possible: {0}
+Reverb hat gerade keine Gebrauchtangebote für dieses Modell. Tipp: „Kleinanzeigen“ zum Vergleichen.	Reverb currently has no used offers for this model. Tip: use "Kleinanzeigen" to compare.
+Vorschlag: {0} – Reverb-Median aus {1} Gebrauchtangeboten{2}	Suggestion: {0} – Reverb median of {1} used offers{2}
+, übliche Spanne {0} – {1}	, usual range {0} – {1}
+; neu ab {0}	; new from {0}
+Noch keine Kauf- oder Marktwertdaten.	No purchase or market value data yet.
+Bitte eine Zahl eingeben.	Please enter a number.
+Verkauf rückgängig	Undo sale
+Wieder ins Inventar und auf die Verkaufsliste	Back to inventory and onto the sales list
+„{0}“ wieder ins Inventar und auf die Verkaufsliste setzen?	Put "{0}" back into the inventory and onto the sales list?
+auf der Liste seit {0}	on the list since {0}
+Zustand: {0}	Condition: {0}
+gegenüber Kaufpreis {0}	compared to purchase price {0}
+Als verkauft markieren	Mark as sold
+Das Gerät bekommt den Status „Verkauft“ und zählt nicht mehr zum Inventar, Studio-Plan oder zur Versicherungsliste. Daten, Bilder und Belege bleiben erhalten.	The device gets the status "Sold" and no longer counts towards the inventory, studio plan or insurance list. Data, images and receipts are kept.
+Verkaufsdatum	Date of sale
+Verkaufspreis (€)	Sale price (€)
+Bitte ein Datum wie 25.11.2026 eingeben.	Please enter a date like 25.11.2026.
+# --- Ad text window (the generated ad itself stays German for kleinanzeigen.de)
+Anzeigentext	Ad text
+Anzeigentext – {0}	Ad text – {0}
+Lieferumfang / Zubehör	Included / accessories
+z. B. Netzteil, Originalkarton, Handbuch	e.g. power supply, original box, manual
+Rechnung erwähnen	Mention invoice
+Restgarantie erwähnen	Mention remaining warranty
+Restgarantie erwähnen (keine)	Mention remaining warranty (none)
+Restgarantie erwähnen ({0})	Mention remaining warranty ({0})
+Keine Rechnung als Beleg am Gerät	No invoice attached to the device
+Technische Daten aufzählen	List specifications
+Neu erzeugen	Regenerate
+Mit KI formulieren	Rephrase with AI
+Claude formuliert den Text freundlicher und flüssiger (nur die Angaben aus dem Text, kostet wenige Cent)	Claude rephrases the text in a friendlier, more fluent way (only the facts from the text, costs a few cents)
+Text kopieren	Copy text
+Kleinanzeigen öffnen	Open Kleinanzeigen
+kleinanzeigen.de öffnen, um die Anzeige aufzugeben (Titel und Text vorher kopieren)	Open kleinanzeigen.de to post the ad (copy title and text first)
+Änderungen links erzeugen den Text neu. Eigene Anpassungen rechts bleiben erhalten, bis du „Neu erzeugen“ wählst oder links etwas änderst.	Changes on the left regenerate the text. Your own edits on the right are kept until you choose "Regenerate" or change something on the left.
+Bitte einen gültigen Preis eingeben.	Please enter a valid price.
+Claude formuliert den Text …	Claude is rephrasing the text …
+Von Claude formuliert – bitte kurz gegenlesen.	Rephrased by Claude – please proofread.
+KI-Formulierung nicht möglich: {0}	AI rephrasing not possible: {0}
+Gespeicherter Text geladen.	Saved text loaded.
+Zwischenablage gerade nicht verfügbar – bitte erneut versuchen.	Clipboard currently unavailable – please try again.
+{0} in die Zwischenablage kopiert.	{0} copied to the clipboard.
+# --- Software
+DAW, Plugins, Libraries und Editoren – mit Lizenzen, Abos und Installationen.	DAWs, plugins, libraries and editors – with licenses, subscriptions and installations.
+Checkliste Neuinstallation	Reinstall checklist
+PDF: Was auf einen neuen Rechner gehört – mit Installer, Lizenzverwaltung, Konto und Aktivierungen	PDF: what belongs on a new computer – with installer, license management, account and activations
+Neue Software	New software
+Programme & Plugins	Programs & plugins
+Programme & Plugins ({0} Plugins)	Programs & plugins ({0} plugins)
+Kaufwert der Lizenzen	Purchase value of licenses
+Abo-Kosten pro Jahr	Subscription costs per year
+Abo-Kosten pro Jahr ({0} Abos)	Subscription costs per year ({0} subscriptions)
+noch nicht registriert	not yet registered
+Zu beachten	Attention
+Name, Hersteller, Kategorie oder Lizenzverwaltung suchen …	Search name, manufacturer, category or license management …
+Software (0)	Software (0)
+Software ({0})	Software ({0})
+Software ({0} von {1})	Software ({0} of {1})
+Noch keine Software erfasst. Mit „Neue Software“ legst du DAW, Plugins, Libraries oder Editoren an.	No software yet. Use "New software" to add DAWs, plugins, libraries or editors.
+Keine Software passt zu den Filtern.	No software matches the filters.
+Alle Typen	All types
+Alle Rechner	All computers
+Alle Software	All software
+Nur {0}	Only {0}
+Installiert: {0}	Installed: {0}
+Zugehöriges Gerät öffnen	Open related device
+Installer im Explorer zeigen	Show installer in Explorer
+Download-Seite öffnen	Open download page
+Der Installer wurde nicht gefunden: {0}	The installer was not found: {0}
+Die Checkliste konnte nicht erstellt werden: {0}	The checklist could not be created: {0}
+Neue Software	New software
+Gehört zu Gerät (Editor, Firmware-Tool, Soundset …)	Belongs to device (editor, firmware tool, sound set …)
+– kein Gerät –	– no device –
+Kategorie (frei)	Category (free text)
+z. B. Synth, Reverb, Kompressor, Drums	e.g. synth, reverb, compressor, drums
+z. B. Ableton Live 12 Suite	e.g. Ableton Live 12 Suite
+z. B. Arturia	e.g. Arturia
+Lizenz	License
+Lizenzverwaltung	License management
+Lizenztyp	License type
+Aktivierungen (genutzt / max.)	Activations (used / max.)
+z. B. 3	e.g. 3
+Lizenzschlüssel / Seriennummer	License key / serial number
+Schlüssel anzeigen / verbergen	Show / hide key
+Schlüssel in die Zwischenablage kopieren	Copy key to clipboard
+Schlüssel kopiert	Key copied
+Konto (E-Mail / Benutzername)	Account (e-mail / user name)
+Passwörter gehören in den Passwort-Manager, nicht hierher	Passwords belong in a password manager, not here
+Lizenz übertragbar (Weiterverkauf möglich)	License transferable (resale possible)
+Nächste Verlängerung	Next renewal
+Kosten pro Jahr (€)	Costs per year (€)
+z. B. 119,88	e.g. 119.88
+Kündigungsfrist (Tage)	Notice period (days)
+z. B. 30	e.g. 30
+Die Übersicht und das Dashboard erinnern dich 60 Tage vorher an Verlängerung und Kündigungstermin.	The overview and dashboard remind you 60 days in advance of renewal and cancellation deadline.
+Händler / Shop	Dealer / shop
+z. B. Plugin Boutique	e.g. Plugin Boutique
+z. B. 149,00	e.g. 149.00
+Kostenlose Updates bis	Free updates until
+Installation	Installation
+Installiert auf	Installed on
+(dieser Rechner)	(this computer)
+Installationspfad / Content-Ordner	Installation path / content folder
+z. B. D:\Libraries\Spitfire	e.g. D:\Libraries\Spitfire
+Größe (GB)	Size (GB)
+z. B. 42	e.g. 42
+Installer (lokale Datei, z. B. im Ordner Software)	Installer (local file, e.g. in the Software folder)
+Pfad zur Setup-Datei	Path to the setup file
+Download-Seite	Download page
+Systemanforderungen	System requirements
+z. B. Win 10+, 8 GB RAM	e.g. Win 10+, 8 GB RAM
+Handbuch, Produktseite, Tutorials, Release Notes …	Manual, product page, tutorials, release notes …
+Titel (z. B. Handbuch)	Title (e.g. manual)
+Belege & Dokumente	Receipts & documents
+Rechnung, Lizenzzertifikat, Keyfile, Handbuch-PDF … (Ablage in Rechnungen, Manuals bzw. Software)	Invoice, license certificate, keyfile, manual PDF … (stored in the Rechnungen, Manuals or Software folder)
+z. B. Presets gesichert unter …, Besonderheiten bei der Aktivierung	e.g. presets backed up under …, activation peculiarities
+Software löschen	Delete software
+Installer auswählen	Select installer
+Beleg / Dokument hinzufügen	Add receipt / document
+Bitte einen Namen eingeben.	Please enter a name.
+Preis ist keine gültige Zahl.	Price is not a valid number.
+Abo-Kosten sind keine gültige Zahl.	Subscription costs are not a valid number.
+Größe ist keine gültige Zahl.	Size is not a valid number.
+Aktivierungen bitte als ganze Zahlen.	Please enter activations as whole numbers.
+Kündigungsfrist bitte in Tagen.	Please enter the notice period in days.
+Kaufdatum nicht erkannt (TT.MM.JJJJ).	Purchase date not recognised (DD.MM.YYYY).
+Datum „Updates bis“ nicht erkannt.	Date "Updates until" not recognised.
+Verlängerungsdatum nicht erkannt.	Renewal date not recognised.
+Installer nicht gefunden.	Installer not found.
+Installer konnte nicht in den Ordner Software kopiert werden: {0}	Installer could not be copied to the Software folder: {0}
+Speichern fehlgeschlagen: {0}	Saving failed: {0}
+Software löschen	Delete software
+„{0}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben in Rechnungen, Manuals bzw. Software).	Really delete "{0}"?\n\nLinks and receipt entries will be removed as well (the files themselves stay in Rechnungen, Manuals or Software).
+{0} · wird beim Speichern abgelegt	{0} · will be stored when saving
+Lizenz	License
+Lizenzschlüssel stehen vollständig in der App.	Full license keys are in the app.
+# --- Library / new files
+Neue Dateien zuordnen	Assign new files
+Diese Dateien liegen in Manuals, Presets, Samples, Firmware, Treiber bzw. Software, passen aber nicht eindeutig zu einem Gerät oder einer Software. Ziel wählen und „Zuordnen“ – oder „Ignorieren“, dann wird die Datei nicht mehr angezeigt.	These files are in Manuals, Presets, Samples, Firmware, Treiber or Software but don't clearly match a device or software. Choose a target and "Assign" – or "Ignore" to stop showing the file.
+Projektordner öffnen	Open project folder
+Alle Dateien sind zugeordnet.	All files are assigned.
+– Gerät oder Software wählen –	– choose device or software –
+– Gerät wählen –	– choose device –
++ Neue Software anlegen …	+ Create new software …
+Software: {0}	Software: {0}
+Datei nicht mehr anzeigen (bleibt im Ordner)	Stop showing the file (stays in the folder)
+Bitte zuerst ein Gerät oder eine Software wählen.	Please choose a device or software first.
+Ablageordner	Storage folders
+# --- Studio plan
+Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router – und welche MIDI-Kanäle belegt sind.	Wiring of patchbay, mixing desk, audio interface and MIDI router – and which MIDI channels are in use.
+Gerät hinzufügen	Add device
+Als PDF	As PDF
+Anschluss	Connection
+Bezeichnung	Label
+Wo hängt …?	Where is …?
+Wo ist ein Gerät angeschlossen?	Where is a device connected?
+Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.	No device in the studio plan yet. Use "Add device" to add a patchbay, mixing desk, audio interface or MIDI router.
+Belegung der Punkte	Point assignment
+Belegung speichern	Save assignment
+Belegung gespeichert.	Assignment saved.
+Anzahl ändern / entfernen …	Change count / remove …
+Oben: Quelle (Gerät · Ausgang)	Top: source (device · output)
+Unten: Ziel (Gerät · Eingang)	Bottom: target (device · input)
+Quelle (Gerät · Ausgang)	Source (device · output)
+Ziel (Gerät · Eingang)	Target (device · input)
+Quelle (Gerät · MIDI Out)	Source (device · MIDI out)
+Ziel (Gerät · MIDI In)	Target (device · MIDI in)
+Ausgang →	Output →
+Eingang ←	Input ←
+Belegung der MIDI-Kanäle	MIDI channel assignment
+Empfangskanal je Gerät	Receive channel per device
+MIDI-Kanäle speichern	Save MIDI channels
+Eingabe z. B. „1“, „10“, „1-4“, „1, 3“ oder „alle“. Leer = kein MIDI-Empfang bzw. nicht erfasst.	Enter e.g. "1", "10", "1-4", "1, 3" or "alle". Empty = no MIDI receive or not recorded.
+Mehrfachbelegung kann gewollt sein (z. B. Layer). Orange markiert sie nur zur Kontrolle.	Multiple use can be intentional (e.g. layers). Orange only marks it for checking.
+mehrfach belegt	used multiple times
+Für dieses Gerät ist noch keine Verbindung eingetragen.	No connection recorded for this device yet.
+Alle Geräte sind mindestens einmal verbunden.	All devices are connected at least once.
+Noch nicht im Studio-Plan verkabelt	Not yet wired in the studio plan
+Punkt {0}	Point {0}
+Gerät in den Studio-Plan aufnehmen	Add device to the studio plan
+Aus dem Studio-Plan entfernen	Remove from the studio plan
+Modell *	Model *
+z. B. Behringer	e.g. Behringer
+z. B. Ultrapatch PX3000	e.g. Ultrapatch PX3000
+Anzahl Punkte	Number of points
+Punkte pro Reihe	Points per row
+Ausgänge (Main, Aux, Subgruppen)	Outputs (main, aux, subgroups)
+Bitte das Modell des neuen Geräts angeben.	Please enter the model of the new device.
+Jeder Punkt hat oben (Rückseite) die Quelle und unten das Ziel. Übliche Größen: 48 Punkte in 2 Reihen à 24.	Each point has the source on top (rear) and the target at the bottom. Common sizes: 48 points in 2 rows of 24.
+Pro Eingang das sendende Gerät, pro Ausgang das empfangende Gerät; Routen und Kanäle als Notiz.	Per input the sending device, per output the receiving device; routes and channels as a note.
+Pro Eingang die Quelle, pro Ausgang das Ziel.	Per input the source, per output the target.
+Pro Kanal wird die Quelle eingetragen, pro Ausgang das Ziel.	Per channel the source is entered, per output the target.
+„{0}“ aus dem Studio-Plan entfernen? Die eingetragene Belegung wird gelöscht – das Gerät selbst bleibt erhalten.	Remove "{0}" from the studio plan? The recorded assignment is deleted – the device itself is kept.
+„{0}“: bitte eine Zahl von 0 bis 256.	"{0}": please a number from 0 to 256.
+„{0}“: bitte eine Zahl von 1 bis 256.	"{0}": please a number from 1 to 256.
+➕  Neues Gerät anlegen …	➕  Create new device …
+＋ Neues Gerät anlegen …	＋ Create new device …
+Route / Kanäle / Filter, z. B. In 1 → Kanal 1–4	Route / channels / filter, e.g. In 1 → channel 1–4
+z. B. sendet auf Kanal 1, Clock	e.g. sends on channel 1, clock
+Gerät wählen	Choose device
+Suchen: Name, Hersteller, Kategorie oder Inventar-Nr.	Search: name, manufacturer, category or inventory no.
+# --- Statistics
+Statistik & Export	Statistics & export
+Werte, Verteilung und Inventarliste als PDF oder CSV.	Values, distribution and inventory list as PDF or CSV.
+Gesamtwert Inventar	Total inventory value
+Geräte im Inventar	Devices in inventory
+Wishlist-Summe	Wishlist total
+Marktwert (geschätzt)	Market value (estimated)
+Marktwert (= Anschaffung)	Market value (= purchase)
+Marktwert · {0}/{1} recherchiert	Market value · {0}/{1} researched
+Noch kein Marktwert recherchiert – es zählt der Anschaffungspreis	No market value researched yet – the purchase price counts
+Geschätzter Marktwert: für {0} von {1} Geräten recherchiert, sonst Anschaffungspreis	Estimated market value: researched for {0} of {1} devices, otherwise purchase price
+Wert nach Kategorie	Value by category
+Geräte nach Hersteller	Devices by manufacturer
+Export & Sicherung	Export & backup
+Inventarliste als PDF	Inventory list as PDF
+Wishlist als PDF	Wishlist as PDF
+Versicherungsliste (PDF)	Insurance list (PDF)
+CSV exportieren (Excel)	Export CSV (Excel)
+Datenbank sichern	Back up database
+Inventar als CSV exportieren	Export inventory as CSV
+CSV-Datei wurde gespeichert. Jetzt öffnen?	CSV file saved. Open now?
+PDF-Export nutzt den Windows-Drucker „Microsoft Print to PDF“ (wird automatisch vorausgewählt). Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ordnern Rechnungen, Manuals und Software.	The backup contains the complete database; images are in the data folder, documents in the Rechnungen, Manuals and Software folders.
+Eurorack-Module	Eurorack modules
+Gerätebilder	Device images
+Gerätepositionen	Device items
+{0} Geräte	{0} devices
+# --- Maintenance
+Wartung eintragen	Add maintenance
+Wartungseintrag	Maintenance entry
+Wartungseintrag bearbeiten	Edit maintenance entry
+Art *	Type *
+Kosten (optional)	Costs (optional)
+z. B. Saiten: D'Addario EXL110 (.010–.046), Halskrümmung 0,25 mm, Saitenlage 1,8 mm am 12. Bund	e.g. strings: D'Addario EXL110 (.010–.046), neck relief 0.25 mm, action 1.8 mm at the 12th fret
+Bitte die Art der Wartung angeben.	Please enter the type of maintenance.
+Bitte ein gültiges Datum eingeben (z. B. 24.11.2026).	Please enter a valid date (e.g. 24.11.2026).
+Kosten bitte als Zahl eingeben (z. B. 12,90).	Please enter costs as a number (e.g. 12.90).
+Wartungseintrag „{0}“ vom {1} löschen?	Delete maintenance entry "{0}" from {1}?
+Erinnerungen	Reminders
+Wartungs-Erinnerungen	Maintenance reminders
+Intervall in Monaten eintragen. Leer = keine Erinnerung. Gezählt wird ab dem letzten Eintrag dieser Art, sonst ab dem Kaufdatum.	Enter the interval in months. Empty = no reminder. Counted from the last entry of this type, otherwise from the purchase date.
+Monate	months
+Standard {0}	Default {0}
+Die allgemeine Saitenwechsel-Erinnerung ist in den Einstellungen ausgeschaltet.	The general string change reminder is switched off in the settings.
+Für Saiteninstrumente gilt beim Saitenwechsel automatisch alle {0} Monate (Einstellungen). Leer lassen = Standard, 0 = keine Erinnerung für dieses Instrument.	For string instruments, string changes default to every {0} months (settings). Leave empty = default, 0 = no reminder for this instrument.
+„{0}“: bitte eine Zahl von 0 bis 240 eingeben.	"{0}": please enter a number from 0 to 240.
+# --- Invoices
+Rechnungen zuordnen	Assign invoices
+Rechnungen werden gelesen …	Reading invoices …
+Kaufdatum, Händler und Preis übernehmen	Take over purchase date, dealer and price
+Garantie ab Kaufdatum setzen (Thomann 3 Jahre, sonst 2 Jahre)	Set warranty from purchase date (Thomann 3 years, otherwise 2 years)
+Bitte prüfen und bei Bedarf ändern. Beim Übernehmen wird die Rechnung als Beleg an das Gerät gehängt.	Please check and change if needed. On applying, the invoice is attached to the device as a receipt.
+Bundle – Bestandteile folgen einzeln	Bundle – components follow individually
+Ganze Rechnung ignorieren	Ignore entire invoice
+Gesamte Rechnung (Positionen nicht erkannt)	Entire invoice (items not recognised)
+— nicht übernehmen (Zubehör, Kabel …)	— don't take over (accessories, cables …)
+Einzelpreis in € (wird als Kaufpreis übernommen)	Unit price in € (taken over as purchase price)
+Kein Rechnungsdatum erkannt – Kaufdatum und Garantie bitte später am Gerät eintragen.	No invoice date recognised – please enter purchase date and warranty on the device later.
+Die PDF-Datei konnte nicht gelesen werden: {0}	The PDF file could not be read: {0}
+Keine neuen Rechnungen im Ordner {0}.\nAlle PDF-Dateien dort sind bereits zugeordnet oder ignoriert.	No new invoices in the folder {0}.\nAll PDF files there are already assigned or ignored.
+Rechnungen zugeordnet	Invoices assigned
+„{0}“: Der Preis „{1}“ ist keine gültige Zahl.	"{0}": the price "{1}" is not a valid number.
+Rechnung {0}	Invoice {0}
+# --- Insurance
+Versicherungsliste	Insurance list
+Versicherungsliste erstellen	Create insurance list
+Erstellt ein PDF mit allen ausgewählten Geräten – mit Foto, Seriennummer, Kaufdatum, Händler, Kaufpreis und geschätztem Marktwert – z. B. für die Hausrat- oder Instrumentenversicherung.	Creates a PDF with all selected devices – with photo, serial number, purchase date, dealer, purchase price and estimated market value – e.g. for household or instrument insurance.
+Versicherungsnehmer (optional)	Policyholder (optional)
+Name, Anschrift	Name, address
+Versicherung / Policen-Nr. (optional)	Insurer / policy no. (optional)
+z. B. Hausrat, Nr. 123 456	e.g. household, no. 123 456
+Fotos einbeziehen	Include photos
+Nach Kategorie gruppieren (mit Zwischensummen)	Group by category (with subtotals)
+Fehlende Angaben markieren (Seriennummer, Kaufdatum, Beleg)	Mark missing details (serial number, purchase date, receipt)
+PDF erstellen	Create PDF
+# --- PDF preview
+PDF-Vorschau	PDF preview
+Vorschau – {0}	Preview – {0}
+Als PDF speichern …	Save as PDF …
+Als PDF speichern	Save as PDF
+Drucken …	Print …
+PDF öffnen	Open PDF
+Erzeuge Seite {0} von {1} …	Creating page {0} of {1} …
+Gespeichert: {0}	Saved: {0}
+Beim Erzeugen der PDF-Datei ist ein Fehler aufgetreten: {0}	An error occurred while creating the PDF file: {0}
+Die PDF-Datei konnte nicht gespeichert werden: {0}	The PDF file could not be saved: {0}
+Ist die Datei vielleicht noch in einem anderen Programm geöffnet?	Is the file perhaps still open in another program?
+# --- Settings
+Erscheinungsbild, Online-Recherche, Daten und Programminfo.	Appearance, online research, data and program info.
+Erscheinungsbild	Appearance
+Skin wählen – die Oberfläche färbt sich sofort um. Die Wahl gilt für diesen Rechner; PDF-Berichte bleiben hell und druckfreundlich.	Choose a skin – the interface changes colour immediately. The choice applies to this computer; PDF reports stay light and printer-friendly.
+Sprache	Language
+Sprache / Language	Language / Sprache
+Sprache der Oberfläche. Die Wahl gilt für diesen Rechner; die App startet dafür neu. Gespeicherte Daten (Kategorien, Status …) bleiben unverändert und werden nur übersetzt angezeigt.	Interface language. The choice applies to this computer; the app restarts for it. Stored data (categories, statuses …) stays unchanged and is only displayed translated.
+Jetzt neu starten	Restart now
+KI-Recherche (Claude API)	AI research (Claude API)
+Die „Online-Recherche“ in der Gerätedetailansicht findet Wikipedia-Texte und Bilder kostenlos. Mit einem eigenen Claude-API-Key kommen technische Daten, aktuelle Neu- und Gebrauchtpreise (per Websuche, mit Quellen), Hersteller-Links und Firmware-Stände dazu. Die Abrechnung erfolgt pro Abfrage über deinen Key – typischerweise wenige Cent; Websuchen kosten zusätzlich 0,01 US-$ je Suche. Der Key wird verschlüsselt (Windows-DPAPI, nur für dein Benutzerkonto) in der lokalen Datenbank gespeichert.	"Online research" in the device detail view finds Wikipedia texts and images for free. With your own Claude API key you also get specifications, current new and used prices (via web search, with sources), manufacturer links and firmware versions. Billing is per query via your key – typically a few cents; web searches cost an additional US$ 0.01 each. The key is stored encrypted (Windows DPAPI, only for your user account) in the local database.
+API-Key	API key
+API-Key in der Claude Console erstellen	Create an API key in the Claude Console
+Modell	Model
+Websuche verwenden (empfohlen – nötig für aktuelle Preise und Links)	Use web search (recommended – needed for current prices and links)
+Max. Websuchen pro Abfrage	Max. web searches per query
+Verbindung testen	Test connection
+Teste Verbindung …	Testing connection …
+Online-Protokoll öffnen	Open online log
+Online-Protokoll	Online log
+Bisher wurden keine Fehler bei Online-Abfragen protokolliert.	No errors from online queries have been logged so far.
+Claude Haiku 5.5 – günstig & schnell	Claude Haiku 5.5 – cheap & fast
+Claude Opus 5.5 – besonders gründlich	Claude Opus 5.5 – especially thorough
+Claude Sonnet 5.5 – empfohlen	Claude Sonnet 5.5 – recommended
+Reverb (Gebrauchtpreise & Fotos)	Reverb (used prices & photos)
+Die Suche wertet aktuelle Reverb-Angebote aus: Median und übliche Spanne der Gebrauchtpreise, günstigstes Neu-Angebot und Produktfotos. Kostenlos. Den Token erstellst du auf reverb.com unter „My Profile → API & Integrations → Personal Access Tokens“ (Berechtigung „public“ genügt). Ohne Token versucht die App den öffentlichen Zugriff.	The search evaluates current Reverb listings: median and usual range of used prices, cheapest new offer and product photos. Free. Create the token on reverb.com under "My Profile → API & Integrations → Personal Access Tokens" (scope "public" is enough). Without a token the app tries public access.
+Personal Access Token	Personal access token
+Reverb öffnen	Open Reverb
+Bitte den API-Key einfügen.	Please paste the API key.
+Bitte den Token einfügen.	Please paste the token.
+Der Key beginnt nicht mit „sk-“. Trotzdem speichern?	The key does not start with "sk-". Save anyway?
+Gespeichert. Tipp: „Verbindung testen“.	Saved. Tip: "Test connection".
+Gespeicherten API-Key entfernen?	Remove the stored API key?
+Gespeicherten Reverb-Token entfernen?	Remove the stored Reverb token?
+Kein Key vorhanden.	No key stored.
+Kein Token vorhanden.	No token stored.
+Key entfernt.	Key removed.
+Token entfernt.	Token removed.
+Key gespeichert	Key stored
+Token gespeichert	Token stored
+kein Key	no key
+kein Token	no token
+✓ Verbindung erfolgreich – der Key funktioniert.	✓ Connection successful – the key works.
+✓ Verbindung erfolgreich – der Token funktioniert.	✓ Connection successful – the token works.
+✗ Keine Verbindung: {0}	✗ No connection: {0}
+✗ Zeitüberschreitung.	✗ Timeout.
+Saitenwechsel erinnern alle	Remind about string changes every
+Allgemeine Erinnerung an den Saitenwechsel für alle Gitarren, Bässe und Ukulelen. In der Geräteansicht unter „Erinnerungen …“ lässt sich das pro Instrument ändern oder abschalten.	General string change reminder for all guitars, basses and ukuleles. It can be changed or switched off per instrument in the device view under "Reminders …".
+Rechnungen	Invoices
+Neue PDF-Rechnungen in diesem Ordner werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.	New PDF invoices in this folder are recognised (Thomann, Amazon, Gear4music; other dealers with date and invoice number). The overview then shows "New invoices" – devices are suggested; receipt, purchase date, dealer, price and warranty are taken over.
+Ordner ändern …	Change folder …
+Rechnungen jetzt zuordnen …	Assign invoices now …
+Ordner mit den PDF-Rechnungen wählen	Choose the folder with the PDF invoices
+Der Rechnungsordner existiert nicht: {0}	The invoice folder does not exist: {0}
+Kein Rechnungsordner festgelegt.	No invoice folder set.
+Bitte über „Ordner ändern …“ einen Ordner wählen.	Please choose a folder via "Change folder …".
+Ordner (noch nicht vorhanden): {0}	Folder (doesn't exist yet): {0}
+Ordner: {0}	Folder: {0}
+Daten	Data
+Datenordner ändern …	Change data folder …
+Datenordner öffnen	Open data folder
+Zurück zum lokalen Standardordner	Back to the local default folder
+Datenordner ändern	Change data folder
+Datenordner: {0}	Data folder: {0}
+(lokaler Standardordner)	(local default folder)
+Datenbank, importierte Bilder und Dokumente liegen dort.	Database and imported images are stored there.
+Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen.	Syncing with another computer: choose a folder in Synology Drive (or OneDrive, Dropbox …) as data folder.
+Neuen Datenordner wählen (z. B. ein Ordner in Synology Drive)	Choose a new data folder (e.g. a folder in Synology Drive)
+Das ist bereits der aktuelle Datenordner.	This is already the current data folder.
+Der neue Datenordner darf nicht innerhalb des bisherigen liegen (und umgekehrt).	The new data folder must not be inside the old one (and vice versa).
+Die App startet danach neu.	The app restarts afterwards.
+Das Kopieren ist fehlgeschlagen: {0}	Copying failed: {0}
+Trotzdem diesen Ordner verwenden?	Use this folder anyway?
+Der bisherige Datenordner wird weiter verwendet.	The previous data folder remains in use.
+Ist die Synchronisation schon abgeschlossen?	Has synchronisation finished already?
+Automatische Sicherung	Automatic backup
+Beim Beenden automatisch sichern	Back up automatically on exit
+Anzahl behalten:	Number to keep:
+Jetzt sichern	Back up now
+Aus Sicherung wiederherstellen …	Restore from backup …
+Sicherungsordner öffnen	Open backup folder
+Sicherung & Export	Backup & export
+Sicherung	Backup
+Wiederherstellen	Restore
+Noch keine Sicherung vorhanden.	No backup yet.
+Letzte Sicherung: {0} Uhr  ·  {1} Sicherung(en) im Ordner „{2}“	Last backup: {0}  ·  {1} backup(s) in the folder "{2}"
+Sicherung erstellt: {0}	Backup created: {0}
+Die Sicherung ist fehlgeschlagen: {0}	The backup failed: {0}
+Sicherung zum Wiederherstellen auswählen	Choose a backup to restore
+Inventar-Sicherung|*.db	Inventory backup|*.db
+Sicherung vom {0} Uhr mit {1} Geräten wiederherstellen?	Restore the backup from {0} with {1} devices?
+Der aktuelle Stand wird vorher als Sicherung „vor Wiederherstellung“ abgelegt und kann so zurückgeholt werden.	The current state is saved beforehand as backup "vor Wiederherstellung" and can be restored from there.
+Die Wiederherstellung ist fehlgeschlagen: {0}	The restore failed: {0}
+Die gewählte Datei ist keine gültige Inventar-Datenbank.	The selected file is not a valid inventory database.
+Die Datei ist keine gültige Inventar-Datenbank.	The file is not a valid inventory database.
+Das ist die aktuell verwendete Datenbank.	This is the database currently in use.
+Beim Beenden wird die Datenbank in den Unterordner „Sicherungen“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).	On exit, the database is copied to the "Sicherungen" subfolder of the data folder – only if something changed since the last backup. Images and documents are not included (images are in the data folder, documents in the storage folders next to it).
+Über	About
+Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.	Native Windows app (WPF, .NET 8) with a local SQLite database.
+Online-Quellen: Reverb (Angebote/Fotos), ModularGrid (Eurorack), Produktseiten der Hersteller, Wikipedia/Wikimedia Commons als Rückfall, optional Claude API mit Websuche.	Online sources: Reverb (listings/photos), ModularGrid (Eurorack), manufacturer product pages, Wikipedia/Wikimedia Commons as fallback, optionally Claude API with web search.
+Hinweis: Das Inventar ist gerade auf „{0}“ geöffnet.	Note: the inventory is currently open on "{0}".
+Achtung – Konfliktkopien im Datenordner: {0}	Warning – conflict copies in the data folder: {0}
+Ablageordner	Storage folders
+Rechnungen, Handbücher, Software, Presets, Samples, Firmware und Treiber liegen in diesen Ordnern (Unterordner erlaubt); die Datenbank speichert nur Verweise. Neue Dateien werden beim Programmstart erkannt. Ein geänderter Ordner gilt für neue Dateien und den Start-Scan – bereits verknüpfte Dateien bleiben, wo sie sind.	Invoices, manuals, software, presets, samples, firmware and drivers are stored in these folders (subfolders allowed); the database only stores references. New files are recognised at program start. A changed folder applies to new files and the start scan – files already linked stay where they are.
+Standard	Default
+Ändern …	Change …
+{0}-Ordner wählen	Choose {0} folder
+# --- Online research
+Online-Recherche	Online research
+Hersteller und Modell, z. B. Waldorf Protein	Manufacturer and model, e.g. Waldorf Protein
+Suchen (kostenlos)	Search (free)
+KI-Recherche	AI research
+KI-Recherche (Websuche)	AI research (web search)
+Kostenlos: Reverb (Angebote, Fotos, Gebrauchtpreise), ModularGrid (Eurorack), Herstellerseiten; Wikipedia nur als Rückfall	Free: Reverb (listings, photos, used prices), ModularGrid (Eurorack), manufacturer pages; Wikipedia only as fallback
+Noch keine Bilder gefunden. Starte eine Suche oder füge unten die Adresse einer Produktseite bzw. eines Bildes ein.	No images found yet. Start a search or paste the address of a product page or image below.
+Adresse einer Produktseite oder eines Bildes einfügen (https://…)	Paste the address of a product page or image (https://…)
+Aus Zwischenablage	From clipboard
+Ausgewählte Bilder werden importiert – nur für private Nutzung.	Selected images are imported – for private use only.
+Auswahl übernehmen	Apply selection
+Wird durch die Suche gefüllt – du kannst den Text vor dem Übernehmen anpassen.	Filled by the search – you can edit the text before applying.
+vorhandene Daten ersetzen (sonst ergänzen)	replace existing data (otherwise add)
+Technische Daten liefert die KI-Recherche (Herstellerseiten, Synthmania, Händler); bei Eurorack-Modulen zusätzlich ModularGrid.	Specifications come from the AI research (manufacturer pages, Synthmania, dealers); for Eurorack modules also ModularGrid.
+Gebrauchtpreise und Angebote kommen von Reverb („Suchen“), Neupreise bei deutschen Händlern von der KI-Recherche.	Used prices and listings come from Reverb ("Search"), new prices at German dealers from the AI research.
+Reverb – aktuelle Angebote (Angebotspreise, keine Verkaufspreise)	Reverb – current listings (asking prices, not sale prices)
+Alle Angebote auf Reverb ansehen  →	View all listings on Reverb  →
+Links & Firmware	Links & firmware
+Noch keine Links gefunden.	No links found yet.
+Quellen & Hinweise	Sources & notes
+Im Browser:	In the browser:
+Google Bilder	Google Images
+Herstellerseite	Manufacturer page
+Suche bei Reverb	Search on Reverb
+Suche abgebrochen.	Search cancelled.
+Fehler bei der Suche: {0}	Error while searching: {0}
+KI-Recherche läuft	AI research running
+KI-Recherche abgebrochen.	AI research cancelled.
+KI-Recherche abgeschlossen – bitte Angaben prüfen, bevor du sie übernimmst. Lade Produktfotos …	AI research finished – please check the details before applying. Loading product photos …
+KI-Recherche abgeschlossen · {0} Bild(er) · bitte Angaben prüfen, bevor du sie übernimmst.	AI research finished · {0} image(s) · please check the details before applying.
+Für die KI-Recherche (technische Daten, aktuelle Preise, Links) wird ein eigener Claude-API-Key benötigt.	The AI research (specifications, current prices, links) requires your own Claude API key.
+Einen Key erhältst du in der Claude Console (console.anthropic.com). Die Kosten werden pro Abfrage über deinen Key abgerechnet.	You get a key in the Claude Console (console.anthropic.com). Costs are billed per query via your key.
+Jetzt die Einstellungen öffnen?	Open the settings now?
+Benötigt einen Claude-API-Key (Einstellungen)	Requires a Claude API key (settings)
+KI-Recherche: Kosten laufen über deinen Claude-API-Key (typisch wenige Cent pro Abfrage).	AI research: costs are billed via your Claude API key (typically a few cents per query).
+Tipp: Mit einem Claude-API-Key (Einstellungen) liefert die KI-Recherche auch technische Daten und aktuelle Preise.	Tip: with a Claude API key (settings) the AI research also provides specifications and current prices.
+Technische Daten & Neupreise: „KI-Recherche“	Specifications & new prices: "AI research"
+Keine Verbindung zur Claude-API: {0}	No connection to the Claude API: {0}
+Bild aus der Zwischenablage hinzugefügt.	Image added from the clipboard.
+Bild hinzugefügt.	Image added.
+Lade Bild …	Loading image …
+Die Zwischenablage enthält kein Bild und keine Adresse.	The clipboard contains no image and no address.
+Unter dieser Adresse wurde kein Bild gefunden.	No image found at this address.
+Zwischenablage konnte nicht gelesen werden: {0}	The clipboard could not be read: {0}
+Übernehmen fehlgeschlagen: {0}	Applying failed: {0}
+Reverb nicht erreichbar	Reverb not reachable
+Reverb: keine passenden Angebote	Reverb: no matching listings
+Reverb: {0} passende Angebote	Reverb: {0} matching listings
+Reverb, nur {0} Angebot(e)	Reverb, only {0} listing(s)
+Keine gebrauchten Angebote	No used listings
+Gebraucht (Median): {0} · {1} Angebote	Used (median): {0} · {1} listings
+Median von {0} Reverb-Gebrauchtangeboten	Median of {0} used Reverb listings
+Übliche Spanne: {0} – {1}	Usual range: {0} – {1}
+Spanne: –	Range: –
+günstigstes Neu-Angebot auf Reverb	cheapest new offer on Reverb
+Neupreis laut KI-Recherche	New price according to AI research
+Mittel der Gebrauchtpreise laut KI-Recherche	Average used price according to AI research
+laut KI-Recherche	according to AI research
+Quelle: KI-Recherche	Source: AI research
+Quelle: Wikipedia – {0} (Rückfall, bitte prüfen)	Source: Wikipedia – {0} (fallback, please check)
+Beschreibung aus Wikipedia	Description from Wikipedia
+Marktwert ≈ {0} speichern ({1})	Save market value ≈ {0} ({1})
+Neupreis {0} als Anschaffungspreis übernehmen – bisher leer ({1})	Use new price {0} as purchase price – currently empty ({1})
+Neupreis {0} als Zielpreis übernehmen ({1})	Use new price {0} as target price ({1})
+Breite laut ModularGrid: {0} HP (bisher {1} HP) – übernehmen	Width according to ModularGrid: {0} HP (currently {1} HP) – apply
+Breite {0} HP ins Feld „Breite (HP)“ übernehmen	Put width {0} HP into the field "Width (HP)"
+ModularGrid: gefunden	ModularGrid: found
+ModularGrid: Modul nicht gefunden (Button „ModularGrid“ sucht im Browser)	ModularGrid: module not found (button "ModularGrid" searches in the browser)
+Stromaufnahme +12 V	Current draw +12 V
+Stromaufnahme −12 V	Current draw −12 V
+Stromaufnahme +5 V	Current draw +5 V
+Tiefe	Depth
+Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version über „Bearbeiten“ ein, dann wird sie künftig abgeglichen.	Current firmware according to research: {0}. Enter your installed version via "Edit" and it will be compared in future.
+Firmware {0} ist aktuell (laut Recherche {1}) – Status auf „Aktuell“ setzen	Firmware {0} is up to date (research: {1}) – set status to "Up to date"
+Installiert {0}, verfügbar {1} – Status auf „Update verfügbar“ setzen	Installed {0}, available {1} – set status to "Update available"
+nicht gefunden	not found
+# --- Manufacturer research
+Neu suchen	Search again
+Herstellerseite & Support	Manufacturer page & support
+Handbücher	Manuals
+Software & Firmware	Software & firmware
+YouTube: Videos zum Produkt	YouTube: videos about the product
+Selbst suchen (Browser, kostenlos)	Search yourself (browser, free)
+Als Link am Gerät speichern	Save as link on the device
+Bereits als Link am Gerät	Already a link on the device
+bereits am Gerät	already on the device
+Handbuch herunterladen und unter Dokumente ablegen	Download the manual and store it under documents
+Es gibt schon ein Handbuch in dieser Sprache am Gerät	There is already a manual in this language on the device
+Keine passenden Links gefunden.	No matching links found.
+Nichts gefunden.	Nothing found.
+Abgebrochen.	Cancelled.
+Die Recherche ist fehlgeschlagen: {0}	The research failed: {0}
+Hersteller-Recherche – {0}	Manufacturer research – {0}
+Claude sucht Herstellerseite, Handbücher, Downloads und Videos …	Claude is searching for manufacturer page, manuals, downloads and videos …
+Prüfe {0} gefundene Links …	Checking {0} links found …
+Vermutete Hersteller-Domain: {0}	Presumed manufacturer domain: {0}
+nicht prüfbar	not verifiable
+nicht prüfbar (Seite blockiert automatische Abrufe)	not verifiable (site blocks automatic requests)
+Herstellerseite suchen	Search manufacturer page
+Handbuch (PDF) suchen	Search manual (PDF)
+Firmware & Software suchen	Search firmware & software
+Handbücher bei ManualsLib	Manuals on ManualsLib
+Support & Downloads (Hersteller)	Support & downloads (manufacturer)
+Produktseite auf {0} suchen	Search product page on {0}
+Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).	Claude API key required (Settings → AI research; costs only a few cents per device).
+Bis dahin findest du hier fertige Suchen für den Browser – und kannst die YouTube-Suche als Link am Gerät speichern.	Until then you'll find ready-made browser searches here – and can save the YouTube search as a link on the device.
+Die Antwort enthielt keine auswertbaren Daten. Bitte erneut versuchen.	The response contained no usable data. Please try again.
+Die Antwort war kein gültiges JSON. Bitte erneut versuchen.	The response was not valid JSON. Please try again.
+# --- API errors
+API-Key ungültig oder abgelaufen.	API key invalid or expired.
+Die Claude-API ist gerade überlastet – bitte später erneut versuchen.	The Claude API is currently overloaded – please try again later.
+Kein API-Key hinterlegt (Einstellungen).	No API key stored (settings).
+Zu viele Anfragen bzw. Limit erreicht – bitte kurz warten.	Too many requests or limit reached – please wait a moment.
+Zugriff verweigert: {0}	Access denied: {0}
+Fehler {0}: {1}	Error {0}: {1}
+Reverb antwortet mit Fehler {0}	Reverb responds with error {0}
+Reverb hat die Anfrage blockiert (HTTP 403, Zugriffsschutz). Bitte später erneut versuchen; Details in online.log.	Reverb blocked the request (HTTP 403, access protection). Please try again later; details in online.log.
+Reverb verweigert den Zugriff (HTTP 403)	Reverb denies access (HTTP 403)
+Token ungültig oder abgelaufen – bitte neu erstellen und speichern.	Token invalid or expired – please create and save a new one.
+Zu viele Anfragen an Reverb – bitte kurz warten.	Too many requests to Reverb – please wait a moment.
+Die Seite enthielt keine lesbaren Produktdaten.	The page contained no readable product data.
+Seite nicht erreichbar: {0}	Page not reachable: {0}
+Thomann hat mit {0} {1} geantwortet.	Thomann responded with {0} {1}.
+Zeitüberschreitung beim Laden der Seite.	Timeout while loading the page.
+# --- App start
+Es ist ein Fehler aufgetreten:\n\n{0}	An error occurred:\n\n{0}
+Die Datenbank konnte nicht geöffnet werden:\n\n{0}	The database could not be opened:\n\n{0}
+FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	FU Studio Inventar is already open on this computer.\n\nOpen a second window anyway?
+FU Studio Inventar – bereits geöffnet	FU Studio Inventar – already open
+FU Studio Inventar – Datenordner	FU Studio Inventar – data folder
+FU Studio Inventar – Synchronisationskonflikt	FU Studio Inventar – sync conflict
+Der Datenordner wurde nicht gefunden:	The data folder was not found:
+Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Perhaps Synology Drive (or the network drive) is not connected yet.
+Ja = erneut versuchen	Yes = try again
+Nein = nur für diese Sitzung den lokalen Standardordner verwenden	No = use the local default folder for this session only
+Abbrechen = App beenden	Cancel = quit the app
+Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet	The inventory is currently open on the computer "{0}"
+(seit {0}, zuletzt aktiv {1} Uhr).	(since {0}, last active {1}).
+Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an	If both computers are used at the same time, the sync creates conflict copies
+und Änderungen können verloren gehen. Bitte die App dort zuerst schließen und warten, bis die	and changes can be lost. Please close the app there first and wait until the
+Synchronisation abgeschlossen ist.\n\nTrotzdem öffnen?	sync has finished.\n\nOpen anyway?
+Synchronisation abgeschlossen ist.	sync has finished.
+Trotzdem öffnen?	Open anyway?
+Im Datenordner liegen Konfliktkopien der Datenbank:	There are conflict copies of the database in the data folder:
+Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App verwendet weiterhin „inventar.db“.	They occur when two computers were used at the same time. The app keeps using "inventar.db".
+Änderungen, die nur in einer Konfliktkopie stehen, bitte von Hand übertragen und die Kopie danach löschen	Please transfer changes that exist only in a conflict copy by hand and delete the copy afterwards
+oder umbenennen.\n\nDatenordner jetzt öffnen?	or rename it.\n\nOpen the data folder now?
+oder umbenennen.	or rename it.
+Datenordner jetzt öffnen?	Open the data folder now?
+# --- PDF reports
+FU Studio Inventar  ·  erstellt am {0}	FU Studio Inventar  ·  created on {0}
+Gerätedatenblatt – {0}	Device data sheet – {0}
+Gesamtwert: {0}	Total value: {0}
+Alle Geräte	All devices
+Inventarliste Studio	Studio inventory list
+{0} Positionen  ·  Stand {1}	{0} items  ·  as of {1}
+Seriennr.	Serial no.
+Kauf	Purchase
+Belegung  ·  Stand {0}	Assignment  ·  as of {0}
+Studio-Plan {0}	Studio plan {0}
+Beschriftung (je Reihe)	Labels (per row)
+Oben: Quelle	Top: source
+Unten: Ziel	Bottom: target
+Eingangskanäle	Input channels
+MIDI-Eingänge	MIDI inputs
+MIDI-Ausgänge	MIDI outputs
+MIDI-Kanäle	MIDI channels
+Empfangskanäle der Geräte  ·  Stand {0}	Receive channels of the devices  ·  as of {0}
+frei	free
+Versicherungsliste Studio-Equipment	Insurance list studio equipment
+Versicherungsnehmer	Policyholder
+Versicherung / Police	Insurer / policy
+Anzahl Positionen	Number of items
+Summe Kaufpreise	Sum of purchase prices
+Summe Zeitwert (geschätzt)	Sum of current value (estimated)
+Zeitwert	Current value
+Kaufpreis	Purchase price
+Anschaffungspreis	Purchase price
+Zwischensumme	Subtotal
+Ohne Kategorie	Without category
+Fehlende Angaben	Missing details
+Datum fehlt	Date missing
+Belege	Receipts
+Beleg: ja	Receipt: yes
+Beleg: nein	Receipt: no
+Status: {0}	Status: {0}
+Zeitwert: geschätzter Marktwert aus Online-Angeboten (Reverb u. a.) zum angegebenen Datum;	Current value: estimated market value from online offers (Reverb etc.) at the given date;
+wo keine Schätzung vorliegt, ist der Kaufpreis eingesetzt (*). Kaufbelege liegen digital vor, wo „Beleg: ja“ vermerkt ist.	where no estimate exists, the purchase price is used (*). Receipts are available digitally where "Receipt: yes" is noted.
+… und {0} ältere Einträge	… and {0} older entries
+Checkliste Neuinstallation – {0}	Reinstall checklist – {0}
+{0} Programme  ·  Stand {1}	{0} programs  ·  as of {1}
+Zuerst installieren: Lizenz-Manager & Konten	Install first: license managers & accounts
+Lizenz / Verwaltung	License / management
+Aktiv.	Activ.
+Installer / Download	Installer / download
+Tipp: Vor dem Plattmachen des alten Rechners Aktivierungen freigeben (iLok, Native Access, Herstellerkonten), damit sie auf dem neuen Rechner wieder zur Verfügung stehen. Lizenzschlüssel stehen vollständig in der App.	Tip: before wiping the old computer, release activations (iLok, Native Access, manufacturer accounts) so they are available again on the new computer. Full license keys are in the app.
+# --- Dialog filters / misc
+Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*	Images|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|All files|*.*
+PDF-Dokument|*.pdf	PDF document|*.pdf
+Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*	Installers (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|All files (*.*)|*.*
+Alle Dateien (*.*)|*.*	All files (*.*)|*.*
+Dokumente, Presets, Firmware, Treiber|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Alle Dateien|*.*	Documents, presets, firmware, drivers|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|All files|*.*
+Belege (PDF, Bilder)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Alle Dateien|*.*	Receipts (PDF, images)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|All files|*.*
+CSV (Semikolon, Excel)|*.csv	CSV (semicolon, Excel)|*.csv
+SQLite-Datenbank|*.db	SQLite database|*.db
+(noch nicht vorhanden)	(doesn't exist yet)
+eigener Ordner	custom folder
+Gerätebilder importieren	Import device images
+Neuen Datenordner wählen (z. B. ein Ordner in Synology Drive)	Choose a new data folder (e.g. a folder in Synology Drive)
+# --- composed messages
+{0} Funde – bitte prüfen und auswählen, was übernommen werden soll. Alle Links wurden auf Erreichbarkeit geprüft	{0} finds – please check and select what should be applied. All links were checked for availability
+ ({0} nicht vorhandene aussortiert).	 ({0} unavailable ones removed).
+Hinweis: {0}	Note: {0}
+Für die automatische Recherche (Herstellerseite, Handbuch-PDFs, Downloads mit Version, YouTube-Videos) wird ein Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).	The automatic research (manufacturer page, manual PDFs, downloads with version, YouTube videos) requires a Claude API key (Settings → AI research; costs only a few cents per device).
+Lade {0} …	Loading {0} …
+{0} Link gespeichert, {1} Handbuch als PDF abgelegt{2}	{0} link saved, {1} manual stored as PDF{2}
+{0} Links gespeichert, {1} Handbücher als PDF abgelegt{2}	{0} links saved, {1} manuals stored as PDF{2}
+{0} Link gespeichert, {1} Handbücher als PDF abgelegt{2}	{0} link saved, {1} manuals stored as PDF{2}
+{0} Links gespeichert, {1} Handbuch als PDF abgelegt{2}	{0} links saved, {1} manual stored as PDF{2}
+, Firmware-Status aktualisiert.	, firmware status updated.
+Nicht als PDF ladbar (bleibt als Link verfügbar, falls ausgewählt):	Not downloadable as PDF (stays available as a link if selected):
+{0} Gerät aktualisiert, {1} neu angelegt.	{0} device updated, {1} newly created.
+{0} Geräte aktualisiert, {1} neu angelegt.	{0} devices updated, {1} newly created.
+{0} Rechnung erledigt.	{0} invoice done.
+{0} Rechnungen erledigt.	{0} invoices done.
+{0} Rechnung erledigt, {1} ignoriert.	{0} invoice done, {1} ignored.
+{0} Rechnungen erledigt, {1} ignoriert.	{0} invoices done, {1} ignored.
+{0} Rechnung bleibt offen (Anlegen abgebrochen oder Fehler) und erscheint beim nächsten Mal wieder.	{0} invoice stays open (creation cancelled or error) and will appear again next time.
+{0} Rechnungen bleiben offen (Anlegen abgebrochen oder Fehler) und erscheinen beim nächsten Mal wieder.	{0} invoices stay open (creation cancelled or error) and will appear again next time.
+Fehler:	Errors:
+{0} Datei mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).	{0} file with {1} items – {2} of them assigned to an existing device (★ = suggestion).
+{0} Dateien mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).	{0} files with {1} items – {2} of them assigned to an existing device (★ = suggestion).
+Bestandteil von „{0}“	Part of "{0}"
+Übernommen: Name, Hersteller{0}. Bitte prüfen und speichern.	Taken over: name, manufacturer{0}. Please check and save.
+Die Produktseite ließ sich nicht lesen ({0}). Name und Hersteller wurden aus dem Link abgeleitet – „Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.	The product page could not be read ({0}). Name and manufacturer were derived from the link – "Research online after saving" adds image, data and price.
+Technische Daten, Preise und Links per Claude ({0}) mit Websuche – kostenpflichtig über deinen API-Key	Specifications, prices and links via Claude ({0}) with web search – charged via your API key
+Technische Daten, Preise und Links per Claude ({0}) – kostenpflichtig über deinen API-Key	Specifications, prices and links via Claude ({0}) – charged via your API key
+KI-Recherche läuft (mit Websuche) – das dauert meist 20–90 Sekunden …	AI research running (with web search) – usually takes 20–90 seconds …
+KI-Recherche läuft – das dauert meist 20–90 Sekunden …	AI research running – usually takes 20–90 seconds …
+Letzte KI-Abfrage: {0} Websuche(n), {1} Tokens ≈ {2} US-$ (Schätzung)	Last AI query: {0} web search(es), {1} tokens ≈ US$ {2} (estimate)
+{0}  ·  {1}  ·  {2} Anschlüsse, davon {3} verbunden	{0}  ·  {1}  ·  {2} connections, {3} of them connected
+Datenordner: {0}	Data folder: {0}
+Das Inventar (Datenbank, Bilder und Dokumente) wird kopiert nach:	The inventory (database, images and documents) will be copied to:
+Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.\n\nFortfahren?	The previous folder stays unchanged as a backup. The app restarts afterwards.\n\nContinue?
+Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.	The previous folder stays unchanged as a backup. The app restarts afterwards.
+Fortfahren?	Continue?
+Fertig. Das Inventar liegt jetzt in:	Done. The inventory is now in:
+Auf dem zweiten Rechner anschließend denselben Ordner auswählen.	Then select the same folder on the second computer.
+Auf dem zweiten Rechner nach der Synchronisation unter Einstellungen → „Datenordner ändern …“ denselben Ordner wählen.	On the second computer, after syncing, choose the same folder under Settings → "Change data folder …".
+Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.	The selected folder is not empty. A separate, empty folder is recommended, e.g.
+In diesem Ordner liegt bereits ein Inventar mit {0} Geräten.\n\n{1}	This folder already contains an inventory with {0} devices.\n\n{1}
+Dieses Inventar ab jetzt verwenden? Die Daten im bisherigen Ordner bleiben unverändert erhalten,	Use this inventory from now on? The data in the previous folder stays unchanged
+werden aber nicht übernommen.	but is not taken over.
+Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.	The folder contains an inventar.db that could not be read.
+Im Zielordner liegt bereits eine inventar.db.	The target folder already contains an inventar.db.
+Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner	This folder can be synced e.g. via Synology Drive. Please only have the app open on one computer
+gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	at a time and wait for the sync before starting it on the other computer.
+FU Studio Inventar {0}.{1}.{2}	FU Studio Inventar {0}.{1}.{2}
+Wünsche (0)	Wishes (0)
+Wünsche ({0})	Wishes ({0})
+„{0}“ als gekauft markieren und ins Inventar übernehmen?	Mark "{0}" as bought and move it to the inventory?
+Video: {0}	Video: {0}
+Gebraucht: {0}	Used: {0}
+Neupreis: {0}	New price: {0}
+Wikipedia: {0}	Wikipedia: {0}
+Reverb: {0}	Reverb: {0}
+ModularGrid: {0}	ModularGrid: {0}
+und auf gespeicherten Herstellerseiten …	and on saved manufacturer pages …
+Zwischenablage	Clipboard
+Export	Export
+·   vor Wiederherstellung	·   before restore
+{0} fällig	{0} due
+Thomann-Artikelnr.	Thomann item no.

@@ -226,7 +226,7 @@ public partial class InvoiceImportWindow : Window
             var t = r.Price.Text.Trim().Replace("€", "").Trim();
             if (t.Length > 0 && !double.TryParse(t, NumberStyles.Number, Fmt.De, out _))
             {
-                MessageBox.Show(this, $"„{r.Item.Name}“: Der Preis „{r.Price.Text}“ ist keine gültige Zahl.", "Rechnungen", MessageBoxButton.OK, MessageBoxImage.Warning);
+                Dlg.Show(this, $"„{r.Item.Name}“: Der Preis „{r.Price.Text}“ ist keine gültige Zahl.", "Rechnungen", MessageBoxButton.OK, MessageBoxImage.Warning);
                 r.Price.Focus();
                 return;
             }
@@ -284,7 +284,7 @@ public partial class InvoiceImportWindow : Window
                   $"{done} {(done == 1 ? "Rechnung" : "Rechnungen")} erledigt" + (ignored > 0 ? $", {ignored} ignoriert" : "") + ".";
         if (open > 0) msg += $"\n\n{open} {(open == 1 ? "Rechnung bleibt" : "Rechnungen bleiben")} offen (Anlegen abgebrochen oder Fehler) und {(open == 1 ? "erscheint" : "erscheinen")} beim nächsten Mal wieder.";
         if (errors.Count > 0) msg += "\n\nFehler:\n" + string.Join("\n", errors.Take(8));
-        MessageBox.Show(this, msg, "Rechnungen zugeordnet", MessageBoxButton.OK, errors.Count > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information);
+        Dlg.Show(this, msg, "Rechnungen zugeordnet", MessageBoxButton.OK, errors.Count > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information);
         DialogResult = true;
     }
 

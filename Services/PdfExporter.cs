@@ -539,6 +539,8 @@ public static class PdfExporter
     /// <summary>Zeigt die Vorschau mit „Als PDF speichern“ (direkt, ohne Druckertreiber) und „Drucken …“.</summary>
     private static void Print(FlowDocument doc, string jobName)
     {
+        Loc.TranslateDocument(doc);
+        jobName = Loc.T(jobName);
         var owner = Application.Current?.MainWindow; // Hauptfenster: Dialoge, die den Export auslösen, dürfen sich danach schließen
         var w = new Views.PdfPreviewWindow(doc, jobName);
         if (owner != null && owner.IsVisible) w.Owner = owner;

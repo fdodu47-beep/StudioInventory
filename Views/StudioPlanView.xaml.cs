@@ -150,7 +150,7 @@ public partial class StudioPlanView : UserControl
         }
 
         var save = new Button { Style = (Style)FindResource("PrimaryButton"), Tag = "", Content = "Belegung speichern", HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0) };
-        save.Click += (_, _) => { SaveIfDirty(force: true); MessageBox.Show("Belegung gespeichert.", "Studio-Plan", MessageBoxButton.OK, MessageBoxImage.Information); };
+        save.Click += (_, _) => { SaveIfDirty(force: true); Dlg.Show("Belegung gespeichert.", "Studio-Plan", MessageBoxButton.OK, MessageBoxImage.Information); };
         Body.Children.Add(save);
     }
 

@@ -76,8 +76,8 @@ public partial class PdfPreviewWindow : Window
             folder = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Als PDF speichern",
-            Filter = "PDF-Dokument|*.pdf",
+            Title = Loc.T("Als PDF speichern"),
+            Filter = Loc.T("PDF-Dokument|*.pdf"),
             FileName = SafeFileName(_title) + "_" + DateTime.Now.ToString("yyyy-MM-dd") + ".pdf",
             InitialDirectory = folder,
             AddExtension = true,
@@ -98,13 +98,13 @@ public partial class PdfPreviewWindow : Window
         }
         catch (IOException ex)
         {
-            MessageBox.Show(this, "Die PDF-Datei konnte nicht gespeichert werden:\n\n" + ex.Message +
+            Dlg.Show(this, "Die PDF-Datei konnte nicht gespeichert werden:\n\n" + ex.Message +
                             "\n\nIst die Datei vielleicht noch in einem anderen Programm geöffnet?", "PDF speichern",
                             MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "Beim Erzeugen der PDF-Datei ist ein Fehler aufgetreten:\n\n" + ex.Message, "PDF speichern",
+            Dlg.Show(this, "Beim Erzeugen der PDF-Datei ist ein Fehler aufgetreten:\n\n" + ex.Message, "PDF speichern",
                             MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally

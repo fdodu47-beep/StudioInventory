@@ -234,7 +234,7 @@ public partial class ManufacturerResearchWindow : Window
                   (fw > 0 ? ", Firmware-Status aktualisiert" : "") + ".";
         if (failed.Count > 0)
             msg += "\n\nNicht als PDF ladbar (bleibt als Link verfügbar, falls ausgewählt):\n" + string.Join("\n", failed);
-        MessageBox.Show(this, msg, "Hersteller-Recherche", MessageBoxButton.OK, failed.Count > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information);
+        Dlg.Show(this, msg, "Hersteller-Recherche", MessageBoxButton.OK, failed.Count > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information);
         DialogResult = true;
     }
 

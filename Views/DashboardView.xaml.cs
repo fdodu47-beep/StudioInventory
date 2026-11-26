@@ -97,7 +97,7 @@ public partial class DashboardView : UserControl
     private void DueAllDone_Click(object sender, RoutedEventArgs e)
     {
         if (_due.Count == 0) return;
-        var r = MessageBox.Show(Window.GetWindow(this),
+        var r = Dlg.Show(Window.GetWindow(this),
             $"Für alle {_due.Count} fälligen Wartungen einen Eintrag mit dem heutigen Datum anlegen?\n\n" +
             "Sinnvoll, wenn z. B. die Saiten tatsächlich schon gewechselt wurden. Die Einträge lassen sich am Gerät unter „Wartung & Pflege“ wieder löschen.",
             "Wartung erledigt", MessageBoxButton.YesNo, MessageBoxImage.Question);

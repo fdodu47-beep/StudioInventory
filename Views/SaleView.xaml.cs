@@ -233,7 +233,7 @@ public partial class SaleView : UserControl
         var undo = new Button { Style = Res<Style>("LinkButton"), Tag = "", Content = "Rückgängig", VerticalAlignment = VerticalAlignment.Center, ToolTip = "Wieder ins Inventar und auf die Verkaufsliste" };
         undo.Click += (_, _) =>
         {
-            if (MessageBox.Show(Window.GetWindow(this), $"„{d.Name}“ wieder ins Inventar und auf die Verkaufsliste setzen?", "Verkauf rückgängig",
+            if (Dlg.Show(Window.GetWindow(this), $"„{d.Name}“ wieder ins Inventar und auf die Verkaufsliste setzen?", "Verkauf rückgängig",
                     MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             App.Db.UndoSold(d.Id);
             Load();

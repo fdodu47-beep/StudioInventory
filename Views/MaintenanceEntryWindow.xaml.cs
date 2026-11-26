@@ -2,6 +2,8 @@ using System.Windows;
 using System.Windows.Controls;
 using FUStudioInventar.Models;
 
+using FUStudioInventar.Services;
+
 namespace FUStudioInventar.Views;
 
 public partial class MaintenanceEntryWindow : Window
@@ -65,7 +67,7 @@ public partial class MaintenanceEntryWindow : Window
 
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
-        if (MessageBox.Show($"Wartungseintrag „{_entry.Kind}“ vom {_entry.DateText} löschen?", "Löschen",
+        if (Dlg.Show($"Wartungseintrag „{_entry.Kind}“ vom {_entry.DateText} löschen?", "Löschen",
                 MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
         App.Db.DeleteMaintenance(_entry);
         DialogResult = true;

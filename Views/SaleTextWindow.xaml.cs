@@ -202,7 +202,7 @@ public partial class SaleTextWindow : Window
         var t = PriceBox.Text.Replace("€", "").Trim();
         if (t.Length > 0 && Price() == null)
         {
-            MessageBox.Show(this, "Bitte einen gültigen Preis eingeben.", "Anzeigentext", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dlg.Show(this, "Bitte einen gültigen Preis eingeben.", "Anzeigentext", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         App.Db.SaveSaleInfo(_det.Device.Id, Price(), ConditionBox.SelectedItem as string ?? "", ExtrasBox.Text.Trim(),

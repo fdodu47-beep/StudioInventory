@@ -93,9 +93,9 @@ public partial class StatisticsView : UserControl
     {
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Inventar als CSV exportieren",
+            Title = Loc.T("Inventar als CSV exportieren"),
             FileName = $"Studio-Inventar_{DateTime.Now:yyyy-MM-dd}.csv",
-            Filter = "CSV (Semikolon, Excel)|*.csv"
+            Filter = Loc.T("CSV (Semikolon, Excel)|*.csv")
         };
         if (dlg.ShowDialog() != true) return;
 
@@ -120,7 +120,7 @@ public partial class StatisticsView : UserControl
             }));
         }
         File.WriteAllText(dlg.FileName, sb.ToString(), new UTF8Encoding(true));
-        if (MessageBox.Show("CSV-Datei wurde gespeichert. Jetzt öffnen?", "Export", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+        if (Dlg.Show("CSV-Datei wurde gespeichert. Jetzt öffnen?", "Export", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
             Shell.Open(dlg.FileName);
     }
 
@@ -128,13 +128,13 @@ public partial class StatisticsView : UserControl
     {
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Datenbank sichern",
+            Title = Loc.T("Datenbank sichern"),
             FileName = $"inventar-backup_{DateTime.Now:yyyy-MM-dd_HHmm}.db",
-            Filter = "SQLite-Datenbank|*.db"
+            Filter = Loc.T("SQLite-Datenbank|*.db")
         };
         if (dlg.ShowDialog() != true) return;
         App.Db.BackupTo(dlg.FileName);
-        MessageBox.Show("Sicherung erstellt:\n" + dlg.FileName, "Datenbank sichern", MessageBoxButton.OK, MessageBoxImage.Information);
+        Dlg.Show("Sicherung erstellt:\n" + dlg.FileName, "Datenbank sichern", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void OpenFolder_Click(object sender, RoutedEventArgs e) => Shell.Open(App.Db.DataDir);

@@ -25,6 +25,21 @@
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,14"
                                Text="Skin wählen – die Oberfläche färbt sich sofort um. Die Wahl gilt für diesen Rechner; PDF-Berichte bleiben hell und druckfreundlich." />
                     <WrapPanel x:Name="SkinPanel" />
+
+                    <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,18,0,16" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Sprache / Language" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0" />
+                        <ComboBox Grid.Column="1" x:Name="LanguageBox" Height="40" SelectionChanged="Language_Changed" />
+                        <Button Grid.Column="2" x:Name="RestartButton" Style="{StaticResource PrimaryButton}" Content="Jetzt neu starten" HorizontalAlignment="Left"
+                                Margin="14,0,0,0" Visibility="Collapsed" Click="Restart_Click" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,10,0,0" FontSize="13"
+                               Text="Sprache der Oberfläche. Die Wahl gilt für diesen Rechner; die App startet dafür neu. Gespeicherte Daten (Kategorien, Status …) bleiben unverändert und werden nur übersetzt angezeigt." />
                 </StackPanel>
             </Border>
 
@@ -148,6 +163,19 @@
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8DE;" Content="Ordner ändern …" Margin="0,0,12,0" Click="InvoiceFolder_Click" />
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE838;" Content="Ordner öffnen" Click="OpenInvoiceFolder_Click" />
                     </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Ablageordner -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="Ablageordner" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,14"
+                               Text="Rechnungen, Handbücher, Software, Presets, Samples, Firmware und Treiber liegen in diesen Ordnern (Unterordner erlaubt); die Datenbank speichert nur Verweise. Neue Dateien werden beim Programmstart erkannt. Ein geänderter Ordner gilt für neue Dateien und den Start-Scan – bereits verknüpfte Dateien bleiben, wo sie sind." />
+                    <StackPanel x:Name="FolderList" />
                 </StackPanel>
             </Border>
 

@@ -4,6 +4,8 @@ using System.Windows.Input;
 using FUStudioInventar.Helpers;
 using FUStudioInventar.Models;
 
+using FUStudioInventar.Services;
+
 namespace FUStudioInventar.Views;
 
 public partial class CatalogView : UserControl
@@ -180,8 +182,8 @@ public partial class CatalogView : UserControl
         if (DetailPanel.DataContext is not Device d) return;
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Gerätebilder importieren",
-            Filter = "Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*",
+            Title = Loc.T("Gerätebilder importieren"),
+            Filter = Loc.T("Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*"),
             Multiselect = true
         };
         if (dlg.ShowDialog() != true) return;

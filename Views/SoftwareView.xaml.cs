@@ -217,7 +217,7 @@ public partial class SoftwareView : UserControl
         if (!string.IsNullOrWhiteSpace(s.InstallerPath))
         {
             var b = new Button { Style = Res<Style>("IconButton"), Content = "", ToolTip = "Installer im Explorer zeigen\n" + s.InstallerPath };
-            b.Click += (_, e) => { e.Handled = true; if (File.Exists(s.InstallerPath)) Shell.ShowInExplorer(s.InstallerPath); else MessageBox.Show("Der Installer wurde nicht gefunden:\n" + s.InstallerPath, "Software", MessageBoxButton.OK, MessageBoxImage.Warning); };
+            b.Click += (_, e) => { e.Handled = true; if (File.Exists(s.InstallerPath)) Shell.ShowInExplorer(s.InstallerPath); else Dlg.Show("Der Installer wurde nicht gefunden:\n" + s.InstallerPath, "Software", MessageBoxButton.OK, MessageBoxImage.Warning); };
             b.MouseLeftButtonUp += (_, e) => e.Handled = true;
             acts.Children.Add(b);
         }
@@ -261,7 +261,7 @@ public partial class SoftwareView : UserControl
             mi.Click += (_, _) =>
             {
                 try { PdfExporter.ExportSoftwareChecklist(_all, target); }
-                catch (Exception ex) { MessageBox.Show("Die Checkliste konnte nicht erstellt werden:\n" + ex.Message, "Software", MessageBoxButton.OK, MessageBoxImage.Warning); }
+                catch (Exception ex) { Dlg.Show("Die Checkliste konnte nicht erstellt werden:\n" + ex.Message, "Software", MessageBoxButton.OK, MessageBoxImage.Warning); }
             };
             menu.Items.Add(mi);
         }

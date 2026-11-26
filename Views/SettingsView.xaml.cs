@@ -18,6 +18,9 @@ public partial class SettingsView : UserControl
         InitializeComponent();
         ShowInvoiceFolder();
         BuildSkins();
+        BuildFolders();
+        LanguageBox.ItemsSource = new[] { new LangChoice(Loc.German, "Deutsch"), new LangChoice(Loc.English, "English") };
+        LanguageBox.SelectedIndex = Loc.Saved == Loc.English ? 1 : 0;
 
         ModelBox.ItemsSource = AppSettings.Models.Select(m => m.Label).ToList();
         int idx = Array.FindIndex(AppSettings.Models, m => m.Id == AppSettings.Model);
@@ -62,7 +65,7 @@ public partial class SettingsView : UserControl
         if (key.Length == 0) { KeyMessage.Text = "Bitte den API-Key einfügen."; return; }
         if (!key.StartsWith("sk-", StringComparison.Ordinal))
         {
-            var r = MessageBox.Show("Der Key beginnt nicht mit „sk-“. Trotzdem speichern?", "API-Key", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            var r = Dlg.Show("Der Key beginnt nicht mit „sk-“. Trotzdem speichern?", "API-Key", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (r != MessageBoxResult.Yes) return;
         }
         AppSettings.ApiKey = key;
@@ -91,7 +94,7 @@ public partial class SettingsView : UserControl
     private void RemoveKey_Click(object sender, RoutedEventArgs e)
     {
         if (!AppSettings.HasApiKey) return;
-        if (MessageBox.Show("Gespeicherten API-Key entfernen?", "API-Key", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (Dlg.Show("Gespeicherten API-Key entfernen?", "API-Key", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         AppSettings.ApiKey = "";
         UpdateKeyState();
         KeyMessage.Text = "Key entfernt.";
@@ -156,7 +159,7 @@ public partial class SettingsView : UserControl
     private void RemoveReverb_Click(object sender, RoutedEventArgs e)
     {
         if (!AppSettings.HasReverbToken) return;
-        if (MessageBox.Show("Gespeicherten Reverb-Token entfernen?", "Reverb", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (Dlg.Show("Gespeicherten Reverb-Token entfernen?", "Reverb", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         AppSettings.ReverbToken = "";
         UpdateReverbState();
         ReverbMessage.Text = "Token entfernt.";
@@ -167,7 +170,7 @@ public partial class SettingsView : UserControl
     private void OpenLog_Click(object sender, RoutedEventArgs e)
     {
         if (File.Exists(OnlineLog.FilePath)) Shell.Open(OnlineLog.FilePath);
-        else MessageBox.Show("Bisher wurden keine Fehler bei Online-Abfragen protokolliert.", "Online-Protokoll", MessageBoxButton.OK, MessageBoxImage.Information);
+        else Dlg.Show("Bisher wurden keine Fehler bei Online-Abfragen protokolliert.", "Online-Protokoll", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     // ------------------------------------------------------------ Datenordner / Synchronisation
@@ -262,7 +265,7 @@ public partial class SettingsView : UserControl
     {
         if (!InvoiceService.FolderExists)
         {
-            MessageBox.Show(Window.GetWindow(this), "Der Rechnungsordner existiert nicht:\n" + InvoiceService.Folder +
+            Dlg.Show(Window.GetWindow(this), "Der Rechnungsordner existiert nicht:\n" + InvoiceService.Folder +
                 "\n\nBitte über „Ordner ändern …“ einen Ordner wählen.", "Rechnungen", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -272,7 +275,7 @@ public partial class SettingsView : UserControl
 
     private void InvoiceFolder_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = "Ordner mit den PDF-Rechnungen wählen" };
+        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = Loc.T("Ordner mit den PDF-Rechnungen wählen") };
         if (InvoiceService.FolderExists) dlg.InitialDirectory = InvoiceService.Folder;
         if (dlg.ShowDialog() != true) return;
         InvoiceService.Folder = dlg.FolderName;
@@ -288,7 +291,7 @@ public partial class SettingsView : UserControl
     {
         var dlg = new Microsoft.Win32.OpenFolderDialog
         {
-            Title = "Neuen Datenordner wählen (z. B. ein Ordner in Synology Drive)",
+            Title = Loc.T("Neuen Datenordner wählen (z. B. ein Ordner in Synology Drive)"),
             InitialDirectory = Path.GetDirectoryName(App.Db.DataDir.TrimEnd('\\')) ?? "",
         };
         if (dlg.ShowDialog() != true) return;
@@ -304,12 +307,12 @@ public partial class SettingsView : UserControl
         var current = Path.GetFullPath(App.Db.DataDir).TrimEnd('\\');
         if (string.Equals(target, current, StringComparison.OrdinalIgnoreCase))
         {
-            MessageBox.Show("Das ist bereits der aktuelle Datenordner.", title, MessageBoxButton.OK, MessageBoxImage.Information);
+            Dlg.Show("Das ist bereits der aktuelle Datenordner.", title, MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         if (target.StartsWith(current + "\\", StringComparison.OrdinalIgnoreCase) || current.StartsWith(target + "\\", StringComparison.OrdinalIgnoreCase))
         {
-            MessageBox.Show("Der neue Datenordner darf nicht innerhalb des bisherigen liegen (und umgekehrt).", title, MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dlg.Show("Der neue Datenordner darf nicht innerhalb des bisherigen liegen (und umgekehrt).", title, MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -319,7 +322,7 @@ public partial class SettingsView : UserControl
             int n = Data.Database.CountDevicesIn(targetDb);
             if (n < 0)
             {
-                MessageBox.Show("Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.\n" +
+                Dlg.Show("Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.\n" +
                                 "Ist die Synchronisation schon abgeschlossen?", title, MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -327,7 +330,7 @@ public partial class SettingsView : UserControl
             string lockNote = lockInfo != null && !lockInfo.IsThisMachine && !lockInfo.IsStale
                 ? $"\n\nHinweis: Das Inventar ist gerade auf „{lockInfo.Machine}“ geöffnet."
                 : "";
-            if (MessageBox.Show(
+            if (Dlg.Show(
                     $"In diesem Ordner liegt bereits ein Inventar mit {n} Geräten.\n\n{target}\n\n" +
                     "Dieses Inventar ab jetzt verwenden? Die Daten im bisherigen Ordner bleiben unverändert erhalten, " +
                     "werden aber nicht übernommen." + lockNote + "\n\nDie App startet danach neu.",
@@ -338,11 +341,11 @@ public partial class SettingsView : UserControl
         }
 
         if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any() &&
-            MessageBox.Show("Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.\n" +
+            Dlg.Show("Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.\n" +
                             Path.Combine(target, "FUStudioInventar-Daten") + "\n\nTrotzdem diesen Ordner verwenden?",
                             title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
 
-        if (MessageBox.Show(
+        if (Dlg.Show(
                 "Das Inventar (Datenbank, Bilder und Dokumente) wird kopiert nach:\n\n" + target + "\n\n" +
                 "Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.\n\nFortfahren?",
                 title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
@@ -355,13 +358,13 @@ public partial class SettingsView : UserControl
         catch (Exception ex)
         {
             Mouse.OverrideCursor = null;
-            MessageBox.Show("Das Kopieren ist fehlgeschlagen:\n\n" + ex.Message + "\n\nDer bisherige Datenordner wird weiter verwendet.",
+            Dlg.Show("Das Kopieren ist fehlgeschlagen:\n\n" + ex.Message + "\n\nDer bisherige Datenordner wird weiter verwendet.",
                 title, MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
         Mouse.OverrideCursor = null;
         DataLocation.Set(target);
-        MessageBox.Show("Fertig. Das Inventar liegt jetzt in:\n" + target + "\n\n" +
+        Dlg.Show("Fertig. Das Inventar liegt jetzt in:\n" + target + "\n\n" +
                         "Auf dem zweiten Rechner nach der Synchronisation unter Einstellungen → „Datenordner ändern …“ denselben Ordner wählen.",
                         title, MessageBoxButton.OK, MessageBoxImage.Information);
         DataLocation.Restart();
@@ -403,11 +406,11 @@ public partial class SettingsView : UserControl
         {
             var f = BackupService.Create("manuell");
             UpdateBackupInfo();
-            MessageBox.Show("Sicherung erstellt:\n" + f, "Sicherung", MessageBoxButton.OK, MessageBoxImage.Information);
+            Dlg.Show("Sicherung erstellt:\n" + f, "Sicherung", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Die Sicherung ist fehlgeschlagen:\n\n" + ex.Message, "Sicherung", MessageBoxButton.OK, MessageBoxImage.Error);
+            Dlg.Show("Die Sicherung ist fehlgeschlagen:\n\n" + ex.Message, "Sicherung", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -415,24 +418,24 @@ public partial class SettingsView : UserControl
     {
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Sicherung zum Wiederherstellen auswählen",
-            Filter = "Inventar-Sicherung|*.db",
+            Title = Loc.T("Sicherung zum Wiederherstellen auswählen"),
+            Filter = Loc.T("Inventar-Sicherung|*.db"),
             InitialDirectory = Directory.Exists(BackupService.Folder) ? BackupService.Folder : App.Db.DataDir
         };
         if (dlg.ShowDialog() != true) return;
         if (string.Equals(Path.GetFullPath(dlg.FileName), Path.GetFullPath(App.Db.DbPath), StringComparison.OrdinalIgnoreCase))
         {
-            MessageBox.Show("Das ist die aktuell verwendete Datenbank.", "Wiederherstellen", MessageBoxButton.OK, MessageBoxImage.Information);
+            Dlg.Show("Das ist die aktuell verwendete Datenbank.", "Wiederherstellen", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         int n = Data.Database.CountDevicesIn(dlg.FileName);
         if (n < 0)
         {
-            MessageBox.Show("Die gewählte Datei ist keine gültige Inventar-Datenbank.", "Wiederherstellen", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dlg.Show("Die gewählte Datei ist keine gültige Inventar-Datenbank.", "Wiederherstellen", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         var when = File.GetLastWriteTime(dlg.FileName);
-        if (MessageBox.Show(
+        if (Dlg.Show(
                 $"Sicherung vom {when:dd.MM.yyyy HH:mm} Uhr mit {n} Geräten wiederherstellen?\n\n" +
                 "Der aktuelle Stand wird vorher als Sicherung „vor Wiederherstellung“ abgelegt und kann so zurückgeholt werden.\n\n" +
                 "Die App startet danach neu.",
@@ -443,7 +446,7 @@ public partial class SettingsView : UserControl
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Die Wiederherstellung ist fehlgeschlagen:\n\n" + ex.Message, "Wiederherstellen", MessageBoxButton.OK, MessageBoxImage.Error);
+            Dlg.Show("Die Wiederherstellung ist fehlgeschlagen:\n\n" + ex.Message, "Wiederherstellen", MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
         App.SkipAutoBackup = true;
@@ -464,4 +467,66 @@ public partial class SettingsView : UserControl
 public sealed record IntervalOption(int Months)
 {
     public override string ToString() => Months == 0 ? "aus" : $"{Months} Monate";
+
+    // ------------------------------------------------------------ Sprache
+
+    private sealed record LangChoice(string Code, string Name) { public override string ToString() => Name; }
+
+    private void Language_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (LanguageBox.SelectedItem is not LangChoice c) return;
+        if (c.Code != Loc.Saved) Loc.Saved = c.Code;
+        RestartButton.Visibility = c.Code != Loc.Current ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void Restart_Click(object sender, RoutedEventArgs e) => DataLocation.Restart();
+
+    // ------------------------------------------------------------ Ablageordner
+
+    private void BuildFolders()
+    {
+        FolderList.Children.Clear();
+        foreach (var kind in new[] { FileLibrary.KindManuals, FileLibrary.KindSoftware, FileLibrary.KindPresets, FileLibrary.KindSamples, FileLibrary.KindFirmware, FileLibrary.KindDrivers })
+        {
+            var g = new Grid { Margin = new Thickness(0, 0, 0, 10) };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(110) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.Children.Add(new TextBlock { Text = kind, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
+            var folder = FileLibrary.FolderFor(kind);
+            var path = new TextBlock
+            {
+                Text = folder + (Directory.Exists(folder) ? "" : "  " + Loc.T("(noch nicht vorhanden)")) + (FileLibrary.IsDefault(kind) ? "" : "  ·  " + Loc.T("eigener Ordner")),
+                Style = (Style)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = folder, Margin = new Thickness(0, 0, 12, 0)
+            };
+            Grid.SetColumn(path, 1);
+            g.Children.Add(path);
+            var acts = new StackPanel { Orientation = Orientation.Horizontal };
+            var change = new Button { Style = (Style)FindResource("SecondaryButton"), Content = "Ändern …" };
+            var k = kind;
+            change.Click += (_, _) =>
+            {
+                var dlg = new Microsoft.Win32.OpenFolderDialog { Title = Loc.F("{0}-Ordner wählen", k) };
+                var cur = FileLibrary.FolderFor(k);
+                if (Directory.Exists(cur)) dlg.InitialDirectory = cur;
+                if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
+                FileLibrary.SetFolder(k, dlg.FolderName);
+                BuildFolders();
+            };
+            acts.Children.Add(change);
+            var open = new Button { Style = (Style)FindResource("IconButton"), Content = "\uE838", ToolTip = "Ordner öffnen", Margin = new Thickness(6, 0, 0, 0) };
+            open.Click += (_, _) => { var f = FileLibrary.FolderFor(k); Directory.CreateDirectory(f); Shell.Open(f); };
+            acts.Children.Add(open);
+            if (!FileLibrary.IsDefault(kind))
+            {
+                var reset = new Button { Style = (Style)FindResource("LinkButton"), Content = "Standard", Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+                    ToolTip = FileLibrary.DefaultFolder(kind) };
+                reset.Click += (_, _) => { FileLibrary.SetFolder(k, null); BuildFolders(); };
+                acts.Children.Add(reset);
+            }
+            Grid.SetColumn(acts, 2);
+            g.Children.Add(acts);
+            FolderList.Children.Add(g);
+        }
+    }
 }

@@ -7,6 +7,8 @@ using System.Windows.Documents;
 using System.Windows.Media.Imaging;
 using FUStudioInventar.Models;
 
+using FUStudioInventar.Services;
+
 namespace FUStudioInventar.Helpers;
 
 public static class ImageLoader
@@ -90,7 +92,7 @@ public static class Shell
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Konnte nicht geöffnet werden:\n" + target + "\n\n" + ex.Message, "FU Studio Inventar",
+            Dlg.Show("Konnte nicht geöffnet werden:\n" + target + "\n\n" + ex.Message, "FU Studio Inventar",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }

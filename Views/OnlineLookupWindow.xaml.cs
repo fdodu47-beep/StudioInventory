@@ -272,7 +272,7 @@ public partial class OnlineLookupWindow : Window
     {
         if (!AppSettings.HasApiKey)
         {
-            var r = MessageBox.Show(
+            var r = Dlg.Show(
                 "Für die KI-Recherche (technische Daten, aktuelle Preise, Links) wird ein eigener Claude-API-Key benötigt.\n\n" +
                 "Einen Key erhältst du in der Claude Console (console.anthropic.com). Die Kosten werden pro Abfrage über deinen Key abgerechnet.\n\n" +
                 "Jetzt die Einstellungen öffnen?", "KI-Recherche", MessageBoxButton.YesNo, MessageBoxImage.Information);
@@ -611,7 +611,7 @@ public partial class OnlineLookupWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Übernehmen fehlgeschlagen:\n" + ex.Message, "Online-Recherche", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dlg.Show("Übernehmen fehlgeschlagen:\n" + ex.Message, "Online-Recherche", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

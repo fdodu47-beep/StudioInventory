@@ -3,6 +3,8 @@ using System.Windows.Controls;
 using FUStudioInventar.Helpers;
 using FUStudioInventar.Models;
 
+using FUStudioInventar.Services;
+
 namespace FUStudioInventar.Views;
 
 public partial class WishlistView : UserControl
@@ -53,7 +55,7 @@ public partial class WishlistView : UserControl
     private void Bought_Click(object sender, RoutedEventArgs e)
     {
         if (Of(sender) is not { } d) return;
-        var r = MessageBox.Show($"„{d.Name}“ als gekauft markieren und ins Inventar übernehmen?", "Gekauft",
+        var r = Dlg.Show($"„{d.Name}“ als gekauft markieren und ins Inventar übernehmen?", "Gekauft",
             MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (r != MessageBoxResult.Yes) return;
         var newId = App.Db.NextInventoryId(Catalog.PrefixFor(d.Category, Catalog.StatusInventory), d.Id);

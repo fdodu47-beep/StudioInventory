@@ -6,6 +6,8 @@ using System.Windows.Media;
 using FUStudioInventar.Helpers;
 using FUStudioInventar.Models;
 
+using FUStudioInventar.Services;
+
 namespace FUStudioInventar.Views;
 
 /// <summary>Ein Gehäuse (oder das virtuelle Rack „Nicht eingebaut“) mit seinen Reihen.</summary>
@@ -286,7 +288,7 @@ public partial class EurorackView : UserControl
             int free = rc.Capacity - rc.Rows[rowIndex].Sum(EurorackLayout.Hp);
             if (EurorackLayout.Hp(moving) > free)
             {
-                MessageBox.Show(Window.GetWindow(this),
+                Dlg.Show(Window.GetWindow(this),
                     $"„{moving.Name}“ braucht {EurorackLayout.Hp(moving)} HP – in dieser Reihe sind nur noch {Math.Max(0, free)} HP frei.\n\n" +
                     "Tipp: Platz schaffen, indem du ein anderes Modul nach „Nicht eingebaut“ oder in eine andere Reihe ziehst.",
                     "Passt nicht", MessageBoxButton.OK, MessageBoxImage.Information);

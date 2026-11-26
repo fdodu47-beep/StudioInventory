@@ -378,7 +378,7 @@ public partial class EditDeviceWindow : Window
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
         if (_existing == null) return;
-        var r = MessageBox.Show($"„{_existing.Device.Name}“ wirklich löschen?\n\nBilder, Dokumente, Firmware-Einträge und Links dieses Geräts werden ebenfalls entfernt.",
+        var r = Dlg.Show($"„{_existing.Device.Name}“ wirklich löschen?\n\nBilder, Dokumente, Firmware-Einträge und Links dieses Geräts werden ebenfalls entfernt.",
             "Gerät löschen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
         if (r != MessageBoxResult.Yes) return;
         App.Db.DeleteDevice(_existing.Device.Id);

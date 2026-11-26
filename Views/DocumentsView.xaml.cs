@@ -3,6 +3,8 @@ using System.Windows.Controls;
 using FUStudioInventar.Helpers;
 using FUStudioInventar.Models;
 
+using FUStudioInventar.Services;
+
 namespace FUStudioInventar.Views;
 
 public partial class DocumentsView : UserControl
@@ -45,7 +47,7 @@ public partial class DocumentsView : UserControl
     private void OpenDoc_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.DataContext is not DeviceDocument d) return;
-        if (!d.Exists) { MessageBox.Show("Die Datei wurde nicht gefunden:\n" + d.Path, "Dokument", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        if (!d.Exists) { Dlg.Show("Die Datei wurde nicht gefunden:\n" + d.Path, "Dokument", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
         Shell.Open(d.Path);
     }
 

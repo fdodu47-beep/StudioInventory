@@ -8,6 +8,8 @@ using FUStudioInventar.Helpers;
 using FUStudioInventar.Models;
 using Microsoft.Win32;
 
+using FUStudioInventar.Services;
+
 namespace FUStudioInventar.Views;
 
 /// <summary>Software anlegen / bearbeiten.</summary>
@@ -184,8 +186,8 @@ public partial class SoftwareEditWindow : Window
     {
         var dlg = new OpenFileDialog
         {
-            Title = "Installer auswählen",
-            Filter = "Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*"
+            Title = Loc.T("Installer auswählen"),
+            Filter = Loc.T("Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*")
         };
         var start = !string.IsNullOrWhiteSpace(InstallerBox.Text) ? Path.GetDirectoryName(InstallerBox.Text) : Services.FileLibrary.Software;
         try { if (start != null && Directory.Exists(start)) dlg.InitialDirectory = Path.GetFullPath(start); } catch { }
@@ -227,7 +229,7 @@ public partial class SoftwareEditWindow : Window
 
     private void AddDoc_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFileDialog { Title = "Beleg / Dokument hinzufügen", Multiselect = true, Filter = "Alle Dateien (*.*)|*.*" };
+        var dlg = new OpenFileDialog { Title = Loc.T("Beleg / Dokument hinzufügen"), Multiselect = true, Filter = Loc.T("Alle Dateien (*.*)|*.*") };
         if (dlg.ShowDialog(this) != true) return;
         _pendingDocs.AddRange(dlg.FileNames);
         RenderDocs();
@@ -373,7 +375,7 @@ public partial class SoftwareEditWindow : Window
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
         if (_sw == null) return;
-        var r = MessageBox.Show($"„{_sw.Name}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben in Rechnungen, Manuals bzw. Software).",
+        var r = Dlg.Show($"„{_sw.Name}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben in Rechnungen, Manuals bzw. Software).",
             "Software löschen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
         if (r != MessageBoxResult.Yes) return;
         App.Db.DeleteSoftware(_sw.Id);

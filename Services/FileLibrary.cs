@@ -26,15 +26,41 @@ public static class FileLibrary
 
     public static string ProjectRoot => Directory.GetParent(App.Db.DataDir.TrimEnd('\\', '/'))?.FullName ?? App.Db.DataDir;
     public static string Invoices => InvoiceService.Folder is { Length: > 0 } f ? f : Path.Combine(ProjectRoot, KindInvoices);
-    public static string Manuals => Path.Combine(ProjectRoot, KindManuals);
-    public static string Software => Path.Combine(ProjectRoot, KindSoftware);
+    public static string Manuals => FolderFor(KindManuals);
+    public static string Software => FolderFor(KindSoftware);
+
+    /// <summary>Standardordner einer Art: gleichnamiger Ordner neben dem Datenordner.</summary>
+    public static string DefaultFolder(string kind) => Path.Combine(ProjectRoot, kind);
+
+    private static string MetaKey(string kind) => "folder_" + kind.ToLowerInvariant();
+
+    /// <summary>Eingestellter Ordner (Einstellungen → Ablageordner) oder Standard. Rechnungen: Einstellung des Rechnungsimports.</summary>
+    public static string ConfiguredFolder(string kind)
+    {
+        if (kind == KindInvoices) return Invoices;
+        var stored = App.Db.GetMeta(MetaKey(kind));
+        if (string.IsNullOrWhiteSpace(stored)) return DefaultFolder(kind);
+        return Path.IsPathRooted(stored) ? stored : Path.GetFullPath(Path.Combine(App.Db.DataDir, stored));
+    }
+
+    public static bool IsDefault(string kind) => kind == KindInvoices
+        ? string.IsNullOrWhiteSpace(App.Db.GetMeta("invoice_folder"))
+        : string.IsNullOrWhiteSpace(App.Db.GetMeta(MetaKey(kind)));
+
+    /// <summary>Ordner festlegen (null/leer = Standard). Gespeichert relativ zum Datenordner, damit es auf allen Rechnern passt.</summary>
+    public static void SetFolder(string kind, string folder)
+    {
+        if (kind == KindInvoices) { InvoiceService.Folder = folder ?? ""; return; }
+        if (string.IsNullOrWhiteSpace(folder)) { App.Db.SetMeta(MetaKey(kind), ""); return; }
+        var rel = Path.GetRelativePath(App.Db.DataDir, folder);
+        App.Db.SetMeta(MetaKey(kind), Path.IsPathRooted(rel) ? folder : rel);
+    }
 
     public static string FolderFor(string kind) => kind switch
     {
         KindInvoices => Invoices,
-        KindSoftware => Software,
-        KindPresets or KindSamples or KindFirmware or KindDrivers => Path.Combine(ProjectRoot, kind),
-        _ => Manuals
+        KindSoftware or KindPresets or KindSamples or KindFirmware or KindDrivers or KindManuals => ConfiguredFolder(kind),
+        _ => ConfiguredFolder(KindManuals)
     };
 
     /// <summary>Ordner, in dem eine Datei liegt (null = außerhalb der Ablage).</summary>
