@@ -29,7 +29,7 @@ public partial class CatalogView : UserControl
     // Ansicht merkt sich Filter über Seitenwechsel hinweg
     private static string _lastSearch = "";
     private static int _lastSort;
-    private static bool _lastListMode;
+    private static bool _lastListMode = true;   // Standard: Listenansicht
 
     public CatalogView(long selectId = 0)
     {

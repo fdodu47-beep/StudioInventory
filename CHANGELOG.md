@@ -2,6 +2,9 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.16.1 – 26.11.2026
+- Geräte: Die Listenansicht ist jetzt Standard (Kachelansicht weiter umschaltbar; die Wahl gilt bis zum Beenden).
+
 ## 1.16.0 – 26.11.2026
 **Eurorack: Module verschieben & virtuelles Rack**
 - Module lassen sich mit der Maus verschieben: an eine andere Stelle, in eine andere Reihe oder in ein anderes
