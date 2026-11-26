@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 26.11.2026 · Version 1.21.1
+Stand: 26.11.2026 · Version 1.21.1 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -57,4 +57,4 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Automatische Sicherung** | Sicherung beim Beenden in `Data\Backups` (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
 | **Skins** | Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium – live umschaltbar, pro Rechner. |
 | **Sprache** | Deutsch oder Englisch, pro Rechner (Neustart). Übersetzt werden Oberfläche, Meldungen und PDF-Berichte; gespeicherte Daten bleiben deutsch und werden übersetzt angezeigt. Wörterbuch: `Localization/en.txt`. |
-| **Fenster** | Dialoge passen sich automatisch an die Bildschirmhöhe an. |
+| **Fenster** | Dialoge passen sich automatisch an die Bildschirmhöhe an; Kontextmenüs verwenden immer die normale Schrift. |

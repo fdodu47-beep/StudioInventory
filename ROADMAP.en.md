@@ -1,0 +1,70 @@
+# Roadmap – FU Studio Inventar
+
+As of 26.11.2026 · current version: 1.21.1 · German version: `ROADMAP.md`
+
+Planned features, grouped by benefit. The order within each priority is a suggestion.
+Completed items are ticked off and marked with the version in which they were implemented.
+
+## Priority 1 – next
+
+_No open items at the moment – next candidates come from priority 2._
+
+## Priority 2 – everyday use & setup
+
+- [ ] **Lent to**
+  Who has what since when; marked in overview and catalog, return note.
+- [ ] **Patches & presets**
+  Sounds/SysEx files saved per synthesizer with a note (e.g. "bass for song X").
+
+## Priority 3 – overview & market
+
+- [ ] **Value development**
+  Purchase price vs. market value over time (store the history of Reverb queries), chart in the statistics.
+- [ ] **Wishlist with price alert**
+  Check Thomann/Reverb prices of the wishlist regularly, notice when a price drops.
+
+## Priority 4 – later
+
+- [ ] **Eurorack planner** _(low priority)_
+  Per case: used/free HP and power draw (+12 V / −12 V / +5 V) against the power supply capacity.
+  "Does it still fit?" check for modules on the wishlist.
+- [ ] **Excel/CSV import and export**
+  Read in your own lists (e.g. a guitar table); column mapping in a dialog; export of the entire inventory.
+- [ ] **Text PDF export** _(low priority)_
+  Reports as real text PDFs instead of page images: selectable and searchable text, smaller files.
+
+## Further ideas
+
+- [ ] **Software: read installed plugins:** scan VST3/CLAP folders or license managers on pc-mucke/pc-athome and suggest missing entries.
+- [ ] **Software: value in the statistics:** show license value and subscription costs in the statistics and the insurance report.
+- [ ] **Warranty expiry notice:** the overview shows devices whose warranty ends in the next 2–3 months.
+- [ ] **Full-text search in manuals:** e.g. search "Clock Divider" or "SysEx Dump" across all manuals.
+- [ ] **Power supplies & power:** which power supply belongs to which device (volts, amps, polarity); socket plan.
+- [ ] **Cable inventory:** number, type and length; matched against the studio plan ("What do I need for this setup?").
+- [ ] **Save setups:** save patchbay/routing states under a name and recall them.
+- [ ] **Firmware version per device:** installed version with a link to the manufacturer's update page.
+- [ ] **QR labels:** print a sticker per device; scanning opens the data sheet.
+- [ ] **Read-only view for the phone:** inventory as a web page on the Synology ("Do I already have this?").
+
+## Done
+
+- [x] Folder structure unified: Data (with Backups), Source (source code, updated after every build) (1.21.0)
+- [x] Bilingual interface (German/English, switch in the settings) and configurable storage folders (1.20.0)
+- [x] Additional storage folders Presets, Samples, Firmware and Treiber with start scan and assignment (1.19.0)
+- [x] File storage: invoices, manuals and software only in the folders of the same name in the project folder (database with references), start scan with automatic assignment (1.18.0)
+- [x] Software management: DAWs, plugins, libraries, editors with license, subscription notices, installation, receipts and PDF reinstall checklist (1.17.0)
+- [x] Eurorack: rack in fixed rows, move modules by drag & drop, virtual rack "Not installed" (1.15.0/1.16.0)
+- [x] Skins: Studio Teal, Light, Vintage Amp, Synthwave, Aluminium – switchable live (1.14.0)
+- [x] Sales list: status "for sale", price suggestion from Reverb, ad text, revenue and sales history (1.13.0)
+- [x] Manufacturer research: product page, manual PDFs, software/firmware downloads, YouTube videos (1.12.0)
+- [x] Kleinanzeigen search (all of Germany) for wishlist and device details (1.11.0)
+- [x] Assign invoices automatically: Thomann, Amazon, Gear4music; device suggestions, receipt, purchase date, warranty (1.10.0)
+- [x] PDF export directly with preview instead of via the Microsoft PDF printer (1.9.0)
+- [x] Online research via Reverb, ModularGrid, manufacturer pages and Claude API with web search (1.2.0)
+- [x] Create new devices and wishes from a Thomann link (1.8.0)
+- [x] Studio plan: patchbay, mixing desk, audio interface, MIDI router, MIDI channels, connection search (1.7.0)
+- [x] Maintenance & care with reminders and "Maintenance due" overview (1.6.0)
+- [x] Insurance list as PDF with photos, serial numbers, current values and subtotals (1.5.0)
+- [x] Automatic backup on exit, restore via the settings (1.5.0)
+- [x] Serial number, purchase date, dealer, warranty and receipts; "Gekauft: …" taken over from notes (1.4.0)
+- [x] Synchronisation between several computers via a selectable data folder, e.g. Synology Drive (1.3.0)

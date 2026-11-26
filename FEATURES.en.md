@@ -1,0 +1,60 @@
+# Features – FU Studio Inventar
+
+As of 26.11.2026 · version 1.21.1 · German version: `FEATURES.md`
+
+Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
+What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
+
+## Inventory
+
+| Feature | Short description |
+|---|---|
+| **Overview** | Start page with recently edited devices, wishlist highlights, Eurorack overview and data status. Slim notice bars for new invoices, new files, maintenance due and subscription renewals. |
+| **Device catalog** | All devices with search, filters (category, status), sorting, favourites; list view (default) or tiles. |
+| **Device details** | Images (import, drag from the browser, Ctrl+V), formatted notes, specifications, purchase & warranty, documents, firmware & linked software, links, maintenance. The back link returns to the page you came from. |
+| **New device from a Thomann link** | Take over name, manufacturer, category, price, description, specifications and product photo from a Thomann product page. |
+| **Serial number, purchase & warranty** | Serial number, purchase date, dealer, price, warranty (can be calculated from the purchase date) and receipts per device. |
+| **Wishlist** | Wanted devices with target price and dealer link; move to the inventory as bought with one click. |
+| **Eurorack** | Cases at their real width (e.g. 2 × 140 HP); move modules by drag & drop – also between cases and into the virtual rack "Not installed". |
+| **Studio plan** | Wiring of patchbay, mixing desk, audio interface and MIDI router, connection search ("Where is …?") and MIDI channel assignment; as PDF. |
+| **Maintenance & care** | Entries such as string change, setup or cleaning with costs; reminders in months per device, general string change reminder; "Maintenance due" overview. |
+| **Sales list** | Devices for sale with price suggestion (Reverb median), ad text for Kleinanzeigen (optionally rephrased by AI), sale with revenue and date, history. |
+
+## Software
+
+| Feature | Short description |
+|---|---|
+| **Software management** | DAWs, plugins, sample libraries, editors, drivers and utilities with version, format and category, optionally linked to a device. |
+| **Licenses & subscriptions** | License management (iLok, Native Access …), account, hidden license key (show/copy), activations, transferability; subscriptions with renewal, cost per year and notice period. Notices 60 days in advance. |
+| **Installation** | Installed on which computer (the current computer is marked), path, size, installer file, download page, system requirements. |
+| **Reinstall checklist** | PDF per computer or for all: license managers and accounts first, then every piece of software to tick off (keys masked only). |
+
+## Files & documents
+
+| Feature | Short description |
+|---|---|
+| **File storage** | Invoices, manuals, software, presets, samples, firmware and drivers are stored in folders of the same name (Rechnungen, Manuals, Software, Presets, Samples, Firmware, Treiber) next to the data folder (subfolders allowed); the database only stores references. All seven folders can be changed in the settings under "Storage folders". |
+| **Start scan** | New files in the storage folders are detected at program start and automatically assigned to the matching device or software; unclear cases go to the dialog "Assign new files". |
+| **Assign invoices** | New PDF invoices (Thomann, Amazon, Gear4music and others) are read and their items assigned to devices; receipt, purchase date, dealer, price and warranty are taken over. |
+| **Documents & firmware** | All manuals, receipts and firmware versions of the studio on one page, searchable. |
+
+## Research & values
+
+| Feature | Short description |
+|---|---|
+| **Online research** | Images, description, used prices (Reverb), Eurorack data (ModularGrid) for free; with your own Claude API key also specifications, new prices, links and firmware via web search. |
+| **Manufacturer research** | Finds product page, manual PDFs, software/firmware downloads and YouTube videos; links are checked, manuals go straight into Manuals. |
+| **Kleinanzeigen search** | Germany-wide search on kleinanzeigen.de for wishlist, device details and sales. |
+| **Statistics** | Total value, estimated market value, value by category, devices by manufacturer. |
+| **PDF reports** | Device data sheet, inventory list, wishlist, studio plan, MIDI channels, insurance list (with photos, current values, subtotals), software checklist – with preview, save directly as PDF or print. |
+| **CSV export** | Inventory as CSV for Excel. |
+
+## Data, safety & interface
+
+| Feature | Short description |
+|---|---|
+| **Synchronisation** | Data folder freely selectable (project default: `Data`, e.g. in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
+| **Automatic backup** | Backup on exit into `Data\Backups` (only after changes), number to keep adjustable, restore via the settings. |
+| **Skins** | Studio Teal, Light, Vintage Amp, Synthwave, Aluminium – switchable live, per computer. |
+| **Language** | German or English, per computer (restart). Interface, messages and PDF reports are translated; stored data stays German and is displayed translated. Dictionary: `Localization/en.txt`. |
+| **Windows** | Dialogs automatically fit the screen height; context menus always use the normal font. |
