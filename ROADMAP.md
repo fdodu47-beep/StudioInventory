@@ -49,6 +49,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 
 ## Erledigt
 
+- [x] Ordnerstruktur vereinheitlicht: Data (mit Backups), Source (Quellcode, nach jedem Build aktualisiert) (1.21.0)
 - [x] Oberfläche zweisprachig (Deutsch/Englisch, Umschaltung in den Einstellungen) und einstellbare Ablageordner (1.20.0)
 - [x] Weitere Ablageordner Presets, Samples, Firmware und Treiber mit Start-Scan und Zuordnung (1.19.0)
 - [x] Dateiablage: Rechnungen, Manuals und Software nur noch in den gleichnamigen Ordnern im Projektordner (DB mit Verweisen), Start-Scan mit automatischer Zuordnung (1.18.0)
