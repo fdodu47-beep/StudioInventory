@@ -2,6 +2,11 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.17.2 – 26.11.2026
+- Software: Rechner heißen jetzt „pc-mucke“, „pc-athome“ und „Laptop“ (bisherige Einträge „Studio-PC“ werden
+  automatisch zu „pc-mucke“). Der Rechner, an dem du gerade arbeitest, ist als „(dieser Rechner)“ markiert und
+  bei neuer Software vorausgewählt.
+
 ## 1.17.1 – 26.11.2026
 - Software bearbeiten: Das Fenster war höher als der Bildschirm, die Fußleiste mit „Speichern“ lag hinter der
   Taskleiste. Alle Dialoge passen sich jetzt an den freien Bildschirm an (Höhe, Breite, Position).

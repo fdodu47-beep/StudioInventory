@@ -50,7 +50,15 @@ public partial class SoftwareEditWindow : Window
         var installed = SoftwareView.InstalledList(s).ToList();
         foreach (var pc in SoftwareCatalog.Computers.Concat(installed).Distinct(StringComparer.OrdinalIgnoreCase))
         {
-            var cb = new CheckBox { Content = pc, Margin = new Thickness(0, 4, 26, 4), IsChecked = installed.Contains(pc, StringComparer.OrdinalIgnoreCase) };
+            bool here = string.Equals(pc, Environment.MachineName, StringComparison.OrdinalIgnoreCase);
+            var cb = new CheckBox
+            {
+                Content = here ? pc + "  (dieser Rechner)" : pc,
+                Tag = pc,
+                Margin = new Thickness(0, 4, 26, 4),
+                // neue Software: aktuellen Rechner vorbelegen
+                IsChecked = installed.Contains(pc, StringComparer.OrdinalIgnoreCase) || (_isNew && here)
+            };
             _pcs[pc] = cb;
             PcPanel.Children.Add(cb);
         }

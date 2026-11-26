@@ -313,6 +313,10 @@ CREATE INDEX IF NOT EXISTS ix_docs_device ON device_documents(device_id);
 ");
         cmd.ExecuteNonQuery();
 
+        // 1.17.2: Rechner „Studio-PC“ heißt „pc-mucke“
+        using (var ren = Cmd(c, null, "UPDATE software SET installed_on=REPLACE(installed_on,'Studio-PC','pc-mucke') WHERE installed_on LIKE '%Studio-PC%'"))
+            ren.ExecuteNonQuery();
+
         // Migrationen (neue Spalten in bestehenden Datenbanken ergänzen)
         var cols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         using (var info = Cmd(c, null, "PRAGMA table_info(devices)"))

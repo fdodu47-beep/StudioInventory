@@ -16,7 +16,7 @@ public static class SoftwareCatalog
         "Waves Central", "Spitfire Audio App", "Splice", "Ableton-Konto", "Novation Components", "Herstellerkonto", "Seriennummer / Keyfile"
     };
     public static readonly string[] Statuses = { "Aktiv", "Nicht installiert", "Nicht registriert", "Abgelaufen", "Verkauft" };
-    public static readonly string[] Computers = { "Studio-PC", "pc-athome", "Laptop" };
+    public static readonly string[] Computers = { "pc-mucke", "pc-athome", "Laptop" };
 }
 
 public class Software
