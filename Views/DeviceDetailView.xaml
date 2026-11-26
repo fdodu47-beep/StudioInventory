@@ -405,11 +405,15 @@
                 <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,14,18,10">
                     <StackPanel>
                         <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE950;" />
-                                <TextBlock Style="{StaticResource H2}" Text="Firmware &amp; Software" />
+                                <TextBlock Style="{StaticResource H2}" Text="Firmware &amp; Software" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
-                            <Button Style="{StaticResource LinkButton}" Content="Auf Updates prüfen  &#x27F3;" HorizontalAlignment="Right" FontSize="13"
+                            <Button Grid.Column="1" Style="{StaticResource LinkButton}" Content="Auf Updates prüfen  &#x27F3;" HorizontalAlignment="Right" FontSize="13" Margin="10,0,0,0"
                                     Click="CheckUpdates_Click" ToolTip="Öffnet die Download-Seite des Herstellers" />
                         </Grid>
                         <TextBlock x:Name="FirmwareEmpty" Text="Firmware-Stände über „Bearbeiten“ eintragen." Style="{StaticResource Muted}"

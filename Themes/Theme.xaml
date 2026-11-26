@@ -675,6 +675,10 @@
     <!-- ============ Menüs ============ -->
     <Style TargetType="ContextMenu">
         <Setter Property="OverridesDefaultStyle" Value="True" />
+        <!-- eigene Schrift: sonst erbt das Menü die Symbolschrift seines Buttons (z. B. „…“) und zeigt nur Kästchen -->
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontStyle" Value="Normal" />
+        <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="HasDropShadow" Value="False" />
         <Setter Property="Template">

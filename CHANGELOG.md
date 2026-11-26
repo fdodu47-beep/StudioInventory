@@ -2,6 +2,12 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.21.1 – 26.11.2026
+- Kontextmenüs (z. B. „…“ bei Dokumenten und Bildern) zeigten nur Kästchen: Sie erbten die Symbolschrift ihres
+  Buttons. Menüs verwenden jetzt immer die normale Schrift.
+- Gerätedetails: „Auf Updates prüfen“ überlappt die Überschrift „Firmware & Software“ nicht mehr (lange englische Texte).
+- Englisch: gespeicherte Link-Titel wie „Herstellerseite (Novation)“, „Handbuch (Deutsch)“ werden übersetzt angezeigt.
+
 ## 1.21.0 – 26.11.2026
 - Ordnernamen vereinheitlicht: Der Datenordner heißt jetzt **Data** (bisher „FUStudioInventar-Daten“), die
   Datenbank-Sicherungen liegen in **Data\Backups** (bisher „Sicherungen“), der Quellcode im Ordner **Source**.

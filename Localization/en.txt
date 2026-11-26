@@ -1164,3 +1164,17 @@ Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte
 Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen. Auf dem zweiten Rechner anschließend denselben Ordner auswählen.	Syncing with another computer: choose a folder in Synology Drive (or OneDrive, Dropbox …) as data folder. Then select the same folder on the second computer.
 Beim Beenden wird die Datenbank in den Unterordner „Backups“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).	On exit, the database is copied to the "Backups" subfolder of the data folder – only if something changed since the last backup. Images and documents are not included (images are in the data folder, documents in the storage folders next to it).
 Letzte Sicherung: {0} Uhr  ·  {1} Sicherung(en) im Ordner „{2}“	Last backup: {0}  ·  {1} backup(s) in the folder "{2}"
+# --- stored link titles (shown translated)
+Herstellerseite ({0})	Manufacturer page ({0})
+Bei Thomann ansehen	View at Thomann
+{0} bei Thomann	{0} at Thomann
+Dokumentation & Handbücher	Documentation & manuals
+Firmware & Software Downloads	Firmware & software downloads
+Handbuch ({0}): {1}	Manual ({0}): {1}
+Handbuch ({0})	Manual ({0})
+Handbuch: {0}	Manual: {0}
+YouTube-Suche: {0}	YouTube search: {0}
+Produktseite	Product page
+Firmware Downloads	Firmware downloads
+Treiber & Software	Drivers & software
+Handbücher	Manuals
