@@ -98,18 +98,18 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <RadioButton x:Name="NavOverview" Style="{StaticResource NavButton}" Tag="&#xE80F;" Content="Übersicht" Checked="Nav_Checked" />
-                        <RadioButton x:Name="NavDevices" Style="{StaticResource NavButton}" Tag="&#xE9E9;" Content="Geräte" Checked="Nav_Checked" />
-                        <RadioButton x:Name="NavWishlist" Style="{StaticResource NavButton}" Tag="&#xEB51;" Content="Wishlist" Checked="Nav_Checked" />
-                        <RadioButton x:Name="NavSale" Style="{StaticResource NavButton}" Tag="&#xE8C7;" Content="Verkauf" Checked="Nav_Checked" />
-                        <RadioButton x:Name="NavEurorack" Style="{StaticResource NavButton}" Tag="&#xE950;" Content="Eurorack" Checked="Nav_Checked" />
-                        <RadioButton x:Name="NavStudio" Style="{StaticResource NavButton}" Tag="&#xE8B9;" Content="Studio-Plan" Checked="Nav_Checked" />
+                        <RadioButton x:Name="NavOverview" Style="{StaticResource NavButton}" Tag="&#xE80F;" Content="Übersicht" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavDevices" Style="{StaticResource NavButton}" Tag="&#xE9E9;" Content="Geräte" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavWishlist" Style="{StaticResource NavButton}" Tag="&#xEB51;" Content="Wishlist" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavSale" Style="{StaticResource NavButton}" Tag="&#xE8C7;" Content="Verkauf" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavEurorack" Style="{StaticResource NavButton}" Tag="&#xE950;" Content="Eurorack" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavStudio" Style="{StaticResource NavButton}" Tag="&#xE8B9;" Content="Studio-Plan" Checked="Nav_Checked" Click="Nav_Click" />
 
                         <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,16,16,22" />
 
-                        <RadioButton x:Name="NavDocuments" Style="{StaticResource NavButton}" Tag="&#xE8A5;" Content="Dokumente  ·  Firmware" Checked="Nav_Checked" />
-                        <RadioButton x:Name="NavStats" Style="{StaticResource NavButton}" Tag="&#xE9D2;" Content="Statistik  ·  PDF" Checked="Nav_Checked" />
-                        <RadioButton x:Name="NavSettings" Style="{StaticResource NavButton}" Tag="&#xE713;" Content="Einstellungen" Checked="Nav_Checked" />
+                        <RadioButton x:Name="NavDocuments" Style="{StaticResource NavButton}" Tag="&#xE8A5;" Content="Dokumente  ·  Firmware" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavStats" Style="{StaticResource NavButton}" Tag="&#xE9D2;" Content="Statistik  ·  PDF" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavSettings" Style="{StaticResource NavButton}" Tag="&#xE713;" Content="Einstellungen" Checked="Nav_Checked" Click="Nav_Click" />
                     </StackPanel>
                 </Grid>
             </Border>

@@ -2,6 +2,17 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.15.0 – 26.11.2026
+**Eurorack-Rackansicht & Navigation**
+- Die Module stehen jetzt in festen Reihen in der echten Gehäusebreite (Eurorack Go: 2 Reihen à 140 HP,
+  Eurorack Rack: 84 HP) statt je nach Fensterbreite umzubrechen. Bei schmalem Fenster wird das ganze Rack
+  maßstäblich verkleinert; freie HP am Reihenende werden angezeigt. Kopfzeile: „278 von 280 HP“.
+  Andere Gehäuse: Breite aus den technischen Daten des Gehäuses (z. B. „Breite: 2x 140 HP“).
+- Die Modul-Liste unter dem Rack entfällt – ein Klick auf das Modul öffnet die Details.
+- Gerätedetails: Der Zurück-Link führt dorthin, wo das Gerät geöffnet wurde („Zurück zur Rackansicht“,
+  „… zur Wishlist“, „… zur Verkaufsliste“, „… zur Übersicht“ usw.); in der Navigation bleibt diese Seite markiert
+  und lässt sich auch direkt wieder anklicken.
+
 ## 1.14.1 – 25.11.2026
 - Korrektur: Beim Start von 1.14.0 kam „Die Angabe eines Werts für System.Windows.StaticResourceExtension führte zu
   einer Ausnahme“ – die Schriftdefinitionen waren beim Auslagern der Farben mit verschoben worden. Sie stehen wieder

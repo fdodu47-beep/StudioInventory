@@ -34,9 +34,7 @@ public partial class MainWindow : Window
 
     public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Documents, Statistics, Settings }
 
-    public void Navigate(Page page)
-    {
-        RadioButton target = page switch
+    private RadioButton NavFor(Page page) => page switch
         {
             Page.Devices => NavDevices,
             Page.Wishlist => NavWishlist,
@@ -48,6 +46,24 @@ public partial class MainWindow : Window
             Page.Settings => NavSettings,
             _ => NavOverview
         };
+
+    /// <summary>Text des Zurück-Links in den Gerätedetails, je nach Herkunftsseite.</summary>
+    public static string BackLabel(Page page) => page switch
+    {
+        Page.Overview => "Zurück zur Übersicht",
+        Page.Wishlist => "Zurück zur Wishlist",
+        Page.Sale => "Zurück zur Verkaufsliste",
+        Page.Eurorack => "Zurück zur Rackansicht",
+        Page.Studio => "Zurück zum Studio-Plan",
+        Page.Documents => "Zurück zu Dokumente & Firmware",
+        Page.Statistics => "Zurück zur Statistik",
+        Page.Settings => "Zurück zu den Einstellungen",
+        _ => "Zurück zum Gerätekatalog"
+    };
+
+    public void Navigate(Page page)
+    {
+        var target = NavFor(page);
         if (target.IsChecked == true) ShowPage(page);
         else target.IsChecked = true;
     }
@@ -57,18 +73,27 @@ public partial class MainWindow : Window
     /// <summary>Aktuelle Seite neu aufbauen (z. B. nach Skin-Wechsel, damit im Code erzeugte Elemente neue Farben bekommen).</summary>
     public void ReloadPage() => ShowPage(_page);
 
+    /// <summary>Gerätedetails öffnen; die aktuelle Seite bleibt in der Navigation markiert und ist Ziel des Zurück-Links.</summary>
     public void OpenDevice(long id, bool startLookup = false)
     {
+        var origin = _page;
         SaveCurrent();
         _suppressNav = true;
-        NavDevices.IsChecked = true;
+        NavFor(origin).IsChecked = true;
         _suppressNav = false;
-        ContentHost.Content = new DeviceDetailView(id, startLookup);
+        ContentHost.Content = new DeviceDetailView(id, startLookup, origin);
+    }
+
+    /// <summary>Klick auf den bereits markierten Navigationspunkt (z. B. aus den Gerätedetails heraus) lädt die Seite neu.</summary>
+    private void Nav_Click(object sender, RoutedEventArgs e)
+    {
+        if (ContentHost?.Content is DeviceDetailView && sender is RadioButton { IsChecked: true }) Nav_Checked(sender, e);
     }
 
     /// <summary>Öffnet den Katalog und markiert das angegebene Gerät.</summary>
     public void OpenCatalog(long selectId = 0)
     {
+        _page = Page.Devices;
         SaveCurrent();
         _suppressNav = true;
         NavDevices.IsChecked = true;

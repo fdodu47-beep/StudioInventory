@@ -298,6 +298,8 @@ public class Device : Observable
     public string HeaderLine => string.Join("  ·  ", new[] { Manufacturer, Category, InventoryId }.Where(s => !string.IsNullOrWhiteSpace(s)));
     public string DisplayDescription => string.IsNullOrWhiteSpace(Description) ? "Noch keine Beschreibung hinterlegt." : Description;
     public double TileWidth => Math.Max(46, (Hp ?? 8) * 9.0);
+    /// <summary>Breite im Rack: maßstäblich 9 px je HP (ohne HP-Angabe 8 HP).</summary>
+    public double RackWidth => (Hp is > 0 ? Hp.Value : 8) * 9.0;
     public bool HasUrl => !string.IsNullOrWhiteSpace(FirstUrl);
     public string SerialText => string.IsNullOrWhiteSpace(SerialNumber) ? "–" : SerialNumber;
     public string PurchaseDateText => string.IsNullOrWhiteSpace(PurchaseDate) ? "–" : Fmt.FlexDate(PurchaseDate);

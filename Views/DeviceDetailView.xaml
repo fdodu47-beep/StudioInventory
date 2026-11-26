@@ -37,7 +37,7 @@
 
             <!-- ===== Kopf: Name in voller Breite, Aktionen darunter ===== -->
             <StackPanel Margin="0,0,0,22">
-                <Button Style="{StaticResource LinkButton}" Tag="&#xE72B;" Content="Zurück zum Gerätekatalog" Foreground="{DynamicResource TextMutedBrush}"
+                <Button x:Name="BackButton" Style="{StaticResource LinkButton}" Tag="&#xE72B;" Content="Zurück zum Gerätekatalog" Foreground="{DynamicResource TextMutedBrush}"
                         HorizontalAlignment="Left" Click="Back_Click" Margin="-4,0,0,10" />
                 <Grid>
                     <Grid.ColumnDefinitions>

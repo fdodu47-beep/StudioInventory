@@ -24,10 +24,14 @@ public partial class DeviceDetailView : UserControl
     private bool _loadingNotes;
     private bool _notesDirty;
 
-    public DeviceDetailView(long id, bool startLookup = false)
+    private readonly MainWindow.Page _origin;
+
+    public DeviceDetailView(long id, bool startLookup = false, MainWindow.Page origin = MainWindow.Page.Devices)
     {
         InitializeComponent();
         _id = id;
+        _origin = origin;
+        BackButton.Content = MainWindow.BackLabel(origin);
         Unloaded += (_, _) => SaveNotesIfDirty();
         Load();
         if (startLookup)
@@ -443,7 +447,8 @@ public partial class DeviceDetailView : UserControl
     private void Back_Click(object sender, RoutedEventArgs e)
     {
         SaveNotesIfDirty();
-        MainWindow.Instance.OpenCatalog(_id);
+        if (_origin == MainWindow.Page.Devices) MainWindow.Instance.OpenCatalog(_id);
+        else MainWindow.Instance.Navigate(_origin);
     }
 
     private void Kleinanzeigen_Click(object sender, RoutedEventArgs e)
