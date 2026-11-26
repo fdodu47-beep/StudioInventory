@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 26.11.2026 · aktuelle Version: 1.19.0
+Stand: 26.11.2026 · aktuelle Version: 1.20.0
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -49,6 +49,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 
 ## Erledigt
 
+- [x] Oberfläche zweisprachig (Deutsch/Englisch, Umschaltung in den Einstellungen) und einstellbare Ablageordner (1.20.0)
 - [x] Weitere Ablageordner Presets, Samples, Firmware und Treiber mit Start-Scan und Zuordnung (1.19.0)
 - [x] Dateiablage: Rechnungen, Manuals und Software nur noch in den gleichnamigen Ordnern im Projektordner (DB mit Verweisen), Start-Scan mit automatischer Zuordnung (1.18.0)
 - [x] Software-Verwaltung: DAW, Plugins, Libraries, Editoren mit Lizenz, Abo-Hinweisen, Installation, Belegen und PDF-Checkliste Neuinstallation (1.17.0)

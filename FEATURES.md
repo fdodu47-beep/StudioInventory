@@ -1,0 +1,60 @@
+# Funktionen – FU Studio Inventar
+
+Stand: 26.11.2026 · Version 1.20.0
+
+Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
+Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
+
+## Inventar
+
+| Funktion | Kurzbeschreibung |
+|---|---|
+| **Übersicht** | Startseite mit zuletzt bearbeiteten Geräten, Wishlist-Highlights, Eurorack-Überblick und Datenstatus. Schmale Hinweisleisten für neue Rechnungen, neue Dateien, fällige Wartung und Abo-Verlängerungen. |
+| **Gerätekatalog** | Alle Geräte mit Suche, Filter (Kategorie, Status), Sortierung, Favoriten; Listenansicht (Standard) oder Kacheln. |
+| **Gerätedetails** | Bilder (Import, Ziehen aus dem Browser, Strg+V), Notizen mit Formatierung, technische Daten, Kauf & Garantie, Dokumente, Firmware & verknüpfte Software, Links, Wartung. Zurück-Link führt zur Herkunftsseite. |
+| **Neues Gerät per Thomann-Link** | Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto aus einer Thomann-Produktseite übernehmen. |
+| **Seriennummer, Kauf & Garantie** | Seriennummer, Kaufdatum, Händler, Preis, Garantie (aus Kaufdatum berechenbar) und Kaufbelege je Gerät. |
+| **Wishlist** | Wunschgeräte mit Zielpreis und Händler-Link; mit einem Klick als gekauft ins Inventar übernehmen. |
+| **Eurorack** | Gehäuse in echter Breite (z. B. 2 × 140 HP), Module per Drag & Drop verschieben – auch zwischen Gehäusen und in das virtuelle Rack „Nicht eingebaut“. |
+| **Studio-Plan** | Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router, Verbindungssuche („Wo hängt …?“) und Belegung der MIDI-Kanäle; als PDF. |
+| **Wartung & Pflege** | Einträge wie Saitenwechsel, Setup oder Reinigung mit Kosten; Erinnerungen in Monaten pro Gerät, allgemeine Saitenwechsel-Erinnerung; Übersicht „Fällige Wartung“. |
+| **Verkaufsliste** | Geräte zum Verkauf mit Preisvorschlag (Reverb-Median), Anzeigentext für Kleinanzeigen (optional per KI formuliert), Verkauf mit Erlös und Datum, Historie. |
+
+## Software
+
+| Funktion | Kurzbeschreibung |
+|---|---|
+| **Software-Verwaltung** | DAW, Plugins, Sample-Libraries, Editoren, Treiber und Utilities mit Version, Format und Kategorie, optional mit einem Gerät verknüpft. |
+| **Lizenzen & Abos** | Lizenzverwaltung (iLok, Native Access …), Konto, verdeckter Lizenzschlüssel (Anzeigen/Kopieren), Aktivierungen, Übertragbarkeit; Abos mit Verlängerung, Kosten/Jahr und Kündigungsfrist. Hinweise 60 Tage vorher. |
+| **Installation** | Installiert auf welchem Rechner (der aktuelle Rechner ist markiert), Pfad, Größe, Installer-Datei, Download-Seite, Systemanforderungen. |
+| **Checkliste Neuinstallation** | PDF je Rechner oder für alle: erst Lizenz-Manager und Konten, dann jede Software zum Abhaken (Schlüssel nur maskiert). |
+
+## Dateien & Dokumente
+
+| Funktion | Kurzbeschreibung |
+|---|---|
+| **Dateiablage** | Rechnungen, Manuals, Software, Presets, Samples, Firmware und Treiber liegen in gleichnamigen Ordnern neben dem Datenordner (Unterordner erlaubt); die Datenbank speichert nur Verweise. Ordner in den Einstellungen änderbar. |
+| **Start-Scan** | Neue Dateien in den Ablageordnern werden beim Start erkannt und automatisch dem passenden Gerät bzw. der Software zugeordnet; unklare Fälle im Dialog „Neue Dateien zuordnen“. |
+| **Rechnungen zuordnen** | Neue PDF-Rechnungen (Thomann, Amazon, Gear4music u. a.) werden gelesen, Positionen Geräten zugeordnet; Beleg, Kaufdatum, Händler, Preis und Garantie werden übernommen. |
+| **Dokumente & Firmware** | Alle Handbücher, Belege und Firmware-Stände des Studios auf einer Seite, durchsuchbar. |
+
+## Recherche & Werte
+
+| Funktion | Kurzbeschreibung |
+|---|---|
+| **Online-Recherche** | Bilder, Beschreibung, Gebrauchtpreise (Reverb), Eurorack-Daten (ModularGrid) kostenlos; mit eigenem Claude-API-Key zusätzlich technische Daten, Neupreise, Links und Firmware per Websuche. |
+| **Hersteller-Recherche** | Findet Produktseite, Handbuch-PDFs, Software-/Firmware-Downloads und YouTube-Videos; Links werden geprüft, Handbücher landen direkt in Manuals. |
+| **Kleinanzeigen-Suche** | Deutschlandweite Suche auf kleinanzeigen.de für Wishlist, Gerätedetails und Verkauf. |
+| **Statistik** | Gesamtwert, geschätzter Marktwert, Wert nach Kategorie, Geräte nach Hersteller. |
+| **PDF-Berichte** | Gerätedatenblatt, Inventarliste, Wishlist, Studio-Plan, MIDI-Kanäle, Versicherungsliste (mit Fotos, Zeitwerten, Zwischensummen), Software-Checkliste – mit Vorschau, direkt als PDF speichern oder drucken. |
+| **CSV-Export** | Inventar als CSV für Excel. |
+
+## Daten, Sicherheit & Oberfläche
+
+| Funktion | Kurzbeschreibung |
+|---|---|
+| **Synchronisation** | Datenordner frei wählbar (z. B. Synology Drive); Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
+| **Automatische Sicherung** | Sicherung beim Beenden (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
+| **Skins** | Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium – live umschaltbar, pro Rechner. |
+| **Sprache** | Deutsch oder Englisch, pro Rechner; gespeicherte Daten bleiben deutsch und werden übersetzt angezeigt. |
+| **Fenster** | Dialoge passen sich automatisch an die Bildschirmhöhe an. |
