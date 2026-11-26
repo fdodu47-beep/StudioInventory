@@ -38,7 +38,8 @@
                         <Button Grid.Column="2" x:Name="RestartButton" Style="{StaticResource PrimaryButton}" Content="Jetzt neu starten" HorizontalAlignment="Left"
                                 Margin="14,0,0,0" Visibility="Collapsed" Click="Restart_Click" />
                     </Grid>
-                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,10,0,0" FontSize="13"
+                    <TextBlock x:Name="LanguageStatus" Style="{StaticResource Muted}" FontSize="12" Margin="0,8,0,0" />
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="13"
                                Text="Sprache der Oberfläche. Die Wahl gilt für diesen Rechner; die App startet dafür neu. Gespeicherte Daten (Kategorien, Status …) bleiben unverändert und werden nur übersetzt angezeigt." />
                 </StackPanel>
             </Border>
@@ -153,15 +154,12 @@
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                         <TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
-                        <TextBlock Style="{StaticResource H2}" Text="Rechnungen" />
+                        <TextBlock Style="{StaticResource H2}" Text="Rechnungsimport" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20"
-                               Text="Neue PDF-Rechnungen in diesem Ordner werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen." />
-                    <TextBlock x:Name="InvoiceFolderText" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
-                    <WrapPanel>
+                               Text="Neue PDF-Rechnungen im Ablageordner „Rechnungen“ (siehe unten) werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen." />
+<WrapPanel>
                         <Button Style="{StaticResource PrimaryButton}" Tag="&#xE8A5;" Content="Rechnungen jetzt zuordnen …" Margin="0,0,12,0" Click="InvoicesNow_Click" />
-                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8DE;" Content="Ordner ändern …" Margin="0,0,12,0" Click="InvoiceFolder_Click" />
-                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE838;" Content="Ordner öffnen" Click="OpenInvoiceFolder_Click" />
                     </WrapPanel>
                 </StackPanel>
             </Border>

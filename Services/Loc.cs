@@ -49,14 +49,37 @@ public static class Loc
     {
         Current = Saved;
         if (!IsEnglish) return;
-        Load();
+        try { Load(); } catch (Exception ex) { LastError = "Load: " + ex.Message; }
         Install();
+        Log($"Init: Sprache={Current}, Ressource={(ResourceFound ? "ok" : "FEHLT")}, Einträge={Exact.Count}, Muster={Patterns.Count} {LastError}");
     }
+
+    public static bool ResourceFound { get; private set; }
+    public static int Entries => Exact.Count + Patterns.Count;
+    public static int Translated { get; private set; }
+    public static int Handled { get; private set; }
+    public static string LastError { get; private set; } = "";
+
+    private static void Log(string line)
+    {
+        try
+        {
+            var f = Path.Combine(Path.GetDirectoryName(SettingsFile)!, "language.log");
+            File.AppendAllText(f, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  {line}{Environment.NewLine}");
+        }
+        catch { }
+    }
+
+    /// <summary>Kurzer Zustand für die Einstellungen (Fehlersuche).</summary>
+    public static string Status => $"{(IsEnglish ? "English" : "Deutsch")} · {Entries} · {Handled}/{Translated}" + (LastError.Length > 0 ? " · " + LastError : "");
 
     private static void Load()
     {
-        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("FUStudioInventar.Localization.en.txt");
-        if (s == null) return;
+        var asm = typeof(Loc).Assembly;
+        var name = asm.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith("en.txt", StringComparison.OrdinalIgnoreCase));
+        using var s = name == null ? null : asm.GetManifestResourceStream(name);
+        if (s == null) { LastError = "Ressource fehlt: " + string.Join(", ", asm.GetManifestResourceNames()); return; }
+        ResourceFound = true;
         using var r = new StreamReader(s);
         string line;
         while ((line = r.ReadLine()) != null)
@@ -96,6 +119,13 @@ public static class Loc
         string.Format(CultureInfo.CurrentCulture, T(template), args);
 
     private static string Translate(string text)
+    {
+        var r = TranslateCore(text);
+        if (!ReferenceEquals(r, text) && r != text) Translated++;
+        return r;
+    }
+
+    private static string TranslateCore(string text)
     {
         if (Exact.TryGetValue(text, out var en)) return en;
 
@@ -171,6 +201,7 @@ public static class Loc
     private static void OnLoaded(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement fe) return;
+        Handled++;
         try
         {
             if (fe.ToolTip is string tip) fe.ToolTip = T(tip);
@@ -200,7 +231,11 @@ public static class Loc
                     break;
             }
         }
-        catch { /* Übersetzung darf nie die Oberfläche stören */ }
+        catch (Exception ex)
+        {
+            // Übersetzung darf nie die Oberfläche stören – nur protokollieren
+            if (LastError.Length == 0) { LastError = ex.GetType().Name + ": " + ex.Message; Log("OnLoaded: " + ex); }
+        }
     }
 
     private static void OnUnloaded(object sender, RoutedEventArgs e)

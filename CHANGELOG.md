@@ -2,6 +2,12 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.20.1 – 26.11.2026
+- Einstellungen: **Rechnungen** ist jetzt ein normaler Ablageordner in der Liste „Ablageordner“ (ändern, öffnen,
+  Standard). Der Abschnitt „Rechnungsimport“ enthält nur noch „Rechnungen jetzt zuordnen …“.
+- Sprache: Diagnose für die englische Oberfläche (Zustand unter der Sprachauswahl, Protokoll `language.log` im
+  lokalen App-Ordner).
+
 ## 1.20.0 – 26.11.2026
 **Englische Oberfläche & einstellbare Ablageordner**
 - Neue Einstellung **Sprache / Language** (Einstellungen → Erscheinungsbild): Deutsch oder Englisch, gilt pro

@@ -16,11 +16,11 @@ public partial class SettingsView : UserControl
     public SettingsView()
     {
         InitializeComponent();
-        ShowInvoiceFolder();
         BuildSkins();
         BuildFolders();
         LanguageBox.ItemsSource = new[] { new LangChoice(Loc.German, "Deutsch"), new LangChoice(Loc.English, "English") };
         LanguageBox.SelectedIndex = Loc.Saved == Loc.English ? 1 : 0;
+        LanguageStatus.Text = "Aktiv: " + Loc.Status;
 
         ModelBox.ItemsSource = AppSettings.Models.Select(m => m.Label).ToList();
         int idx = Array.FindIndex(AppSettings.Models, m => m.Id == AppSettings.Model);
@@ -254,37 +254,16 @@ public partial class SettingsView : UserControl
 
     // ------------------------------------------------------------ Rechnungen
 
-    private void ShowInvoiceFolder()
-    {
-        var f = InvoiceService.Folder;
-        InvoiceFolderText.Text = f.Length == 0 ? "Kein Rechnungsordner festgelegt."
-            : (Directory.Exists(f) ? "Ordner: " + f : "Ordner (noch nicht vorhanden): " + f);
-    }
-
     private void InvoicesNow_Click(object sender, RoutedEventArgs e)
     {
         if (!InvoiceService.FolderExists)
         {
             Dlg.Show(Window.GetWindow(this), "Der Rechnungsordner existiert nicht:\n" + InvoiceService.Folder +
-                "\n\nBitte über „Ordner ändern …“ einen Ordner wählen.", "Rechnungen", MessageBoxButton.OK, MessageBoxImage.Information);
+                "\n\nBitte unter „Ablageordner“ einen Ordner wählen.", "Rechnungen", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         var w = new InvoiceImportWindow(InvoiceService.FindNew()) { Owner = Window.GetWindow(this) };
         w.ShowDialog();
-    }
-
-    private void InvoiceFolder_Click(object sender, RoutedEventArgs e)
-    {
-        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = Loc.T("Ordner mit den PDF-Rechnungen wählen") };
-        if (InvoiceService.FolderExists) dlg.InitialDirectory = InvoiceService.Folder;
-        if (dlg.ShowDialog() != true) return;
-        InvoiceService.Folder = dlg.FolderName;
-        ShowInvoiceFolder();
-    }
-
-    private void OpenInvoiceFolder_Click(object sender, RoutedEventArgs e)
-    {
-        if (InvoiceService.FolderExists) Shell.Open(InvoiceService.Folder);
     }
 
     private void ChangeDataDir_Click(object sender, RoutedEventArgs e)
@@ -480,7 +459,7 @@ public partial class SettingsView : UserControl
     private void BuildFolders()
     {
         FolderList.Children.Clear();
-        foreach (var kind in new[] { FileLibrary.KindManuals, FileLibrary.KindSoftware, FileLibrary.KindPresets, FileLibrary.KindSamples, FileLibrary.KindFirmware, FileLibrary.KindDrivers })
+        foreach (var kind in new[] { FileLibrary.KindInvoices, FileLibrary.KindManuals, FileLibrary.KindSoftware, FileLibrary.KindPresets, FileLibrary.KindSamples, FileLibrary.KindFirmware, FileLibrary.KindDrivers })
         {
             var g = new Grid { Margin = new Thickness(0, 0, 0, 10) };
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(110) });

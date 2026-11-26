@@ -1150,3 +1150,7 @@ Export	Export
 Thomann-Artikelnr.	Thomann item no.
 aus	off
 {0} Monate	{0} months
+Rechnungsimport	Invoice import
+Neue PDF-Rechnungen im Ablageordner „Rechnungen“ (siehe unten) werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.	New PDF invoices in the storage folder "Rechnungen" (see below) are recognised (Thomann, Amazon, Gear4music; other dealers with date and invoice number). The overview then shows "New invoices" – devices are suggested; receipt, purchase date, dealer, price and warranty are taken over.
+Bitte unter „Ablageordner“ einen Ordner wählen.	Please choose a folder under "Storage folders".
+Aktiv: {0}	Active: {0}
