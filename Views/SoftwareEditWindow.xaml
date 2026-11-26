@@ -79,7 +79,7 @@
                         </StackPanel>
                         <StackPanel Grid.Row="2" Grid.Column="2">
                             <TextBlock Style="{StaticResource FieldLabel}" Text="Format" />
-                            <ComboBox x:Name="FormatBox" Height="40" IsEditable="True" />
+                            <ComboBox x:Name="FormatBox" Height="40" />
                         </StackPanel>
                         <StackPanel Grid.Row="2" Grid.Column="4">
                             <TextBlock Style="{StaticResource FieldLabel}" Text="Status" />
@@ -109,7 +109,7 @@
                         </Grid.RowDefinitions>
                         <StackPanel>
                             <TextBlock Style="{StaticResource FieldLabel}" Text="Lizenzverwaltung" />
-                            <ComboBox x:Name="ManagerBox" Height="40" IsEditable="True" />
+                            <ComboBox x:Name="ManagerBox" Height="40" />
                         </StackPanel>
                         <StackPanel Grid.Column="2">
                             <TextBlock Style="{StaticResource FieldLabel}" Text="Lizenztyp" />

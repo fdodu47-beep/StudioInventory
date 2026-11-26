@@ -2,6 +2,12 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.17.1 – 26.11.2026
+- Software bearbeiten: Das Fenster war höher als der Bildschirm, die Fußleiste mit „Speichern“ lag hinter der
+  Taskleiste. Alle Dialoge passen sich jetzt an den freien Bildschirm an (Höhe, Breite, Position).
+- Software bearbeiten: „Format“ und „Lizenzverwaltung“ zeigen den gespeicherten Wert wieder an (Auswahlliste mit
+  „–“ für leer).
+
 ## 1.17.0 – 26.11.2026
 **Software-Verwaltung**
 - Neuer Bereich **Software** in der Navigation: DAW, Plugin-Instrumente und -Effekte, Sample-Libraries,

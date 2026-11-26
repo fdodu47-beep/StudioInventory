@@ -34,10 +34,10 @@ public partial class SoftwareEditWindow : Window
         DeleteButton.Visibility = _isNew ? Visibility.Collapsed : Visibility.Visible;
 
         TypeBox.ItemsSource = SoftwareCatalog.Types;
-        FormatBox.ItemsSource = SoftwareCatalog.Formats.Where(f => f != "").ToList();
+        FormatBox.ItemsSource = WithCurrent(SoftwareCatalog.Formats, s.Format);
         StatusBox.ItemsSource = SoftwareCatalog.Statuses;
         LicenseTypeBox.ItemsSource = SoftwareCatalog.LicenseTypes;
-        ManagerBox.ItemsSource = SoftwareCatalog.Managers.Where(m => m != "").ToList();
+        ManagerBox.ItemsSource = WithCurrent(SoftwareCatalog.Managers, s.LicenseManager);
 
         var devices = App.Db.GetDevices()
             .Where(d => !d.IsWishlist && (d.Status != Catalog.StatusSold || d.Id == s.DeviceId))
@@ -59,11 +59,11 @@ public partial class SoftwareEditWindow : Window
         ManufacturerBox.Text = s.Manufacturer;
         VersionBox.Text = s.Version;
         TypeBox.SelectedItem = SoftwareCatalog.Types.Contains(s.Type) ? s.Type : "Sonstiges";
-        FormatBox.Text = s.Format;
+        FormatBox.SelectedItem = Pick(FormatBox, s.Format);
         StatusBox.SelectedItem = SoftwareCatalog.Statuses.Contains(s.Status) ? s.Status : "Aktiv";
         CategoryBox.Text = s.Category;
 
-        ManagerBox.Text = s.LicenseManager;
+        ManagerBox.SelectedItem = Pick(ManagerBox, s.LicenseManager);
         LicenseTypeBox.SelectedItem = SoftwareCatalog.LicenseTypes.Contains(s.LicenseType) ? s.LicenseType : "Kauf";
         ActUsedBox.Text = s.ActivationsUsed?.ToString(CultureInfo.InvariantCulture) ?? "";
         ActTotalBox.Text = s.ActivationsTotal?.ToString(CultureInfo.InvariantCulture) ?? "";
@@ -98,8 +98,31 @@ public partial class SoftwareEditWindow : Window
         RenderDocs();
         UpdateAbo();
 
+        // nie höher als der freie Bildschirm, damit die Fußleiste mit „Speichern“ sichtbar bleibt
+        var wa = SystemParameters.WorkArea;
+        MaxHeight = wa.Height;
+        if (Height > wa.Height - 16) Height = wa.Height - 16;
+
         Loaded += (_, _) => { NameBox.Focus(); NameBox.CaretIndex = NameBox.Text.Length; };
     }
+
+    // ------------------------------------------------------------ Auswahllisten (leerer Eintrag = „–“)
+
+    private const string None = "–";
+
+    private static List<string> WithCurrent(IEnumerable<string> items, string current)
+    {
+        var list = new List<string> { None };
+        list.AddRange(items.Where(x => !string.IsNullOrWhiteSpace(x)));
+        if (!string.IsNullOrWhiteSpace(current) && !list.Contains(current)) list.Add(current.Trim());
+        return list;
+    }
+
+    private static string Pick(ComboBox box, string value) =>
+        string.IsNullOrWhiteSpace(value) ? None : value.Trim();
+
+    private static string Value(ComboBox box) =>
+        box.SelectedItem is string v && v != None ? v : "";
 
     // ------------------------------------------------------------ Lizenz
 
@@ -276,12 +299,12 @@ public partial class SoftwareEditWindow : Window
         s.Manufacturer = ManufacturerBox.Text.Trim();
         s.Version = VersionBox.Text.Trim();
         s.Type = TypeBox.SelectedItem as string ?? "Sonstiges";
-        s.Format = (FormatBox.Text ?? "").Trim();
+        s.Format = Value(FormatBox);
         s.Status = StatusBox.SelectedItem as string ?? "Aktiv";
         s.Category = CategoryBox.Text.Trim();
         s.DeviceId = (DeviceBox.SelectedItem as DeviceChoice)?.Id;
 
-        s.LicenseManager = (ManagerBox.Text ?? "").Trim();
+        s.LicenseManager = Value(ManagerBox);
         s.LicenseType = LicenseTypeBox.SelectedItem as string ?? "Kauf";
         s.LicenseKey = CurrentKey.Trim();
         s.AccountEmail = AccountBox.Text.Trim();

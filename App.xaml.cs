@@ -27,6 +27,8 @@ public partial class App : Application
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("de-DE")));
 
         DispatcherUnhandledException += OnUnhandled;
+        // Kein Fenster höher als der freie Bildschirm (sonst verschwindet die Fußleiste mit „Speichern“ hinter der Taskleiste)
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(FitToWorkArea));
         Services.SkinManager.ApplySaved();
 
         var dataDir = ResolveDataDir();
@@ -121,5 +123,16 @@ public partial class App : Application
         MessageBox.Show("Es ist ein Fehler aufgetreten:\n\n" + e.Exception.Message,
             "FU Studio Inventar", MessageBoxButton.OK, MessageBoxImage.Warning);
         e.Handled = true;
+    }
+
+    private static void FitToWorkArea(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Window w || w.WindowState != WindowState.Normal) return;
+        var wa = SystemParameters.WorkArea;
+        if (w.ActualHeight > wa.Height) { w.Height = wa.Height; }
+        if (w.ActualWidth > wa.Width) { w.Width = wa.Width; }
+        if (w.Top + w.Height > wa.Bottom) w.Top = Math.Max(wa.Top, wa.Bottom - w.Height);
+        if (w.Top < wa.Top) w.Top = wa.Top;
+        if (w.Left + w.Width > wa.Right) w.Left = Math.Max(wa.Left, wa.Right - w.Width);
     }
 }
