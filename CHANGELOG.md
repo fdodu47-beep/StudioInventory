@@ -2,6 +2,10 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.20.2 – 26.11.2026
+- Englische Oberfläche greift jetzt: Die Übersetzung lief bisher nur für das Hauptfenster (WPF meldet „Loaded“
+  nicht an alle Elemente). Jetzt werden nach jeder Layout-Änderung alle Fenster, Popups und Menüs durchlaufen.
+
 ## 1.20.1 – 26.11.2026
 - Einstellungen: **Rechnungen** ist jetzt ein normaler Ablageordner in der Liste „Ablageordner“ (ändern, öffnen,
   Standard). Der Abschnitt „Rechnungsimport“ enthält nur noch „Rechnungen jetzt zuordnen …“.

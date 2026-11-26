@@ -9,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
+using System.Windows.Media;
 
 namespace FUStudioInventar.Services;
 
@@ -177,11 +178,48 @@ public static class Loc
     private static readonly DependencyProperty DoneProperty =
         DependencyProperty.RegisterAttached("LocDone", typeof(bool), typeof(Loc), new PropertyMetadata(false));
 
+    private static readonly FrameworkElement LayoutProbe = new();
+    private static System.Windows.Threading.DispatcherTimer _timer;
+    private static bool _dirty = true;
+
+    /// <summary>
+    /// Übersetzung der Oberfläche: Nach jedem Layout-Durchgang (neue Seite, neue Zeilen, geänderte Texte, Popups)
+    /// werden alle sichtbaren Fenster und Popups durchlaufen und noch deutsche Texte ersetzt. „Loaded“-Ereignisse
+    /// reichen dafür nicht – WPF sendet sie nur an Elemente mit eigenem Handler.
+    /// </summary>
     private static void Install()
     {
-        EventManager.RegisterClassHandler(typeof(FrameworkElement), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnLoaded), true);
-        EventManager.RegisterClassHandler(typeof(FrameworkElement), FrameworkElement.UnloadedEvent, new RoutedEventHandler(OnUnloaded), true);
+        LayoutProbe.LayoutUpdated += (_, _) => _dirty = true;
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler((s, _) => WalkAll()), true);
         EventManager.RegisterClassHandler(typeof(FrameworkElement), FrameworkElement.ToolTipOpeningEvent, new ToolTipEventHandler(OnToolTip), true);
+        _timer = new System.Windows.Threading.DispatcherTimer(System.Windows.Threading.DispatcherPriority.Background)
+        { Interval = TimeSpan.FromMilliseconds(120) };
+        _timer.Tick += (_, _) => { if (_dirty) WalkAll(); };
+        _timer.Start();
+    }
+
+    private static bool _walking;
+
+    private static void WalkAll()
+    {
+        if (_walking) return;
+        _walking = true;
+        _dirty = false;
+        try
+        {
+            foreach (PresentationSource src in PresentationSource.CurrentSources)
+                if (src.RootVisual is DependencyObject root) Walk(root);
+        }
+        catch (Exception ex) { if (LastError.Length == 0) { LastError = ex.GetType().Name + ": " + ex.Message; Log("Walk: " + ex); } }
+        finally { _walking = false; }
+    }
+
+    private static void Walk(DependencyObject d)
+    {
+        if (d is FrameworkElement fe) Apply(fe);
+        int n;
+        try { n = VisualTreeHelper.GetChildrenCount(d); } catch { return; }
+        for (int i = 0; i < n; i++) Walk(VisualTreeHelper.GetChild(d, i));
     }
 
     private static void OnToolTip(object sender, ToolTipEventArgs e)
@@ -193,14 +231,9 @@ public static class Loc
         }
     }
 
-    private static readonly DependencyPropertyDescriptor TextDesc = DependencyPropertyDescriptor.FromProperty(TextBlock.TextProperty, typeof(TextBlock));
-    private static readonly DependencyPropertyDescriptor ContentDesc = DependencyPropertyDescriptor.FromProperty(ContentControl.ContentProperty, typeof(ContentControl));
-    private static readonly DependencyPropertyDescriptor HeaderDesc = DependencyPropertyDescriptor.FromProperty(HeaderedItemsControl.HeaderProperty, typeof(HeaderedItemsControl));
-    private static readonly DependencyPropertyDescriptor TitleDesc = DependencyPropertyDescriptor.FromProperty(Window.TitleProperty, typeof(Window));
 
-    private static void OnLoaded(object sender, RoutedEventArgs e)
+    private static void Apply(FrameworkElement fe)
     {
-        if (sender is not FrameworkElement fe) return;
         Handled++;
         try
         {
@@ -218,16 +251,16 @@ public static class Loc
                     if (pb.Tag is string ptag) pb.Tag = T(ptag);
                     break;
                 case HeaderedItemsControl hic:
-                    TranslateProp(hic, HeaderedItemsControl.HeaderProperty, HeaderDesc);
+                    TranslateProp(hic, HeaderedItemsControl.HeaderProperty);
                     break;
                 case HeaderedContentControl hcc:
                     if (hcc.Header is string h && !BindingOperations.IsDataBound(hcc, HeaderedContentControl.HeaderProperty)) hcc.Header = T(h);
                     break;
                 case Window w:
-                    TranslateProp(w, Window.TitleProperty, TitleDesc);
+                    TranslateProp(w, Window.TitleProperty);
                     break;
                 case ContentControl cc when cc is not Window:
-                    TranslateProp(cc, ContentControl.ContentProperty, ContentDesc);
+                    TranslateProp(cc, ContentControl.ContentProperty);
                     break;
             }
         }
@@ -235,19 +268,6 @@ public static class Loc
         {
             // Übersetzung darf nie die Oberfläche stören – nur protokollieren
             if (LastError.Length == 0) { LastError = ex.GetType().Name + ": " + ex.Message; Log("OnLoaded: " + ex); }
-        }
-    }
-
-    private static void OnUnloaded(object sender, RoutedEventArgs e)
-    {
-        if (sender is not DependencyObject d || !(bool)d.GetValue(DoneProperty)) return;
-        d.SetValue(DoneProperty, false);
-        switch (d)
-        {
-            case TextBlock tb: TextDesc.RemoveValueChanged(tb, OnTextChanged); break;
-            case HeaderedItemsControl h: HeaderDesc.RemoveValueChanged(h, OnHeaderChanged); break;
-            case Window w: TitleDesc.RemoveValueChanged(w, OnTitleChanged); break;
-            case ContentControl c: ContentDesc.RemoveValueChanged(c, OnContentChanged); break;
         }
     }
 
@@ -284,14 +304,9 @@ public static class Loc
         var txt = tb.Text;
         var t = T(txt);
         if (t != txt) tb.Text = t;
-        if (!(bool)tb.GetValue(DoneProperty))
-        {
-            tb.SetValue(DoneProperty, true);
-            TextDesc.AddValueChanged(tb, OnTextChanged);
-        }
     }
 
-    private static void TranslateProp(DependencyObject d, DependencyProperty p, DependencyPropertyDescriptor desc)
+    private static void TranslateProp(DependencyObject d, DependencyProperty p, object unused = null)
     {
         if (BindingOperations.IsDataBound(d, p)) return;
         if (d.GetValue(p) is string s)
@@ -299,30 +314,7 @@ public static class Loc
             var t = T(s);
             if (t != s) d.SetValue(p, t);
         }
-        if (!(bool)d.GetValue(DoneProperty))
-        {
-            d.SetValue(DoneProperty, true);
-            if (p == ContentControl.ContentProperty) desc.AddValueChanged(d, OnContentChanged);
-            else if (p == HeaderedItemsControl.HeaderProperty) desc.AddValueChanged(d, OnHeaderChanged);
-            else if (p == Window.TitleProperty) desc.AddValueChanged(d, OnTitleChanged);
-        }
     }
-
-    [ThreadStatic] private static bool _busy;
-
-    private static void Retranslate(DependencyObject d, DependencyProperty p)
-    {
-        if (_busy || BindingOperations.IsDataBound(d, p) || d.GetValue(p) is not string s) return;
-        var t = T(s);
-        if (t == s) return;
-        _busy = true;
-        try { d.SetValue(p, t); } finally { _busy = false; }
-    }
-
-    private static void OnTextChanged(object sender, EventArgs e) => Retranslate((DependencyObject)sender, TextBlock.TextProperty);
-    private static void OnContentChanged(object sender, EventArgs e) => Retranslate((DependencyObject)sender, ContentControl.ContentProperty);
-    private static void OnHeaderChanged(object sender, EventArgs e) => Retranslate((DependencyObject)sender, HeaderedItemsControl.HeaderProperty);
-    private static void OnTitleChanged(object sender, EventArgs e) => Retranslate((DependencyObject)sender, Window.TitleProperty);
 
     /// <summary>Alle Läufe eines FlowDocuments übersetzen (PDF-Berichte).</summary>
     public static void TranslateDocument(FlowDocument doc)
