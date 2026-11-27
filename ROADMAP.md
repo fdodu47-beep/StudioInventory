@@ -1,13 +1,16 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 26.11.2026 · aktuelle Version: 1.21.2 · English version: `ROADMAP.en.md`
+Stand: 26.11.2026 · aktuelle Version: 1.22.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
 
 ## Priorität 1 – als Nächstes
 
-_Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
+- [ ] **Dateien neu ordnen: Dokumente, Firmware, Software & Treiber, Sounds & Presets**
+  Firmware-Einträge mit Update-Datei und Changelog („Update verfügbar“ aus Dateinamen); Treiber als Software vom Typ
+  „Treiber“; Software mit mehreren Geräten verknüpfbar; neuer Bereich „Sounds & Presets“ (lizenzierte Libraries bleiben
+  Software); Seite „Dateien“ mit vier Reitern; vorhandene Daten werden automatisch umgestellt.
 
 ## Priorität 2 – Alltag & Setup
 
@@ -49,6 +52,7 @@ _Derzeit keine offenen Punkte – nächste Kandidaten aus Priorität 2._
 
 ## Erledigt
 
+- [x] Bildergalerie, Shops mit Favoriten und Abruf-Test, Datumsauswahl per Kalender (1.22.0)
 - [x] Ordnerstruktur vereinheitlicht: Data (mit Backups), Source (Quellcode, nach jedem Build aktualisiert) (1.21.0)
 - [x] Oberfläche zweisprachig (Deutsch/Englisch, Umschaltung in den Einstellungen) und einstellbare Ablageordner (1.20.0)
 - [x] Weitere Ablageordner Presets, Samples, Firmware und Treiber mit Start-Scan und Zuordnung (1.19.0)

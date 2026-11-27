@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 26.11.2026 · version 1.21.2 · German version: `FEATURES.md`
+As of 26.11.2026 · version 1.22.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -12,7 +12,9 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Overview** | Start page with recently edited devices, wishlist highlights, Eurorack overview and data status. Slim notice bars for new invoices, new files, maintenance due and subscription renewals. |
 | **Device catalog** | All devices with search, filters (category, status), sorting, favourites; list view (default) or tiles. |
 | **Device details** | Images (import, drag from the browser, Ctrl+V), formatted notes, specifications, purchase & warranty, documents, firmware & linked software, links, maintenance. The back link returns to the page you came from. |
-| **New device from a Thomann link** | Take over name, manufacturer, category, price, description, specifications and product photo from a Thomann product page. |
+| **New device from a shop** | Take over name, manufacturer, category, price, description, specifications and product photo from the product page of a registered shop (Thomann, Music Store, your own); a copied link is recognised automatically, favourite shops offer "Search at …". |
+| **Shops** | Shop list in the settings with favourites and a fetch test; price comparison in the favourite shops from the wishlist. |
+| **Image gallery** | All device images as tiles with search and filters; a click opens the device. |
 | **Serial number, purchase & warranty** | Serial number, purchase date, dealer, price, warranty (can be calculated from the purchase date) and receipts per device. |
 | **Wishlist** | Wanted devices with target price and dealer link; move to the inventory as bought with one click. |
 | **Eurorack** | Cases at their real width (e.g. 2 × 140 HP); move modules by drag & drop – also between cases and into the virtual rack "Not installed". |
@@ -57,4 +59,4 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Automatic backup** | Backup on exit into `Data\Backups` (only after changes), number to keep adjustable, restore via the settings. |
 | **Skins** | Studio Teal, Light, Vintage Amp, Synthwave, Aluminium – switchable live, per computer. |
 | **Language** | German or English, per computer (restart). Interface, messages and PDF reports are translated; stored data stays German and is displayed translated. Dictionary: `Localization/en.txt`. |
-| **Windows** | Dialogs automatically fit the screen height; context menus always use the normal font. |
+| **Windows** | Dialogs automatically fit the screen height; context menus always use the normal font; date fields with a calendar in the skin colours. |

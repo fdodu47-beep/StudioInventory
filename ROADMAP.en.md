@@ -1,13 +1,16 @@
 # Roadmap – FU Studio Inventar
 
-As of 26.11.2026 · current version: 1.21.2 · German version: `ROADMAP.md`
+As of 26.11.2026 · current version: 1.22.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
 
 ## Priority 1 – next
 
-_No open items at the moment – next candidates come from priority 2._
+- [ ] **Reorganise files: documents, firmware, software & drivers, sounds & presets**
+  Firmware entries with update file and changelog ("Update available" from file names); drivers as software of type
+  "driver"; software linkable to several devices; new section "Sounds & presets" (licensed libraries stay software);
+  page "Files" with four tabs; existing data is converted automatically.
 
 ## Priority 2 – everyday use & setup
 
@@ -48,6 +51,7 @@ _No open items at the moment – next candidates come from priority 2._
 
 ## Done
 
+- [x] Image gallery, shops with favourites and fetch test, date picker with calendar (1.22.0)
 - [x] Folder structure unified: Data (with Backups), Source (source code, updated after every build) (1.21.0)
 - [x] Bilingual interface (German/English, switch in the settings) and configurable storage folders (1.20.0)
 - [x] Additional storage folders Presets, Samples, Firmware and Treiber with start scan and assignment (1.19.0)

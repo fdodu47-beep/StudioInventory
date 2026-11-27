@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 26.11.2026 · Version 1.21.2 · English version: `FEATURES.en.md`
+Stand: 26.11.2026 · Version 1.22.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -12,7 +12,9 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Übersicht** | Startseite mit zuletzt bearbeiteten Geräten, Wishlist-Highlights, Eurorack-Überblick und Datenstatus. Schmale Hinweisleisten für neue Rechnungen, neue Dateien, fällige Wartung und Abo-Verlängerungen. |
 | **Gerätekatalog** | Alle Geräte mit Suche, Filter (Kategorie, Status), Sortierung, Favoriten; Listenansicht (Standard) oder Kacheln. |
 | **Gerätedetails** | Bilder (Import, Ziehen aus dem Browser, Strg+V), Notizen mit Formatierung, technische Daten, Kauf & Garantie, Dokumente, Firmware & verknüpfte Software, Links, Wartung. Zurück-Link führt zur Herkunftsseite. |
-| **Neues Gerät per Thomann-Link** | Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto aus einer Thomann-Produktseite übernehmen. |
+| **Neues Gerät aus einem Shop** | Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto aus der Produktseite eines eingetragenen Shops (Thomann, Music Store, eigene) übernehmen; ein kopierter Link wird automatisch erkannt, Favoriten-Shops bieten „Bei … suchen“. |
+| **Shops** | Shop-Liste in den Einstellungen mit Favoriten und Abruf-Test; Preisvergleich in den Favoriten-Shops aus der Wishlist. |
+| **Bildergalerie** | Alle Gerätebilder als Kacheln mit Suche und Filtern; Klick öffnet das Gerät. |
 | **Seriennummer, Kauf & Garantie** | Seriennummer, Kaufdatum, Händler, Preis, Garantie (aus Kaufdatum berechenbar) und Kaufbelege je Gerät. |
 | **Wishlist** | Wunschgeräte mit Zielpreis und Händler-Link; mit einem Klick als gekauft ins Inventar übernehmen. |
 | **Eurorack** | Gehäuse in echter Breite (z. B. 2 × 140 HP), Module per Drag & Drop verschieben – auch zwischen Gehäusen und in das virtuelle Rack „Nicht eingebaut“. |
@@ -57,4 +59,4 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Automatische Sicherung** | Sicherung beim Beenden in `Data\Backups` (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
 | **Skins** | Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium – live umschaltbar, pro Rechner. |
 | **Sprache** | Deutsch oder Englisch, pro Rechner (Neustart). Übersetzt werden Oberfläche, Meldungen und PDF-Berichte; gespeicherte Daten bleiben deutsch und werden übersetzt angezeigt. Wörterbuch: `Localization/en.txt`. |
-| **Fenster** | Dialoge passen sich automatisch an die Bildschirmhöhe an; Kontextmenüs verwenden immer die normale Schrift. |
+| **Fenster** | Dialoge passen sich automatisch an die Bildschirmhöhe an; Kontextmenüs verwenden immer die normale Schrift; Datumsfelder mit Kalender in den Farben des Skins. |

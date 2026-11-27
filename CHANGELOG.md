@@ -2,6 +2,17 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.22.0 – 27.11.2026
+- **Bildergalerie:** Klick auf „Gerätebilder“ zeigt eine Kachelansicht aller Bilder (Suche, Kategorie, „Nur Hauptbilder“,
+  „Nur Inventar“, „Nur Wishlist“); Klick auf eine Kachel öffnet das Gerät, zurück geht es in die Galerie.
+- **Shops statt nur Thomann:** Neuer Abschnitt Einstellungen → Shops (vorbelegt: Thomann, Music Store) mit Favoriten
+  und Abruf-Test beim Hinzufügen („Testen & speichern“ zeigt, was erkannt wird). Der Dialog „Neues Gerät“ übernimmt
+  einen kopierten Produktlink eines eingetragenen Shops automatisch (auch nach dem Zurückwechseln aus dem Browser) und
+  bietet „Bei … suchen“ für die Favoriten. Händler, Link-Titel und Artikelnummer heißen nach dem Shop.
+  Der Button „Von Thomann-Link“ in Katalog und Wishlist entfällt; die Wishlist hat stattdessen „Preisvergleich“.
+- **Datumsauswahl:** Alle Datumsfelder haben einen Kalender in den Farben des Skins (mit „Heute“/„Leeren“); freie
+  Eingabe wie „04.2025“ bleibt möglich.
+
 ## 1.21.2 – 26.11.2026
 - Englisch: Beim Wechsel der Bereiche blitzten kurz die deutschen Texte auf. Die Übersetzung läuft jetzt direkt im
   Layout-Durchgang, bevor das Bild gezeichnet wird; bereits geprüfte Elemente werden übersprungen.
