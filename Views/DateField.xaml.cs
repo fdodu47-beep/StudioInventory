@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Markup;
 using FUStudioInventar.Services;
 
@@ -62,6 +63,7 @@ public partial class DateField : UserControl
         if (_picking || Cal.SelectedDate is not DateTime d) return;
         Box.Text = d.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
         PickButton.IsChecked = false;
+        Mouse.Capture(null);   // Kalender hält sonst die Maus fest (nächster Klick ginge verloren)
         Box.Focus();
         Box.CaretIndex = Box.Text.Length;
     }
