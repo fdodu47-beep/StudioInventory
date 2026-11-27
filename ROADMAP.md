@@ -14,10 +14,19 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 - [ ] **Firmware-Updates online prüfen**
   Neueste Firmware-Version beim Hersteller abfragen und mit dem Stand bzw. der Update-Datei im Ordner Firmware vergleichen.
-
 - [ ] **Windows-Installer**
   Setup mit Startmenü-Eintrag, Desktop-Verknüpfung, Deinstallation und Update über eine neue Version; der Datenordner
   (z. B. in Synology Drive) bleibt davon unberührt.
+- [ ] **Firmware-Stand direkt vom Gerät lesen**
+  Angeschlossene USB-MIDI-Geräte per Standard-Anfrage (SysEx „Identity Request“) nach ihrer Firmware-Version fragen und
+  den Stand automatisch eintragen; zusammen mit den Update-Dateien zeigt das, wo ein Update ansteht.
+- [ ] **Termine in den Kalender**
+  Abo-Verlängerungen mit Kündigungsfrist, Garantie-Enden und fällige Wartung als Kalenderdatei (.ics) exportieren.
+- [ ] **Datenqualität prüfen**
+  Bericht: Geräte ohne Seriennummer, Beleg oder Bild, Verweise auf fehlende Dateien, mögliche doppelte Einträge.
+- [ ] **Zweites Sicherungsziel**
+  Zusätzliche Sicherung von Datenbank und Ablageordnern auf eine externe Platte oder in einen zweiten Ordner – Schutz,
+  falls ein Synchronisationsfehler sich auf alle Rechner überträgt.
 
 ## Priorität 3 – Überblick & Markt
 
@@ -29,6 +38,13 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
   Das Inventar auch auf dem Mac, unter Linux, auf Handy/Tablet und im Browser nutzen. Dafür muss die Oberfläche
   (heute WPF, nur Windows) auf eine plattformübergreifende Technik umgestellt werden (z. B. .NET MAUI/Avalonia oder
   eine Web-Oberfläche); die Daten (SQLite-Datenbank und Ablageordner) bleiben gleich.
+- [ ] **Schadenfall-Paket**
+  Ein Klick erzeugt eine ZIP-Datei mit Fotos, Seriennummern, Belegen und Zeitwerten aller oder ausgewählter Geräte für
+  die Versicherung.
+- [ ] **Songs & Projekte**
+  Zu einem Song festhalten, welche Geräte, Presets, Patchbay-Setups und MIDI-Kanäle verwendet wurden.
+- [ ] **Globale Suche (Strg+K)**
+  Ein Suchfeld für Geräte, Software, Dateien und Notizen gleichzeitig, mit direktem Sprung zum Treffer.
 
 ## Priorität 4 – später
 
@@ -39,6 +55,8 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
   Listen (z. B. Gitarren-Tabelle) selbst einlesen; Spaltenzuordnung im Dialog; Export des gesamten Inventars.
 - [ ] **Text-PDF-Export** _(niedrige Priorität)_
   Berichte als echtes Text-PDF statt Seitenbildern: Text markier- und durchsuchbar, kleinere Dateien.
+- [ ] **Änderungsverlauf je Gerät**
+  Wann sich Preis, Status oder Firmware-Stand geändert haben und auf welchem Rechner (pc-mucke/pc-athome).
 
 ## Weitere Ideen
 

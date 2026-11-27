@@ -18,6 +18,16 @@ Completed items are ticked off and marked with the version in which they were im
 - [ ] **Windows installer**
   Setup with Start menu entry, desktop shortcut, uninstall and updating to a new version; the data folder
   (e.g. in Synology Drive) is not touched.
+- [ ] **Read the firmware version from the device**
+  Ask connected USB MIDI devices for their firmware version via the standard request (SysEx "Identity Request") and
+  enter it automatically; together with the update files this shows where an update is due.
+- [ ] **Dates in the calendar**
+  Export subscription renewals with notice periods, warranty ends and maintenance due as a calendar file (.ics).
+- [ ] **Data quality check**
+  Report: devices without serial number, receipt or image, references to missing files, possible duplicate entries.
+- [ ] **Second backup target**
+  Additional backup of the database and storage folders to an external drive or a second folder – protection in case a
+  synchronisation error spreads to all computers.
 
 ## Priority 3 – overview & market
 
@@ -29,6 +39,13 @@ Completed items are ticked off and marked with the version in which they were im
   Use the inventory on the Mac, on Linux, on phone/tablet and in the browser. This requires moving the interface
   (today WPF, Windows only) to a cross-platform technology (e.g. .NET MAUI/Avalonia or a web interface); the data
   (SQLite database and storage folders) stays the same.
+- [ ] **Insurance claim package**
+  One click creates a ZIP file with photos, serial numbers, receipts and current values of all or selected devices for
+  the insurance.
+- [ ] **Songs & projects**
+  Record for a song which devices, presets, patchbay setups and MIDI channels were used.
+- [ ] **Global search (Ctrl+K)**
+  One search field for devices, software, files and notes at once, jumping straight to the result.
 
 ## Priority 4 – later
 
@@ -39,6 +56,8 @@ Completed items are ticked off and marked with the version in which they were im
   Read in your own lists (e.g. a guitar table); column mapping in a dialog; export of the entire inventory.
 - [ ] **Text PDF export** _(low priority)_
   Reports as real text PDFs instead of page images: selectable and searchable text, smaller files.
+- [ ] **Change history per device**
+  When price, status or firmware version changed and on which computer (pc-mucke/pc-athome).
 
 ## Further ideas
 
