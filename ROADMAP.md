@@ -15,12 +15,20 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 - [ ] **Firmware-Updates online prüfen**
   Neueste Firmware-Version beim Hersteller abfragen und mit dem Stand bzw. der Update-Datei im Ordner Firmware vergleichen.
 
+- [ ] **Windows-Installer**
+  Setup mit Startmenü-Eintrag, Desktop-Verknüpfung, Deinstallation und Update über eine neue Version; der Datenordner
+  (z. B. in Synology Drive) bleibt davon unberührt.
+
 ## Priorität 3 – Überblick & Markt
 
 - [ ] **Wertentwicklung**
   Kaufpreis vs. Marktwert über die Zeit (Verlauf der Reverb-Abfragen speichern), Diagramm in der Statistik.
 - [ ] **Wunschliste mit Preisalarm**
   Thomann-/Reverb-Preise der Wunschliste regelmäßig prüfen, Hinweis bei Preissenkung.
+- [ ] **Andere Plattformen: macOS, Linux, Android, iOS und Webanwendung**
+  Das Inventar auch auf dem Mac, unter Linux, auf Handy/Tablet und im Browser nutzen. Dafür muss die Oberfläche
+  (heute WPF, nur Windows) auf eine plattformübergreifende Technik umgestellt werden (z. B. .NET MAUI/Avalonia oder
+  eine Web-Oberfläche); die Daten (SQLite-Datenbank und Ablageordner) bleiben gleich.
 
 ## Priorität 4 – später
 

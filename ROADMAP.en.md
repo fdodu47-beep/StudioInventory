@@ -15,12 +15,20 @@ Completed items are ticked off and marked with the version in which they were im
 - [ ] **Check firmware updates online**
   Query the latest firmware version from the manufacturer and compare it with the installed version or the update file in the Firmware folder.
 
+- [ ] **Windows installer**
+  Setup with Start menu entry, desktop shortcut, uninstall and updating to a new version; the data folder
+  (e.g. in Synology Drive) is not touched.
+
 ## Priority 3 – overview & market
 
 - [ ] **Value development**
   Purchase price vs. market value over time (store the history of Reverb queries), chart in the statistics.
 - [ ] **Wishlist with price alert**
   Check Thomann/Reverb prices of the wishlist regularly, notice when a price drops.
+- [ ] **Other platforms: macOS, Linux, Android, iOS and web app**
+  Use the inventory on the Mac, on Linux, on phone/tablet and in the browser. This requires moving the interface
+  (today WPF, Windows only) to a cross-platform technology (e.g. .NET MAUI/Avalonia or a web interface); the data
+  (SQLite database and storage folders) stays the same.
 
 ## Priority 4 – later
 
