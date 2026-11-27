@@ -24,6 +24,8 @@
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.10" />
     <!-- PDF-Text lesen (Rechnungsimport) -->
     <PackageReference Include="PdfPig" Version="0.1.9" />
+    <!-- Edge-Engine für Shops mit Bot-Schutz (Music Store) -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2849.39" />
   </ItemGroup>
 
   <ItemGroup>

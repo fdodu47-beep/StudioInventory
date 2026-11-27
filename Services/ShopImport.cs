@@ -48,6 +48,11 @@ public static class ShopImport
         c.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36");
         c.DefaultRequestHeaders.Accept.ParseAdd("text/html,application/xhtml+xml;q=0.9,*/*;q=0.8");
         c.DefaultRequestHeaders.AcceptLanguage.ParseAdd("de-DE,de;q=0.9,en;q=0.7");
+        c.DefaultRequestHeaders.TryAddWithoutValidation("Upgrade-Insecure-Requests", "1");
+        c.DefaultRequestHeaders.TryAddWithoutValidation("Sec-Fetch-Dest", "document");
+        c.DefaultRequestHeaders.TryAddWithoutValidation("Sec-Fetch-Mode", "navigate");
+        c.DefaultRequestHeaders.TryAddWithoutValidation("Sec-Fetch-Site", "none");
+        c.DefaultRequestHeaders.TryAddWithoutValidation("Sec-Fetch-User", "?1");
         return c;
     }
 
@@ -76,6 +81,17 @@ public static class ShopImport
         catch (HttpRequestException ex) { p.Problem = "Seite nicht erreichbar: " + ex.Message; }
 
         if (!string.IsNullOrEmpty(html)) ParseHtml(html, p);
+
+        // Bot-Schutz (z. B. 403 bei Music Store): Seite mit der Edge-Engine laden
+        if (string.IsNullOrWhiteSpace(p.Name) && !ct.IsCancellationRequested && BrowserFetch.Available)
+        {
+            var viaBrowser = await BrowserFetch.GetHtmlAsync(p.Url, ct);
+            if (!string.IsNullOrEmpty(viaBrowser))
+            {
+                ParseHtml(viaBrowser, p);
+                if (!string.IsNullOrWhiteSpace(p.Name)) p.Problem = "";
+            }
+        }
 
         if (string.IsNullOrWhiteSpace(p.Name))
         {
