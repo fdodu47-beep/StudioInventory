@@ -36,7 +36,17 @@ public static class Shops
     {
         new Shop { Name = "Thomann", Domain = "thomann.de, thomann.at, thomann.ch, thomannmusic.com, thomann.co.uk", SearchUrl = "https://www.thomann.de/de/search_dir.html?sw={q}", Favorite = true },
         new Shop { Name = "Music Store", Domain = "musicstore.de, musicstore.com", Favorite = true },
+        new Shop { Name = "Just Music", Domain = "justmusic.de" },
+        new Shop { Name = "Musikhaus Kirstein", Domain = "kirstein.de" },
+        new Shop { Name = "Session", Domain = "session.de" },
+        new Shop { Name = "Musik Produktiv", Domain = "musik-produktiv.de, musik-produktiv.com" },
+        new Shop { Name = "Schneidersladen", Domain = "schneidersladen.de" },
+        new Shop { Name = "Bax-Shop", Domain = "bax-shop.de" },
+        new Shop { Name = "Gear4music", Domain = "gear4music.de, gear4music.com" },
     };
+
+    /// <summary>Vorschlags-Shops, die nach einem Update einmalig zur gespeicherten Liste hinzukommen.</summary>
+    private const string AddedKey = "shops_suggestions_v2";
 
     public static List<Shop> All()
     {
@@ -48,7 +58,23 @@ public static class Shops
                 _cache = JsonSerializer.Deserialize<List<Shop>>(json) ?? Defaults();
         }
         catch { }
-        return _cache ??= Defaults();
+        if (_cache == null) { _cache = Defaults(); return _cache; }
+        AddSuggestionsOnce();
+        return _cache;
+    }
+
+    /// <summary>Neue Vorschlags-Shops einmalig ergänzen (bereits vorhandene Domains werden übersprungen).</summary>
+    private static void AddSuggestionsOnce()
+    {
+        try
+        {
+            if (App.Db.GetMeta(AddedKey) == "1") return;
+            var known = _cache.SelectMany(s => s.Domains).ToHashSet();
+            var added = Defaults().Where(d => !d.Domains.Any(known.Contains)).ToList();
+            if (added.Count > 0) { _cache.AddRange(added); App.Db.SetMeta(MetaKey, JsonSerializer.Serialize(_cache)); }
+            App.Db.SetMeta(AddedKey, "1");
+        }
+        catch { /* beim nächsten Start erneut */ }
     }
 
     public static void Save(List<Shop> list)
