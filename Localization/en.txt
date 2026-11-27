@@ -1252,3 +1252,7 @@ In deinen Favoriten-Shops suchen (Einstellungen → Shops)	Search in your favour
 In allen Favoriten suchen	Search in all favourites
 Noch keine Favoriten-Shops. Unter Einstellungen → Shops einen Shop als Favorit markieren.	No favourite shops yet. Mark a shop as favourite under Settings → Shops.
 Preisvergleich	Price comparison
+# --- Date picker
+Datum im Kalender wählen	Choose date in the calendar
+Heute	Today
+Leeren	Clear
