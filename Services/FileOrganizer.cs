@@ -99,8 +99,12 @@ public static class FileOrganizer
     {
         var ids = deviceIds.ToList();
         var all = App.Db.GetSoftware();
+        // nur dieselbe Datei oder derselbe Treiber in anderer Version (gleicher Name ohne Versionsnummer) gilt als vorhanden –
+        // keine unscharfe Namenssuche, sonst passt z. B. „… Treiber“ auf jede Datei im Ordner Treiber
+        var stem = FileLibrary.GuessSoftware(path).Name;
         var existing = all.FirstOrDefault(s => string.Equals(s.InstallerPath, path, StringComparison.OrdinalIgnoreCase))
-                       ?? FileLibrary.MatchSoftware(FileLibrary.Relative(path), all.Where(s => s.IsDriver || ids.Any(s.DeviceIds.Contains)));
+                       ?? all.FirstOrDefault(s => s.IsDriver && !string.IsNullOrWhiteSpace(s.InstallerPath)
+                                                  && string.Equals(FileLibrary.GuessSoftware(s.InstallerPath).Name, stem, StringComparison.OrdinalIgnoreCase));
         if (existing != null)
         {
             foreach (var d in ids) App.Db.LinkSoftwareDevice(existing.Id, d);

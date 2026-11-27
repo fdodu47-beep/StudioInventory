@@ -2,6 +2,11 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.23.1 – 27.11.2026
+- Fehler behoben: Beim Anlegen von Treibern aus dem Ordner Treiber wurden verschiedene Treiber zu einem Eintrag
+  zusammengefasst (der Ordnername „Treiber“ zählte als Namenstreffer). Ein Treiber gilt jetzt nur bei gleicher Datei oder
+  gleichem Namen ohne Versionsnummer als vorhanden; Ordnernamen zählen bei der Zuordnung nicht mehr.
+
 ## 1.23.0 – 27.11.2026
 - **Dateien neu geordnet:** Statt „Dokumente & Firmware“ gibt es die Seite **Dateien** mit vier Reitern: Dokumente
   (Handbücher, Kurzanleitungen, Belege), Firmware, Software & Treiber und Sounds & Presets. Jeder Reiter zeigt Gerät,

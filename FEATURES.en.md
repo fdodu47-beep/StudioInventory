@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 27.11.2026 · version 1.23.0 · German version: `FEATURES.md`
+As of 27.11.2026 · version 1.23.1 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.

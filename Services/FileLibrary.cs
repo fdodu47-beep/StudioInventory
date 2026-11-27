@@ -400,7 +400,9 @@ public static class FileLibrary
     private static readonly HashSet<string> Stop = new(StringComparer.OrdinalIgnoreCase)
     {
         "the", "and", "und", "mk", "mkii", "mk2", "mki", "black", "edition", "white", "de", "en", "manual", "user", "guide",
-        "handbuch", "anleitung", "pdf", "v1", "v2", "version", "quick", "start", "online", "bedienungsanleitung"
+        "handbuch", "anleitung", "pdf", "v1", "v2", "version", "quick", "start", "online", "bedienungsanleitung",
+        // Namen der Ablageordner und Arten – stehen in jedem Pfad und dürfen nicht als Treffer zählen
+        "treiber", "driver", "drivers", "firmware", "software", "presets", "samples", "manuals", "rechnungen", "setup", "installer"
     };
 
     private static List<string> Tokens(string text) =>
