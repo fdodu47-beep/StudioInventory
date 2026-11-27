@@ -2,6 +2,10 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.22.1 – 27.11.2026
+- Fehler behoben: „Bearbeiten“, „Neues Gerät“ und „Neuer Wunsch“ meldeten „Fehler beim Erstellen von
+  LostKeyboardFocus …“ (neues Datumsfeld mit Kalender).
+
 ## 1.22.0 – 27.11.2026
 - **Bildergalerie:** Klick auf „Gerätebilder“ zeigt eine Kachelansicht aller Bilder (Suche, Kategorie, „Nur Hauptbilder“,
   „Nur Inventar“, „Nur Wishlist“); Klick auf eine Kachel öffnet das Gerät, zurück geht es in die Galerie.

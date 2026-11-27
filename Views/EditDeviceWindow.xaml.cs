@@ -352,7 +352,7 @@ public partial class EditDeviceWindow : Window
 
     // ------------------------------------------------------------ Kauf & Garantie
 
-    private void PurchaseDate_LostFocus(object sender, RoutedEventArgs e)
+    private void PurchaseDate_LostFocus(object sender, KeyboardFocusChangedEventArgs e)
     {
         if (Fmt.TryParseFlexDate(PurchaseDateBox.Text, out var stored) && stored.Length > 0)
             PurchaseDateBox.Text = Fmt.FlexDate(stored);
