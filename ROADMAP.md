@@ -12,6 +12,16 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Priorität 2 – Alltag & Setup
 
+- [ ] **Internationalisierung (i18n/l10n)**
+  Echte Mehrsprachigkeit statt Übersetzung per Wörterbuch:
+  Texte über Schlüssel mit einer Sprachdatei je Sprache (weitere Sprachen = nur eine neue Datei);
+  Datum, Zahlen und Währung nach Sprache/Region;
+  Kategorien, Status und Typen als neutrale Codes in der Datenbank (automatische Umstellung);
+  Einzahl/Mehrzahl;
+  Sprachwechsel ohne Neustart;
+  PDF-Berichte und Anzeigentexte in der gewählten Sprache.
+  Grundlage für die spätere Portierung auf andere Plattformen.
+
 - [ ] **Firmware-Updates online prüfen**
   Neueste Firmware-Version beim Hersteller abfragen und mit dem Stand bzw. der Update-Datei im Ordner Firmware vergleichen.
 - [ ] **Windows-Installer**
@@ -37,7 +47,8 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 - [ ] **Andere Plattformen: macOS, Linux, Android, iOS und Webanwendung**
   Das Inventar auch auf dem Mac, unter Linux, auf Handy/Tablet und im Browser nutzen. Dafür muss die Oberfläche
   (heute WPF, nur Windows) auf eine plattformübergreifende Technik umgestellt werden (z. B. .NET MAUI/Avalonia oder
-  eine Web-Oberfläche); die Daten (SQLite-Datenbank und Ablageordner) bleiben gleich.
+  eine Web-Oberfläche); die Daten (SQLite-Datenbank und Ablageordner) und die Sprachdateien aus der
+  Internationalisierung bleiben gleich.
 - [ ] **Schadenfall-Paket**
   Ein Klick erzeugt eine ZIP-Datei mit Fotos, Seriennummern, Belegen und Zeitwerten aller oder ausgewählter Geräte für
   die Versicherung.

@@ -12,6 +12,16 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Priority 2 – everyday use & setup
 
+- [ ] **Internationalisation (i18n/l10n)**
+  Real multi-language support instead of dictionary translation:
+  texts via keys with one language file per language (more languages = just a new file);
+  date, number and currency formats by language/region;
+  categories, statuses and types stored as neutral codes in the database (automatic conversion);
+  singular/plural;
+  switching language without a restart;
+  PDF reports and ad texts in the selected language.
+  Basis for the later port to other platforms.
+
 - [ ] **Check firmware updates online**
   Query the latest firmware version from the manufacturer and compare it with the installed version or the update file in the Firmware folder.
 
@@ -38,7 +48,7 @@ Completed items are ticked off and marked with the version in which they were im
 - [ ] **Other platforms: macOS, Linux, Android, iOS and web app**
   Use the inventory on the Mac, on Linux, on phone/tablet and in the browser. This requires moving the interface
   (today WPF, Windows only) to a cross-platform technology (e.g. .NET MAUI/Avalonia or a web interface); the data
-  (SQLite database and storage folders) stays the same.
+  (SQLite database and storage folders) and the language files from the internationalisation stay the same.
 - [ ] **Insurance claim package**
   One click creates a ZIP file with photos, serial numbers, receipts and current values of all or selected devices for
   the insurance.
