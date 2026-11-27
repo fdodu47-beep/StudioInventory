@@ -157,7 +157,7 @@ public static class Loc
         }
 
         // mehrteilige Texte: Zeilen, Sätze bzw. „ · “-Abschnitte einzeln übersetzen
-        foreach (var sep in new[] { "\n", "  ·  ", " · ", " – " })
+        foreach (var sep in new[] { "\n", "  ·  ", " · ", " – ", ", " })
         {
             if (!text.Contains(sep, StringComparison.Ordinal)) continue;
             var parts = text.Split(sep);

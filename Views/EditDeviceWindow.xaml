@@ -54,7 +54,7 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Style="{StaticResource FieldLabel}" Text="Von Thomann übernehmen – Link zur Produktseite einfügen" />
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="Von Thomann übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)" />
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />

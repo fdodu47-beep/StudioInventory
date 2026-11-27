@@ -24,6 +24,7 @@ public partial class EditDeviceWindow : Window
 
     private DownloadedImage _thomannImage;
     private bool _thomannBusy;
+    private bool _fromClipboard;
 
     public EditDeviceWindow(DeviceDetails existing, string presetStatus = null, string presetCategory = null, string thomannUrl = null)
     {
@@ -63,10 +64,22 @@ public partial class EditDeviceWindow : Window
             SuggestId();
 
             ThomannPanel.Visibility = Visibility.Visible;
-            if (thomannUrl != null)
+            // Liegt ein Thomann-Link in der Zwischenablage, wird er automatisch übernommen und abgerufen
+            var fromClipboard = false;
+            if (string.IsNullOrWhiteSpace(thomannUrl))
+            {
+                thomannUrl = ThomannClipboard.Url();
+                fromClipboard = thomannUrl.Length > 0;
+            }
+            if (!string.IsNullOrWhiteSpace(thomannUrl))
             {
                 ThomannUrlBox.Text = thomannUrl;
-                if (ThomannImport.IsThomannUrl(thomannUrl)) Loaded += (_, _) => ThomannFetch_Click(this, new RoutedEventArgs());
+                if (ThomannImport.IsThomannUrl(thomannUrl))
+                    Loaded += (_, _) =>
+                    {
+                        _fromClipboard = fromClipboard;
+                        ThomannFetch_Click(this, new RoutedEventArgs());
+                    };
             }
         }
         else
@@ -193,6 +206,11 @@ public partial class EditDeviceWindow : Window
                 ? "Übernommen: Name, Hersteller" + (found.Count > 0 ? ", " + string.Join(", ", found) : "") + ". Bitte prüfen und speichern."
                 : "Die Produktseite ließ sich nicht lesen (" + p.Problem + "). Name und Hersteller wurden aus dem Link abgeleitet – "
                   + "„Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.";
+            if (_fromClipboard)
+            {
+                ThomannStatus.Text = "Link aus der Zwischenablage übernommen. " + ThomannStatus.Text;
+                _fromClipboard = false;
+            }
             LookupAfterSave.IsChecked = !p.FromPage;
         }
         catch (OperationCanceledException)

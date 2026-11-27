@@ -1189,3 +1189,6 @@ Nur Wishlist	Wishlist only
 {0} Bilder von {1} Geräten	{0} images of {1} devices
 Keine Bilder gefunden. Bilder fügst du in der Detailansicht eines Geräts hinzu – per Import, Ziehen aus dem Browser, Strg+V oder Online-Recherche.	No images found. Add images in a device's detail view – by import, dragging from the browser, Ctrl+V or online research.
 Zurück zu den Gerätebildern	Back to device images
+Von Thomann übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)	Take over from Thomann – paste the product page link (a copied link is taken over automatically)
+Link aus der Zwischenablage übernommen. {0}	Link taken over from the clipboard. {0}
+{0} technische Daten	{0} specifications

@@ -138,8 +138,6 @@
                 <TextBlock Style="{StaticResource Subtitle}" Text="Durchsuche und verwalte dein Studioequipment." />
             </StackPanel>
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
-                <Button Style="{StaticResource SecondaryButton}" Tag="&#xE71B;" Content="Von Thomann-Link" Margin="0,0,12,0"
-                        Click="NewFromThomann_Click" ToolTip="Neues Gerät aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)" />
                 <Button Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Neues Gerät" Click="NewDevice_Click" />
             </StackPanel>
         </Grid>

@@ -63,7 +63,6 @@ public partial class WishlistView : UserControl
         MainWindow.Instance.OpenDevice(d.Id);
     }
 
-    private void NewFromThomann_Click(object sender, RoutedEventArgs e) => New(Services.ThomannClipboard.Url());
 
     private void New_Click(object sender, RoutedEventArgs e) => New(null);
 

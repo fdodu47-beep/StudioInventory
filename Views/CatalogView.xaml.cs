@@ -194,7 +194,6 @@ public partial class CatalogView : UserControl
         ApplyFilter();
     }
 
-    private void NewFromThomann_Click(object sender, RoutedEventArgs e) => NewDevice(Services.ThomannClipboard.Url());
 
     private void NewDevice_Click(object sender, RoutedEventArgs e) => NewDevice(null);
 
