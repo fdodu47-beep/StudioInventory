@@ -506,7 +506,7 @@ public class SoundItem
 /// <summary>Versionsnummern vergleichen („1.03b3“, „v2.1.3“, „0104“).</summary>
 public static class FwVersion
 {
-    private static (List<int> Nums, string Rest) Parse(string v)
+    private static (List<int> Nums, string Tail) Parse(string v)
     {
         var m = Regex.Match((v ?? "").Trim().TrimStart('v', 'V'), @"^(\d+(?:\.\d+)*)(.*)$");
         if (!m.Success) return (new List<int>(), v ?? "");
