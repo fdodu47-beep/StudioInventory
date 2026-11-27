@@ -1178,3 +1178,14 @@ Produktseite	Product page
 Firmware Downloads	Firmware downloads
 Treiber & Software	Drivers & software
 Handbücher	Manuals
+# --- Image gallery
+Alle Bilder deiner Geräte auf einen Blick – Klick auf ein Bild öffnet das Gerät.	All images of your devices at a glance – click an image to open the device.
+Gerät, Hersteller, Kategorie oder Inventar-ID suchen …	Search device, manufacturer, category or inventory ID …
+Alle Bilder	All images
+Nur Hauptbilder	Main images only
+Nur Inventar	Inventory only
+Nur Wishlist	Wishlist only
+1 Bild	1 image
+{0} Bilder von {1} Geräten	{0} images of {1} devices
+Keine Bilder gefunden. Bilder fügst du in der Detailansicht eines Geräts hinzu – per Import, Ziehen aus dem Browser, Strg+V oder Online-Recherche.	No images found. Add images in a device's detail view – by import, dragging from the browser, Ctrl+V or online research.
+Zurück zu den Gerätebildern	Back to device images

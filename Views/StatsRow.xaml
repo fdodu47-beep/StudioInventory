@@ -41,7 +41,7 @@
             </Viewbox>
         </Button>
 
-        <Button x:Name="CardImages" Grid.Column="2" Height="104" Style="{StaticResource CardButton}" Click="Devices_Click">
+        <Button x:Name="CardImages" Grid.Column="2" Height="104" Style="{StaticResource CardButton}" Click="Images_Click">
             <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="26,0,14,0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Style="{StaticResource StatIcon}" Text="&#xE8B9;" />

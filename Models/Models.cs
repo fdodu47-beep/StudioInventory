@@ -357,6 +357,20 @@ public class DeviceImage
     public int SortOrder { get; set; }
 }
 
+/// <summary>Bild mit Gerätedaten für die Bildergalerie.</summary>
+public class GalleryImage
+{
+    public long Id { get; set; }
+    public long DeviceId { get; set; }
+    public string Path { get; set; } = "";
+    public int SortOrder { get; set; }
+    public string DeviceName { get; set; } = "";
+    public string Manufacturer { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string Status { get; set; } = "";
+    public string InventoryId { get; set; } = "";
+}
+
 public class DeviceDocument
 {
     public long Id { get; set; }

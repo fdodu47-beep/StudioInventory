@@ -26,6 +26,7 @@ public partial class StatsRow : UserControl
     }
 
     private void Devices_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Devices);
+    private void Images_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Images);
     private void Wishlist_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Wishlist);
     private void Eurorack_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Eurorack);
 }

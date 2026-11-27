@@ -819,6 +819,25 @@ ON CONFLICT(file_key) DO UPDATE SET numbers=excluded.numbers, status=excluded.st
 
     // ------------------------------------------------------------ Bilder
 
+    /// <summary>Alle Bilder aller Geräte (für die Bildergalerie), mit Gerätename, Kategorie und Status.</summary>
+    public List<GalleryImage> GetAllImages()
+    {
+        var list = new List<GalleryImage>();
+        using var c = Open();
+        using var cmd = Cmd(c, null, @"SELECT i.id, i.device_id, i.path, i.sort_order, d.name, d.manufacturer, d.category, d.status, d.inventory_id
+FROM device_images i JOIN devices d ON d.id = i.device_id
+ORDER BY d.name COLLATE NOCASE, i.sort_order, i.id");
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+            list.Add(new GalleryImage
+            {
+                Id = L(r, "id"), DeviceId = L(r, "device_id"), Path = Resolve(S(r, "path")), SortOrder = (int)L(r, "sort_order"),
+                DeviceName = S(r, "name"), Manufacturer = S(r, "manufacturer"), Category = S(r, "category"), Status = S(r, "status"),
+                InventoryId = S(r, "inventory_id")
+            });
+        return list;
+    }
+
     public void AddImage(long deviceId, string path)
     {
         using var c = Open();

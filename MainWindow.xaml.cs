@@ -32,11 +32,11 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------ Navigation
 
-    public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Software, Documents, Statistics, Settings }
+    public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Software, Documents, Images, Statistics, Settings }
 
     private RadioButton NavFor(Page page) => page switch
         {
-            Page.Devices => NavDevices,
+            Page.Devices or Page.Images => NavDevices,
             Page.Wishlist => NavWishlist,
             Page.Sale => NavSale,
             Page.Eurorack => NavEurorack,
@@ -57,6 +57,7 @@ public partial class MainWindow : Window
         Page.Eurorack => "Zurück zur Rackansicht",
         Page.Studio => "Zurück zum Studio-Plan",
         Page.Software => "Zurück zur Software",
+        Page.Images => "Zurück zu den Gerätebildern",
         Page.Documents => "Zurück zu Dokumente & Firmware",
         Page.Statistics => "Zurück zur Statistik",
         Page.Settings => "Zurück zu den Einstellungen",
@@ -65,6 +66,15 @@ public partial class MainWindow : Window
 
     public void Navigate(Page page)
     {
+        if (page == Page.Images)
+        {
+            // Bildergalerie hat keinen eigenen Navigationspunkt – „Geräte“ bleibt markiert
+            _suppressNav = true;
+            NavDevices.IsChecked = true;
+            _suppressNav = false;
+            ShowPage(Page.Images);
+            return;
+        }
         var target = NavFor(page);
         if (target.IsChecked == true) ShowPage(page);
         else target.IsChecked = true;
@@ -130,6 +140,7 @@ public partial class MainWindow : Window
             Page.Eurorack => new EurorackView(),
             Page.Studio => new StudioPlanView(),
             Page.Software => new SoftwareView(),
+            Page.Images => new ImagesView(),
             Page.Documents => new DocumentsView(),
             Page.Statistics => new StatisticsView(),
             Page.Settings => new SettingsView(),
