@@ -90,9 +90,25 @@ public static class PdfExporter
 
         if (det.Firmware.Count > 0)
         {
-            doc.Blocks.Add(SectionTitle("Firmware & Software"));
-            doc.Blocks.Add(GridTable(new[] { "Komponente", "Version", "Status" }, new double[] { 3, 1.5, 1.5 },
-                det.Firmware.Select(x => new[] { x.Component, x.Version, x.State })));
+            doc.Blocks.Add(SectionTitle("Firmware"));
+            doc.Blocks.Add(GridTable(new[] { "Komponente", "Version", "Status", "Dateien" }, new double[] { 2.4, 1.6, 1.5, 1 },
+                det.Firmware.Select(x => new[] { x.Component, x.VersionText, x.DisplayState, x.FilesText })));
+        }
+
+        var sws = App.Db.GetSoftwareForDevice(d.Id);
+        if (sws.Count > 0)
+        {
+            doc.Blocks.Add(SectionTitle("Software & Treiber"));
+            doc.Blocks.Add(GridTable(new[] { "Name", "Typ", "Version", "Status" }, new double[] { 3, 1.8, 1.2, 1.4 },
+                sws.Select(x => new[] { x.Name, x.Type, x.Version, x.Status })));
+        }
+
+        var sounds = App.Db.GetSounds(d.Id);
+        if (sounds.Count > 0)
+        {
+            doc.Blocks.Add(SectionTitle("Sounds & Presets"));
+            doc.Blocks.Add(GridTable(new[] { "Datei", "Art", "Notiz" }, new double[] { 3, 1.2, 2.5 },
+                sounds.Select(x => new[] { x.Title, x.Kind, x.Notes })));
         }
 
         if (det.Links.Count > 0)

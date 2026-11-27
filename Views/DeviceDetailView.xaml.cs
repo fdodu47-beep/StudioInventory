@@ -104,9 +104,9 @@ public partial class DeviceDetailView : UserControl
         ReceiptInfo.Text = receipts.Count == 0
             ? "Kein Beleg hinterlegt."
             : "Beleg: " + string.Join(", ", receipts.Select(d => d.Title)) + "  (unter Dokumente)";
-        var sws = App.Db.GetSoftwareForDevice(_det.Device.Id);
-        FirmwareEmpty.Visibility = _det.Firmware.Count == 0 && sws.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        RenderSoftware(sws);
+        RenderFirmware();
+        RenderSoftware(App.Db.GetSoftwareForDevice(_det.Device.Id));
+        RenderSounds();
         LinksEmpty.Visibility = _det.Links.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
         _imageIndex = Math.Min(_imageIndex, Math.Max(0, _det.Images.Count - 1));
@@ -337,7 +337,11 @@ public partial class DeviceDetailView : UserControl
         };
         if (dlg.ShowDialog() != true) return;
         foreach (var f in dlg.FileNames)
-            App.Db.AddDocument(FileStore.CopyDocument(_id, f));
+        {
+            // je nach Art in Manuals, Firmware, Treiber, Presets oder Samples ablegen und im passenden Bereich eintragen
+            var doc = FileStore.CopyDocument(_id, f);
+            FileOrganizer.AttachToDevice(_id, doc.Path);
+        }
         Reload();
     }
 
@@ -483,29 +487,214 @@ public partial class DeviceDetailView : UserControl
         Load();
     }
 
-    // ------------------------------------------------------------ verknüpfte Software
+    // ------------------------------------------------------------ Firmware (Einträge mit Dateien)
 
-    private void RenderSoftware(List<Software> sws)
+    private T Res<T>(string key) => (T)FindResource(key);
+
+    private void RenderFirmware()
     {
-        SwList.Children.Clear();
-        foreach (var sw in sws)
+        FwList.Children.Clear();
+        FirmwareEmpty.Visibility = _det.Firmware.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        foreach (var f in _det.Firmware)
         {
-            SwList.Children.Add(new Border { Height = 1, Background = (Brush)FindResource("DividerBrush") });
-            var g = new Grid { Height = 48, Cursor = System.Windows.Input.Cursors.Hand, Background = Brushes.Transparent, ToolTip = "Software bearbeiten" };
+            FwList.Children.Add(new Border { Height = 1, Background = Res<Brush>("DividerBrush") });
+            var g = new Grid { Height = 48 };
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(38) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            g.Children.Add(new TextBlock { Style = (Style)FindResource("Icon"), Text = sw.TypeGlyph, FontSize = 18, Foreground = (Brush)FindResource("TextMutedBrush"), Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
-            var n = new TextBlock { Text = sw.Name, FontSize = 14, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+            g.Children.Add(new TextBlock { Style = Res<Style>("Icon"), Text = f.Glyph, FontSize = 18, Foreground = Res<Brush>("TextMutedBrush"), Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+            var n = new TextBlock { Text = f.Component, FontSize = 14, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
             Grid.SetColumn(n, 1); g.Children.Add(n);
-            var v = new TextBlock { Text = string.IsNullOrWhiteSpace(sw.Version) ? "" : sw.Version, FontSize = 14, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 14, 0) };
+            var v = new TextBlock { Text = f.VersionText, FontSize = 14, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 14, 0) };
             Grid.SetColumn(v, 2); g.Children.Add(v);
-            var pill = new Border { CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3, 10, 3), BorderThickness = new Thickness(1), BorderBrush = sw.StatusBrush, VerticalAlignment = VerticalAlignment.Center };
-            pill.Child = new TextBlock { Text = sw.Status, FontSize = 12.5, Foreground = sw.StatusBrush };
+            var pill = new Border { CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3, 10, 3), BorderThickness = new Thickness(1), BorderBrush = f.StateBrush, Background = Res<Brush>("OkPillBgBrush"), VerticalAlignment = VerticalAlignment.Center };
+            var ps = new StackPanel { Orientation = Orientation.Horizontal };
+            ps.Children.Add(new TextBlock { Text = f.DisplayState, FontSize = 12.5, Foreground = f.StateBrush });
+            ps.Children.Add(new TextBlock { Text = f.StateGlyph, FontFamily = (FontFamily)FindResource("IconFont"), FontSize = 11, Foreground = f.StateBrush, Margin = new Thickness(7, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+            pill.Child = ps;
             Grid.SetColumn(pill, 3); g.Children.Add(pill);
+            FwList.Children.Add(g);
+
+            foreach (var file in f.Files)
+            {
+                var row = new Grid { Height = 34, Margin = new Thickness(38, 0, 0, 0) };
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(32) });
+                var open = new Button { Style = Res<Style>("RowButton"), Padding = new Thickness(2, 0, 2, 0), ToolTip = file.Path };
+                var sp = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+                sp.Children.Add(new TextBlock { Text = file.Title, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 230, VerticalAlignment = VerticalAlignment.Center });
+                sp.Children.Add(new TextBlock { Text = file.Meta, Style = Res<Style>("Muted"), FontSize = 12, Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+                open.Content = sp;
+                var path = file.Path;
+                open.Click += (_, _) => OpenFile(path);
+                row.Children.Add(open);
+                var fileId = file.Id;
+                var menu = MenuButton(new (string, Action)[]
+                {
+                    ("Öffnen", () => OpenFile(path)),
+                    ("Im Explorer anzeigen", () => Shell.ShowInExplorer(path)),
+                    ("Als Update-Datei markieren", () => { App.Db.SetFirmwareFileRole(fileId, FirmwareFile.RoleUpdate); Reload(); }),
+                    ("Als Changelog markieren", () => { App.Db.SetFirmwareFileRole(fileId, FirmwareFile.RoleChangelog); Reload(); }),
+                    ("Als Anleitung markieren", () => { App.Db.SetFirmwareFileRole(fileId, FirmwareFile.RoleGuide); Reload(); }),
+                    ("Als Update-Tool markieren", () => { App.Db.SetFirmwareFileRole(fileId, FirmwareFile.RoleTool); Reload(); }),
+                    ("Entfernen", () => { if (ConfirmRemove(file.Title)) { App.Db.RemoveFirmwareFile(fileId); Reload(); } })
+                });
+                Grid.SetColumn(menu, 1);
+                row.Children.Add(menu);
+                FwList.Children.Add(row);
+            }
+        }
+    }
+
+    private void AddFirmwareFile_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog { Title = Loc.T("Firmware-Dateien hinzufügen"), Filter = Loc.T("Alle Dateien|*.*"), Multiselect = true };
+        if (dlg.ShowDialog() != true) return;
+        foreach (var f in dlg.FileNames)
+        {
+            var placed = FileLibrary.PlaceIn(f, FileLibrary.KindFirmware, _det.Device.Name);
+            FileOrganizer.AddFirmwareFile(_id, placed);
+        }
+        Reload();
+    }
+
+    // ------------------------------------------------------------ Sounds & Presets
+
+    private void RenderSounds()
+    {
+        SoundsList.Children.Clear();
+        var list = App.Db.GetSounds(_id);
+        SoundsEmpty.Visibility = list.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        foreach (var s in list)
+        {
+            SoundsList.Children.Add(new Border { Height = 1, Background = Res<Brush>("DividerBrush") });
+            var g = new Grid { Height = 50 };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
+            var open = new Button { Style = Res<Style>("RowButton"), Padding = new Thickness(2, 0, 2, 0), ToolTip = Loc.T("Öffnen") };
+            var mg = new Grid();
+            mg.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(40) });
+            mg.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            var badge = new Border { Width = 28, Height = 34, CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(1), Background = Res<Brush>("FileBadgeBgBrush"), BorderBrush = Res<Brush>("FileBadgeBorderBrush"), HorizontalAlignment = HorizontalAlignment.Left };
+            badge.Child = new TextBlock { Text = s.Extension.Length > 4 ? s.Extension[..4] : s.Extension, FontSize = 9, FontWeight = FontWeights.Bold, Foreground = Res<Brush>("FileBadgeTextBrush"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 4) };
+            mg.Children.Add(badge);
+            var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            texts.Children.Add(new TextBlock { Text = s.Title, FontSize = 14, TextTrimming = TextTrimming.CharacterEllipsis });
+            texts.Children.Add(new TextBlock { Text = s.Meta, Style = Res<Style>("Muted"), FontSize = 12, Margin = new Thickness(0, 2, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis });
+            Grid.SetColumn(texts, 1); mg.Children.Add(texts);
+            open.Content = mg;
+            var path = s.Path;
+            open.Click += (_, _) => OpenFile(path);
+            g.Children.Add(open);
+            var item = s;
+            var menu = MenuButton(new (string, Action)[]
+            {
+                ("Öffnen", () => OpenFile(path)),
+                ("Im Explorer anzeigen", () => Shell.ShowInExplorer(path)),
+                ("Notiz bearbeiten …", () =>
+                {
+                    var note = TextPrompt.Ask(Window.GetWindow(this), "Notiz", Loc.F("Notiz zu „{0}“ (z. B. „Bass für Song X“):", item.Title), item.Notes);
+                    if (note != null) { App.Db.UpdateSoundNotes(item.Id, note.Trim()); RenderSounds(); }
+                }),
+                ("Entfernen", () => { if (ConfirmRemove(item.Title)) { App.Db.RemoveSound(item.Id); RenderSounds(); } })
+            });
+            Grid.SetColumn(menu, 1); g.Children.Add(menu);
+            SoundsList.Children.Add(g);
+        }
+    }
+
+    private void AddSound_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = Loc.T("Sounds & Presets hinzufügen"),
+            Filter = Loc.T("Sounds, Presets, Samples|*.syx;*.mid;*.midi;*.zip;*.wav;*.aif;*.aiff;*.flac;*.fxp;*.fxb;*.vstpreset;*.prg;*.pdf;*.txt|Alle Dateien|*.*"),
+            Multiselect = true
+        };
+        if (dlg.ShowDialog() != true) return;
+        foreach (var f in dlg.FileNames)
+        {
+            var kind = SoundItem.KindOf(f) == "Sample" ? FileLibrary.KindSamples : FileLibrary.KindPresets;
+            var placed = FileLibrary.PlaceIn(f, kind, _det.Device.Name);
+            App.Db.AddSound(new SoundItem { DeviceId = _id, Title = System.IO.Path.GetFileName(placed), Path = placed, Kind = SoundItem.KindOf(placed), AddedAt = DateTime.Now });
+        }
+        RenderSounds();
+    }
+
+    // ------------------------------------------------------------ Hilfen
+
+    private Button MenuButton((string Label, Action Act)[] actions)
+    {
+        var b = new Button { Style = Res<Style>("IconButton"), Content = "\uE712", VerticalAlignment = VerticalAlignment.Center };
+        var cm = new ContextMenu();
+        foreach (var (label, act) in actions)
+        {
+            var mi = new MenuItem { Header = Loc.T(label) };
+            mi.Click += (_, _) => act();
+            cm.Items.Add(mi);
+        }
+        b.ContextMenu = cm;
+        b.Click += (_, _) => { cm.PlacementTarget = b; cm.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom; cm.IsOpen = true; };
+        return b;
+    }
+
+    private static void OpenFile(string path)
+    {
+        if (string.IsNullOrEmpty(path) || !System.IO.File.Exists(path))
+        {
+            Dlg.Show("Die Datei wurde nicht gefunden:\n" + path, "Datei", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        Shell.Open(path);
+    }
+
+    private static bool ConfirmRemove(string title) =>
+        Dlg.Show(Loc.F("„{0}“ aus der Liste entfernen? Die Datei selbst bleibt im Ordner.", title), "Entfernen",
+            MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+
+    // ------------------------------------------------------------ verknüpfte Software & Treiber
+
+    private void RenderSoftware(List<Software> sws)
+    {
+        SwList.Children.Clear();
+        SwEmpty.Visibility = sws.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        foreach (var sw in sws)
+        {
+            SwList.Children.Add(new Border { Height = 1, Background = Res<Brush>("DividerBrush") });
+            var g = new Grid { Height = 50 };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
+            var main = new Button { Style = Res<Style>("RowButton"), Padding = new Thickness(2, 0, 2, 0), ToolTip = Loc.T("Software bearbeiten") };
+            var mg = new Grid();
+            mg.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
+            mg.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            mg.Children.Add(new TextBlock { Style = Res<Style>("Icon"), Text = sw.TypeGlyph, FontSize = 18, Foreground = Res<Brush>("TextMutedBrush"), Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+            var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            texts.Children.Add(new TextBlock { Text = sw.Name, FontSize = 14, TextTrimming = TextTrimming.CharacterEllipsis });
+            var others = sw.DeviceNames.Where(n => n != _det.Device.Name).ToList();
+            var sub = string.Join("  ·  ", new[] { sw.Type, string.IsNullOrWhiteSpace(sw.Version) ? "" : "v" + sw.Version.TrimStart('v', 'V'),
+                others.Count > 0 ? Loc.F("auch für {0}", string.Join(", ", others)) : "" }.Where(x => !string.IsNullOrWhiteSpace(x)));
+            texts.Children.Add(new TextBlock { Text = sub, Style = Res<Style>("Muted"), FontSize = 12, Margin = new Thickness(0, 2, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis });
+            Grid.SetColumn(texts, 1); mg.Children.Add(texts);
+            main.Content = mg;
             var id = sw.Id;
-            g.MouseLeftButtonUp += (_, _) => EditSoftware(id);
+            main.Click += (_, _) => EditSoftware(id);
+            g.Children.Add(main);
+            var pill = new Border { CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3, 10, 3), BorderThickness = new Thickness(1), BorderBrush = sw.StatusBrush, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 4, 0) };
+            pill.Child = new TextBlock { Text = sw.Status, FontSize = 12.5, Foreground = sw.StatusBrush };
+            Grid.SetColumn(pill, 1); g.Children.Add(pill);
+            var installer = sw.InstallerPath;
+            var acts = new List<(string, Action)> { ("Bearbeiten", () => EditSoftware(id)) };
+            if (!string.IsNullOrWhiteSpace(installer))
+            {
+                acts.Add(("Installer starten / öffnen", () => OpenFile(installer)));
+                acts.Add(("Im Explorer anzeigen", () => Shell.ShowInExplorer(installer)));
+            }
+            acts.Add(("Verknüpfung mit diesem Gerät lösen", () => { App.Db.UnlinkSoftwareDevice(id, _id); RenderSoftware(App.Db.GetSoftwareForDevice(_id)); }));
+            var menu = MenuButton(acts.ToArray());
+            Grid.SetColumn(menu, 2); g.Children.Add(menu);
             SwList.Children.Add(g);
         }
     }
@@ -518,10 +707,31 @@ public partial class DeviceDetailView : UserControl
 
     private void AddSoftware_Click(object sender, RoutedEventArgs e)
     {
-        var w = new SoftwareEditWindow(0, _det.Device.Id) { Owner = Window.GetWindow(this) };
-        if (w.ShowDialog() != true) return;
-        var sws = App.Db.GetSoftwareForDevice(_det.Device.Id);
-        FirmwareEmpty.Visibility = _det.Firmware.Count == 0 && sws.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        RenderSoftware(sws);
+        var linked = App.Db.GetSoftwareForDevice(_id).Select(s => s.Id).ToHashSet();
+        var cm = new ContextMenu();
+        var create = new MenuItem { Header = Loc.T("Neue Software oder neuen Treiber anlegen …") };
+        create.Click += (_, _) =>
+        {
+            var w = new SoftwareEditWindow(0, _det.Device.Id) { Owner = Window.GetWindow(this) };
+            if (w.ShowDialog() == true) RenderSoftware(App.Db.GetSoftwareForDevice(_id));
+        };
+        cm.Items.Add(create);
+        var free = App.Db.GetSoftware().Where(s => !linked.Contains(s.Id)).OrderBy(s => s.IsDriver ? 0 : 1).ThenBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        if (free.Count > 0)
+        {
+            cm.Items.Add(new Separator());
+            var existing = new MenuItem { Header = Loc.T("Vorhandene verknüpfen") };
+            foreach (var s in free)
+            {
+                var mi = new MenuItem { Header = s.IsDriver ? s.Name + "  (" + Loc.T("Treiber") + ")" : s.Name };
+                var sid = s.Id;
+                mi.Click += (_, _) => { App.Db.LinkSoftwareDevice(sid, _id); RenderSoftware(App.Db.GetSoftwareForDevice(_id)); };
+                existing.Items.Add(mi);
+            }
+            cm.Items.Add(existing);
+        }
+        cm.PlacementTarget = sender as UIElement;
+        cm.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+        cm.IsOpen = true;
     }
 }

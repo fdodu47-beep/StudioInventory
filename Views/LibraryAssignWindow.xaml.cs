@@ -119,9 +119,8 @@ public partial class LibraryAssignWindow : Window
     {
         if (u.Kind != FileLibrary.KindSoftware)
         {
-            if (target is Target { DeviceId: long devId }) App.Db.AddDocument(FileLibrary.Doc(devId, u.Path));
-            else if (target is Target { SoftwareId: long sId })
-                App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = sId, Title = u.FileName, Path = u.Path, DocType = FileStore.Describe(u.Path).DocType, AddedAt = DateTime.Now });
+            if (target is Target { DeviceId: long devId }) FileOrganizer.AttachToDevice(devId, u.Path);
+            else if (target is Target { SoftwareId: long sId }) FileOrganizer.AttachToSoftware(sId, u.Path);
             else { Dlg.Show("Bitte zuerst ein Gerät oder eine Software wählen.", "Zuordnen", MessageBoxButton.OK, MessageBoxImage.Information); return; }
         }
         else if (target is string s && s == NewSoftware)
@@ -138,9 +137,7 @@ public partial class LibraryAssignWindow : Window
         }
         else if (target is DeviceChoice { Id: long swId })
         {
-            var sw = App.Db.GetSoftware(swId);
-            if (sw != null && string.IsNullOrWhiteSpace(sw.InstallerPath) && FileLibrary.IsInstaller(u.Path)) App.Db.SetInstallerPath(swId, u.Path);
-            else App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = swId, Title = u.FileName, Path = u.Path, DocType = FileLibrary.IsInstaller(u.Path) ? "Installer" : "Dokument", AddedAt = DateTime.Now });
+            FileOrganizer.AttachToSoftware(swId, u.Path);
         }
         else return;
         FileLibrary.Remove(u);

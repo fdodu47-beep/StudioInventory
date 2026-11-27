@@ -156,6 +156,9 @@ public partial class App : Application
             }
             else if (Db.GetMeta("library_migrated") != "1")
                 Db.SetMeta("library_migrated", "1");
+            var organized = FileOrganizer.MigrateOnce();
+            if (!string.IsNullOrEmpty(organized))
+                LibraryMessage = string.IsNullOrEmpty(LibraryMessage) ? organized : LibraryMessage + "  ·  " + organized;
             FileLibrary.Scan();
         }
         catch (Exception ex)

@@ -108,7 +108,7 @@
 
                         <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,16,16,22" />
 
-                        <RadioButton x:Name="NavDocuments" Style="{StaticResource NavButton}" Tag="&#xE8A5;" Content="Dokumente  ·  Firmware" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavDocuments" Style="{StaticResource NavButton}" Tag="&#xE8A5;" Content="Dateien" Checked="Nav_Checked" Click="Nav_Click" />
                         <RadioButton x:Name="NavStats" Style="{StaticResource NavButton}" Tag="&#xE9D2;" Content="Statistik  ·  PDF" Checked="Nav_Checked" Click="Nav_Click" />
                         <RadioButton x:Name="NavSettings" Style="{StaticResource NavButton}" Tag="&#xE713;" Content="Einstellungen" Checked="Nav_Checked" Click="Nav_Click" />
                     </StackPanel>

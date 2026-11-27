@@ -63,21 +63,26 @@ public partial class Database
     {
         var list = new List<Software>();
         using var c = Open();
-        using var cmd = Cmd(c, null, SoftwareSelect + " ORDER BY s.name COLLATE NOCASE");
-        using var r = cmd.ExecuteReader();
-        while (r.Read()) list.Add(ReadSoftware(r));
+        using (var cmd = Cmd(c, null, SoftwareSelect + " ORDER BY s.name COLLATE NOCASE"))
+        using (var r = cmd.ExecuteReader())
+            while (r.Read()) list.Add(ReadSoftware(r));
+        var map = ReadSoftwareDevices(c);
+        foreach (var s in list) ApplyDevices(s, map);
         return list;
     }
 
     public Software GetSoftware(long id)
     {
         using var c = Open();
-        using var cmd = Cmd(c, null, SoftwareSelect + " WHERE s.id=$id", ("$id", id));
-        using var r = cmd.ExecuteReader();
-        return r.Read() ? ReadSoftware(r) : null;
+        Software sw;
+        using (var cmd = Cmd(c, null, SoftwareSelect + " WHERE s.id=$id", ("$id", id)))
+        using (var r = cmd.ExecuteReader())
+            sw = r.Read() ? ReadSoftware(r) : null;
+        if (sw != null) ApplyDevices(sw, ReadSoftwareDevices(c));
+        return sw;
     }
 
-    public List<Software> GetSoftwareForDevice(long deviceId) => GetSoftware().Where(s => s.DeviceId == deviceId).ToList();
+    public List<Software> GetSoftwareForDevice(long deviceId) => GetSoftware().Where(s => s.DeviceIds.Contains(deviceId)).ToList();
 
     /// <summary>Neu anlegen (Id = 0) oder aktualisieren; liefert die Id.</summary>
     public long SaveSoftware(Software s, IEnumerable<SoftwareLink> links)
@@ -114,6 +119,8 @@ free_updates_until=$fu,installed_on=$inst,install_path=$ipath,size_gb=$size,down
 device_id=$dev,notes=$notes,updated_at=$now WHERE id=$id", p);
             upd.ExecuteNonQuery();
         }
+        var devIds = s.DeviceIds?.Count > 0 ? s.DeviceIds : (s.DeviceId is long one ? new List<long> { one } : new List<long>());
+        WriteSoftwareDevices(c, tx, id, devIds);
         if (links != null)
         {
             using (var del = Cmd(c, tx, "DELETE FROM software_links WHERE software_id=$id", ("$id", id))) del.ExecuteNonQuery();

@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 27.11.2026 · version 1.22.2 · German version: `FEATURES.md`
+As of 27.11.2026 · version 1.23.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -11,7 +11,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 |---|---|
 | **Overview** | Start page with recently edited devices, wishlist highlights, Eurorack overview and data status. Slim notice bars for new invoices, new files, maintenance due and subscription renewals. |
 | **Device catalog** | All devices with search, filters (category, status), sorting, favourites; list view (default) or tiles. |
-| **Device details** | Images (import, drag from the browser, Ctrl+V), formatted notes, specifications, purchase & warranty, documents, firmware & linked software, links, maintenance. The back link returns to the page you came from. |
+| **Device details** | Images (import, drag from the browser, Ctrl+V), formatted notes, specifications, purchase & warranty, documents, firmware with files, software & drivers, sounds & presets, links, maintenance. The back link returns to the page you came from. |
 | **New device from a shop** | Take over name, manufacturer, category, price, description, specifications and product photo from the product page of a registered shop (Thomann, Music Store, your own); a copied link is recognised automatically, favourite shops offer "Search at …". |
 | **Shops** | Shop list in the settings (pre-filled with Thomann, Music Store, Just Music, Kirstein, Session, Musik Produktiv, Schneidersladen, Bax-Shop, Gear4music and others) with favourites and a fetch test; shops with bot protection are read via the Edge engine (WebView2); price comparison in the favourite shops from the wishlist. |
 | **Image gallery** | All device images as tiles with search and filters; a click opens the device. |
@@ -26,7 +26,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 
 | Feature | Short description |
 |---|---|
-| **Software management** | DAWs, plugins, sample libraries, editors, drivers and utilities with version, format and category, optionally linked to a device. |
+| **Software management** | DAWs, plugins, sample libraries, editors, drivers and utilities with version, format and category, linkable to any number of devices (e.g. one driver for several devices). |
 | **Licenses & subscriptions** | License management (iLok, Native Access …), account, hidden license key (show/copy), activations, transferability; subscriptions with renewal, cost per year and notice period. Notices 60 days in advance. |
 | **Installation** | Installed on which computer (the current computer is marked), path, size, installer file, download page, system requirements. |
 | **Reinstall checklist** | PDF per computer or for all: license managers and accounts first, then every piece of software to tick off (keys masked only). |
@@ -38,7 +38,10 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **File storage** | Invoices, manuals, software, presets, samples, firmware and drivers are stored in folders of the same name (Rechnungen, Manuals, Software, Presets, Samples, Firmware, Treiber) next to the data folder (subfolders allowed); the database only stores references. All seven folders can be changed in the settings under "Storage folders". |
 | **Start scan** | New files in the storage folders are detected at program start and automatically assigned to the matching device or software; unclear cases go to the dialog "Assign new files". |
 | **Assign invoices** | New PDF invoices (Thomann, Amazon, Gear4music and others) are read and their items assigned to devices; receipt, purchase date, dealer, price and warranty are taken over. |
-| **Documents & firmware** | All manuals, receipts and firmware versions of the studio on one page, searchable. |
+| **"Files" page** | Four searchable tabs: documents (manuals, quick start guides, receipts) · firmware · software & drivers · sounds & presets; menu with open, show in Explorer, remove; "Open folder". |
+| **Firmware with files** | Update files, changelogs, instructions and update programs attached to the firmware entry; version detected from the file name, "Update available" when the file is newer than the entered version; helper files of unpacked update programs are hidden. |
+| **Drivers** | Files in the Treiber folder are automatically created as software of type "driver" with version and installer and linked to the matching devices. |
+| **Sounds & presets** | SysEx files, presets and sample packs per device or software, with a note (e.g. "bass for song X"); stored in Presets or Samples. |
 
 ## Research & values
 

@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 27.11.2026 · Version 1.22.2 · English version: `FEATURES.en.md`
+Stand: 27.11.2026 · Version 1.23.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -11,7 +11,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 |---|---|
 | **Übersicht** | Startseite mit zuletzt bearbeiteten Geräten, Wishlist-Highlights, Eurorack-Überblick und Datenstatus. Schmale Hinweisleisten für neue Rechnungen, neue Dateien, fällige Wartung und Abo-Verlängerungen. |
 | **Gerätekatalog** | Alle Geräte mit Suche, Filter (Kategorie, Status), Sortierung, Favoriten; Listenansicht (Standard) oder Kacheln. |
-| **Gerätedetails** | Bilder (Import, Ziehen aus dem Browser, Strg+V), Notizen mit Formatierung, technische Daten, Kauf & Garantie, Dokumente, Firmware & verknüpfte Software, Links, Wartung. Zurück-Link führt zur Herkunftsseite. |
+| **Gerätedetails** | Bilder (Import, Ziehen aus dem Browser, Strg+V), Notizen mit Formatierung, technische Daten, Kauf & Garantie, Dokumente, Firmware mit Dateien, Software & Treiber, Sounds & Presets, Links, Wartung. Zurück-Link führt zur Herkunftsseite. |
 | **Neues Gerät aus einem Shop** | Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto aus der Produktseite eines eingetragenen Shops (Thomann, Music Store, eigene) übernehmen; ein kopierter Link wird automatisch erkannt, Favoriten-Shops bieten „Bei … suchen“. |
 | **Shops** | Shop-Liste in den Einstellungen (vorbelegt u. a. Thomann, Music Store, Just Music, Kirstein, Session, Musik Produktiv, Schneidersladen, Bax-Shop, Gear4music) mit Favoriten und Abruf-Test; Shops mit Bot-Schutz werden über die Edge-Engine (WebView2) gelesen; Preisvergleich in den Favoriten-Shops aus der Wishlist. |
 | **Bildergalerie** | Alle Gerätebilder als Kacheln mit Suche und Filtern; Klick öffnet das Gerät. |
@@ -26,7 +26,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 
 | Funktion | Kurzbeschreibung |
 |---|---|
-| **Software-Verwaltung** | DAW, Plugins, Sample-Libraries, Editoren, Treiber und Utilities mit Version, Format und Kategorie, optional mit einem Gerät verknüpft. |
+| **Software-Verwaltung** | DAW, Plugins, Sample-Libraries, Editoren, Treiber und Utilities mit Version, Format und Kategorie, mit beliebig vielen Geräten verknüpfbar (z. B. ein Treiber für mehrere Geräte). |
 | **Lizenzen & Abos** | Lizenzverwaltung (iLok, Native Access …), Konto, verdeckter Lizenzschlüssel (Anzeigen/Kopieren), Aktivierungen, Übertragbarkeit; Abos mit Verlängerung, Kosten/Jahr und Kündigungsfrist. Hinweise 60 Tage vorher. |
 | **Installation** | Installiert auf welchem Rechner (der aktuelle Rechner ist markiert), Pfad, Größe, Installer-Datei, Download-Seite, Systemanforderungen. |
 | **Checkliste Neuinstallation** | PDF je Rechner oder für alle: erst Lizenz-Manager und Konten, dann jede Software zum Abhaken (Schlüssel nur maskiert). |
@@ -38,7 +38,10 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Dateiablage** | Rechnungen, Manuals, Software, Presets, Samples, Firmware und Treiber liegen in gleichnamigen Ordnern neben dem Datenordner (Unterordner erlaubt); die Datenbank speichert nur Verweise. Alle sieben Ordner sind in den Einstellungen unter „Ablageordner“ änderbar. |
 | **Start-Scan** | Neue Dateien in den Ablageordnern werden beim Start erkannt und automatisch dem passenden Gerät bzw. der Software zugeordnet; unklare Fälle im Dialog „Neue Dateien zuordnen“. |
 | **Rechnungen zuordnen** | Neue PDF-Rechnungen (Thomann, Amazon, Gear4music u. a.) werden gelesen, Positionen Geräten zugeordnet; Beleg, Kaufdatum, Händler, Preis und Garantie werden übernommen. |
-| **Dokumente & Firmware** | Alle Handbücher, Belege und Firmware-Stände des Studios auf einer Seite, durchsuchbar. |
+| **Seite „Dateien“** | Vier Reiter, durchsuchbar: Dokumente (Handbücher, Kurzanleitungen, Belege) · Firmware · Software & Treiber · Sounds & Presets; Menü mit Öffnen, Im Explorer anzeigen, Entfernen; „Ordner öffnen“. |
+| **Firmware mit Dateien** | Update-Dateien, Changelogs, Anleitungen und Update-Programme am Firmware-Eintrag; Version aus dem Dateinamen erkannt, „Update verfügbar“, wenn die Datei neuer ist als der eingetragene Stand; Hilfsdateien entpackter Update-Programme werden ausgeblendet. |
+| **Treiber** | Dateien im Ordner Treiber werden automatisch als Software vom Typ „Treiber“ mit Version und Installer angelegt und mit den passenden Geräten verknüpft. |
+| **Sounds & Presets** | SysEx-Dateien, Presets und Sample-Packs je Gerät oder Software, mit Notiz (z. B. „Bass für Song X“); Ablage in Presets bzw. Samples. |
 
 ## Recherche & Werte
 

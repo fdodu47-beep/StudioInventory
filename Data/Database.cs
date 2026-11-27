@@ -378,6 +378,7 @@ ALTER TABLE devices ADD COLUMN sold_date TEXT NOT NULL DEFAULT '';");
         }
 
         NormalizePaths(c);
+        EnsureFilesSchema(c);
     }
 
     private static readonly Regex BoughtLine = new(@"^\s*Gekauft:\s*(\S+)\s*$", RegexOptions.IgnoreCase | RegexOptions.Multiline);
@@ -533,6 +534,7 @@ FROM devices d";
 
         det.Documents = ReadDocuments(c, "WHERE x.device_id=$id", id);
         det.Firmware = ReadFirmware(c, "WHERE x.device_id=$id", id);
+        AttachFirmwareFiles(det.Firmware, ReadFirmwareFilesFor(c, id));
 
         using (var cmd = Cmd(c, null, "SELECT * FROM device_links WHERE device_id=$id ORDER BY sort_order, id", ("$id", id)))
         using (var r = cmd.ExecuteReader())
@@ -902,7 +904,30 @@ UPDATE devices SET updated_at=$now WHERE id=$d;", ("$d", img.DeviceId), ("$id", 
     public List<FirmwareEntry> GetAllFirmware()
     {
         using var c = Open();
-        return ReadFirmware(c, "", 0);
+        var list = ReadFirmware(c, "", 0);
+        var files = ReadFirmwareFilesFor(c, null);
+        foreach (var grp in files.GroupBy(f => f.DeviceId))
+        {
+            var own = list.Where(f => f.DeviceId == grp.Key).ToList();
+            if (own.Count == 0)
+            {
+                using var n = Cmd(c, null, "SELECT name FROM devices WHERE id=$id", ("$id", grp.Key));
+                own.Add(new FirmwareEntry { DeviceId = grp.Key, DeviceName = n.ExecuteScalar() as string ?? "", Component = "Firmware", State = "Unbekannt" });
+                AttachFirmwareFiles(own, grp.ToList());
+                list.AddRange(own);
+            }
+            else AttachFirmwareFiles(own, grp.ToList());
+        }
+        return list;
+    }
+
+    private static List<FirmwareFile> ReadFirmwareFilesFor(SqliteConnection c, long? deviceId)
+    {
+        var list = new List<FirmwareFile>();
+        using var cmd = Cmd(c, null, "SELECT * FROM firmware_files" + (deviceId.HasValue ? " WHERE device_id=$d" : "") + " ORDER BY added_at, id", ("$d", deviceId ?? 0));
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) list.Add(ReadFirmwareFile(r));
+        return list;
     }
 
     public void AddDocument(DeviceDocument doc)
@@ -941,7 +966,7 @@ VALUES($d,$t,$p,$ty,$l,$s,$a); UPDATE devices SET updated_at=$a WHERE id=$d;",
             DevicesWithoutImage = Scalar($"SELECT COUNT(*) FROM devices d WHERE {inv} AND NOT EXISTS(SELECT 1 FROM device_images i WHERE i.device_id=d.id)"),
             Documents = Scalar("SELECT COUNT(*) FROM device_documents"),
             Firmware = Scalar("SELECT COUNT(*) FROM device_firmware"),
-            FirmwareUpdates = Scalar("SELECT COUNT(*) FROM device_firmware WHERE state='Update verfügbar'")
+            FirmwareUpdates = GetAllFirmware().Count(f => f.DisplayState == "Update verfügbar")
         };
     }
 

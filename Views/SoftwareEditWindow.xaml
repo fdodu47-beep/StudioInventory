@@ -88,8 +88,9 @@
                         </StackPanel>
 
                         <StackPanel Grid.Row="4">
-                            <TextBlock Style="{StaticResource FieldLabel}" Text="Gehört zu Gerät (Editor, Firmware-Tool, Soundset …)" />
-                            <ComboBox x:Name="DeviceBox" Height="40" />
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Gehört zu Gerät(en) – Editor, Treiber, Soundset …" />
+                            <WrapPanel x:Name="DeviceChips" Margin="0,0,0,6" />
+                            <ComboBox x:Name="DeviceBox" Height="40" SelectionChanged="DeviceBox_Changed" />
                         </StackPanel>
                         <StackPanel Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="3">
                             <TextBlock Style="{StaticResource FieldLabel}" Text="Kategorie (frei)" />

@@ -55,8 +55,14 @@ public class Software
     public string InstallerPath { get; set; } = "";
     public string Requirements { get; set; } = "";
 
+    /// <summary>Erstes verknüpftes Gerät (Kompatibilität); alle Geräte in <see cref="DeviceIds"/>.</summary>
     public long? DeviceId { get; set; }
+    /// <summary>Namen aller verknüpften Geräte, kommagetrennt.</summary>
     public string DeviceName { get; set; } = "";
+    /// <summary>Alle verknüpften Geräte (ab 1.23.0 mehrere möglich, z. B. ein Treiber für zwei Geräte).</summary>
+    public List<long> DeviceIds { get; set; } = new();
+    public List<string> DeviceNames { get; set; } = new();
+    public bool IsDriver => Type == "Treiber";
     public string Notes { get; set; } = "";
     public DateTime CreatedAt { get; set; } = DateTime.Now;
     public DateTime UpdatedAt { get; set; } = DateTime.Now;

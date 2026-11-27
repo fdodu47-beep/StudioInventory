@@ -22,6 +22,42 @@ public partial class SoftwareEditWindow : Window
     private readonly List<string> _pendingDocs = new();
     private readonly List<long> _removedDocs = new();
     private readonly Dictionary<string, CheckBox> _pcs = new();
+    private readonly List<long> _deviceIds = new();
+    private List<DeviceChoice> _allDevices = new();
+    private bool _renderingDevices;
+
+    /// <summary>Verknüpfte Geräte als Chips (× entfernt), darunter Auswahl zum Hinzufügen.</summary>
+    private void RenderDevices()
+    {
+        _renderingDevices = true;
+        DeviceChips.Children.Clear();
+        foreach (var id in _deviceIds)
+        {
+            var name = _allDevices.FirstOrDefault(d => d.Id == id)?.Name ?? App.Db.GetDevice(id)?.Name ?? "?";
+            var chip = new Border { Style = (Style)FindResource("Chip"), Margin = new Thickness(0, 0, 8, 6), Padding = new Thickness(10, 4, 4, 4) };
+            var sp = new StackPanel { Orientation = Orientation.Horizontal };
+            sp.Children.Add(new TextBlock { Text = name, FontSize = 13.5, VerticalAlignment = VerticalAlignment.Center });
+            var x = new Button { Style = (Style)FindResource("IconButton"), Content = "\uE711", FontSize = 10, Width = 24, Height = 24, Margin = new Thickness(6, 0, 0, 0), ToolTip = Loc.T("Verknüpfung entfernen") };
+            var devId = id;
+            x.Click += (_, _) => { _deviceIds.Remove(devId); RenderDevices(); };
+            sp.Children.Add(x);
+            chip.Child = sp;
+            DeviceChips.Children.Add(chip);
+        }
+        DeviceChips.Visibility = _deviceIds.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+        var choices = new List<DeviceChoice> { new() { Id = null, Name = _deviceIds.Count == 0 ? "– kein Gerät (hinzufügen …) –" : "+ weiteres Gerät hinzufügen …" } };
+        choices.AddRange(_allDevices.Where(d => d.Id is long i && !_deviceIds.Contains(i)));
+        DeviceBox.ItemsSource = choices;
+        DeviceBox.SelectedIndex = 0;
+        _renderingDevices = false;
+    }
+
+    private void DeviceBox_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_renderingDevices || DeviceBox.SelectedItem is not DeviceChoice { Id: long id }) return;
+        _deviceIds.Add(id);
+        Dispatcher.BeginInvoke(new Action(RenderDevices));
+    }
 
     /// <param name="id">0 = neue Software</param>
     /// <param name="deviceId">optional: bei neuer Software direkt mit diesem Gerät verknüpfen</param>
@@ -49,13 +85,13 @@ public partial class SoftwareEditWindow : Window
         LicenseTypeBox.ItemsSource = SoftwareCatalog.LicenseTypes;
         ManagerBox.ItemsSource = WithCurrent(SoftwareCatalog.Managers, s.LicenseManager);
 
-        var devices = App.Db.GetDevices()
-            .Where(d => !d.IsWishlist && (d.Status != Catalog.StatusSold || d.Id == s.DeviceId))
+        if (s.DeviceIds.Count == 0 && s.DeviceId is long dev0) s.DeviceIds.Add(dev0);
+        _deviceIds.AddRange(s.DeviceIds);
+        _allDevices = App.Db.GetDevices()
+            .Where(d => !d.IsWishlist && (d.Status != Catalog.StatusSold || s.DeviceIds.Contains(d.Id)))
             .OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase)
             .Select(d => new DeviceChoice { Id = d.Id, Name = d.Name }).ToList();
-        devices.Insert(0, new DeviceChoice { Id = null, Name = "– kein Gerät –" });
-        DeviceBox.ItemsSource = devices;
-        DeviceBox.SelectedItem = devices.FirstOrDefault(d => d.Id == s.DeviceId) ?? devices[0];
+        RenderDevices();
 
         var installed = SoftwareView.InstalledList(s).ToList();
         foreach (var pc in SoftwareCatalog.Computers.Concat(installed).Distinct(StringComparer.OrdinalIgnoreCase))
@@ -320,7 +356,8 @@ public partial class SoftwareEditWindow : Window
         s.Format = Value(FormatBox);
         s.Status = StatusBox.SelectedItem as string ?? "Aktiv";
         s.Category = CategoryBox.Text.Trim();
-        s.DeviceId = (DeviceBox.SelectedItem as DeviceChoice)?.Id;
+        s.DeviceIds = _deviceIds.Distinct().ToList();
+        s.DeviceId = s.DeviceIds.Count > 0 ? s.DeviceIds[0] : null;
 
         s.LicenseManager = Value(ManagerBox);
         s.LicenseType = LicenseTypeBox.SelectedItem as string ?? "Kauf";

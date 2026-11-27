@@ -58,7 +58,7 @@ public partial class MainWindow : Window
         Page.Studio => "Zurück zum Studio-Plan",
         Page.Software => "Zurück zur Software",
         Page.Images => "Zurück zu den Gerätebildern",
-        Page.Documents => "Zurück zu Dokumente & Firmware",
+        Page.Documents => "Zurück zu Dateien",
         Page.Statistics => "Zurück zur Statistik",
         Page.Settings => "Zurück zu den Einstellungen",
         _ => "Zurück zum Gerätekatalog"

@@ -1256,3 +1256,64 @@ Preisvergleich	Price comparison
 Datum im Kalender wählen	Choose date in the calendar
 Heute	Today
 Leeren	Clear
+# --- 1.23.0: Dateien (Dokumente · Firmware · Software & Treiber · Sounds & Presets)
+Dateien	Files
+Zurück zu Dateien	Back to files
+Handbücher und Belege, Firmware, Software & Treiber sowie Sounds & Presets deines Studios.	Manuals and receipts, firmware, software & drivers and sounds & presets of your studio.
+Firmware	Firmware
+Software & Treiber	Software & drivers
+Sounds & Presets	Sounds & presets
+Firmware ({0})	Firmware ({0})
+Software & Treiber ({0})	Software & drivers ({0})
+Sounds & Presets ({0})	Sounds & presets ({0})
+Ablageordner dieses Bereichs im Explorer öffnen	Open this section's storage folder in Explorer
+Dateien, Geräte oder Software suchen …	Search files, devices or software …
+Keine Dokumente. Handbücher und Belege fügst du in der Detailansicht eines Geräts hinzu oder legst sie in den Ordner Manuals.	No documents. Add manuals and receipts in a device's detail view or put them into the Manuals folder.
+Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein; Update-Dateien legst du in den Ordner Firmware.	No firmware entries. Enter firmware versions via "Edit" on the device; put update files into the Firmware folder.
+Keine Software. Software trägst du auf der Seite Software ein; Treiber legst du in den Ordner Treiber.	No software. Add software on the Software page; put drivers into the Treiber folder.
+Keine Sounds oder Presets. Lege SysEx-Dateien, Presets und Sample-Packs in die Ordner Presets bzw. Samples – sie werden beim Start zugeordnet.	No sounds or presets. Put SysEx files, presets and sample packs into the Presets or Samples folder – they are assigned at start-up.
+{0} Update(s) verfügbar	{0} update(s) available
+davon {0} Treiber	{0} of them drivers
+Installer starten / öffnen	Run / open installer
+Notiz bearbeiten …	Edit note …
+Notiz zu „{0}“ (z. B. „Bass für Song X“):	Note for "{0}" (e.g. "bass for song X"):
+„{0}“ aus der Liste entfernen? Die Datei selbst bleibt im Ordner.	Remove "{0}" from the list? The file itself stays in the folder.
+Als Update-Datei markieren	Mark as update file
+Als Changelog markieren	Mark as changelog
+Als Anleitung markieren	Mark as instructions
+Als Update-Tool markieren	Mark as update tool
+Update	Update
+Changelog	Changelog
+Anleitung	Instructions
+Update-Tool	Update tool
+1 Datei	1 file
+{0} Dateien	{0} files
+Datei {0}	File {0}
+Firmware-Stand über „Bearbeiten“ eintragen; Update-Dateien und Changelogs hier hinzufügen.	Enter the firmware version via "Edit"; add update files and changelogs here.
+Firmware-Datei hinzufügen	Add firmware file
+Update-Datei, Changelog oder Update-Programm – wird im Ordner Firmware abgelegt	Update file, changelog or update program – stored in the Firmware folder
+Firmware-Dateien hinzufügen	Add firmware files
+Verknüpfen	Link
+Vorhandene Software oder Treiber mit diesem Gerät verknüpfen oder neu anlegen	Link existing software or drivers to this device or create new ones
+Editor, Librarian oder Treiber verknüpfen – eine Software kann zu mehreren Geräten gehören.	Link an editor, librarian or driver – a piece of software can belong to several devices.
+SysEx-Dateien, Presets oder Sample-Packs – werden im Ordner Presets bzw. Samples abgelegt	SysEx files, presets or sample packs – stored in the Presets or Samples folder
+SysEx-Dateien, Presets oder Sample-Packs hinzufügen – mit Notiz, z. B. „Bass für Song X“.	Add SysEx files, presets or sample packs – with a note, e.g. "bass for song X".
+Handbücher, Kurzanleitungen oder Rechnungen hinzufügen (PDF & Co.).	Add manuals, quick start guides or invoices (PDF & co.).
+Sounds & Presets hinzufügen	Add sounds & presets
+Sounds, Presets, Samples|*.syx;*.mid;*.midi;*.zip;*.wav;*.aif;*.aiff;*.flac;*.fxp;*.fxb;*.vstpreset;*.prg;*.pdf;*.txt|Alle Dateien|*.*	Sounds, presets, samples|*.syx;*.mid;*.midi;*.zip;*.wav;*.aif;*.aiff;*.flac;*.fxp;*.fxb;*.vstpreset;*.prg;*.pdf;*.txt|All files|*.*
+Alle Dateien|*.*	All files|*.*
+auch für {0}	also for {0}
+Verknüpfung mit diesem Gerät lösen	Unlink from this device
+Neue Software oder neuen Treiber anlegen …	Create new software or driver …
+Vorhandene verknüpfen	Link existing
+Gehört zu Gerät(en) – Editor, Treiber, Soundset …	Belongs to device(s) – editor, driver, soundset …
+– kein Gerät (hinzufügen …) –	– no device (add …) –
++ weiteres Gerät hinzufügen …	+ add another device …
+Verknüpfung entfernen	Remove link
+SysEx	SysEx
+Sample	Sample
+Paket	Package
+Preset	Preset
+Live Pack	Live Pack
+Dateien neu geordnet: {0}	Files reorganised: {0}
+Art	Kind

@@ -2,6 +2,27 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.23.0 – 27.11.2026
+- **Dateien neu geordnet:** Statt „Dokumente & Firmware“ gibt es die Seite **Dateien** mit vier Reitern: Dokumente
+  (Handbücher, Kurzanleitungen, Belege), Firmware, Software & Treiber und Sounds & Presets. Jeder Reiter zeigt Gerät,
+  Größe/Datum und ein Menü (Öffnen, Im Explorer anzeigen, Entfernen); „Ordner öffnen“ springt in den passenden Ablageordner.
+- **Firmware mit Dateien:** Update-Dateien, Changelogs, Anleitungen und Update-Programme hängen direkt am Firmware-Eintrag
+  des Geräts (Rolle per Menü änderbar). Die Version wird aus dem Dateinamen erkannt (z. B. „…_1.4.0“, „V3.0.5“, Korg
+  „…_sys_0104“ = 1.04); liegt eine neuere Update-Datei vor als der eingetragene Stand, erscheint „Update verfügbar“.
+  Bestandteile entpackter Update-Programme (DLLs, Laufzeitdateien, Logs) werden nicht einzeln aufgeführt.
+- **Treiber sind Software:** Dateien im Ordner Treiber werden als Software vom Typ „Treiber“ angelegt (Name, Version,
+  Installer). Software lässt sich jetzt **mit mehreren Geräten** verknüpfen (z. B. Novation USB MIDI Driver für Circuit
+  Tracks und Circuit Rhythm); im Software-Dialog als Liste mit „+ weiteres Gerät hinzufügen“.
+- **Sounds & Presets:** SysEx-Dateien, Presets, Sample-Packs (auch Ableton-Packs) gehören zu einem Gerät oder einer
+  Software und können eine Notiz bekommen (z. B. „Bass für Song X“). Neue Dateien in Presets/Samples werden beim Start
+  zugeordnet.
+- **Gerätedetails:** eigene Kacheln für Dokumente, Firmware (mit Dateien und „Firmware-Datei hinzufügen“),
+  Software & Treiber („Verknüpfen“ mit vorhandener oder neuer Software, Verknüpfung lösen) und Sounds & Presets.
+  Das Gerätedatenblatt (PDF) enthält die neuen Abschnitte.
+- **Automatische Umstellung beim ersten Start** (vorher Sicherung „vor-dateien-neu“): Firmware-, Treiber-, Preset- und
+  Sample-Dokumente wandern in die neuen Bereiche; doppelte Firmware-Einträge wie „Editor / Librarian“, „Soundsets“ und
+  „OXI-Desktop“ entfallen, weil sie unter Software stehen.
+
 ## 1.22.2 – 27.11.2026
 - **Music Store & andere Shops mit Bot-Schutz:** Lehnt ein Shop den Abruf ab (z. B. „403 Forbidden“), lädt das Programm
   die Produktseite unsichtbar mit der Edge-Engine (WebView2, in Windows 11 enthalten) und liest die Daten von dort.

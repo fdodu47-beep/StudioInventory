@@ -332,7 +332,8 @@
             </Grid>
 
             <!-- ===== Untere Kacheln ===== -->
-            <Grid Grid.Row="2" Margin="0,18,0,0">
+            <StackPanel Grid.Row="2">
+            <Grid Margin="0,18,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="1.1*" />
                     <ColumnDefinition Width="18" />
@@ -351,7 +352,7 @@
                             </StackPanel>
                             <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Dokument hinzufügen" HorizontalAlignment="Right" FontSize="13" Click="AddDocument_Click" />
                         </Grid>
-                        <TextBlock x:Name="DocsEmpty" Text="Handbücher, Rechnungen oder Preset-Listen hinzufügen (PDF &amp; Co.)." Style="{StaticResource Muted}"
+                        <TextBlock x:Name="DocsEmpty" Text="Handbücher, Kurzanleitungen oder Rechnungen hinzufügen (PDF &amp; Co.)." Style="{StaticResource Muted}"
                                    TextWrapping="Wrap" Margin="2,8,0,8" Visibility="Collapsed" />
                         <ItemsControl ItemsSource="{Binding Documents}">
                             <ItemsControl.ItemTemplate>
@@ -411,44 +412,16 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE950;" />
-                                <TextBlock Style="{StaticResource H2}" Text="Firmware &amp; Software" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Style="{StaticResource H2}" Text="Firmware" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Button Grid.Column="1" Style="{StaticResource LinkButton}" Content="Auf Updates prüfen  &#x27F3;" HorizontalAlignment="Right" FontSize="13" Margin="10,0,0,0"
                                     Click="CheckUpdates_Click" ToolTip="Öffnet die Download-Seite des Herstellers" />
                         </Grid>
-                        <TextBlock x:Name="FirmwareEmpty" Text="Firmware-Stände über „Bearbeiten“ eintragen." Style="{StaticResource Muted}"
-                                   Margin="2,8,0,8" Visibility="Collapsed" />
-                        <ItemsControl ItemsSource="{Binding Firmware}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel>
-                                        <Border Height="1" Background="{DynamicResource DividerBrush}" />
-                                        <Grid Height="48">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="38" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="18" Foreground="{DynamicResource TextMutedBrush}" Margin="4,0,0,0" />
-                                            <TextBlock Grid.Column="1" Text="{Binding Component}" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Grid.Column="2" Text="{Binding Version}" FontSize="14" VerticalAlignment="Center" Margin="10,0,14,0" />
-                                            <Border Grid.Column="3" CornerRadius="12" Padding="10,3" BorderThickness="1" BorderBrush="{Binding StateBrush}" Background="{DynamicResource OkPillBgBrush}" VerticalAlignment="Center">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="{Binding State}" FontSize="12.5" Foreground="{Binding StateBrush}" />
-                                                    <TextBlock Text="{Binding StateGlyph}" FontFamily="{StaticResource IconFont}" FontSize="11" Foreground="{Binding StateBrush}"
-                                                               Margin="7,0,0,0" VerticalAlignment="Center" />
-                                                </StackPanel>
-                                            </Border>
-                                        </Grid>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                        <!-- verknüpfte Software (Software-Verwaltung) -->
-                        <StackPanel x:Name="SwList" />
-                        <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Software verknüpfen" HorizontalAlignment="Left" FontSize="13"
-                                Margin="2,10,0,2" Click="AddSoftware_Click" ToolTip="Editor, Librarian, Treiber oder Soundset in der Software-Verwaltung anlegen" />
+                        <TextBlock x:Name="FirmwareEmpty" Text="Firmware-Stand über „Bearbeiten“ eintragen; Update-Dateien und Changelogs hier hinzufügen." Style="{StaticResource Muted}"
+                                   TextWrapping="Wrap" Margin="2,8,0,8" Visibility="Collapsed" />
+                        <StackPanel x:Name="FwList" />
+                        <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Firmware-Datei hinzufügen" HorizontalAlignment="Left" FontSize="13"
+                                Margin="2,10,0,2" Click="AddFirmwareFile_Click" ToolTip="Update-Datei, Changelog oder Update-Programm – wird im Ordner Firmware abgelegt" />
                     </StackPanel>
                 </Border>
 
@@ -484,6 +457,46 @@
                     </StackPanel>
                 </Border>
             </Grid>
+
+            <!-- Software & Treiber · Sounds & Presets -->
+            <Grid Margin="0,18,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}" Padding="18,14,18,10">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE7B8;" />
+                                <TextBlock Style="{StaticResource H2}" Text="Software &amp; Treiber" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Verknüpfen" HorizontalAlignment="Right" FontSize="13"
+                                    Click="AddSoftware_Click" ToolTip="Vorhandene Software oder Treiber mit diesem Gerät verknüpfen oder neu anlegen" />
+                        </Grid>
+                        <TextBlock x:Name="SwEmpty" Text="Editor, Librarian oder Treiber verknüpfen – eine Software kann zu mehreren Geräten gehören." Style="{StaticResource Muted}"
+                                   TextWrapping="Wrap" Margin="2,8,0,8" Visibility="Collapsed" />
+                        <StackPanel x:Name="SwList" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,14,14,10">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE8D6;" />
+                                <TextBlock Style="{StaticResource H2}" Text="Sounds &amp; Presets" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Hinzufügen" HorizontalAlignment="Right" FontSize="13"
+                                    Click="AddSound_Click" ToolTip="SysEx-Dateien, Presets oder Sample-Packs – werden im Ordner Presets bzw. Samples abgelegt" />
+                        </Grid>
+                        <TextBlock x:Name="SoundsEmpty" Text="SysEx-Dateien, Presets oder Sample-Packs hinzufügen – mit Notiz, z. B. „Bass für Song X“." Style="{StaticResource Muted}"
+                                   TextWrapping="Wrap" Margin="2,8,0,8" Visibility="Collapsed" />
+                        <StackPanel x:Name="SoundsList" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+            </StackPanel>
 
             <!-- ===== Wartung & Pflege ===== -->
             <Border Grid.Row="3" Style="{StaticResource Card}" Padding="22,16,22,14" Margin="0,18,0,0">

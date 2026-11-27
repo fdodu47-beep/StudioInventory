@@ -1,23 +1,19 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 27.11.2026 · aktuelle Version: 1.22.2 · English version: `ROADMAP.en.md`
+Stand: 27.11.2026 · aktuelle Version: 1.23.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
 
 ## Priorität 1 – als Nächstes
 
-- [ ] **Dateien neu ordnen: Dokumente, Firmware, Software & Treiber, Sounds & Presets**
-  Firmware-Einträge mit Update-Datei und Changelog („Update verfügbar“ aus Dateinamen); Treiber als Software vom Typ
-  „Treiber“; Software mit mehreren Geräten verknüpfbar; neuer Bereich „Sounds & Presets“ (lizenzierte Libraries bleiben
-  Software); Seite „Dateien“ mit vier Reitern; vorhandene Daten werden automatisch umgestellt.
+- [ ] **Verliehen an**
+  Wer hat was seit wann; Kennzeichnung in Übersicht und Katalog, Rückgabe-Vermerk.
 
 ## Priorität 2 – Alltag & Setup
 
-- [ ] **Verliehen an**
-  Wer hat was seit wann; Kennzeichnung in Übersicht und Katalog, Rückgabe-Vermerk.
-- [ ] **Patches & Presets**
-  Pro Synthesizer gespeicherte Sounds/SysEx-Dateien mit Notiz (z. B. „Bass für Song X“).
+- [ ] **Firmware-Updates online prüfen**
+  Neueste Firmware-Version beim Hersteller abfragen und mit dem Stand bzw. der Update-Datei im Ordner Firmware vergleichen.
 
 ## Priorität 3 – Überblick & Markt
 
@@ -46,12 +42,12 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 - [ ] **Netzteile & Strom:** welches Netzteil gehört zu welchem Gerät (Volt, Ampere, Polarität); Steckdosenplan.
 - [ ] **Kabel-Inventar:** Anzahl, Typ und Länge; Abgleich mit dem Studio-Plan („Was brauche ich für dieses Setup?“).
 - [ ] **Setups speichern:** Patchbay-/Routing-Zustände unter Namen sichern und wieder abrufen.
-- [ ] **Firmware-Stand pro Gerät:** installierte Version mit Link zur Update-Seite des Herstellers.
 - [ ] **QR-Etiketten:** Aufkleber pro Gerät drucken; Scan öffnet das Datenblatt.
 - [ ] **Nur-Lese-Ansicht fürs Handy:** Inventar als Webseite auf der Synology („Hab ich das schon?“).
 
 ## Erledigt
 
+- [x] Dateien neu geordnet: Seite „Dateien“ mit Dokumente, Firmware (mit Update-Dateien und Versionserkennung), Software & Treiber (mehrere Geräte je Software), Sounds & Presets mit Notizen; automatische Umstellung (1.23.0)
 - [x] Shop-Abruf über die Edge-Engine bei Bot-Schutz (Music Store), weitere Shops vorgeschlagen (1.22.2)
 - [x] Bildergalerie, Shops mit Favoriten und Abruf-Test, Datumsauswahl per Kalender (1.22.0)
 - [x] Ordnerstruktur vereinheitlicht: Data (mit Backups), Source (Quellcode, nach jedem Build aktualisiert) (1.21.0)

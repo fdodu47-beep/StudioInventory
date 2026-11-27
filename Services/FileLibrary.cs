@@ -20,7 +20,8 @@ public static class FileLibrary
     public const string KindFirmware = "Firmware";
     public const string KindDrivers = "Treiber";
 
-    /// <summary>Ordner, deren Dateien Geräten (bzw. Software) zugeordnet werden – alle außer Rechnungen und Software.</summary>
+    /// <summary>Ordner, deren Dateien Geräten (bzw. Software) zugeordnet werden – alle außer Rechnungen und Software.
+    /// Je nach Ordner landen sie unter Dokumente, Firmware, Software &amp; Treiber oder Sounds &amp; Presets (siehe <see cref="FileOrganizer"/>).</summary>
     public static readonly string[] DeviceKinds = { KindManuals, KindPresets, KindSamples, KindFirmware, KindDrivers };
     public static readonly string[] AllKinds = { KindInvoices, KindManuals, KindSoftware, KindPresets, KindSamples, KindFirmware, KindDrivers };
 
@@ -129,6 +130,21 @@ public static class FileLibrary
 
         var name = Clean(string.IsNullOrWhiteSpace(fileName) ? Path.GetFileName(source) : fileName);
         var dest = Unique(Path.Combine(folder, name));
+        File.Copy(source, dest, false);
+        return dest;
+    }
+
+    /// <summary>Wie <see cref="Place"/>, legt neue Dateien aber in einem Unterordner ab (z. B. Firmware\Waldorf Protein).</summary>
+    public static string PlaceIn(string source, string kind, string subfolder)
+    {
+        if (IsInLibrary(source)) return Path.GetFullPath(source);
+        var root = FolderFor(kind);
+        Directory.CreateDirectory(root);
+        var dup = FindSame(root, source);
+        if (dup != null) return dup;
+        var folder = string.IsNullOrWhiteSpace(subfolder) ? root : Path.Combine(root, Clean(subfolder));
+        Directory.CreateDirectory(folder);
+        var dest = Unique(Path.Combine(folder, Clean(Path.GetFileName(source))));
         File.Copy(source, dest, false);
         return dest;
     }
@@ -317,6 +333,7 @@ public static class FileLibrary
         foreach (var d in App.Db.GetAllSoftwareDocuments()) if (!string.IsNullOrEmpty(d.Path)) referenced.Add(Path.GetFullPath(d.Path));
         var software = App.Db.GetSoftware();
         foreach (var s in software) if (!string.IsNullOrWhiteSpace(s.InstallerPath)) referenced.Add(Path.GetFullPath(s.InstallerPath));
+        foreach (var p in App.Db.GetOrganizedPaths()) if (!string.IsNullOrEmpty(p)) referenced.Add(Path.GetFullPath(p));
         var ignored = App.Db.GetIgnoredFiles();
 
         var devices = App.Db.GetDevices().Where(d => !d.IsWishlist).ToList();
@@ -327,18 +344,21 @@ public static class FileLibrary
             foreach (var f in SafeFiles(FolderFor(kind)))
             {
                 if (referenced.Contains(f) || ignored.Contains(f)) continue;
+                // Bestandteile entpackter Update-Programme (DLLs usw.) nicht einzeln aufführen
+                if (kind == KindFirmware && FileOrganizer.IsHelperFile(f)) { App.Db.IgnoreFile(f); continue; }
                 var rel = Relative(f);
                 var dev = MatchDevice(rel, devices);
                 if (dev != null)
                 {
-                    App.Db.AddDocument(Doc(dev.Id, f));
+                    FileOrganizer.AttachToDevice(dev.Id, f);
                     auto.Add($"{System.IO.Path.GetFileName(f)} → {dev.Name}");
+                    software = App.Db.GetSoftware();
                     continue;
                 }
                 var sw = MatchSoftware(rel, software);
                 if (sw != null)
                 {
-                    App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = sw.Id, Title = System.IO.Path.GetFileName(f), Path = f, DocType = Helpers.FileStore.Describe(f).DocType, AddedAt = DateTime.Now });
+                    FileOrganizer.AttachToSoftware(sw.Id, f);
                     auto.Add($"{System.IO.Path.GetFileName(f)} → {sw.Name}");
                     continue;
                 }
@@ -351,10 +371,7 @@ public static class FileLibrary
             var sw = MatchSoftware(Relative(f), software);
             if (sw != null)
             {
-                if (string.IsNullOrWhiteSpace(sw.InstallerPath) && IsInstaller(f))
-                    App.Db.SetInstallerPath(sw.Id, f);
-                else
-                    App.Db.AddSoftwareDocument(new SoftwareDocument { SoftwareId = sw.Id, Title = System.IO.Path.GetFileName(f), Path = f, DocType = IsInstaller(f) ? "Installer" : "Dokument", AddedAt = DateTime.Now });
+                FileOrganizer.AttachToSoftware(sw.Id, f);
                 auto.Add($"{System.IO.Path.GetFileName(f)} → {sw.Name}");
             }
             else pending.Add(new Unassigned { Path = f, Kind = KindSoftware });

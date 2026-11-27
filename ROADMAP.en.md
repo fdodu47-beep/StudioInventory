@@ -1,23 +1,19 @@
 # Roadmap – FU Studio Inventar
 
-As of 27.11.2026 · current version: 1.22.2 · German version: `ROADMAP.md`
+As of 27.11.2026 · current version: 1.23.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
 
 ## Priority 1 – next
 
-- [ ] **Reorganise files: documents, firmware, software & drivers, sounds & presets**
-  Firmware entries with update file and changelog ("Update available" from file names); drivers as software of type
-  "driver"; software linkable to several devices; new section "Sounds & presets" (licensed libraries stay software);
-  page "Files" with four tabs; existing data is converted automatically.
+- [ ] **Lent to**
+  Who has what since when; marked in overview and catalog, return note.
 
 ## Priority 2 – everyday use & setup
 
-- [ ] **Lent to**
-  Who has what since when; marked in overview and catalog, return note.
-- [ ] **Patches & presets**
-  Sounds/SysEx files saved per synthesizer with a note (e.g. "bass for song X").
+- [ ] **Check firmware updates online**
+  Query the latest firmware version from the manufacturer and compare it with the installed version or the update file in the Firmware folder.
 
 ## Priority 3 – overview & market
 
@@ -45,12 +41,12 @@ Completed items are ticked off and marked with the version in which they were im
 - [ ] **Power supplies & power:** which power supply belongs to which device (volts, amps, polarity); socket plan.
 - [ ] **Cable inventory:** number, type and length; matched against the studio plan ("What do I need for this setup?").
 - [ ] **Save setups:** save patchbay/routing states under a name and recall them.
-- [ ] **Firmware version per device:** installed version with a link to the manufacturer's update page.
 - [ ] **QR labels:** print a sticker per device; scanning opens the data sheet.
 - [ ] **Read-only view for the phone:** inventory as a web page on the Synology ("Do I already have this?").
 
 ## Done
 
+- [x] Files reorganised: page "Files" with documents, firmware (with update files and version detection), software & drivers (several devices per software), sounds & presets with notes; automatic conversion (1.23.0)
 - [x] Shop fetch via the Edge engine when a shop blocks bots (Music Store), more shops suggested (1.22.2)
 - [x] Image gallery, shops with favourites and fetch test, date picker with calendar (1.22.0)
 - [x] Folder structure unified: Data (with Backups), Source (source code, updated after every build) (1.21.0)

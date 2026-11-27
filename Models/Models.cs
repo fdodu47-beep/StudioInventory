@@ -410,19 +410,141 @@ public class FirmwareEntry
         }
     }
 
-    public Brush StateBrush => State switch
+    /// <summary>Dateien zu diesem Eintrag (Update-Datei, Changelog, Anleitung, Update-Tool).</summary>
+    public List<FirmwareFile> Files { get; } = new();
+
+    public bool IsFirmware => (Component ?? "").Contains("firmware", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Höchste Version unter den Update-Dateien (aus den Dateinamen erkannt).</summary>
+    public string AvailableVersion => Files.Where(f => f.Role == FirmwareFile.RoleUpdate && f.Version.Length > 0)
+        .Select(f => f.Version).OrderByDescending(v => v, FwVersion.VersionComparer).FirstOrDefault() ?? "";
+
+    /// <summary>Liegt eine neuere Update-Datei vor als die installierte Version?</summary>
+    public bool HasUpdateFile => AvailableVersion.Length > 0 && !string.IsNullOrWhiteSpace(Version) && FwVersion.Compare(AvailableVersion, Version) > 0;
+
+    /// <summary>Angezeigter Stand: „Update verfügbar“, wenn eine neuere Update-Datei vorliegt.</summary>
+    public string DisplayState => HasUpdateFile ? "Update verfügbar" : State;
+
+    public string VersionText => HasUpdateFile ? $"{Version} → {AvailableVersion}"
+        : string.IsNullOrWhiteSpace(Version) && AvailableVersion.Length > 0 ? "Datei " + AvailableVersion : Version;
+
+    public string FilesText => Files.Count == 0 ? "" : Files.Count == 1 ? "1 Datei" : $"{Files.Count} Dateien";
+
+    public Brush StateBrush => DisplayState switch
     {
         "Aktuell" => Brushes2.Success,
         "Update verfügbar" => Brushes2.Warning,
         _ => Brushes2.Grey
     };
 
-    public string StateGlyph => State switch
+    public string StateGlyph => DisplayState switch
     {
         "Aktuell" => "",
         "Update verfügbar" => "",
         _ => ""
     };
+}
+
+/// <summary>Datei zu einem Firmware-Eintrag (ab 1.23.0).</summary>
+public class FirmwareFile
+{
+    public const string RoleUpdate = "Update";
+    public const string RoleChangelog = "Changelog";
+    public const string RoleGuide = "Anleitung";
+    public const string RoleTool = "Update-Tool";
+    public static readonly string[] Roles = { RoleUpdate, RoleChangelog, RoleGuide, RoleTool };
+
+    public long Id { get; set; }
+    public long DeviceId { get; set; }
+    public string Component { get; set; } = "Firmware";
+    public string Path { get; set; } = "";
+    public string Role { get; set; } = RoleUpdate;
+    public string Version { get; set; } = "";
+    public DateTime AddedAt { get; set; } = DateTime.Now;
+
+    public string Title => System.IO.Path.GetFileName(Path);
+    public string Meta => string.IsNullOrWhiteSpace(Version) ? Role : $"{Role}  ·  {Version}";
+    public string Extension => (System.IO.Path.GetExtension(Path) ?? "").TrimStart('.').ToUpperInvariant() is { Length: > 0 } e ? e : "FW";
+    public bool Exists => File.Exists(Path);
+}
+
+/// <summary>Sound, Preset, SysEx-Datei oder Sample-Pack – zu einem Gerät oder einer Software (ab 1.23.0).</summary>
+public class SoundItem
+{
+    public long Id { get; set; }
+    public long? DeviceId { get; set; }
+    public long? SoftwareId { get; set; }
+    public string DeviceName { get; set; } = "";
+    public string SoftwareName { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Path { get; set; } = "";
+    public string Kind { get; set; } = "";
+    public string Notes { get; set; } = "";
+    public DateTime AddedAt { get; set; } = DateTime.Now;
+
+    public string OwnerName => DeviceName.Length > 0 ? DeviceName : SoftwareName;
+    public string Meta => string.IsNullOrWhiteSpace(Notes) ? Kind : $"{Kind}  ·  {Notes}";
+    public string SizeText { get { try { return Fmt.Size(new FileInfo(Path).Length); } catch { return ""; } } }
+    public string DateText => AddedAt.ToString("dd.MM.yyyy", Fmt.De);
+    public string Extension => (System.IO.Path.GetExtension(Path) ?? "").TrimStart('.').ToUpperInvariant() is { Length: > 0 } e ? e : "DAT";
+    public bool Exists => File.Exists(Path);
+
+    /// <summary>Art aus der Dateiendung.</summary>
+    public static string KindOf(string path) => (System.IO.Path.GetExtension(path) ?? "").ToLowerInvariant() switch
+    {
+        ".syx" => "SysEx",
+        ".mid" or ".midi" => "MIDI",
+        ".wav" or ".aif" or ".aiff" or ".flac" or ".mp3" => "Sample",
+        ".zip" or ".rar" or ".7z" => "Paket",
+        ".alp" => "Live Pack",
+        ".pdf" or ".txt" or ".rtf" => "Anleitung",
+        ".fxp" or ".fxb" or ".vstpreset" or ".nmsv" or ".h2p" or ".prg" => "Preset",
+        _ => "Datei"
+    };
+}
+
+/// <summary>Versionsnummern vergleichen („1.03b3“, „v2.1.3“, „0104“).</summary>
+public static class FwVersion
+{
+    private static (List<int> Nums, string Rest) Parse(string v)
+    {
+        var m = Regex.Match((v ?? "").Trim().TrimStart('v', 'V'), @"^(\d+(?:\.\d+)*)(.*)$");
+        if (!m.Success) return (new List<int>(), v ?? "");
+        return (m.Groups[1].Value.Split('.').Select(x => int.TryParse(x, out var n) ? n : 0).ToList(), m.Groups[2].Value);
+    }
+
+    public static int Compare(string a, string b)
+    {
+        var (na, ra) = Parse(a);
+        var (nb, rb) = Parse(b);
+        if (na.Count == 0 || nb.Count == 0) return na.Count.CompareTo(nb.Count);
+        for (int i = 0; i < Math.Max(na.Count, nb.Count); i++)
+        {
+            int x = i < na.Count ? na[i] : 0, y = i < nb.Count ? nb[i] : 0;
+            if (x != y) return x.CompareTo(y);
+        }
+        // „1.03“ (final) ist neuer als „1.03b3“ (Beta)
+        if (ra.Length == 0 && rb.Length > 0) return 1;
+        if (rb.Length == 0 && ra.Length > 0) return -1;
+        return string.Compare(ra, rb, StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static readonly IComparer<string> VersionComparer = Comparer<string>.Create(Compare);
+
+    /// <summary>Version aus einem Dateinamen bzw. Pfad erkennen (null = keine).</summary>
+    public static string FromFileName(string path)
+    {
+        var name = System.IO.Path.GetFileNameWithoutExtension(path) ?? "";
+        // Korg volca: „volcabeats_sys_0104“ → 1.04
+        var k = Regex.Match(name, @"(?i)_sys_0?(\d)(\d\d)$");
+        if (k.Success) return $"{int.Parse(k.Groups[1].Value)}.{k.Groups[2].Value}";
+        foreach (var part in new[] { name, System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(path) ?? "") })
+        {
+            var m = Regex.Match(part, @"(?i)(?:^|[^a-z0-9])v?(\d{1,3}(?:\.\d{1,3}){1,3}(?:[a-z]+\d*)?)(?![\d.])");
+            if (m.Success) return m.Groups[1].Value;
+        }
+        return null;
+    }
 }
 
 public class DeviceLink

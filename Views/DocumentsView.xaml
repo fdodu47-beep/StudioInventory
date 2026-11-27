@@ -1,7 +1,7 @@
 <UserControl x:Class="FUStudioInventar.Views.DocumentsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
         <StackPanel Margin="40,58,40,36">
             <Grid Margin="0,0,0,26">
                 <Grid.ColumnDefinitions>
@@ -10,120 +10,47 @@
                 </Grid.ColumnDefinitions>
                 <Border Width="4" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,6,26,6" />
                 <StackPanel Grid.Column="1">
-                    <TextBlock Style="{StaticResource H1}" Text="Dokumente &amp; Firmware" />
-                    <TextBlock Style="{StaticResource Subtitle}" Text="Alle Handbücher, Belege und Firmware-Stände deines Studios an einem Ort." />
+                    <TextBlock Style="{StaticResource H1}" Text="Dateien" />
+                    <TextBlock Style="{StaticResource Subtitle}" Text="Handbücher und Belege, Firmware, Software &amp; Treiber sowie Sounds &amp; Presets deines Studios." />
                 </StackPanel>
             </Grid>
 
+            <!-- Reiter -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <WrapPanel>
+                    <RadioButton x:Name="TabDocs" Style="{StaticResource TabSegment}" GroupName="FilesTab" Content="Dokumente" Checked="Tab_Checked" />
+                    <RadioButton x:Name="TabFirmware" Style="{StaticResource TabSegment}" GroupName="FilesTab" Content="Firmware" Checked="Tab_Checked" />
+                    <RadioButton x:Name="TabSoftware" Style="{StaticResource TabSegment}" GroupName="FilesTab" Content="Software &amp; Treiber" Checked="Tab_Checked" />
+                    <RadioButton x:Name="TabSounds" Style="{StaticResource TabSegment}" GroupName="FilesTab" Content="Sounds &amp; Presets" Checked="Tab_Checked" />
+                </WrapPanel>
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Tag="&#xE8B7;" Content="Ordner öffnen" VerticalAlignment="Center"
+                        Click="OpenFolder_Click" ToolTip="Ablageordner dieses Bereichs im Explorer öffnen" />
+            </Grid>
+
             <Grid>
-                <TextBox x:Name="SearchBox" Height="50" Padding="44,0,12,0" FontSize="15" Tag="Dokumente, Geräte oder Firmware suchen …"
+                <TextBox x:Name="SearchBox" Height="50" Padding="44,0,12,0" FontSize="15" Tag="Dateien, Geräte oder Software suchen …"
                          TextChanged="Search_Changed" />
                 <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="16" Foreground="{DynamicResource TextMutedBrush}"
                            HorizontalAlignment="Left" Margin="17,0,0,0" IsHitTestVisible="False" />
             </Grid>
 
-            <Grid Margin="0,20,0,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1.35*" />
-                    <ColumnDefinition Width="18" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-
-                <!-- Dokumente -->
-                <Border Style="{StaticResource Card}" Padding="20,16,16,12" VerticalAlignment="Top">
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
-                            <TextBlock x:Name="DocsTitle" Style="{StaticResource H2}" Text="Dokumente (0)" />
+            <Border Style="{StaticResource Card}" Padding="20,16,16,12" Margin="0,20,0,0">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="ListIcon" Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
+                            <TextBlock x:Name="ListTitle" Style="{StaticResource H2}" Text="Dokumente (0)" />
                         </StackPanel>
-                        <TextBlock x:Name="DocsEmpty" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="2,8"
-                                   Text="Keine Dokumente. Dokumente fügst du in der Detailansicht eines Geräts hinzu." Visibility="Collapsed" />
-                        <ItemsControl x:Name="DocsList">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel>
-                                        <Border Height="1" Background="{DynamicResource DividerBrush}" />
-                                        <Grid Height="56">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="160" />
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <Button Style="{StaticResource RowButton}" Padding="2,0" Click="OpenDoc_Click" ToolTip="Öffnen">
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="44" />
-                                                        <ColumnDefinition Width="*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <Border Width="32" Height="38" CornerRadius="4" Background="{DynamicResource FileBadgeBgBrush}" BorderBrush="{DynamicResource FileBadgeBorderBrush}" BorderThickness="1" HorizontalAlignment="Left">
-                                                        <TextBlock Text="{Binding Extension}" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource FileBadgeTextBrush}"
-                                                                   HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,5" />
-                                                    </Border>
-                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding Title}" FontSize="14" TextTrimming="CharacterEllipsis" />
-                                                        <TextBlock Text="{Binding Meta}" Style="{StaticResource Muted}" FontSize="12" Margin="0,2,0,0" />
-                                                    </StackPanel>
-                                                </Grid>
-                                            </Button>
-                                            <Button Grid.Column="1" Style="{StaticResource LinkButton}" Content="{Binding DeviceName}" FontSize="13"
-                                                    HorizontalAlignment="Left" Margin="10,0" Click="OpenDevice_Click" />
-                                            <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="6,0,8,0">
-                                                <TextBlock Text="{Binding SizeText}" FontSize="13" HorizontalAlignment="Right" />
-                                                <TextBlock Text="{Binding DateText}" Style="{StaticResource Muted}" FontSize="12" HorizontalAlignment="Right" Margin="0,2,0,0" />
-                                            </StackPanel>
-                                            <Button Grid.Column="3" Style="{StaticResource IconButton}" Content="&#xE838;" ToolTip="Im Explorer anzeigen" Click="ShowDoc_Click" />
-                                        </Grid>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </StackPanel>
-                </Border>
-
-                <!-- Firmware -->
-                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="20,16,20,12" VerticalAlignment="Top">
-                    <StackPanel>
-                        <Grid Margin="0,0,0,10">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource Icon}" Text="&#xE950;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
-                                <TextBlock x:Name="FwTitle" Style="{StaticResource H2}" Text="Firmware &amp; Software (0)" />
-                            </StackPanel>
-                            <TextBlock x:Name="FwUpdates" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource WarningBrush}" />
-                        </Grid>
-                        <TextBlock x:Name="FwEmpty" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="2,8"
-                                   Text="Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein." Visibility="Collapsed" />
-                        <ItemsControl x:Name="FwList">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel>
-                                        <Border Height="1" Background="{DynamicResource DividerBrush}" />
-                                        <Button Style="{StaticResource RowButton}" Padding="4,0" Click="OpenDevice_Click">
-                                            <Grid Height="50">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="34" />
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="17" Foreground="{DynamicResource TextMutedBrush}" />
-                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding DeviceName}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                                    <TextBlock Text="{Binding Component}" Style="{StaticResource Muted}" FontSize="12" Margin="0,2,0,0" />
-                                                </StackPanel>
-                                                <TextBlock Grid.Column="2" Text="{Binding Version}" FontSize="14" VerticalAlignment="Center" Margin="10,0,14,0" />
-                                                <Border Grid.Column="3" CornerRadius="12" Padding="10,3" BorderThickness="1" BorderBrush="{Binding StateBrush}" Background="{DynamicResource OkPillBgBrush}" VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding State}" FontSize="12.5" Foreground="{Binding StateBrush}" />
-                                                </Border>
-                                            </Grid>
-                                        </Button>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </StackPanel>
-                </Border>
-            </Grid>
+                        <TextBlock x:Name="ListInfo" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource WarningBrush}" />
+                    </Grid>
+                    <TextBlock x:Name="ListEmpty" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="2,8" Visibility="Collapsed" />
+                    <StackPanel x:Name="ListPanel" />
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
