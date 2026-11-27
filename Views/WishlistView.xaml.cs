@@ -43,6 +43,35 @@ public partial class WishlistView : UserControl
         if (Of(sender) is { } d) Shell.OpenKleinanzeigen(d.Manufacturer, d.Name);
     }
 
+    private void Compare_Click(object sender, RoutedEventArgs e)
+    {
+        if (Of(sender) is not { } d || sender is not Button b) return;
+        var q = d.Name.StartsWith(d.Manufacturer ?? "", StringComparison.OrdinalIgnoreCase) || string.IsNullOrWhiteSpace(d.Manufacturer)
+            ? d.Name : d.Manufacturer + " " + d.Name;
+        var favs = Services.Shops.Favorites.ToList();
+        if (favs.Count == 0)
+        {
+            Services.Dlg.Show(Window.GetWindow(this), "Noch keine Favoriten-Shops. Unter Einstellungen → Shops einen Shop als Favorit markieren.", "Preisvergleich");
+            return;
+        }
+        var menu = new ContextMenu { PlacementTarget = b, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        foreach (var shop in favs)
+        {
+            var mi = new MenuItem { Header = Services.Loc.F("Bei {0} suchen", shop.Name) };
+            var s = shop;
+            mi.Click += (_, _) => Shell.Open(Services.Shops.SearchLink(s, q));
+            menu.Items.Add(mi);
+        }
+        if (favs.Count > 1)
+        {
+            menu.Items.Add(new Separator());
+            var all = new MenuItem { Header = Services.Loc.T("In allen Favoriten suchen") };
+            all.Click += (_, _) => { foreach (var s in favs) Shell.Open(Services.Shops.SearchLink(s, q)); };
+            menu.Items.Add(all);
+        }
+        menu.IsOpen = true;
+    }
+
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
         if (Of(sender) is not { } d) return;

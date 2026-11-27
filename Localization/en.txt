@@ -1192,3 +1192,63 @@ Zurück zu den Gerätebildern	Back to device images
 Von Thomann übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)	Take over from Thomann – paste the product page link (a copied link is taken over automatically)
 Link aus der Zwischenablage übernommen. {0}	Link taken over from the clipboard. {0}
 {0} technische Daten	{0} specifications
+# --- Shops
+Shops	Shops
+Shop	Shop
+Shop hinzufügen	Add shop
+Shop hinzufügen …	Add shop …
+Aus Produktseiten dieser Shops übernimmt „Neues Gerät“ Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Foto – ein kopierter Link wird automatisch erkannt. Favoriten erscheinen als „Bei … suchen“ im Dialog „Neues Gerät“ und als Preisvergleich in der Wishlist.	"New device" takes over name, manufacturer, category, price, description, specifications and photo from product pages of these shops – a copied link is recognised automatically. Favourites appear as "Search at …" in the "New device" dialog and as price comparison in the wishlist.
+Favorit	Favourite
+Testen	Test
+Abruf mit dem gespeicherten Produktlink prüfen	Check fetching with the stored product link
+Shop entfernen	Remove shop
+Shop „{0}“ entfernen?	Remove shop "{0}"?
+Abruf getestet	Fetch tested
+Abruf fehlgeschlagen	Fetch failed
+nicht getestet	not tested
+Link zu einer Produktseite des Shops (für den Test) *	Link to a product page of the shop (for the test) *
+z. B. https://www.musicstore.de/de_DE/EUR/…/art-…	e.g. https://www.musicstore.de/de_DE/EUR/…/art-…
+Öffne im Browser irgendein Produkt des Shops und kopiere den Link hierher. Name und Domain werden daraus vorgeschlagen; beim Speichern wird geprüft, ob die App die Daten abrufen kann.	Open any product of the shop in the browser and copy the link here. Name and domain are suggested from it; saving checks whether the app can fetch the data.
+z. B. Music Store	e.g. Music Store
+Domain(s)	Domain(s)
+z. B. musicstore.de, musicstore.com	e.g. musicstore.de, musicstore.com
+Suchadresse (optional, {q} = Suchbegriff)	Search address (optional, {q} = search term)
+leer = Google-Suche auf der Domain	empty = Google search on the domain
+Favorit – „Bei … suchen“ im Dialog „Neues Gerät“ und Preisvergleich in der Wishlist	Favourite – "Search at …" in the "New device" dialog and price comparison in the wishlist
+Noch nicht getestet	Not tested yet
+Jetzt testen	Test now
+Testen & speichern	Test & save
+Teste Abruf …	Testing fetch …
+Abruf erfolgreich	Fetch successful
+Abruf nicht möglich	Fetch not possible
+Getestet am {0}	Tested on {0}
+Name: {0}	Name: {0}
+Hersteller: {0}	Manufacturer: {0}
+Preis: {0}	Price: {0}
+Kategorie: {0}	Category: {0}
+Beschreibung: {0}	Description: {0}
+Technische Daten: {0}	Specifications: {0}
+Produktfotos: {0}	Product photos: {0}
+ja	yes
+Aus dem Link abgeleitet: {0}	Derived from the link: {0}
+Bitte den Link zu einer Produktseite einfügen.	Please paste the link to a product page.
+Bitte die Domain eingeben (z. B. musicstore.de).	Please enter the domain (e.g. musicstore.de).
+Die Suchadresse braucht den Platzhalter {q}.	The search address needs the placeholder {q}.
+Bitte einen Produktlink für den Test eingeben.	Please enter a product link for the test.
+Der Abruf der Produktdaten hat nicht geklappt. Den Shop trotzdem speichern?\n\nLinks dieses Shops werden dann übernommen, aber evtl. nur Name und Hersteller aus dem Link abgeleitet.	Fetching the product data did not work. Save the shop anyway?\n\nLinks of this shop will then be taken over, but possibly only name and manufacturer derived from the link.
+{0} hat mit {1} {2} geantwortet.	{0} responded with {1} {2}.
+Aus einem Shop übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)	Take over from a shop – paste the product page link (a copied link is taken over automatically)
+https://www.thomann.de/… oder https://www.musicstore.de/…	https://www.thomann.de/… or https://www.musicstore.de/…
+Bitte den Link zu einer Produktseite einfügen (z. B. von Thomann oder Music Store).	Please paste the link to a product page (e.g. from Thomann or Music Store).
+Tipp: Diesen Shop unter Einstellungen → Shops eintragen, dann werden kopierte Links automatisch übernommen.	Tip: add this shop under Settings → Shops, then copied links are taken over automatically.
+Noch kein Link? Suchen:	No link yet? Search:
+Bei {0} suchen	Search at {0}
+Sucht den eingetragenen Gerätenamen im Shop – Link der Produktseite dann kopieren	Searches the entered device name in the shop – then copy the product page link
+Bitte zuerst Name oder Hersteller eingeben.	Please enter name or manufacturer first.
+Bei {0} ansehen	View at {0}
+{0}-Artikelnr.	{0} item no.
+Preisvergleich	Price comparison
+In deinen Favoriten-Shops suchen (Einstellungen → Shops)	Search in your favourite shops (Settings → Shops)
+In allen Favoriten suchen	Search in all favourites
+Noch keine Favoriten-Shops. Unter Einstellungen → Shops einen Shop als Favorit markieren.	No favourite shops yet. Mark a shop as favourite under Settings → Shops.
+Preisvergleich	Price comparison

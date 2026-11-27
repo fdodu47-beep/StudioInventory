@@ -64,17 +64,18 @@ public partial class EditDeviceWindow : Window
             SuggestId();
 
             ThomannPanel.Visibility = Visibility.Visible;
-            // Liegt ein Thomann-Link in der Zwischenablage, wird er automatisch übernommen und abgerufen
+            BuildShopSearch();
+            // Liegt ein Shop-Link in der Zwischenablage, wird er automatisch übernommen und abgerufen
             var fromClipboard = false;
             if (string.IsNullOrWhiteSpace(thomannUrl))
             {
-                thomannUrl = ThomannClipboard.Url();
+                thomannUrl = ShopClipboard.Url();
                 fromClipboard = thomannUrl.Length > 0;
             }
             if (!string.IsNullOrWhiteSpace(thomannUrl))
             {
                 ThomannUrlBox.Text = thomannUrl;
-                if (ThomannImport.IsThomannUrl(thomannUrl))
+                if (Shops.IsWebUrl(thomannUrl))
                     Loaded += (_, _) =>
                     {
                         _fromClipboard = fromClipboard;
@@ -114,7 +115,7 @@ public partial class EditDeviceWindow : Window
 
         Loaded += (_, _) =>
         {
-            if (thomannUrl != null && !ThomannImport.IsThomannUrl(thomannUrl)) ThomannUrlBox.Focus();
+            if (thomannUrl != null && !Shops.IsWebUrl(thomannUrl)) ThomannUrlBox.Focus();
             else NameBox.Focus();
         };
     }
@@ -157,7 +158,48 @@ public partial class EditDeviceWindow : Window
     private void RemoveFirmware_Click(object sender, RoutedEventArgs e) { if (RowOf(sender) is { } r) _firmware.Remove(r); }
     private void RemoveLink_Click(object sender, RoutedEventArgs e) { if (RowOf(sender) is { } r) _links.Remove(r); }
 
-    // ------------------------------------------------------------ Von Thomann übernehmen
+    // ------------------------------------------------------------ Favoriten-Shops: Suche nach dem Gerätenamen
+
+    private void BuildShopSearch()
+    {
+        ShopSearchPanel.Children.Clear();
+        var favs = Shops.Favorites.ToList();
+        ShopSearchPanel.Visibility = favs.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (favs.Count == 0) return;
+        ShopSearchPanel.Children.Add(new TextBlock { Text = "Noch kein Link? Suchen:", Style = (Style)FindResource("Muted"), FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) });
+        foreach (var shop in favs)
+        {
+            var b = new Button { Style = (Style)FindResource("LinkButton"), Content = $"Bei {shop.Name} suchen", FontSize = 12.5, Margin = new Thickness(0, 0, 16, 0), ToolTip = "Sucht den eingetragenen Gerätenamen im Shop – Link der Produktseite dann kopieren" };
+            var s = shop;
+            b.Click += (_, _) =>
+            {
+                var q = string.Join(" ", new[] { ManufacturerBox.Text, NameBox.Text }.Where(x => !string.IsNullOrWhiteSpace(x)).Distinct()).Trim();
+                if (NameBox.Text.Trim().Length > 0 && ManufacturerBox.Text.Trim().Length > 0 && NameBox.Text.StartsWith(ManufacturerBox.Text.Trim(), StringComparison.OrdinalIgnoreCase)) q = NameBox.Text.Trim();
+                if (q.Length == 0) { ThomannStatus.Text = "Bitte zuerst Name oder Hersteller eingeben."; NameBox.Focus(); return; }
+                Shell.Open(Shops.SearchLink(s, q));
+            };
+            ShopSearchPanel.Children.Add(b);
+        }
+    }
+
+    /// <summary>Beim Zurückkehren ins Fenster (z. B. nach dem Kopieren eines Links im Browser) den Link übernehmen.</summary>
+    protected override void OnActivated(EventArgs e)
+    {
+        base.OnActivated(e);
+        if (ThomannPanel.Visibility != Visibility.Visible || _thomannBusy) return;
+        var url = ShopClipboard.Url();
+        if (url.Length > 0 && !string.Equals(url, _lastClipboardUrl, StringComparison.OrdinalIgnoreCase) && !string.Equals(url, ThomannUrlBox.Text.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            _lastClipboardUrl = url;
+            ThomannUrlBox.Text = url;
+            _fromClipboard = true;
+            ThomannFetch_Click(this, new RoutedEventArgs());
+        }
+    }
+
+    private string _lastClipboardUrl;
+
+    // ------------------------------------------------------------ Aus einem Shop übernehmen
 
     private void ThomannUrl_KeyDown(object sender, KeyEventArgs e)
     {
@@ -168,9 +210,9 @@ public partial class EditDeviceWindow : Window
     {
         if (_thomannBusy) return;
         var url = ThomannUrlBox.Text.Trim();
-        if (!ThomannImport.IsThomannUrl(url))
+        if (!Shops.IsWebUrl(url))
         {
-            ThomannStatus.Text = "Bitte einen Link zu einer Thomann-Produktseite einfügen (z. B. https://www.thomann.de/de/….htm).";
+            ThomannStatus.Text = "Bitte den Link zu einer Produktseite einfügen (z. B. von Thomann oder Music Store).";
             ThomannUrlBox.Focus();
             return;
         }
@@ -181,7 +223,7 @@ public partial class EditDeviceWindow : Window
         try
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(45));
-            var p = await ThomannImport.FetchAsync(url, cts.Token);
+            var p = await ShopImport.FetchAsync(url, cts.Token);
             Apply(p);
 
             _thomannImage = null;
@@ -206,6 +248,8 @@ public partial class EditDeviceWindow : Window
                 ? "Übernommen: Name, Hersteller" + (found.Count > 0 ? ", " + string.Join(", ", found) : "") + ". Bitte prüfen und speichern."
                 : "Die Produktseite ließ sich nicht lesen (" + p.Problem + "). Name und Hersteller wurden aus dem Link abgeleitet – "
                   + "„Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.";
+            if (p.FromPage && !Shops.IsShopUrl(url))
+                ThomannStatus.Text += " Tipp: Diesen Shop unter Einstellungen → Shops eintragen, dann werden kopierte Links automatisch übernommen.";
             if (_fromClipboard)
             {
                 ThomannStatus.Text = "Link aus der Zwischenablage übernommen. " + ThomannStatus.Text;
@@ -237,12 +281,12 @@ public partial class EditDeviceWindow : Window
             .Distinct(StringComparer.OrdinalIgnoreCase).OrderByDescending(m => m.Length).ToList();
         var man = known.FirstOrDefault(m => item.Name.StartsWith(m + " ", StringComparison.OrdinalIgnoreCase))
                   ?? item.Name.Split(' ').FirstOrDefault() ?? "";
-        var p = new ThomannProduct
+        var p = new ShopProduct
         {
             Name = item.Name.TrimEnd(' ', '…'), Manufacturer = man, Price = price,
             Description = item.Text, ArticleNumber = inv.Vendor == "Thomann" ? item.ArticleNumber : ""
         };
-        p.Category = ThomannImport.GuessCategory(p);
+        p.Category = ShopImport.GuessCategory(p);
         if (string.IsNullOrEmpty(p.Category)) p.Category = "Sonstiges";
         Apply(p);
         if (item.Text.Length > 0)
@@ -259,7 +303,7 @@ public partial class EditDeviceWindow : Window
         TitleText.Text = "Neues Gerät aus " + inv.Title;
     }
 
-    private void Apply(ThomannProduct p)
+    private void Apply(ShopProduct p)
     {
         if (!string.IsNullOrWhiteSpace(p.Name)) NameBox.Text = p.Name;
         if (!string.IsNullOrWhiteSpace(p.Manufacturer)) ManufacturerBox.Text = p.Manufacturer;
@@ -288,19 +332,21 @@ public partial class EditDeviceWindow : Window
             foreach (var (k, v) in p.Specs.Take(30))
                 if (!_specs.Any(r => string.Equals(r.A, k, StringComparison.OrdinalIgnoreCase))) _specs.Add(new EditRow { A = k, B = v });
         }
-        if (!string.IsNullOrWhiteSpace(p.ArticleNumber) && !_specs.Any(r => r.A == "Thomann-Artikelnr."))
-            _specs.Add(new EditRow { A = "Thomann-Artikelnr.", B = p.ArticleNumber });
+        var shop = string.IsNullOrWhiteSpace(p.ShopName) ? "Thomann" : p.ShopName;
+        var artKey = shop + "-Artikelnr.";
+        if (!string.IsNullOrWhiteSpace(p.ArticleNumber) && !_specs.Any(r => r.A == artKey))
+            _specs.Add(new EditRow { A = artKey, B = p.ArticleNumber });
 
         if (!string.IsNullOrWhiteSpace(p.Url))
         {
             foreach (var empty in _links.Where(r => string.IsNullOrWhiteSpace(r.B)).ToList()) _links.Remove(empty);
             if (!_links.Any(r => string.Equals(r.B, p.Url, StringComparison.OrdinalIgnoreCase)))
-                _links.Insert(0, new EditRow { A = "Bei Thomann ansehen", B = p.Url });
+                _links.Insert(0, new EditRow { A = $"Bei {shop} ansehen", B = p.Url });
         }
 
         // gekauft (nicht Wunsch): Händler vorbelegen
         if ((StatusBox.SelectedItem as string) != Catalog.StatusWishlist && string.IsNullOrWhiteSpace(DealerBox.Text))
-            DealerBox.Text = "Thomann";
+            DealerBox.Text = shop;
     }
 
     // ------------------------------------------------------------ Kauf & Garantie
@@ -380,7 +426,7 @@ public partial class EditDeviceWindow : Window
 
         StartLookup = _existing == null && LookupAfterSave.IsChecked == true;
 
-        // Produktfoto von Thomann speichern
+        // Produktfoto aus dem Shop speichern
         if (_existing == null && _thomannImage != null)
         {
             try

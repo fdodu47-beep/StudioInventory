@@ -164,6 +164,22 @@
                 </StackPanel>
             </Border>
 
+            <!-- Shops -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
+                <StackPanel>
+                    <Grid Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE719;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource H2}" Text="Shops" />
+                        </StackPanel>
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE710;" Content="Shop hinzufügen …" HorizontalAlignment="Right" Click="AddShop_Click" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,14"
+                               Text="Aus Produktseiten dieser Shops übernimmt „Neues Gerät“ Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Foto – ein kopierter Link wird automatisch erkannt. Favoriten erscheinen als „Bei … suchen“ im Dialog „Neues Gerät“ und als Preisvergleich in der Wishlist." />
+                    <StackPanel x:Name="ShopList" />
+                </StackPanel>
+            </Border>
+
             <!-- Ablageordner -->
             <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
                 <StackPanel>

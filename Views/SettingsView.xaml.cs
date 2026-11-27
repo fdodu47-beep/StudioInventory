@@ -18,6 +18,7 @@ public partial class SettingsView : UserControl
         InitializeComponent();
         BuildSkins();
         BuildFolders();
+        BuildShops();
         LanguageBox.ItemsSource = new[] { new LangChoice(Loc.German, "Deutsch"), new LangChoice(Loc.English, "English") };
         LanguageBox.SelectedIndex = Loc.Saved == Loc.English ? 1 : 0;
         LanguageStatus.Text = "Aktiv: " + Loc.Status;
@@ -453,6 +454,83 @@ public partial class SettingsView : UserControl
     }
 
     private void Restart_Click(object sender, RoutedEventArgs e) => DataLocation.Restart();
+
+    // ------------------------------------------------------------ Shops
+
+    private void BuildShops()
+    {
+        ShopList.Children.Clear();
+        var shops = Shops.All();
+        foreach (var shop in shops.ToList())
+        {
+            var g = new Grid { Margin = new Thickness(0, 0, 0, 8) };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(170) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+            var s = shop;
+            var fav = new CheckBox { IsChecked = shop.Favorite, ToolTip = "Favorit", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
+            fav.Click += (_, _) => { s.Favorite = fav.IsChecked == true; Shops.Save(shops); };
+            g.Children.Add(fav);
+
+            var name = new TextBlock { Text = shop.Name, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+            Grid.SetColumn(name, 1);
+            g.Children.Add(name);
+
+            var status = shop.TestOk switch
+            {
+                true => "✓ " + Loc.T("Abruf getestet") + (string.IsNullOrEmpty(shop.TestedAt) ? "" : " " + shop.TestedAt),
+                false => "✗ " + Loc.T("Abruf fehlgeschlagen") + (string.IsNullOrEmpty(shop.TestedAt) ? "" : " " + shop.TestedAt),
+                _ => Loc.T("nicht getestet")
+            };
+            var info = new TextBlock
+            {
+                Text = shop.Domain + "  ·  " + status, Style = (Style)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 12, 0), ToolTip = shop.TestSummary
+            };
+            if (shop.TestOk == false) info.Foreground = (System.Windows.Media.Brush)FindResource("DangerBrush");
+            Grid.SetColumn(info, 2);
+            g.Children.Add(info);
+
+            var acts = new StackPanel { Orientation = Orientation.Horizontal };
+            var test = new Button { Style = (Style)FindResource("SecondaryButton"), Content = "Testen", ToolTip = "Abruf mit dem gespeicherten Produktlink prüfen" };
+            test.Click += (_, _) => EditShop(s, true);
+            var edit = new Button { Style = (Style)FindResource("IconButton"), Content = "\uE70F", ToolTip = "Bearbeiten", Margin = new Thickness(6, 0, 0, 0) };
+            edit.Click += (_, _) => EditShop(s, false);
+            var del = new Button { Style = (Style)FindResource("IconButton"), Content = "\uE74D", ToolTip = "Shop entfernen", Margin = new Thickness(4, 0, 0, 0) };
+            del.Click += (_, _) =>
+            {
+                if (Dlg.Show(Window.GetWindow(this), Loc.F("Shop „{0}“ entfernen?", s.Name), "Shops", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                shops.Remove(s);
+                Shops.Save(shops);
+                BuildShops();
+            };
+            acts.Children.Add(test);
+            acts.Children.Add(edit);
+            acts.Children.Add(del);
+            Grid.SetColumn(acts, 3);
+            g.Children.Add(acts);
+            ShopList.Children.Add(g);
+        }
+    }
+
+    private void EditShop(Shop shop, bool runTest)
+    {
+        var w = new ShopEditWindow(shop, runTest && !string.IsNullOrWhiteSpace(shop.TestUrl)) { Owner = Window.GetWindow(this) };
+        if (w.ShowDialog() == true) Shops.Save(Shops.All());
+        BuildShops();
+    }
+
+    private void AddShop_Click(object sender, RoutedEventArgs e)
+    {
+        var w = new ShopEditWindow { Owner = Window.GetWindow(this) };
+        if (w.ShowDialog() != true || w.Result == null) return;
+        var list = Shops.All();
+        list.Add(w.Result);
+        Shops.Save(list);
+        BuildShops();
+    }
 
     // ------------------------------------------------------------ Ablageordner
 

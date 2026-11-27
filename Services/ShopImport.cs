@@ -8,8 +8,8 @@ using FUStudioInventar.Models;
 
 namespace FUStudioInventar.Services;
 
-/// <summary>Daten eines Thomann-Artikels, gelesen aus der Produktseite.</summary>
-public class ThomannProduct
+/// <summary>Daten eines Artikels, gelesen aus der Produktseite eines Shops.</summary>
+public class ShopProduct
 {
     public string Url { get; set; } = "";
     public string Name { get; set; } = "";
@@ -24,11 +24,13 @@ public class ThomannProduct
     public List<string> ImageUrls { get; } = new();
     /// <summary>true: Seite gelesen; false: nur aus dem Link abgeleitet (Seite nicht erreichbar).</summary>
     public bool FromPage { get; set; }
+    /// <summary>Name des Shops (eingetragen oder aus der Domain abgeleitet).</summary>
+    public string ShopName { get; set; } = "";
     public string Problem { get; set; } = "";
 }
 
-/// <summary>Liest Thomann-Produktseiten (JSON-LD, Meta-Tags, Merkmalliste) für „Neues Gerät von Thomann-Link“.</summary>
-public static class ThomannImport
+/// <summary>Liest Produktseiten von Shops (JSON-LD/schema.org, Meta-Tags, Merkmalliste) für „Neues Gerät“.</summary>
+public static class ShopImport
 {
     private static readonly HttpClient Client = CreateClient();
 
@@ -42,26 +44,22 @@ public static class ThomannImport
             CookieContainer = new CookieContainer()
         };
         var c = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(25) };
-        // Thomann liefert Produktseiten nur an gängige Browser zuverlässig aus
+        // Shops liefern Produktseiten nur an gängige Browser zuverlässig aus
         c.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36");
         c.DefaultRequestHeaders.Accept.ParseAdd("text/html,application/xhtml+xml;q=0.9,*/*;q=0.8");
         c.DefaultRequestHeaders.AcceptLanguage.ParseAdd("de-DE,de;q=0.9,en;q=0.7");
         return c;
     }
 
-    /// <summary>Erkennt Thomann-Links (auch thomann.de/at/ch, thomannmusic.com …).</summary>
-    public static bool IsThomannUrl(string text)
-    {
-        if (string.IsNullOrWhiteSpace(text)) return false;
-        if (!Uri.TryCreate(text.Trim(), UriKind.Absolute, out var u)) return false;
-        var host = u.Host.ToLowerInvariant();
-        return (u.Scheme == "https" || u.Scheme == "http") && (host.Contains("thomann.") || host.Contains("thomannmusic."));
-    }
+    /// <summary>Link zu einem eingetragenen Shop (Einstellungen → Shops)?</summary>
+    public static bool IsShopUrl(string text) => Shops.IsShopUrl(text);
 
-    public static async Task<ThomannProduct> FetchAsync(string url, CancellationToken ct)
+    public static async Task<ShopProduct> FetchAsync(string url, CancellationToken ct)
     {
         url = url.Trim();
-        var p = new ThomannProduct { Url = CleanUrl(url) };
+        var p = new ShopProduct { Url = CleanUrl(url) };
+        var shop = Shops.ForUrl(url);
+        p.ShopName = shop?.Name ?? Shops.GuessName(Shops.Host(url));
         string html = null;
         try
         {
@@ -72,7 +70,7 @@ public static class ThomannImport
                 html = Encoding.UTF8.GetString(bytes);
                 p.Url = resp.RequestMessage?.RequestUri?.ToString() ?? p.Url;
             }
-            else p.Problem = $"Thomann hat mit {(int)resp.StatusCode} {resp.ReasonPhrase} geantwortet.";
+            else p.Problem = $"{p.ShopName} hat mit {(int)resp.StatusCode} {resp.ReasonPhrase} geantwortet.";
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested) { p.Problem = "Zeitüberschreitung beim Laden der Seite."; }
         catch (HttpRequestException ex) { p.Problem = "Seite nicht erreichbar: " + ex.Message; }
@@ -100,7 +98,7 @@ public static class ThomannImport
 
     // ------------------------------------------------------------ HTML auswerten
 
-    private static void ParseHtml(string html, ThomannProduct p)
+    private static void ParseHtml(string html, ShopProduct p)
     {
         // 1) JSON-LD (schema.org Product, BreadcrumbList)
         foreach (Match m in Regex.Matches(html, @"<script[^>]+type=[""']application/ld\+json[""'][^>]*>(.*?)</script>", RegexOptions.Singleline | RegexOptions.IgnoreCase))
@@ -138,8 +136,10 @@ public static class ThomannImport
                 if (t.Length > 1 && t.Length < 300 && !p.Features.Contains(t)) p.Features.Add(t);
             }
 
-        // Name ohne Shop-Zusatz („… – Musikhaus Thomann“)
-        p.Name = Regex.Replace(p.Name ?? "", @"\s*[–\-|]\s*(Musikhaus\s+)?Thomann.*$", "", RegexOptions.IgnoreCase).Trim();
+        // Name ohne Shop-Zusatz („… – Musikhaus Thomann“, „… | Music Store professional“)
+        var shopWords = new[] { p.ShopName, p.ShopName.Replace(" ", ""), Shops.GuessName(Shops.Host(p.Url)), "Musikhaus" }
+            .Where(w => !string.IsNullOrWhiteSpace(w)).Select(Regex.Escape).Distinct();
+        p.Name = Regex.Replace(p.Name ?? "", @"\s*[–\-|:]\s*[^–\-|:]*(" + string.Join("|", shopWords) + @")[^–\-|:]*$", "", RegexOptions.IgnoreCase).Trim();
     }
 
     private static IEnumerable<JsonElement> Flatten(JsonElement e)
@@ -169,7 +169,7 @@ public static class ThomannImport
         };
     }
 
-    private static void ReadLd(JsonElement el, ThomannProduct p)
+    private static void ReadLd(JsonElement el, ShopProduct p)
     {
         var type = el.TryGetProperty("@type", out var t) ? (t.ValueKind == JsonValueKind.Array ? string.Join(",", t.EnumerateArray().Select(x => x.ToString())) : t.ToString()) : "";
         if (type.Contains("Product", StringComparison.OrdinalIgnoreCase))
@@ -219,11 +219,16 @@ public static class ThomannImport
 
     // ------------------------------------------------------------ Rückfall: aus dem Link ableiten
 
-    /// <summary>„harley_benton_te_52_na.htm“ → „Harley Benton Te 52 Na“ (Hersteller nach bekannten Marken).</summary>
-    private static void FromSlug(ThomannProduct p)
+    /// <summary>Name aus dem Link ableiten, wenn die Seite nicht lesbar ist: „harley_benton_te_52_na.htm“ → „Harley Benton Te 52 Na“.</summary>
+    private static void FromSlug(ShopProduct p)
     {
         if (!Uri.TryCreate(p.Url, UriKind.Absolute, out var u)) return;
-        var slug = Path.GetFileNameWithoutExtension(u.AbsolutePath);
+        // sprechenden Pfadteil suchen: Thomann „…/harley_benton_te_52_na.htm“, Music Store „…/Fame-URM-500-Modeling/art-GIT0064132-000“
+        var segments = u.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries).Select(Path.GetFileNameWithoutExtension).Reverse();
+        var slug = segments.FirstOrDefault(x => !string.IsNullOrEmpty(x)
+                                               && !Regex.IsMatch(x, @"^(art|p|prod|product|produkt|item|dp)[-_]?[\w]*\d{3,}", RegexOptions.IgnoreCase)
+                                               && !Regex.IsMatch(x, @"^[a-z]{2}(_[A-Z]{2})?$|^[A-Z]{3}$|^\d+$")
+                                               && Regex.Matches(x, @"[A-Za-zÄÖÜäöü]{2,}").Count >= 2);
         if (string.IsNullOrWhiteSpace(slug)) return;
         var words = slug.Split('_', '-').Where(w => w.Length > 0).ToList();
         string Cap(string w) => w.Any(char.IsDigit) || w.Length <= 3 ? w.ToUpperInvariant() : char.ToUpperInvariant(w[0]) + w[1..];
@@ -249,7 +254,7 @@ public static class ThomannImport
 
     // ------------------------------------------------------------ Kategorie, Beschreibung
 
-    public static string GuessCategory(ThomannProduct p)
+    public static string GuessCategory(ShopProduct p)
     {
         var hay = (string.Join(" ", p.Breadcrumbs) + " " + p.Name + " " + p.Description).ToLowerInvariant();
         bool Has(params string[] w) => w.Any(x => hay.Contains(x));
@@ -278,7 +283,7 @@ public static class ThomannImport
     }
 
     /// <summary>Thomann-Beschreibungen sind oft „Merkmal; Schlüssel: Wert; …“ – in Merkmale/Daten zerlegen.</summary>
-    private static void SplitDescription(ThomannProduct p)
+    private static void SplitDescription(ShopProduct p)
     {
         var d = p.Description ?? "";
         if (p.Specs.Count > 0 || !d.Contains(';')) return;
@@ -326,20 +331,8 @@ public static class ThomannImport
     }
 }
 
-/// <summary>Thomann-Link aus der Zwischenablage (sonst leer, damit das Eingabefeld den Fokus bekommt).</summary>
-public static class ThomannClipboard
+/// <summary>Shop-Link aus der Zwischenablage (sonst leer, damit das Eingabefeld den Fokus bekommt).</summary>
+public static class ShopClipboard
 {
-    public static string Url()
-    {
-        try
-        {
-            if (System.Windows.Clipboard.ContainsText())
-            {
-                var t = System.Windows.Clipboard.GetText().Trim();
-                if (ThomannImport.IsThomannUrl(t)) return t;
-            }
-        }
-        catch { /* Zwischenablage belegt */ }
-        return "";
-    }
+    public static string Url() => Shops.ClipboardUrl();
 }
