@@ -98,7 +98,7 @@ public partial class ShopEditWindow : Window
             {
                 lines.Add(Loc.F("Name: {0}", p.Name));
                 lines.Add(Loc.F("Hersteller: {0}", string.IsNullOrWhiteSpace(p.Manufacturer) ? "–" : p.Manufacturer));
-                lines.Add(Loc.F("Preis: {0}", p.Price.HasValue ? Helpers.Fmt.Price(p.Price) : "–"));
+                lines.Add(Loc.F("Preis: {0}", p.Price.HasValue ? Models.Fmt.Price(p.Price) : "–"));
                 lines.Add(Loc.F("Kategorie: {0}", string.IsNullOrWhiteSpace(p.Category) ? "–" : p.Category));
                 lines.Add(Loc.F("Beschreibung: {0}", string.IsNullOrWhiteSpace(p.Description) && p.Features.Count == 0 ? "–" : Loc.T("ja")));
                 lines.Add(Loc.F("Technische Daten: {0}", p.Specs.Count));
