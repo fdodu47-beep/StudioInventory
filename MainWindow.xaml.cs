@@ -211,6 +211,27 @@ public partial class MainWindow : Window
         catch { /* nicht kritisch */ }
     }
 
+    // ------------------------------------------------------------ Sprache ohne Neustart
+
+    /// <summary>
+    /// Hauptfenster nach einem Sprach-/Regionswechsel neu aufbauen: Alle Texte erscheinen dann in der neuen Sprache,
+    /// ohne das Programm neu zu starten. Danach wird <paramref name="page"/> angezeigt.
+    /// </summary>
+    public static void Rebuild(Page page)
+    {
+        var old = Instance;
+        if (old == null) return;
+        old.SaveCurrent();
+        old.SaveBounds();
+        bool max = old.WindowState == WindowState.Maximized;
+        var w = new MainWindow();
+        if (max) w.WindowState = WindowState.Maximized;
+        Application.Current.MainWindow = w;
+        w.Show();
+        w.Navigate(page);
+        old.Close();
+    }
+
     // ------------------------------------------------------------ Fensterknöpfe
 
     private void UpdateMaxState()

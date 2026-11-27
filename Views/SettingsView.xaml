@@ -31,16 +31,18 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="340" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Text="Sprache / Language" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0" />
                         <ComboBox Grid.Column="1" x:Name="LanguageBox" Height="40" SelectionChanged="Language_Changed" />
-                        <Button Grid.Column="2" x:Name="RestartButton" Style="{StaticResource PrimaryButton}" Content="Jetzt neu starten" HorizontalAlignment="Left"
-                                Margin="14,0,0,0" Visibility="Collapsed" Click="Restart_Click" />
+                        <TextBlock Grid.Column="2" Text="Datum &amp; Zahlen" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="28,0,18,0" />
+                        <ComboBox Grid.Column="3" x:Name="RegionBox" Height="40" SelectionChanged="Language_Changed" />
                     </Grid>
                     <TextBlock x:Name="LanguageStatus" Style="{StaticResource Muted}" FontSize="12" Margin="0,8,0,0" />
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="13"
-                               Text="Sprache der Oberfläche. Die Wahl gilt für diesen Rechner; die App startet dafür neu. Gespeicherte Daten (Kategorien, Status …) bleiben unverändert und werden nur übersetzt angezeigt." />
+                               Text="Sprache der Oberfläche und Format für Datum, Zahlen und Preise. Die Wahl gilt für diesen Rechner und wirkt sofort. Gespeicherte Daten (Kategorien, Status …) sind sprachneutral und werden in der gewählten Sprache angezeigt." />
                 </StackPanel>
             </Border>
 

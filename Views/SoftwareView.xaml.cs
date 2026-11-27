@@ -63,20 +63,20 @@ public partial class SoftwareView : UserControl
                 int days = (r.Date - today).Days;
                 var cancel = s.CancelBy;
                 if (days < 0)
-                    res.Add((s, $"Abo abgelaufen am {r:dd.MM.yyyy} – verlängern oder Status anpassen", Brushes2.Danger));
+                    res.Add((s, $"Abo abgelaufen am {Fmt.Date(r)} – verlängern oder Status anpassen", Brushes2.Danger));
                 else if (days <= 60)
                 {
                     var c = s.CancelNoticeDays is > 0 && cancel.HasValue
-                        ? (cancel.Value.Date < today ? "  ·  Kündigungsfrist bereits verstrichen" : $"  ·  kündigen bis {cancel:dd.MM.yyyy}")
+                        ? (cancel.Value.Date < today ? "  ·  Kündigungsfrist bereits verstrichen" : $"  ·  kündigen bis {Fmt.Date(cancel)}")
                         : "";
                     var cost = s.SubscriptionCostYear is > 0 ? $" ({Fmt.Price(s.SubscriptionCostYear)})" : "";
-                    res.Add((s, $"Abo verlängert sich am {r:dd.MM.yyyy}{cost} – in {days} Tagen{c}", days <= 14 ? Brushes2.Danger : Brushes2.Warning));
+                    res.Add((s, $"Abo verlängert sich am {Fmt.Date(r)}{cost} – in {days} Tagen{c}", days <= 14 ? Brushes2.Danger : Brushes2.Warning));
                 }
             }
             if (s.IsUnregistered)
                 res.Add((s, "noch nicht registriert / freigeschaltet", Brushes2.Warning));
             if (Fmt.FlexDateEnd(s.FreeUpdatesUntil) is DateTime fu && fu >= today && (fu - today).Days <= 30)
-                res.Add((s, $"kostenlose Updates nur noch bis {fu:dd.MM.yyyy}", Brushes2.Info));
+                res.Add((s, $"kostenlose Updates nur noch bis {Fmt.Date(fu)}", Brushes2.Info));
         }
         return res;
     }

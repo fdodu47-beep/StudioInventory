@@ -14,45 +14,109 @@ using System.Windows.Media;
 namespace FUStudioInventar.Services;
 
 /// <summary>
-/// Zweisprachigkeit (Deutsch/Englisch). Die Oberfläche ist auf Deutsch geschrieben; ist Englisch gewählt,
-/// übersetzt diese Klasse Texte zur Laufzeit anhand von Localization/en.txt (Deutsch → Englisch, mit Platzhaltern {0}).
-/// Übersetzt werden Texte, Beschriftungen, Tooltips, Platzhalter und Fenstertitel automatisch beim Laden;
-/// gespeicherte Daten (Kategorien, Status …) bleiben deutsch und werden nur übersetzt angezeigt.
+/// Mehrsprachigkeit (i18n/l10n, ab 1.24.0). Verfahren wie gettext: Der deutsche Text ist der Schlüssel (msgid),
+/// je Sprache gibt es eine Sprachdatei <c>Localization/&lt;code&gt;.txt</c> mit „deutscher Text → Übersetzung“
+/// (Platzhalter {0}, {1} …). <c>de.txt</c> ist die Vorlage aller Schlüssel; eine neue Sprache = neue Datei + Eintrag in
+/// <see cref="Languages"/>. Gespeicherte Werte (Kategorien, Status, Typen …) sind diese neutralen Schlüssel und werden nur
+/// beim Anzeigen übersetzt. Texte in der Oberfläche übersetzt die Klasse automatisch beim Anzeigen; im Code mit
+/// <see cref="T"/>, <see cref="F"/> und <see cref="N"/> (Einzahl/Mehrzahl). Datum/Zahlen: <see cref="Models.Fmt"/>.
+/// Sprache und Region lassen sich ohne Neustart umschalten (<see cref="Switch"/>).
 /// </summary>
 public static class Loc
 {
     public const string German = "de";
     public const string English = "en";
 
-    private static string SettingsFile => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FUStudioInventar", "language.txt");
+    /// <summary>Verfügbare Sprachen (Code, Anzeigename in der eigenen Sprache).</summary>
+    public static readonly (string Code, string Name)[] Languages = { (German, "Deutsch"), (English, "English") };
 
-    /// <summary>Gewählte Sprache dieses Rechners (wirkt nach Neustart).</summary>
+    private static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FUStudioInventar");
+    private static string SettingsFile => Path.Combine(Dir, "language.txt");
+    private static string RegionFile => Path.Combine(Dir, "region.txt");
+
+    /// <summary>Gewählte Sprache dieses Rechners.</summary>
     public static string Saved
     {
-        get { try { return File.Exists(SettingsFile) && File.ReadAllText(SettingsFile).Trim() == English ? English : German; } catch { return German; } }
+        get
+        {
+            try
+            {
+                var v = File.Exists(SettingsFile) ? File.ReadAllText(SettingsFile).Trim() : German;
+                return Languages.Any(l => l.Code == v) ? v : German;
+            }
+            catch { return German; }
+        }
         set
         {
-            try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsFile)!); File.WriteAllText(SettingsFile, value == English ? English : German); }
+            try { Directory.CreateDirectory(Dir); File.WriteAllText(SettingsFile, Languages.Any(l => l.Code == value) ? value : German); }
             catch { }
         }
     }
 
+    /// <summary>Gewählte Region für Datum/Zahlen („“ = passend zur Sprache).</summary>
+    public static string SavedRegion
+    {
+        get { try { return File.Exists(RegionFile) ? File.ReadAllText(RegionFile).Trim() : ""; } catch { return ""; } }
+        set { try { Directory.CreateDirectory(Dir); File.WriteAllText(RegionFile, value ?? ""); } catch { } }
+    }
+
+    /// <summary>Region, die zur Sprache passt, wenn keine eigene gewählt ist.</summary>
+    public static string DefaultRegion(string lang) => lang == English ? "en-GB" : "de-DE";
+
     public static string Current { get; private set; } = German;
     public static bool IsEnglish => Current == English;
+    /// <summary>Übersetzung aktiv (andere Sprache als Deutsch)?</summary>
+    public static bool IsTranslating => Current != German;
 
     private static readonly Dictionary<string, string> Exact = new(StringComparer.Ordinal);
     private static readonly List<(Regex Rx, string Literal, string Target)> Patterns = new();
-    private static readonly ConcurrentDictionary<string, string> Cache = new(StringComparer.Ordinal);
+    private static ConcurrentDictionary<string, string> Cache = new(StringComparer.Ordinal);
+    private static bool _installed;
 
-    /// <summary>Beim Start aufrufen: Sprache laden und bei Englisch die automatische Übersetzung aktivieren.</summary>
-    public static void Init()
+    /// <summary>Beim Start aufrufen: Sprache und Region laden, Übersetzung aktivieren.</summary>
+    public static void Init() => Apply(Saved, SavedRegion);
+
+    /// <summary>
+    /// Sprache/Region umschalten (ohne Neustart): Wörterbuch und Formate neu laden; das Hauptfenster baut sich danach neu auf
+    /// (<see cref="MainWindow.Rebuild"/>), damit alle Texte aus den Quellen neu erscheinen.
+    /// </summary>
+    public static void Switch(string lang, string region)
     {
-        Current = Saved;
-        if (!IsEnglish) return;
-        try { Load(); } catch (Exception ex) { LastError = "Load: " + ex.Message; }
-        Install();
-        Log($"Init: Sprache={Current}, Ressource={(ResourceFound ? "ok" : "FEHLT")}, Einträge={Exact.Count}, Muster={Patterns.Count} {LastError}");
+        Saved = lang;
+        SavedRegion = region ?? "";
+        Apply(lang, region);
+    }
+
+    private static void Apply(string lang, string region)
+    {
+        Current = Languages.Any(l => l.Code == lang) ? lang : German;
+        Models.Fmt.SetRegion(string.IsNullOrWhiteSpace(region) ? DefaultRegion(Current) : region);
+        var culture = Models.Fmt.UI;
+        CultureInfo.DefaultThreadCurrentCulture = culture;
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        Thread.CurrentThread.CurrentCulture = culture;
+        Thread.CurrentThread.CurrentUICulture = culture;
+
+        Exact.Clear();
+        Patterns.Clear();
+        Cache = new ConcurrentDictionary<string, string>(StringComparer.Ordinal);
+        LastError = "";
+        if (IsTranslating)
+        {
+            try { Load(Current); } catch (Exception ex) { LastError = "Load: " + ex.Message; }
+            if (!_installed) { Install(); _installed = true; }
+        }
+        Log($"Sprache={Current}, Region={Models.Fmt.Region}, Ressource={(ResourceFound ? "ok" : "–")}, Einträge={Exact.Count}, Muster={Patterns.Count} {LastError}");
+    }
+
+    /// <summary>
+    /// Einzahl/Mehrzahl: „{0} Datei“ / „{0} Dateien“ je nach Anzahl wählen und übersetzen.
+    /// (Für Deutsch und Englisch gilt dieselbe Regel: 1 = Einzahl, sonst Mehrzahl.)
+    /// </summary>
+    public static string N(int count, string singular, string plural, params object[] more)
+    {
+        var args = new object[] { count }.Concat(more ?? Array.Empty<object>()).ToArray();
+        return F(count == 1 ? singular : plural, args);
     }
 
     public static bool ResourceFound { get; private set; }
@@ -72,12 +136,12 @@ public static class Loc
     }
 
     /// <summary>Kurzer Zustand für die Einstellungen (Fehlersuche).</summary>
-    public static string Status => $"{(IsEnglish ? "English" : "Deutsch")} · {Entries} · {Handled}/{Translated}" + (LastError.Length > 0 ? " · " + LastError : "");
+    public static string Status => $"{Languages.First(l => l.Code == Current).Name} · {Models.Fmt.Region} · {Entries} · {Handled}/{Translated}" + (LastError.Length > 0 ? " · " + LastError : "");
 
-    private static void Load()
+    private static void Load(string lang)
     {
         var asm = typeof(Loc).Assembly;
-        var name = asm.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith("en.txt", StringComparison.OrdinalIgnoreCase));
+        var name = asm.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith("Localization." + lang + ".txt", StringComparison.OrdinalIgnoreCase));
         using var s = name == null ? null : asm.GetManifestResourceStream(name);
         if (s == null) { LastError = "Ressource fehlt: " + string.Join(", ", asm.GetManifestResourceNames()); return; }
         ResourceFound = true;
@@ -111,7 +175,7 @@ public static class Loc
     /// <summary>Text übersetzen (bei Deutsch unverändert). Unbekannte Texte bleiben, wie sie sind.</summary>
     public static string T(string text)
     {
-        if (!IsEnglish || string.IsNullOrEmpty(text)) return text;
+        if (!IsTranslating || string.IsNullOrEmpty(text)) return text;
         return Cache.GetOrAdd(text, Translate);
     }
 
@@ -204,7 +268,7 @@ public static class Loc
 
     private static void WalkAll()
     {
-        if (_walking) return;
+        if (_walking || !IsTranslating) return;
         _walking = true;
         _dirty = false;
         try
@@ -341,7 +405,7 @@ public static class Loc
     /// <summary>Alle Läufe eines FlowDocuments übersetzen (PDF-Berichte).</summary>
     public static void TranslateDocument(FlowDocument doc)
     {
-        if (!IsEnglish || doc == null) return;
+        if (!IsTranslating || doc == null) return;
         foreach (var run in Runs(doc.Blocks)) run.Text = T(run.Text);
     }
 

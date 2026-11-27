@@ -92,7 +92,7 @@ public partial class SaleView : UserControl
         info.Children.Add(suggestion);
 
         var price = new TextBox { Height = 40, FontSize = 16, HorizontalContentAlignment = HorizontalAlignment.Right, Tag = "Preis in €",
-                                  Text = d.AskingPrice.HasValue ? d.AskingPrice.Value.ToString("N2", Fmt.De) : "" };
+                                  Text = d.AskingPrice.HasValue ? d.AskingPrice.Value.ToString("N2", Fmt.UI) : "" };
 
         var buttons = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
         Button Btn(string glyph, string text, string tip, bool primary = false)
@@ -143,13 +143,13 @@ public partial class SaleView : UserControl
         double? v = null;
         if (t.Length > 0)
         {
-            if (!double.TryParse(t, NumberStyles.Number, Fmt.De, out var p) || p < 0) { status.Text = "Bitte eine Zahl eingeben."; return; }
+            if (!double.TryParse(t, NumberStyles.Number, Fmt.UI, out var p) || p < 0) { status.Text = "Bitte eine Zahl eingeben."; return; }
             v = p;
         }
         if (v == d.AskingPrice) return;
         App.Db.SetAskingPrice(d.Id, v);
         d.AskingPrice = v;
-        box.Text = v.HasValue ? v.Value.ToString("N2", Fmt.De) : "";
+        box.Text = v.HasValue ? v.Value.ToString("N2", Fmt.UI) : "";
         status.Text = "gespeichert";
         UpdateKpis();
     }
@@ -187,7 +187,7 @@ public partial class SaleView : UserControl
             d.MarketValue = median;
             if (!d.AskingPrice.HasValue)
             {
-                price.Text = suggestion.ToString("N2", Fmt.De);
+                price.Text = suggestion.ToString("N2", Fmt.UI);
                 App.Db.SetAskingPrice(d.Id, suggestion);
                 d.AskingPrice = suggestion;
                 UpdateKpis();

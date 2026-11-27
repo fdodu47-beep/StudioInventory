@@ -126,16 +126,16 @@ public partial class SoftwareEditWindow : Window
         AccountBox.Text = s.AccountEmail;
         TransferableBox.IsChecked = s.Transferable;
         RenewalBox.Text = Fmt.FlexDate(s.SubscriptionRenewal);
-        AboCostBox.Text = s.SubscriptionCostYear?.ToString("0.00", Fmt.De) ?? "";
+        AboCostBox.Text = s.SubscriptionCostYear?.ToString("0.00", Fmt.UI) ?? "";
         NoticeBox.Text = s.CancelNoticeDays?.ToString(CultureInfo.InvariantCulture) ?? "";
 
         PurchaseBox.Text = Fmt.FlexDate(s.PurchaseDate);
         DealerBox.Text = s.Dealer;
-        PriceBox.Text = s.Price?.ToString("0.00", Fmt.De) ?? "";
+        PriceBox.Text = s.Price?.ToString("0.00", Fmt.UI) ?? "";
         UpdatesBox.Text = Fmt.FlexDate(s.FreeUpdatesUntil);
 
         InstallPathBox.Text = s.InstallPath;
-        SizeBox.Text = s.SizeGb?.ToString("0.##", Fmt.De) ?? "";
+        SizeBox.Text = s.SizeGb?.ToString("0.##", Fmt.UI) ?? "";
         InstallerBox.Text = s.InstallerPath;
         DownloadBox.Text = s.DownloadUrl;
         RequirementsBox.Text = s.Requirements;

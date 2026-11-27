@@ -112,11 +112,11 @@ public partial class StatisticsView : UserControl
             sb.AppendLine(string.Join(";", new[]
             {
                 Esc(d.InventoryId), Esc(d.Name), Esc(d.Manufacturer), Esc(d.Category), Esc(d.Status), Esc(d.ModuleType),
-                d.Price.HasValue ? d.Price.Value.ToString("0.00", Fmt.De) : "",
-                d.MarketValue.HasValue ? d.MarketValue.Value.ToString("0.00", Fmt.De) : "",
+                d.Price.HasValue ? d.Price.Value.ToString("0.00", Fmt.UI) : "",
+                d.MarketValue.HasValue ? d.MarketValue.Value.ToString("0.00", Fmt.UI) : "",
                 Esc(d.SerialNumber), Fmt.FlexDate(d.PurchaseDate), Esc(d.Dealer), Fmt.FlexDate(d.WarrantyUntil),
                 d.Hp?.ToString() ?? "", Esc(d.CaseName), Esc(d.Description), d.ImageCount.ToString(),
-                d.UpdatedAt.ToString("dd.MM.yyyy HH:mm", Fmt.De)
+                Fmt.DateAndTime(d.UpdatedAt)
             }));
         }
         File.WriteAllText(dlg.FileName, sb.ToString(), new UTF8Encoding(true));

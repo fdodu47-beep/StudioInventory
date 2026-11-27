@@ -1317,3 +1317,45 @@ Preset	Preset
 Live Pack	Live Pack
 Dateien neu geordnet: {0}	Files reorganised: {0}
 Art	Kind
+# --- 1.24.0: i18n/l10n (Einzahl/Mehrzahl, Region, Anzeigentext)
+Gestern	Yesterday
+Datum & Zahlen	Date & numbers
+Automatisch (passend zur Sprache)	Automatic (matching the language)
+Sprache der Oberfläche und Format für Datum, Zahlen und Preise. Die Wahl gilt für diesen Rechner und wirkt sofort. Gespeicherte Daten (Kategorien, Status …) sind sprachneutral und werden in der gewählten Sprache angezeigt.	Interface language and format for dates, numbers and prices. The choice applies to this computer and takes effect immediately. Stored data (categories, statuses …) is language-neutral and shown in the selected language.
+Letzte Sicherung: {0} Uhr	Last backup: {0}
+{0} Sicherung im Ordner „{1}“	{0} backup in the folder "{1}"
+{0} Sicherungen im Ordner „{1}“	{0} backups in the folder "{1}"
+{0} Bild	{0} image
+{0} Bilder	{0} images
+Reverb, nur {0} Angebot	Reverb, only {0} listing
+Reverb, nur {0} Angebote	Reverb, only {0} listings
+KI-Recherche abgeschlossen	AI research finished
+bitte Angaben prüfen, bevor du sie übernimmst.	please check the details before applying them.
+Letzte KI-Abfrage: {0} Websuche, {1} Tokens ≈ {2} US-$ (Schätzung)	Last AI query: {0} web search, {1} tokens ≈ US$ {2} (estimate)
+Letzte KI-Abfrage: {0} Websuchen, {1} Tokens ≈ {2} US-$ (Schätzung)	Last AI query: {0} web searches, {1} tokens ≈ US$ {2} (estimate)
+{0} Update verfügbar	{0} update available
+{0} Updates verfügbar	{0} updates available
+{0} Datei	{0} file
+defekt / Bastler	faulty / for parts
+Ich verkaufe hier {0} ({1}).	I'm selling {0} ({1}).
+Zustand:	Condition:
+neuwertig – kaum benutzt, keine Gebrauchsspuren.	as new – hardly used, no signs of wear.
+sehr gut – voll funktionsfähig, nur minimale Gebrauchsspuren.	very good – fully working, only minimal signs of wear.
+gut – voll funktionsfähig, leichte Gebrauchsspuren.	good – fully working, light signs of wear.
+voll funktionsfähig, mit sichtbaren Gebrauchsspuren (siehe Fotos).	fully working, with visible signs of wear (see photos).
+defekt bzw. als Bastlerware – bitte die Beschreibung und Fotos beachten.	faulty / for parts – please note the description and photos.
+Eckdaten:	Key specs:
+Lieferumfang:	Included:
+(siehe Fotos)	(see photos)
+im {0}	in {0}
+bei {0}	from {0}
+die Originalrechnung liegt bei	the original invoice is included
+Die Originalrechnung liegt bei	The original invoice is included
+Garantie laut Rechnung bis {0}	warranty according to the invoice until {0}
+Preis:	Price:
+VB	ONO
+(Festpreis)	(fixed price)
+Nur Abholung.	Collection only.
+Versand möglich, die Versandkosten trägt der Käufer.	Shipping possible, the buyer pays the shipping costs.
+Abholung oder Versand (Versandkosten trägt der Käufer).	Collection or shipping (buyer pays the shipping costs).
+Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme.	Private sale, no warranty and no returns.

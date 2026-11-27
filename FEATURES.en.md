@@ -61,5 +61,5 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Synchronisation** | Data folder freely selectable (project default: `Data`, e.g. in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
 | **Automatic backup** | Backup on exit into `Data\Backups` (only after changes), number to keep adjustable, restore via the settings. |
 | **Skins** | Studio Teal, Light, Vintage Amp, Synthwave, Aluminium – switchable live, per computer. |
-| **Language** | German or English, per computer (restart). Interface, messages and PDF reports are translated; stored data stays German and is displayed translated. Dictionary: `Localization/en.txt`. |
+| **Language & region** | German or English and the format for dates, numbers and prices (Germany, UK, USA), per computer, switchable without a restart. Interface, messages, PDF reports and ad texts are translated, with singular/plural; stored values are language-neutral. Language files: `Localization/<language>.txt` (`de.txt` = template). |
 | **Windows** | Dialogs automatically fit the screen height; context menus always use the normal font; date fields with a calendar in the skin colours. |

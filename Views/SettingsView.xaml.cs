@@ -19,9 +19,15 @@ public partial class SettingsView : UserControl
         BuildSkins();
         BuildFolders();
         BuildShops();
-        LanguageBox.ItemsSource = new[] { new LangChoice(Loc.German, "Deutsch"), new LangChoice(Loc.English, "English") };
-        LanguageBox.SelectedIndex = Loc.Saved == Loc.English ? 1 : 0;
+        _langReady = false;
+        LanguageBox.ItemsSource = Loc.Languages.Select(l => new LangChoice(l.Code, l.Name)).ToList();
+        LanguageBox.SelectedIndex = Math.Max(0, Array.FindIndex(Loc.Languages, l => l.Code == Loc.Current));
+        var regions = new List<LangChoice> { new("", Loc.T("Automatisch (passend zur Sprache)")) };
+        regions.AddRange(Fmt.Regions.Select(r => new LangChoice(r.Code, r.Name)));
+        RegionBox.ItemsSource = regions;
+        RegionBox.SelectedIndex = Math.Max(0, regions.FindIndex(r => r.Code == Loc.SavedRegion));
         LanguageStatus.Text = "Aktiv: " + Loc.Status;
+        _langReady = true;
 
         ModelBox.ItemsSource = AppSettings.Models.Select(m => m.Label).ToList();
         int idx = Array.FindIndex(AppSettings.Models, m => m.Id == AppSettings.Model);
@@ -363,7 +369,7 @@ public partial class SettingsView : UserControl
         var list = BackupService.List();
         BackupInfo.Text = list.Count == 0
             ? "Noch keine Sicherung vorhanden."
-            : $"Letzte Sicherung: {list[0].Created:dd.MM.yyyy HH:mm} Uhr  ·  {list.Count} Sicherung(en) im Ordner „{BackupService.FolderName}“";
+            : Loc.F("Letzte Sicherung: {0} Uhr", Fmt.DateAndTime(list[0].Created)) + "  ·  " + Loc.N(list.Count, "{0} Sicherung im Ordner „{1}“", "{0} Sicherungen im Ordner „{1}“", BackupService.FolderName);
     }
 
     private void AutoBackup_Changed(object sender, RoutedEventArgs e)
@@ -416,7 +422,7 @@ public partial class SettingsView : UserControl
         }
         var when = File.GetLastWriteTime(dlg.FileName);
         if (Dlg.Show(
-                $"Sicherung vom {when:dd.MM.yyyy HH:mm} Uhr mit {n} Geräten wiederherstellen?\n\n" +
+                $"Sicherung vom {Fmt.DateAndTime(when)} Uhr mit {n} Geräten wiederherstellen?\n\n" +
                 "Der aktuelle Stand wird vorher als Sicherung „vor Wiederherstellung“ abgelegt und kann so zurückgeholt werden.\n\n" +
                 "Die App startet danach neu.",
                 "Wiederherstellen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
@@ -446,14 +452,17 @@ public partial class SettingsView : UserControl
 
     private sealed record LangChoice(string Code, string Name) { public override string ToString() => Name; }
 
+    private bool _langReady;
+
+    /// <summary>Sprache oder Region gewählt: sofort umschalten, Hauptfenster baut sich neu auf (kein Neustart).</summary>
     private void Language_Changed(object sender, SelectionChangedEventArgs e)
     {
-        if (LanguageBox.SelectedItem is not LangChoice c) return;
-        if (c.Code != Loc.Saved) Loc.Saved = c.Code;
-        RestartButton.Visibility = c.Code != Loc.Current ? Visibility.Visible : Visibility.Collapsed;
+        if (!_langReady || LanguageBox.SelectedItem is not LangChoice lang || RegionBox.SelectedItem is not LangChoice region) return;
+        if (lang.Code == Loc.Current && region.Code == Loc.SavedRegion) return;
+        _langReady = false;
+        Loc.Switch(lang.Code, region.Code);
+        Dispatcher.BeginInvoke(new Action(() => MainWindow.Rebuild(MainWindow.Page.Settings)));
     }
-
-    private void Restart_Click(object sender, RoutedEventArgs e) => DataLocation.Restart();
 
     // ------------------------------------------------------------ Shops
 

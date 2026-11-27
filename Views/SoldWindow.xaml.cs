@@ -15,8 +15,8 @@ public partial class SoldWindow : Window
         InitializeComponent();
         _d = d;
         NameText.Text = d.Name;
-        PriceBox.Text = d.AskingPrice.HasValue ? d.AskingPrice.Value.ToString("N2", Fmt.De) : "";
-        DateBox.Text = DateTime.Today.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
+        PriceBox.Text = d.AskingPrice.HasValue ? d.AskingPrice.Value.ToString("N2", Fmt.UI) : "";
+        DateBox.Text = Fmt.Date(DateTime.Today);
         Loaded += (_, _) => { PriceBox.Focus(); PriceBox.SelectAll(); };
     }
 
@@ -26,7 +26,7 @@ public partial class SoldWindow : Window
         var t = PriceBox.Text.Replace("€", "").Trim();
         if (t.Length > 0)
         {
-            if (!double.TryParse(t, NumberStyles.Number, Fmt.De, out var p) || p < 0)
+            if (!double.TryParse(t, NumberStyles.Number, Fmt.UI, out var p) || p < 0)
             {
                 Dlg.Show(this, "Bitte einen gültigen Preis eingeben.", "Verkauft", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;

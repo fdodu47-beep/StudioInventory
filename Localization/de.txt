@@ -1,0 +1,1346 @@
+# FU Studio Inventar – Sprachdatei Deutsch (Vorlage aller Texte / msgid-Liste)
+# Verfahren wie gettext: Der deutsche Text ist der Schlüssel. Jede weitere Sprache bekommt eine Datei <code>.txt
+# im selben Format: deutscher Text<TAB>Übersetzung. {0}, {1} … sind Platzhalter, \n ist ein Zeilenumbruch.
+# Diese Datei wird für Deutsch nicht übersetzt; sie dient als vollständige Liste für neue Sprachen.
+# --- Navigation / main window
+Übersicht	Übersicht
+Geräte	Geräte
+Wishlist	Wishlist
+Verkauf	Verkauf
+Eurorack	Eurorack
+Studio-Plan	Studio-Plan
+Software	Software
+Dokumente  ·  Firmware	Dokumente  ·  Firmware
+Statistik  ·  PDF	Statistik  ·  PDF
+Einstellungen	Einstellungen
+Datenbank verbunden	Datenbank verbunden
+Maximieren	Maximieren
+Minimieren	Minimieren
+Verkleinern	Verkleinern
+Schließen	Schließen
+Zurück zum Gerätekatalog	Zurück zum Gerätekatalog
+Zurück zur Übersicht	Zurück zur Übersicht
+Zurück zur Wishlist	Zurück zur Wishlist
+Zurück zur Verkaufsliste	Zurück zur Verkaufsliste
+Zurück zur Rackansicht	Zurück zur Rackansicht
+Zurück zum Studio-Plan	Zurück zum Studio-Plan
+Zurück zur Software	Zurück zur Software
+Zurück zu Dokumente & Firmware	Zurück zu Dokumente & Firmware
+Zurück zur Statistik	Zurück zur Statistik
+Zurück zu den Einstellungen	Zurück zu den Einstellungen
+# --- Catalog values (stored in German, shown translated)
+Im Inventar	Im Inventar
+Verliehen	Verliehen
+In Reparatur	In Reparatur
+Verkauft	Verkauft
+Drum-Synthesizer	Drum-Synthesizer
+Drum-Computer	Drum-Computer
+Eurorack-Modul	Eurorack-Modul
+Eurorack-Gehäuse	Eurorack-Gehäuse
+Effektgerät	Effektgerät
+Mikrofon	Mikrofon
+Kopfhörer	Kopfhörer
+Kabel & Zubehör	Kabel & Zubehör
+Sonstiges	Sonstiges
+E-Gitarre	E-Gitarre
+Akustikgitarre	Akustikgitarre
+Gitarrenverstärker	Gitarrenverstärker
+MIDI-Interface	MIDI-Interface
+Studiomöbel & Racks	Studiomöbel & Racks
+Tischgerät	Tischgerät
+19"-Rackgerät	19"-Rackgerät
+Zubehör	Zubehör
+Instrument	Instrument
+Aktuell	Aktuell
+Update verfügbar	Update verfügbar
+Unbekannt	Unbekannt
+Saitenwechsel	Saitenwechsel
+Halseinstellung	Halseinstellung
+Bundpflege	Bundpflege
+Reinigung & Pflege	Reinigung & Pflege
+Elektronik / Potis reinigen	Elektronik / Potis reinigen
+Batteriewechsel	Batteriewechsel
+Kalibrierung	Kalibrierung
+Reparatur	Reparatur
+Mischpult	Mischpult
+Normalisiert	Normalisiert
+Halb-normalisiert	Halb-normalisiert
+Durchgeschleift (Thru)	Durchgeschleift (Thru)
+Getrennt	Getrennt
+Instrument (Hi-Z)	Instrument (Hi-Z)
+DIN 5-polig	DIN 5-polig
+TRS Typ A	TRS Typ A
+TRS Typ B	TRS Typ B
+USB-Gerät	USB-Gerät
+Netzwerk	Netzwerk
+Rechnung	Rechnung
+Handbuch	Handbuch
+Kurzanleitung	Kurzanleitung
+Referenz	Referenz
+Preset-Übersicht	Preset-Übersicht
+Dokument	Dokument
+Garantie	Garantie
+Treiber	Treiber
+Deutsch	Deutsch
+Englisch	Englisch
+Mehrsprachig	Mehrsprachig
+Neuwertig	Neuwertig
+Sehr gut	Sehr gut
+Gut	Gut
+Gebrauchsspuren	Gebrauchsspuren
+Defekt / Bastlerware	Defekt / Bastlerware
+Abholung oder Versand	Abholung oder Versand
+Nur Abholung	Nur Abholung
+Nur Versand	Nur Versand
+# --- Software catalog
+Plugin-Instrument	Plugin-Instrument
+Plugin-Effekt	Plugin-Effekt
+Sample-Library	Sample-Library
+Editor / Librarian	Editor / Librarian
+Kauf	Kauf
+Abo	Abo
+Kostenlos	Kostenlos
+Bundle-Beigabe	Bundle-Beigabe
+Crossgrade / Upgrade	Crossgrade / Upgrade
+Herstellerkonto	Herstellerkonto
+Ableton-Konto	Ableton-Konto
+Seriennummer / Keyfile	Seriennummer / Keyfile
+Aktiv	Aktiv
+Nicht installiert	Nicht installiert
+Nicht registriert	Nicht registriert
+Abgelaufen	Abgelaufen
+nicht installiert	nicht installiert
+Abo abgelaufen am {0}	Abo abgelaufen am {0}
+verlängert sich am {0} (in {1} Tagen){2}	verlängert sich am {0} (in {1} Tagen){2}
+Laptop	Laptop
+# --- Skins
+Dunkel mit Türkis – das Original	Dunkel mit Türkis – das Original
+Gebürstetes Grau mit kühlem Blau	Gebürstetes Grau mit kühlem Blau
+Hell	Hell
+Hell (Tageslicht)	Hell (Tageslicht)
+Helle Flächen, dunkle Schrift	Helle Flächen, dunkle Schrift
+Nachtviolett mit Neon-Pink und Cyan	Nachtviolett mit Neon-Pink und Cyan
+Tolex-Braun, Creme und warmes Orange	Tolex-Braun, Creme und warmes Orange
+Aktiver Skin	Aktiver Skin
+Diesen Skin verwenden	Diesen Skin verwenden
+# --- Common
+Abbrechen	Abbrechen
+Speichern	Speichern
+Bearbeiten	Bearbeiten
+Löschen	Löschen
+Entfernen	Entfernen
+Öffnen	Öffnen
+Hinzufügen	Hinzufügen
+Übernehmen	Übernehmen
+übernehmen	übernehmen
+Fertig	Fertig
+Später	Später
+Kopieren	Kopieren
+Einfügen	Einfügen
+Suchen	Suchen
+Suche	Suche
+Stopp	Stopp
+Anzeigen	Anzeigen
+Ausblenden	Ausblenden
+Ignorieren	Ignorieren
+Zuordnen	Zuordnen
+Rückgängig	Rückgängig
+Durchsuchen …	Durchsuchen …
+Im Explorer anzeigen	Im Explorer anzeigen
+Im Explorer zeigen	Im Explorer zeigen
+Im Browser öffnen	Im Browser öffnen
+Link hinzufügen	Link hinzufügen
+Zeile hinzufügen	Zeile hinzufügen
+Zeile entfernen	Zeile entfernen
+Datei hinzufügen	Datei hinzufügen
+Datei öffnen	Datei öffnen
+Datei nicht gefunden.	Datei nicht gefunden.
+Ordner öffnen	Ordner öffnen
+Ordner:	Ordner:
+Hinweis:	Hinweis:
+Fehler:	Fehler:
+Name *	Name *
+Name	Name
+Hersteller	Hersteller
+Kategorie	Kategorie
+Status	Status
+Preis	Preis
+Preis (€)	Preis (€)
+Preis €	Preis €
+Preis in €	Preis in €
+Datum	Datum
+Datum *	Datum *
+Version	Version
+Titel	Titel
+Text	Text
+Details	Details
+Notizen	Notizen
+Notiz	Notiz
+Beschreibung	Beschreibung
+Format	Format
+Typ	Typ
+Links	Links
+Gesamt	Gesamt
+Gesamt:	Gesamt:
+Summe	Summe
+Kosten	Kosten
+Anzahl	Anzahl
+Gerät	Gerät
+Gerät(e)	Gerät(e)
+Händler	Händler
+Seriennummer	Seriennummer
+Kaufdatum	Kaufdatum
+Inventar-ID	Inventar-ID
+Inventar-Nr.	Inventar-Nr.
+Modultyp	Modultyp
+Favorit	Favorit
+Kategorien	Kategorien
+Optionen	Optionen
+Daten	Daten
+Bilder	Bilder
+Dokumente	Dokumente
+Preise	Preise
+Quelle	Quelle
+Ziel	Ziel
+Eingang	Eingang
+Ausgang	Ausgang
+Eingänge	Eingänge
+Ausgänge	Ausgänge
+Kanal	Kanal
+Signal	Signal
+Modus	Modus
+Breite	Breite
+Größe	Größe
+Foto	Foto
+Konto	Konto
+Verwaltung	Verwaltung
+Hinweis	Hinweis
+Programme	Programme
+Komponente	Komponente
+Adresse	Adresse
+Zustand	Zustand
+Übergabe	Übergabe
+Shop	Shop
+Gekauft	Gekauft
+Module	Module
+Gehäuse	Gehäuse
+Gesamtbreite	Gesamtbreite
+Zoom	Zoom
+TT.MM.JJJJ	TT.MM.JJJJ
+TT.MM.JJJJ oder MM.JJJJ	TT.MM.JJJJ oder MM.JJJJ
+Heute,	Heute,
+Gestern,	Gestern,
+gerade eben	gerade eben
+noch kein Eintrag	noch kein Eintrag
+fällig	fällig
+fällig am	fällig am
+nächstes Mal	nächstes Mal
+läuft diesen Monat ab	läuft diesen Monat ab
+Marktwert ≈	Marktwert ≈
+Noch keine Beschreibung hinterlegt.	Noch keine Beschreibung hinterlegt.
+1 Gerät	1 Gerät
+Alle Dateien	Alle Dateien
+# --- Dashboard
+Mein Studio	Mein Studio
+Deine Instrumente und Studioausstattung auf einen Blick.	Deine Instrumente und Studioausstattung auf einen Blick.
+Zuletzt bearbeitet	Zuletzt bearbeitet
+Alle Geräte öffnen  →	Alle Geräte öffnen  →
+Wishlist Highlights	Wishlist Highlights
+Deine Wishlist ist leer.	Deine Wishlist ist leer.
+Zur Wishlist  →	Zur Wishlist  →
+Eurorack Überblick	Eurorack Überblick
+Alle Module  →	Alle Module  →
+Noch keine Module erfasst.	Noch keine Module erfasst.
+Noch keine Geräte erfasst.	Noch keine Geräte erfasst.
+Lege dein erstes Instrument an – Bilder, Handbücher und Firmware kannst du danach ergänzen.	Lege dein erstes Instrument an – Bilder, Handbücher und Firmware kannst du danach ergänzen.
+Neues Gerät anlegen	Neues Gerät anlegen
+Datenstatus	Datenstatus
+Bilder vorhanden	Bilder vorhanden
+Fehlende Links	Fehlende Links
+Firmware-Einträge	Firmware-Einträge
+Fällige Wartung	Fällige Wartung
+Alle als heute erledigt eintragen …	Alle als heute erledigt eintragen …
+Trägt für jede angezeigte fällige Wartung einen Eintrag mit dem heutigen Datum ein (z. B. wenn die Saiten tatsächlich schon gewechselt wurden).	Trägt für jede angezeigte fällige Wartung einen Eintrag mit dem heutigen Datum ein (z. B. wenn die Saiten tatsächlich schon gewechselt wurden).
+Gerät öffnen	Gerät öffnen
+Jetzt zuordnen	Jetzt zuordnen
+1 neue Rechnung	1 neue Rechnung
+{0} neue Rechnungen	{0} neue Rechnungen
+1 neue Datei	1 neue Datei
+{0} neue Dateien	{0} neue Dateien
+Neue Dateien	Neue Dateien
+Dateiablage	Dateiablage
+OK	OK
+Zur Software	Zur Software
+Wartung erledigt	Wartung erledigt
+Als erledigt eingetragen (Übersicht)	Als erledigt eingetragen (Übersicht)
+Für alle {0} fälligen Wartungen einen Eintrag mit dem heutigen Datum anlegen?	Für alle {0} fälligen Wartungen einen Eintrag mit dem heutigen Datum anlegen?
+Sinnvoll, wenn z. B. die Saiten tatsächlich schon gewechselt wurden. Die Einträge lassen sich am Gerät unter „Wartung & Pflege“ wieder löschen.	Sinnvoll, wenn z. B. die Saiten tatsächlich schon gewechselt wurden. Die Einträge lassen sich am Gerät unter „Wartung & Pflege“ wieder löschen.
+{0} überfällig	{0} überfällig
+{0} in den nächsten 30 Tagen	{0} in den nächsten 30 Tagen
+Automatisch zugeordnet: {0}	Automatisch zugeordnet: {0}
+{0} Dokumente aus dem Datenordner übernommen ({1} mit vorhandener Datei in Rechnungen/Manuals verknüpft, {2} dorthin verschoben).	{0} Dokumente aus dem Datenordner übernommen ({1} mit vorhandener Datei in Rechnungen/Manuals verknüpft, {2} dorthin verschoben).
+Dateiablage konnte nicht geprüft werden: {0}	Dateiablage konnte nicht geprüft werden: {0}
+Abo verlängert sich am {0}{1} – in {2} Tagen{3}	Abo verlängert sich am {0}{1} – in {2} Tagen{3}
+Abo abgelaufen am {0} – verlängern oder Status anpassen	Abo abgelaufen am {0} – verlängern oder Status anpassen
+noch nicht registriert / freigeschaltet	noch nicht registriert / freigeschaltet
+kostenlose Updates nur noch bis {0}	kostenlose Updates nur noch bis {0}
+  ·  Kündigungsfrist bereits verstrichen	  ·  Kündigungsfrist bereits verstrichen
+  ·  kündigen bis {0}	  ·  kündigen bis {0}
+# --- Catalog
+Gerätekatalog	Gerätekatalog
+Durchsuche und verwalte dein Studioequipment.	Durchsuche und verwalte dein Studioequipment.
+Hersteller, Modell, Kategorie oder Inventar-ID suchen …	Hersteller, Modell, Kategorie oder Inventar-ID suchen …
+Neues Gerät	Neues Gerät
+Von Thomann-Link	Von Thomann-Link
+Neues Gerät aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)	Neues Gerät aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)
+Kachelansicht	Kachelansicht
+Listenansicht	Listenansicht
+Sortierung:	Sortierung:
+Geräte (0)	Geräte (0)
+Geräte ({0})	Geräte ({0})
+Keine Geräte gefunden.	Keine Geräte gefunden.
+Wähle ein Gerät aus, um Details zu sehen.	Wähle ein Gerät aus, um Details zu sehen.
+Details öffnen	Details öffnen
+Bild importieren	Bild importieren
+Alle Kategorien	Alle Kategorien
+Alle Status	Alle Status
+Favoriten zuerst	Favoriten zuerst
+Name (A–Z)	Name (A–Z)
+Preis (absteigend)	Preis (absteigend)
+Preis (aufsteigend)	Preis (aufsteigend)
+Gerätebilder importieren	Gerätebilder importieren
+# --- Device details
+Online-Recherche	Online-Recherche
+Online-Recherche …	Online-Recherche …
+Bilder, Beschreibung, technische Daten und Preise online suchen	Bilder, Beschreibung, technische Daten und Preise online suchen
+Hersteller-Recherche	Hersteller-Recherche
+Herstellerseite, Handbücher (PDF), Software-/Firmware-Downloads und YouTube-Videos finden	Herstellerseite, Handbücher (PDF), Software-/Firmware-Downloads und YouTube-Videos finden
+Kleinanzeigen	Kleinanzeigen
+Bei Kleinanzeigen suchen	Bei Kleinanzeigen suchen
+Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise	Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise
+Verkaufen	Verkaufen
+Auf die Verkaufsliste setzen – mit Preisvorschlag und Anzeigentext	Auf die Verkaufsliste setzen – mit Preisvorschlag und Anzeigentext
+In der Verkaufsliste	In der Verkaufsliste
+Als PDF exportieren	Als PDF exportieren
+Als Hauptbild festlegen	Als Hauptbild festlegen
+Bild entfernen	Bild entfernen
+Bilder importieren …	Bilder importieren …
+Bild aus Zwischenablage einfügen (Strg+V)	Bild aus Zwischenablage einfügen (Strg+V)
+Vorheriges Bild	Vorheriges Bild
+Nächstes Bild	Nächstes Bild
+Noch kein Bild – „Online-Recherche“, Bild hierher ziehen (auch aus dem Browser) oder Strg+V	Noch kein Bild – „Online-Recherche“, Bild hierher ziehen (auch aus dem Browser) oder Strg+V
+wird automatisch gespeichert	wird automatisch gespeichert
+Fett (Strg+B)	Fett (Strg+B)
+Kursiv (Strg+I)	Kursiv (Strg+I)
+Unterstrichen (Strg+U)	Unterstrichen (Strg+U)
+Aufzählung	Aufzählung
+Nummerierung	Nummerierung
+Technische Daten	Technische Daten
+Noch keine technischen Daten – über „Bearbeiten“ ergänzen.	Noch keine technischen Daten – über „Bearbeiten“ ergänzen.
+Kauf & Garantie	Kauf & Garantie
+Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie über „Bearbeiten“ ergänzen.	Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie über „Bearbeiten“ ergänzen.
+Beleg anhängen …	Beleg anhängen …
+Rechnung oder Garantiebeleg (PDF, Foto …) zu diesem Gerät hinzufügen	Rechnung oder Garantiebeleg (PDF, Foto …) zu diesem Gerät hinzufügen
+Rechnung / Beleg hinzufügen	Rechnung / Beleg hinzufügen
+Kein Beleg hinterlegt.	Kein Beleg hinterlegt.
+Beleg:	Beleg:
+(unter Dokumente)	(unter Dokumente)
+Dokument hinzufügen	Dokument hinzufügen
+Dokumente hinzufügen	Dokumente hinzufügen
+Dokument entfernen	Dokument entfernen
+Handbücher, Rechnungen oder Preset-Listen hinzufügen (PDF & Co.).	Handbücher, Rechnungen oder Preset-Listen hinzufügen (PDF & Co.).
+Firmware & Software	Firmware & Software
+Auf Updates prüfen  ⟳	Auf Updates prüfen  ⟳
+Öffnet die Download-Seite des Herstellers	Öffnet die Download-Seite des Herstellers
+Firmware-Stände über „Bearbeiten“ eintragen.	Firmware-Stände über „Bearbeiten“ eintragen.
+Software verknüpfen	Software verknüpfen
+Editor, Librarian, Treiber oder Soundset in der Software-Verwaltung anlegen	Editor, Librarian, Treiber oder Soundset in der Software-Verwaltung anlegen
+Software bearbeiten	Software bearbeiten
+Hersteller & Ressourcen	Hersteller & Ressourcen
+Herstellerseite, Handbuch-Download oder Shop über „Bearbeiten“ verlinken.	Herstellerseite, Handbuch-Download oder Shop über „Bearbeiten“ verlinken.
+Zum Kopieren markieren	Zum Kopieren markieren
+Wartung & Pflege	Wartung & Pflege
+Eintrag hinzufügen	Eintrag hinzufügen
+Wartung mit heutigem Datum eintragen	Wartung mit heutigem Datum eintragen
+Erledigt …	Erledigt …
+Erinnerungen …	Erinnerungen …
+Intervalle für Saitenwechsel, Setup usw. festlegen	Intervalle für Saitenwechsel, Setup usw. festlegen
+Noch keine Wartung eingetragen – z. B. Saitenwechsel, Setup oder Reinigung über „Eintrag hinzufügen“.	Noch keine Wartung eingetragen – z. B. Saitenwechsel, Setup oder Reinigung über „Eintrag hinzufügen“.
+  ·  Kosten gesamt {0}	  ·  Kosten gesamt {0}
+Zuletzt bearbeitet: {0}	Zuletzt bearbeitet: {0}
+Bild laden	Bild laden
+Bild konnte nicht geladen werden: {0}	Bild konnte nicht geladen werden: {0}
+Die Datei wurde nicht gefunden: {0}	Die Datei wurde nicht gefunden: {0}
+Die Zwischenablage enthält kein Bild und keine Bild-Adresse.	Die Zwischenablage enthält kein Bild und keine Bild-Adresse.
+Dieses Bild entfernen?	Dieses Bild entfernen?
+Einfügen fehlgeschlagen: {0}	Einfügen fehlgeschlagen: {0}
+Unter dieser Adresse wurde kein Bild gefunden: {0}	Unter dieser Adresse wurde kein Bild gefunden: {0}
+Konnte nicht geöffnet werden: {0}	Konnte nicht geöffnet werden: {0}
+Händler / Verkäufer	Händler / Verkäufer
+Garantie bis	Garantie bis
+# --- Edit device
+Gerät bearbeiten	Gerät bearbeiten
+Bearbeiten – {0}	Bearbeiten – {0}
+Neues Gerät aus {0}	Neues Gerät aus {0}
+Stammdaten	Stammdaten
+Gerätename *	Gerätename *
+z. B. Waldorf Protein	z. B. Waldorf Protein
+z. B. Waldorf	z. B. Waldorf
+Anschaffungspreis / Zielpreis (€)	Anschaffungspreis / Zielpreis (€)
+Breite (HP, Eurorack)	Breite (HP, Eurorack)
+Gehäuse (Eurorack)	Gehäuse (Eurorack)
+z. B. Rack A	z. B. Rack A
+Kurzbeschreibung des Geräts …	Kurzbeschreibung des Geräts …
+vom Typenschild	vom Typenschild
+z. B. 15.04.2025 oder 04.2025	z. B. 15.04.2025 oder 04.2025
+z. B. Thomann, Reverb, privat	z. B. Thomann, Reverb, privat
+Garantie berechnen ab Kaufdatum	Garantie berechnen ab Kaufdatum
+2 Jahre	2 Jahre
+3 Jahre	3 Jahre
+5 Jahre	5 Jahre
+Rechnungen und Garantiebelege in der Geräteansicht unter „Kauf & Garantie → Beleg anhängen“ hinzufügen.	Rechnungen und Garantiebelege in der Geräteansicht unter „Kauf & Garantie → Beleg anhängen“ hinzufügen.
+Eigenschaft (z. B. Stimmen)	Eigenschaft (z. B. Stimmen)
+Wert (z. B. 8, multitimbral)	Wert (z. B. 8, multitimbral)
+Komponente (Firmware, Editor …)	Komponente (Firmware, Editor …)
+Version (z. B. v2.1.3)	Version (z. B. v2.1.3)
+Hersteller & Ressourcen (Links)	Hersteller & Ressourcen (Links)
+Titel (z. B. Firmware Downloads)	Titel (z. B. Firmware Downloads)
+Gerät löschen	Gerät löschen
+Danach online recherchieren (Bilder, Daten, Preise)	Danach online recherchieren (Bilder, Daten, Preise)
+Von Thomann übernehmen – Link zur Produktseite einfügen	Von Thomann übernehmen – Link zur Produktseite einfügen
+Daten abrufen	Daten abrufen
+Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto werden übernommen und können vor dem Speichern geändert werden.	Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto werden übernommen und können vor dem Speichern geändert werden.
+Bitte einen Gerätenamen eingeben.	Bitte einen Gerätenamen eingeben.
+Bitte einen Link zu einer Thomann-Produktseite einfügen (z. B. https://www.thomann.de/de/….htm).	Bitte einen Link zu einer Thomann-Produktseite einfügen (z. B. https://www.thomann.de/de/….htm).
+Bitte zuerst das Kaufdatum eintragen.	Bitte zuerst das Kaufdatum eintragen.
+Garantiedatum ungültig (z. B. 15.04.2028).	Garantiedatum ungültig (z. B. 15.04.2028).
+HP muss eine ganze Zahl sein.	HP muss eine ganze Zahl sein.
+Kaufdatum ungültig (z. B. 15.04.2025, 04.2025 oder 2025).	Kaufdatum ungültig (z. B. 15.04.2025, 04.2025 oder 2025).
+Preis ist ungültig.	Preis ist ungültig.
+Lade Produktseite …	Lade Produktseite …
+Lade Produktfoto …	Lade Produktfoto …
+Abruf abgebrochen (Zeitüberschreitung).	Abruf abgebrochen (Zeitüberschreitung).
+Abruf fehlgeschlagen: {0}	Abruf fehlgeschlagen: {0}
+„{0}“ wirklich löschen?\n\nBilder, Dokumente, Firmware-Einträge und Links dieses Geräts werden ebenfalls entfernt.	„{0}“ wirklich löschen?\n\nBilder, Dokumente, Firmware-Einträge und Links dieses Geräts werden ebenfalls entfernt.
+„Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.	„Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.
+# --- Documents
+Dokumente & Firmware	Dokumente & Firmware
+Alle Handbücher, Belege und Firmware-Stände deines Studios an einem Ort.	Alle Handbücher, Belege und Firmware-Stände deines Studios an einem Ort.
+Dokumente, Geräte oder Firmware suchen …	Dokumente, Geräte oder Firmware suchen …
+Dokumente (0)	Dokumente (0)
+Dokumente ({0})	Dokumente ({0})
+Firmware & Software (0)	Firmware & Software (0)
+Firmware & Software ({0})	Firmware & Software ({0})
+Keine Dokumente. Dokumente fügst du in der Detailansicht eines Geräts hinzu.	Keine Dokumente. Dokumente fügst du in der Detailansicht eines Geräts hinzu.
+Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein.	Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein.
+# --- Eurorack
+Deine Module nach Gehäuse – mit Breite in HP.	Deine Module nach Gehäuse – mit Breite in HP.
+Neues Modul	Neues Modul
+Module mit der Maus an eine andere Stelle, in eine andere Reihe, ein anderes Gehäuse oder ins virtuelle Rack „Nicht eingebaut“ ziehen. Klick öffnet die Details.	Module mit der Maus an eine andere Stelle, in eine andere Reihe, ein anderes Gehäuse oder ins virtuelle Rack „Nicht eingebaut“ ziehen. Klick öffnet die Details.
+Noch keine Eurorack-Module erfasst. Lege mit „Neues Modul“ dein erstes Modul an (Kategorie „Eurorack-Modul“, HP und Gehäuse angeben).	Noch keine Eurorack-Module erfasst. Lege mit „Neues Modul“ dein erstes Modul an (Kategorie „Eurorack-Modul“, HP und Gehäuse angeben).
+Nicht eingebaut	Nicht eingebaut
+  ·  virtuelles Rack für Module, die gerade nicht im Gehäuse stecken	  ·  virtuelles Rack für Module, die gerade nicht im Gehäuse stecken
+Passt nicht	Passt nicht
+„{0}“ braucht {1} HP – in dieser Reihe sind nur noch {2} HP frei.	„{0}“ braucht {1} HP – in dieser Reihe sind nur noch {2} HP frei.
+Tipp: Platz schaffen, indem du ein anderes Modul nach „Nicht eingebaut“ oder in eine andere Reihe ziehst.	Tipp: Platz schaffen, indem du ein anderes Modul nach „Nicht eingebaut“ oder in eine andere Reihe ziehst.
+Gehäusebreite unbekannt – angezeigt in Reihen à 84 HP. Tipp: beim Gehäuse unter Technische Daten z. B. „Breite: 2x 140 HP“ eintragen.	Gehäusebreite unbekannt – angezeigt in Reihen à 84 HP. Tipp: beim Gehäuse unter Technische Daten z. B. „Breite: 2x 140 HP“ eintragen.
+Mehr Reihen als das Gehäuse hat ({0}) – bitte Module umsortieren oder nach „Nicht eingebaut“ ziehen.	Mehr Reihen als das Gehäuse hat ({0}) – bitte Module umsortieren oder nach „Nicht eingebaut“ ziehen.
+{0} von {1} HP	{0} von {1} HP
+{0} HP frei	{0} HP frei
+# --- Wishlist
+Geräte, die du im Blick hast – mit Zielpreis und Händler-Link.	Geräte, die du im Blick hast – mit Zielpreis und Händler-Link.
+Neuer Wunsch	Neuer Wunsch
+Wunsch aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)	Wunsch aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)
+Deine Wishlist ist leer. Lege mit „Neuer Wunsch“ einen Eintrag an.	Deine Wishlist ist leer. Lege mit „Neuer Wunsch“ einen Eintrag an.
+Ins Inventar übernehmen	Ins Inventar übernehmen
+Gebrauchtangebote bei kleinanzeigen.de suchen (deutschlandweit)	Gebrauchtangebote bei kleinanzeigen.de suchen (deutschlandweit)
+# --- Sales
+Geräte, die du verkaufen möchtest – mit Preisvorschlag aus Reverb und fertigem Anzeigentext.	Geräte, die du verkaufen möchtest – mit Preisvorschlag aus Reverb und fertigem Anzeigentext.
+Gerät hinzufügen …	Gerät hinzufügen …
+zum Verkauf	zum Verkauf
+Summe deiner Preise	Summe deiner Preise
+Summe deiner Preise ({0} ohne Preis)	Summe deiner Preise ({0} ohne Preis)
+Erlös verkaufter Geräte	Erlös verkaufter Geräte
+Zum Verkauf (0)	Zum Verkauf (0)
+Zum Verkauf ({0})	Zum Verkauf ({0})
+Verkauft (0)	Verkauft (0)
+Verkauft ({0})	Verkauft ({0})
+Noch nichts auf der Verkaufsliste. Über „Gerät hinzufügen …“ oder in den Gerätedetails mit „Verkaufen“ ein Gerät aufnehmen.	Noch nichts auf der Verkaufsliste. Über „Gerät hinzufügen …“ oder in den Gerätedetails mit „Verkaufen“ ein Gerät aufnehmen.
+Gerätedetails öffnen	Gerätedetails öffnen
+Gerät zum Verkauf hinzufügen	Gerät zum Verkauf hinzufügen
+Dein Preis	Dein Preis
+Preisvorschlag	Preisvorschlag
+Erlös	Erlös
+Erlös ({0} verkauft)	Erlös ({0} verkauft)
+Erlös ({0} verkauft, {1} ggü. Kaufpreis)	Erlös ({0} verkauft, {1} ggü. Kaufpreis)
+Anzeigentext …	Anzeigentext …
+Anzeigentext für Kleinanzeigen & Co. erzeugen und kopieren	Anzeigentext für Kleinanzeigen & Co. erzeugen und kopieren
+Verkauft …	Verkauft …
+Als verkauft markieren (Erlös und Datum)	Als verkauft markieren (Erlös und Datum)
+Nicht mehr verkaufen	Nicht mehr verkaufen
+Aktuelle Gebrauchtpreise bei Reverb abfragen (Median und übliche Spanne)	Aktuelle Gebrauchtpreise bei Reverb abfragen (Median und übliche Spanne)
+Vergleichsangebote bei kleinanzeigen.de ansehen	Vergleichsangebote bei kleinanzeigen.de ansehen
+Frage Reverb ab …	Frage Reverb ab …
+Reverb-Abfrage nicht möglich: {0}	Reverb-Abfrage nicht möglich: {0}
+Reverb hat gerade keine Gebrauchtangebote für dieses Modell. Tipp: „Kleinanzeigen“ zum Vergleichen.	Reverb hat gerade keine Gebrauchtangebote für dieses Modell. Tipp: „Kleinanzeigen“ zum Vergleichen.
+Vorschlag: {0} – Reverb-Median aus {1} Gebrauchtangeboten{2}	Vorschlag: {0} – Reverb-Median aus {1} Gebrauchtangeboten{2}
+, übliche Spanne {0} – {1}	, übliche Spanne {0} – {1}
+; neu ab {0}	; neu ab {0}
+Noch keine Kauf- oder Marktwertdaten.	Noch keine Kauf- oder Marktwertdaten.
+Bitte eine Zahl eingeben.	Bitte eine Zahl eingeben.
+Verkauf rückgängig	Verkauf rückgängig
+Wieder ins Inventar und auf die Verkaufsliste	Wieder ins Inventar und auf die Verkaufsliste
+„{0}“ wieder ins Inventar und auf die Verkaufsliste setzen?	„{0}“ wieder ins Inventar und auf die Verkaufsliste setzen?
+auf der Liste seit {0}	auf der Liste seit {0}
+Zustand: {0}	Zustand: {0}
+gegenüber Kaufpreis {0}	gegenüber Kaufpreis {0}
+Als verkauft markieren	Als verkauft markieren
+Das Gerät bekommt den Status „Verkauft“ und zählt nicht mehr zum Inventar, Studio-Plan oder zur Versicherungsliste. Daten, Bilder und Belege bleiben erhalten.	Das Gerät bekommt den Status „Verkauft“ und zählt nicht mehr zum Inventar, Studio-Plan oder zur Versicherungsliste. Daten, Bilder und Belege bleiben erhalten.
+Verkaufsdatum	Verkaufsdatum
+Verkaufspreis (€)	Verkaufspreis (€)
+Bitte ein Datum wie 25.11.2026 eingeben.	Bitte ein Datum wie 25.11.2026 eingeben.
+# --- Ad text window (the generated ad itself stays German for kleinanzeigen.de)
+Anzeigentext	Anzeigentext
+Anzeigentext – {0}	Anzeigentext – {0}
+Lieferumfang / Zubehör	Lieferumfang / Zubehör
+z. B. Netzteil, Originalkarton, Handbuch	z. B. Netzteil, Originalkarton, Handbuch
+Rechnung erwähnen	Rechnung erwähnen
+Restgarantie erwähnen	Restgarantie erwähnen
+Restgarantie erwähnen (keine)	Restgarantie erwähnen (keine)
+Restgarantie erwähnen ({0})	Restgarantie erwähnen ({0})
+Keine Rechnung als Beleg am Gerät	Keine Rechnung als Beleg am Gerät
+Technische Daten aufzählen	Technische Daten aufzählen
+Neu erzeugen	Neu erzeugen
+Mit KI formulieren	Mit KI formulieren
+Claude formuliert den Text freundlicher und flüssiger (nur die Angaben aus dem Text, kostet wenige Cent)	Claude formuliert den Text freundlicher und flüssiger (nur die Angaben aus dem Text, kostet wenige Cent)
+Text kopieren	Text kopieren
+Kleinanzeigen öffnen	Kleinanzeigen öffnen
+kleinanzeigen.de öffnen, um die Anzeige aufzugeben (Titel und Text vorher kopieren)	kleinanzeigen.de öffnen, um die Anzeige aufzugeben (Titel und Text vorher kopieren)
+Änderungen links erzeugen den Text neu. Eigene Anpassungen rechts bleiben erhalten, bis du „Neu erzeugen“ wählst oder links etwas änderst.	Änderungen links erzeugen den Text neu. Eigene Anpassungen rechts bleiben erhalten, bis du „Neu erzeugen“ wählst oder links etwas änderst.
+Bitte einen gültigen Preis eingeben.	Bitte einen gültigen Preis eingeben.
+Claude formuliert den Text …	Claude formuliert den Text …
+Von Claude formuliert – bitte kurz gegenlesen.	Von Claude formuliert – bitte kurz gegenlesen.
+KI-Formulierung nicht möglich: {0}	KI-Formulierung nicht möglich: {0}
+Gespeicherter Text geladen.	Gespeicherter Text geladen.
+Zwischenablage gerade nicht verfügbar – bitte erneut versuchen.	Zwischenablage gerade nicht verfügbar – bitte erneut versuchen.
+{0} in die Zwischenablage kopiert.	{0} in die Zwischenablage kopiert.
+# --- Software
+DAW, Plugins, Libraries und Editoren – mit Lizenzen, Abos und Installationen.	DAW, Plugins, Libraries und Editoren – mit Lizenzen, Abos und Installationen.
+Checkliste Neuinstallation	Checkliste Neuinstallation
+PDF: Was auf einen neuen Rechner gehört – mit Installer, Lizenzverwaltung, Konto und Aktivierungen	PDF: Was auf einen neuen Rechner gehört – mit Installer, Lizenzverwaltung, Konto und Aktivierungen
+Neue Software	Neue Software
+Programme & Plugins	Programme & Plugins
+Programme & Plugins ({0} Plugins)	Programme & Plugins ({0} Plugins)
+Kaufwert der Lizenzen	Kaufwert der Lizenzen
+Abo-Kosten pro Jahr	Abo-Kosten pro Jahr
+Abo-Kosten pro Jahr ({0} Abos)	Abo-Kosten pro Jahr ({0} Abos)
+noch nicht registriert	noch nicht registriert
+Zu beachten	Zu beachten
+Name, Hersteller, Kategorie oder Lizenzverwaltung suchen …	Name, Hersteller, Kategorie oder Lizenzverwaltung suchen …
+Software (0)	Software (0)
+Software ({0})	Software ({0})
+Software ({0} von {1})	Software ({0} von {1})
+Noch keine Software erfasst. Mit „Neue Software“ legst du DAW, Plugins, Libraries oder Editoren an.	Noch keine Software erfasst. Mit „Neue Software“ legst du DAW, Plugins, Libraries oder Editoren an.
+Keine Software passt zu den Filtern.	Keine Software passt zu den Filtern.
+Alle Typen	Alle Typen
+Alle Rechner	Alle Rechner
+Alle Software	Alle Software
+Nur {0}	Nur {0}
+Installiert: {0}	Installiert: {0}
+Zugehöriges Gerät öffnen	Zugehöriges Gerät öffnen
+Installer im Explorer zeigen	Installer im Explorer zeigen
+Download-Seite öffnen	Download-Seite öffnen
+Der Installer wurde nicht gefunden: {0}	Der Installer wurde nicht gefunden: {0}
+Die Checkliste konnte nicht erstellt werden: {0}	Die Checkliste konnte nicht erstellt werden: {0}
+Gehört zu Gerät (Editor, Firmware-Tool, Soundset …)	Gehört zu Gerät (Editor, Firmware-Tool, Soundset …)
+– kein Gerät –	– kein Gerät –
+Kategorie (frei)	Kategorie (frei)
+z. B. Synth, Reverb, Kompressor, Drums	z. B. Synth, Reverb, Kompressor, Drums
+z. B. Ableton Live 12 Suite	z. B. Ableton Live 12 Suite
+z. B. Arturia	z. B. Arturia
+Lizenz	Lizenz
+Lizenzverwaltung	Lizenzverwaltung
+Lizenztyp	Lizenztyp
+Aktivierungen (genutzt / max.)	Aktivierungen (genutzt / max.)
+z. B. 3	z. B. 3
+Lizenzschlüssel / Seriennummer	Lizenzschlüssel / Seriennummer
+Schlüssel anzeigen / verbergen	Schlüssel anzeigen / verbergen
+Schlüssel in die Zwischenablage kopieren	Schlüssel in die Zwischenablage kopieren
+Schlüssel kopiert	Schlüssel kopiert
+Konto (E-Mail / Benutzername)	Konto (E-Mail / Benutzername)
+Passwörter gehören in den Passwort-Manager, nicht hierher	Passwörter gehören in den Passwort-Manager, nicht hierher
+Lizenz übertragbar (Weiterverkauf möglich)	Lizenz übertragbar (Weiterverkauf möglich)
+Nächste Verlängerung	Nächste Verlängerung
+Kosten pro Jahr (€)	Kosten pro Jahr (€)
+z. B. 119,88	z. B. 119,88
+Kündigungsfrist (Tage)	Kündigungsfrist (Tage)
+z. B. 30	z. B. 30
+Die Übersicht und das Dashboard erinnern dich 60 Tage vorher an Verlängerung und Kündigungstermin.	Die Übersicht und das Dashboard erinnern dich 60 Tage vorher an Verlängerung und Kündigungstermin.
+Händler / Shop	Händler / Shop
+z. B. Plugin Boutique	z. B. Plugin Boutique
+z. B. 149,00	z. B. 149,00
+Kostenlose Updates bis	Kostenlose Updates bis
+Installation	Installation
+Installiert auf	Installiert auf
+(dieser Rechner)	(dieser Rechner)
+Installationspfad / Content-Ordner	Installationspfad / Content-Ordner
+z. B. D:\Libraries\Spitfire	z. B. D:\Libraries\Spitfire
+Größe (GB)	Größe (GB)
+z. B. 42	z. B. 42
+Installer (lokale Datei, z. B. im Ordner Software)	Installer (lokale Datei, z. B. im Ordner Software)
+Pfad zur Setup-Datei	Pfad zur Setup-Datei
+Download-Seite	Download-Seite
+Systemanforderungen	Systemanforderungen
+z. B. Win 10+, 8 GB RAM	z. B. Win 10+, 8 GB RAM
+Handbuch, Produktseite, Tutorials, Release Notes …	Handbuch, Produktseite, Tutorials, Release Notes …
+Titel (z. B. Handbuch)	Titel (z. B. Handbuch)
+Belege & Dokumente	Belege & Dokumente
+Rechnung, Lizenzzertifikat, Keyfile, Handbuch-PDF … (Ablage in Rechnungen, Manuals bzw. Software)	Rechnung, Lizenzzertifikat, Keyfile, Handbuch-PDF … (Ablage in Rechnungen, Manuals bzw. Software)
+z. B. Presets gesichert unter …, Besonderheiten bei der Aktivierung	z. B. Presets gesichert unter …, Besonderheiten bei der Aktivierung
+Software löschen	Software löschen
+Installer auswählen	Installer auswählen
+Beleg / Dokument hinzufügen	Beleg / Dokument hinzufügen
+Bitte einen Namen eingeben.	Bitte einen Namen eingeben.
+Preis ist keine gültige Zahl.	Preis ist keine gültige Zahl.
+Abo-Kosten sind keine gültige Zahl.	Abo-Kosten sind keine gültige Zahl.
+Größe ist keine gültige Zahl.	Größe ist keine gültige Zahl.
+Aktivierungen bitte als ganze Zahlen.	Aktivierungen bitte als ganze Zahlen.
+Kündigungsfrist bitte in Tagen.	Kündigungsfrist bitte in Tagen.
+Kaufdatum nicht erkannt (TT.MM.JJJJ).	Kaufdatum nicht erkannt (TT.MM.JJJJ).
+Datum „Updates bis“ nicht erkannt.	Datum „Updates bis“ nicht erkannt.
+Verlängerungsdatum nicht erkannt.	Verlängerungsdatum nicht erkannt.
+Installer nicht gefunden.	Installer nicht gefunden.
+Installer konnte nicht in den Ordner Software kopiert werden: {0}	Installer konnte nicht in den Ordner Software kopiert werden: {0}
+Speichern fehlgeschlagen: {0}	Speichern fehlgeschlagen: {0}
+„{0}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben in Rechnungen, Manuals bzw. Software).	„{0}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben in Rechnungen, Manuals bzw. Software).
+{0} · wird beim Speichern abgelegt	{0} · wird beim Speichern abgelegt
+Lizenzschlüssel stehen vollständig in der App.	Lizenzschlüssel stehen vollständig in der App.
+# --- Library / new files
+Neue Dateien zuordnen	Neue Dateien zuordnen
+Diese Dateien liegen in Manuals, Presets, Samples, Firmware, Treiber bzw. Software, passen aber nicht eindeutig zu einem Gerät oder einer Software. Ziel wählen und „Zuordnen“ – oder „Ignorieren“, dann wird die Datei nicht mehr angezeigt.	Diese Dateien liegen in Manuals, Presets, Samples, Firmware, Treiber bzw. Software, passen aber nicht eindeutig zu einem Gerät oder einer Software. Ziel wählen und „Zuordnen“ – oder „Ignorieren“, dann wird die Datei nicht mehr angezeigt.
+Projektordner öffnen	Projektordner öffnen
+Alle Dateien sind zugeordnet.	Alle Dateien sind zugeordnet.
+– Gerät oder Software wählen –	– Gerät oder Software wählen –
+– Gerät wählen –	– Gerät wählen –
++ Neue Software anlegen …	+ Neue Software anlegen …
+Software: {0}	Software: {0}
+Datei nicht mehr anzeigen (bleibt im Ordner)	Datei nicht mehr anzeigen (bleibt im Ordner)
+Bitte zuerst ein Gerät oder eine Software wählen.	Bitte zuerst ein Gerät oder eine Software wählen.
+Ablageordner	Ablageordner
+# --- Studio plan
+Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router – und welche MIDI-Kanäle belegt sind.	Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router – und welche MIDI-Kanäle belegt sind.
+Gerät hinzufügen	Gerät hinzufügen
+Als PDF	Als PDF
+Anschluss	Anschluss
+Bezeichnung	Bezeichnung
+Wo hängt …?	Wo hängt …?
+Wo ist ein Gerät angeschlossen?	Wo ist ein Gerät angeschlossen?
+Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.	Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.
+Belegung der Punkte	Belegung der Punkte
+Belegung speichern	Belegung speichern
+Belegung gespeichert.	Belegung gespeichert.
+Anzahl ändern / entfernen …	Anzahl ändern / entfernen …
+Oben: Quelle (Gerät · Ausgang)	Oben: Quelle (Gerät · Ausgang)
+Unten: Ziel (Gerät · Eingang)	Unten: Ziel (Gerät · Eingang)
+Quelle (Gerät · Ausgang)	Quelle (Gerät · Ausgang)
+Ziel (Gerät · Eingang)	Ziel (Gerät · Eingang)
+Quelle (Gerät · MIDI Out)	Quelle (Gerät · MIDI Out)
+Ziel (Gerät · MIDI In)	Ziel (Gerät · MIDI In)
+Ausgang →	Ausgang →
+Eingang ←	Eingang ←
+Belegung der MIDI-Kanäle	Belegung der MIDI-Kanäle
+Empfangskanal je Gerät	Empfangskanal je Gerät
+MIDI-Kanäle speichern	MIDI-Kanäle speichern
+Eingabe z. B. „1“, „10“, „1-4“, „1, 3“ oder „alle“. Leer = kein MIDI-Empfang bzw. nicht erfasst.	Eingabe z. B. „1“, „10“, „1-4“, „1, 3“ oder „alle“. Leer = kein MIDI-Empfang bzw. nicht erfasst.
+Mehrfachbelegung kann gewollt sein (z. B. Layer). Orange markiert sie nur zur Kontrolle.	Mehrfachbelegung kann gewollt sein (z. B. Layer). Orange markiert sie nur zur Kontrolle.
+mehrfach belegt	mehrfach belegt
+Für dieses Gerät ist noch keine Verbindung eingetragen.	Für dieses Gerät ist noch keine Verbindung eingetragen.
+Alle Geräte sind mindestens einmal verbunden.	Alle Geräte sind mindestens einmal verbunden.
+Noch nicht im Studio-Plan verkabelt	Noch nicht im Studio-Plan verkabelt
+Punkt {0}	Punkt {0}
+Gerät in den Studio-Plan aufnehmen	Gerät in den Studio-Plan aufnehmen
+Aus dem Studio-Plan entfernen	Aus dem Studio-Plan entfernen
+Modell *	Modell *
+z. B. Behringer	z. B. Behringer
+z. B. Ultrapatch PX3000	z. B. Ultrapatch PX3000
+Anzahl Punkte	Anzahl Punkte
+Punkte pro Reihe	Punkte pro Reihe
+Ausgänge (Main, Aux, Subgruppen)	Ausgänge (Main, Aux, Subgruppen)
+Bitte das Modell des neuen Geräts angeben.	Bitte das Modell des neuen Geräts angeben.
+Jeder Punkt hat oben (Rückseite) die Quelle und unten das Ziel. Übliche Größen: 48 Punkte in 2 Reihen à 24.	Jeder Punkt hat oben (Rückseite) die Quelle und unten das Ziel. Übliche Größen: 48 Punkte in 2 Reihen à 24.
+Pro Eingang das sendende Gerät, pro Ausgang das empfangende Gerät; Routen und Kanäle als Notiz.	Pro Eingang das sendende Gerät, pro Ausgang das empfangende Gerät; Routen und Kanäle als Notiz.
+Pro Eingang die Quelle, pro Ausgang das Ziel.	Pro Eingang die Quelle, pro Ausgang das Ziel.
+Pro Kanal wird die Quelle eingetragen, pro Ausgang das Ziel.	Pro Kanal wird die Quelle eingetragen, pro Ausgang das Ziel.
+„{0}“ aus dem Studio-Plan entfernen? Die eingetragene Belegung wird gelöscht – das Gerät selbst bleibt erhalten.	„{0}“ aus dem Studio-Plan entfernen? Die eingetragene Belegung wird gelöscht – das Gerät selbst bleibt erhalten.
+„{0}“: bitte eine Zahl von 0 bis 256.	„{0}“: bitte eine Zahl von 0 bis 256.
+„{0}“: bitte eine Zahl von 1 bis 256.	„{0}“: bitte eine Zahl von 1 bis 256.
+➕  Neues Gerät anlegen …	➕  Neues Gerät anlegen …
+＋ Neues Gerät anlegen …	＋ Neues Gerät anlegen …
+Route / Kanäle / Filter, z. B. In 1 → Kanal 1–4	Route / Kanäle / Filter, z. B. In 1 → Kanal 1–4
+z. B. sendet auf Kanal 1, Clock	z. B. sendet auf Kanal 1, Clock
+Gerät wählen	Gerät wählen
+Suchen: Name, Hersteller, Kategorie oder Inventar-Nr.	Suchen: Name, Hersteller, Kategorie oder Inventar-Nr.
+# --- Statistics
+Statistik & Export	Statistik & Export
+Werte, Verteilung und Inventarliste als PDF oder CSV.	Werte, Verteilung und Inventarliste als PDF oder CSV.
+Gesamtwert Inventar	Gesamtwert Inventar
+Geräte im Inventar	Geräte im Inventar
+Wishlist-Summe	Wishlist-Summe
+Marktwert (geschätzt)	Marktwert (geschätzt)
+Marktwert (= Anschaffung)	Marktwert (= Anschaffung)
+Marktwert · {0}/{1} recherchiert	Marktwert · {0}/{1} recherchiert
+Noch kein Marktwert recherchiert – es zählt der Anschaffungspreis	Noch kein Marktwert recherchiert – es zählt der Anschaffungspreis
+Geschätzter Marktwert: für {0} von {1} Geräten recherchiert, sonst Anschaffungspreis	Geschätzter Marktwert: für {0} von {1} Geräten recherchiert, sonst Anschaffungspreis
+Wert nach Kategorie	Wert nach Kategorie
+Geräte nach Hersteller	Geräte nach Hersteller
+Export & Sicherung	Export & Sicherung
+Inventarliste als PDF	Inventarliste als PDF
+Wishlist als PDF	Wishlist als PDF
+Versicherungsliste (PDF)	Versicherungsliste (PDF)
+CSV exportieren (Excel)	CSV exportieren (Excel)
+Datenbank sichern	Datenbank sichern
+Inventar als CSV exportieren	Inventar als CSV exportieren
+CSV-Datei wurde gespeichert. Jetzt öffnen?	CSV-Datei wurde gespeichert. Jetzt öffnen?
+PDF-Export nutzt den Windows-Drucker „Microsoft Print to PDF“ (wird automatisch vorausgewählt). Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ordnern Rechnungen, Manuals und Software.	PDF-Export nutzt den Windows-Drucker „Microsoft Print to PDF“ (wird automatisch vorausgewählt). Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ordnern Rechnungen, Manuals und Software.
+Eurorack-Module	Eurorack-Module
+Gerätebilder	Gerätebilder
+Gerätepositionen	Gerätepositionen
+{0} Geräte	{0} Geräte
+# --- Maintenance
+Wartung eintragen	Wartung eintragen
+Wartungseintrag	Wartungseintrag
+Wartungseintrag bearbeiten	Wartungseintrag bearbeiten
+Art *	Art *
+Kosten (optional)	Kosten (optional)
+z. B. Saiten: D'Addario EXL110 (.010–.046), Halskrümmung 0,25 mm, Saitenlage 1,8 mm am 12. Bund	z. B. Saiten: D'Addario EXL110 (.010–.046), Halskrümmung 0,25 mm, Saitenlage 1,8 mm am 12. Bund
+Bitte die Art der Wartung angeben.	Bitte die Art der Wartung angeben.
+Bitte ein gültiges Datum eingeben (z. B. 24.11.2026).	Bitte ein gültiges Datum eingeben (z. B. 24.11.2026).
+Kosten bitte als Zahl eingeben (z. B. 12,90).	Kosten bitte als Zahl eingeben (z. B. 12,90).
+Wartungseintrag „{0}“ vom {1} löschen?	Wartungseintrag „{0}“ vom {1} löschen?
+Erinnerungen	Erinnerungen
+Wartungs-Erinnerungen	Wartungs-Erinnerungen
+Intervall in Monaten eintragen. Leer = keine Erinnerung. Gezählt wird ab dem letzten Eintrag dieser Art, sonst ab dem Kaufdatum.	Intervall in Monaten eintragen. Leer = keine Erinnerung. Gezählt wird ab dem letzten Eintrag dieser Art, sonst ab dem Kaufdatum.
+Monate	Monate
+Standard {0}	Standard {0}
+Die allgemeine Saitenwechsel-Erinnerung ist in den Einstellungen ausgeschaltet.	Die allgemeine Saitenwechsel-Erinnerung ist in den Einstellungen ausgeschaltet.
+Für Saiteninstrumente gilt beim Saitenwechsel automatisch alle {0} Monate (Einstellungen). Leer lassen = Standard, 0 = keine Erinnerung für dieses Instrument.	Für Saiteninstrumente gilt beim Saitenwechsel automatisch alle {0} Monate (Einstellungen). Leer lassen = Standard, 0 = keine Erinnerung für dieses Instrument.
+„{0}“: bitte eine Zahl von 0 bis 240 eingeben.	„{0}“: bitte eine Zahl von 0 bis 240 eingeben.
+# --- Invoices
+Rechnungen zuordnen	Rechnungen zuordnen
+Rechnungen werden gelesen …	Rechnungen werden gelesen …
+Kaufdatum, Händler und Preis übernehmen	Kaufdatum, Händler und Preis übernehmen
+Garantie ab Kaufdatum setzen (Thomann 3 Jahre, sonst 2 Jahre)	Garantie ab Kaufdatum setzen (Thomann 3 Jahre, sonst 2 Jahre)
+Bitte prüfen und bei Bedarf ändern. Beim Übernehmen wird die Rechnung als Beleg an das Gerät gehängt.	Bitte prüfen und bei Bedarf ändern. Beim Übernehmen wird die Rechnung als Beleg an das Gerät gehängt.
+Bundle – Bestandteile folgen einzeln	Bundle – Bestandteile folgen einzeln
+Ganze Rechnung ignorieren	Ganze Rechnung ignorieren
+Gesamte Rechnung (Positionen nicht erkannt)	Gesamte Rechnung (Positionen nicht erkannt)
+— nicht übernehmen (Zubehör, Kabel …)	— nicht übernehmen (Zubehör, Kabel …)
+Einzelpreis in € (wird als Kaufpreis übernommen)	Einzelpreis in € (wird als Kaufpreis übernommen)
+Kein Rechnungsdatum erkannt – Kaufdatum und Garantie bitte später am Gerät eintragen.	Kein Rechnungsdatum erkannt – Kaufdatum und Garantie bitte später am Gerät eintragen.
+Die PDF-Datei konnte nicht gelesen werden: {0}	Die PDF-Datei konnte nicht gelesen werden: {0}
+Keine neuen Rechnungen im Ordner {0}.\nAlle PDF-Dateien dort sind bereits zugeordnet oder ignoriert.	Keine neuen Rechnungen im Ordner {0}.\nAlle PDF-Dateien dort sind bereits zugeordnet oder ignoriert.
+Rechnungen zugeordnet	Rechnungen zugeordnet
+„{0}“: Der Preis „{1}“ ist keine gültige Zahl.	„{0}“: Der Preis „{1}“ ist keine gültige Zahl.
+Rechnung {0}	Rechnung {0}
+# --- Insurance
+Versicherungsliste	Versicherungsliste
+Versicherungsliste erstellen	Versicherungsliste erstellen
+Erstellt ein PDF mit allen ausgewählten Geräten – mit Foto, Seriennummer, Kaufdatum, Händler, Kaufpreis und geschätztem Marktwert – z. B. für die Hausrat- oder Instrumentenversicherung.	Erstellt ein PDF mit allen ausgewählten Geräten – mit Foto, Seriennummer, Kaufdatum, Händler, Kaufpreis und geschätztem Marktwert – z. B. für die Hausrat- oder Instrumentenversicherung.
+Versicherungsnehmer (optional)	Versicherungsnehmer (optional)
+Name, Anschrift	Name, Anschrift
+Versicherung / Policen-Nr. (optional)	Versicherung / Policen-Nr. (optional)
+z. B. Hausrat, Nr. 123 456	z. B. Hausrat, Nr. 123 456
+Fotos einbeziehen	Fotos einbeziehen
+Nach Kategorie gruppieren (mit Zwischensummen)	Nach Kategorie gruppieren (mit Zwischensummen)
+Fehlende Angaben markieren (Seriennummer, Kaufdatum, Beleg)	Fehlende Angaben markieren (Seriennummer, Kaufdatum, Beleg)
+PDF erstellen	PDF erstellen
+# --- PDF preview
+PDF-Vorschau	PDF-Vorschau
+Vorschau – {0}	Vorschau – {0}
+Als PDF speichern …	Als PDF speichern …
+Als PDF speichern	Als PDF speichern
+Drucken …	Drucken …
+PDF öffnen	PDF öffnen
+Erzeuge Seite {0} von {1} …	Erzeuge Seite {0} von {1} …
+Gespeichert: {0}	Gespeichert: {0}
+Beim Erzeugen der PDF-Datei ist ein Fehler aufgetreten: {0}	Beim Erzeugen der PDF-Datei ist ein Fehler aufgetreten: {0}
+Die PDF-Datei konnte nicht gespeichert werden: {0}	Die PDF-Datei konnte nicht gespeichert werden: {0}
+Ist die Datei vielleicht noch in einem anderen Programm geöffnet?	Ist die Datei vielleicht noch in einem anderen Programm geöffnet?
+# --- Settings
+Erscheinungsbild, Online-Recherche, Daten und Programminfo.	Erscheinungsbild, Online-Recherche, Daten und Programminfo.
+Erscheinungsbild	Erscheinungsbild
+Skin wählen – die Oberfläche färbt sich sofort um. Die Wahl gilt für diesen Rechner; PDF-Berichte bleiben hell und druckfreundlich.	Skin wählen – die Oberfläche färbt sich sofort um. Die Wahl gilt für diesen Rechner; PDF-Berichte bleiben hell und druckfreundlich.
+Sprache	Sprache
+Sprache / Language	Sprache / Language
+Sprache der Oberfläche. Die Wahl gilt für diesen Rechner; die App startet dafür neu. Gespeicherte Daten (Kategorien, Status …) bleiben unverändert und werden nur übersetzt angezeigt.	Sprache der Oberfläche. Die Wahl gilt für diesen Rechner; die App startet dafür neu. Gespeicherte Daten (Kategorien, Status …) bleiben unverändert und werden nur übersetzt angezeigt.
+Jetzt neu starten	Jetzt neu starten
+KI-Recherche (Claude API)	KI-Recherche (Claude API)
+Die „Online-Recherche“ in der Gerätedetailansicht findet Wikipedia-Texte und Bilder kostenlos. Mit einem eigenen Claude-API-Key kommen technische Daten, aktuelle Neu- und Gebrauchtpreise (per Websuche, mit Quellen), Hersteller-Links und Firmware-Stände dazu. Die Abrechnung erfolgt pro Abfrage über deinen Key – typischerweise wenige Cent; Websuchen kosten zusätzlich 0,01 US-$ je Suche. Der Key wird verschlüsselt (Windows-DPAPI, nur für dein Benutzerkonto) in der lokalen Datenbank gespeichert.	Die „Online-Recherche“ in der Gerätedetailansicht findet Wikipedia-Texte und Bilder kostenlos. Mit einem eigenen Claude-API-Key kommen technische Daten, aktuelle Neu- und Gebrauchtpreise (per Websuche, mit Quellen), Hersteller-Links und Firmware-Stände dazu. Die Abrechnung erfolgt pro Abfrage über deinen Key – typischerweise wenige Cent; Websuchen kosten zusätzlich 0,01 US-$ je Suche. Der Key wird verschlüsselt (Windows-DPAPI, nur für dein Benutzerkonto) in der lokalen Datenbank gespeichert.
+API-Key	API-Key
+API-Key in der Claude Console erstellen	API-Key in der Claude Console erstellen
+Modell	Modell
+Websuche verwenden (empfohlen – nötig für aktuelle Preise und Links)	Websuche verwenden (empfohlen – nötig für aktuelle Preise und Links)
+Max. Websuchen pro Abfrage	Max. Websuchen pro Abfrage
+Verbindung testen	Verbindung testen
+Teste Verbindung …	Teste Verbindung …
+Online-Protokoll öffnen	Online-Protokoll öffnen
+Online-Protokoll	Online-Protokoll
+Bisher wurden keine Fehler bei Online-Abfragen protokolliert.	Bisher wurden keine Fehler bei Online-Abfragen protokolliert.
+Claude Haiku 5.5 – günstig & schnell	Claude Haiku 5.5 – günstig & schnell
+Claude Opus 5.5 – besonders gründlich	Claude Opus 5.5 – besonders gründlich
+Claude Sonnet 5.5 – empfohlen	Claude Sonnet 5.5 – empfohlen
+Reverb (Gebrauchtpreise & Fotos)	Reverb (Gebrauchtpreise & Fotos)
+Die Suche wertet aktuelle Reverb-Angebote aus: Median und übliche Spanne der Gebrauchtpreise, günstigstes Neu-Angebot und Produktfotos. Kostenlos. Den Token erstellst du auf reverb.com unter „My Profile → API & Integrations → Personal Access Tokens“ (Berechtigung „public“ genügt). Ohne Token versucht die App den öffentlichen Zugriff.	Die Suche wertet aktuelle Reverb-Angebote aus: Median und übliche Spanne der Gebrauchtpreise, günstigstes Neu-Angebot und Produktfotos. Kostenlos. Den Token erstellst du auf reverb.com unter „My Profile → API & Integrations → Personal Access Tokens“ (Berechtigung „public“ genügt). Ohne Token versucht die App den öffentlichen Zugriff.
+Personal Access Token	Personal Access Token
+Reverb öffnen	Reverb öffnen
+Bitte den API-Key einfügen.	Bitte den API-Key einfügen.
+Bitte den Token einfügen.	Bitte den Token einfügen.
+Der Key beginnt nicht mit „sk-“. Trotzdem speichern?	Der Key beginnt nicht mit „sk-“. Trotzdem speichern?
+Gespeichert. Tipp: „Verbindung testen“.	Gespeichert. Tipp: „Verbindung testen“.
+Gespeicherten API-Key entfernen?	Gespeicherten API-Key entfernen?
+Gespeicherten Reverb-Token entfernen?	Gespeicherten Reverb-Token entfernen?
+Kein Key vorhanden.	Kein Key vorhanden.
+Kein Token vorhanden.	Kein Token vorhanden.
+Key entfernt.	Key entfernt.
+Token entfernt.	Token entfernt.
+Key gespeichert	Key gespeichert
+Token gespeichert	Token gespeichert
+kein Key	kein Key
+kein Token	kein Token
+✓ Verbindung erfolgreich – der Key funktioniert.	✓ Verbindung erfolgreich – der Key funktioniert.
+✓ Verbindung erfolgreich – der Token funktioniert.	✓ Verbindung erfolgreich – der Token funktioniert.
+✗ Keine Verbindung: {0}	✗ Keine Verbindung: {0}
+✗ Zeitüberschreitung.	✗ Zeitüberschreitung.
+Saitenwechsel erinnern alle	Saitenwechsel erinnern alle
+Allgemeine Erinnerung an den Saitenwechsel für alle Gitarren, Bässe und Ukulelen. In der Geräteansicht unter „Erinnerungen …“ lässt sich das pro Instrument ändern oder abschalten.	Allgemeine Erinnerung an den Saitenwechsel für alle Gitarren, Bässe und Ukulelen. In der Geräteansicht unter „Erinnerungen …“ lässt sich das pro Instrument ändern oder abschalten.
+Rechnungen	Rechnungen
+Neue PDF-Rechnungen in diesem Ordner werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.	Neue PDF-Rechnungen in diesem Ordner werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.
+Ordner ändern …	Ordner ändern …
+Rechnungen jetzt zuordnen …	Rechnungen jetzt zuordnen …
+Ordner mit den PDF-Rechnungen wählen	Ordner mit den PDF-Rechnungen wählen
+Der Rechnungsordner existiert nicht: {0}	Der Rechnungsordner existiert nicht: {0}
+Kein Rechnungsordner festgelegt.	Kein Rechnungsordner festgelegt.
+Bitte über „Ordner ändern …“ einen Ordner wählen.	Bitte über „Ordner ändern …“ einen Ordner wählen.
+Ordner (noch nicht vorhanden): {0}	Ordner (noch nicht vorhanden): {0}
+Ordner: {0}	Ordner: {0}
+Datenordner ändern …	Datenordner ändern …
+Datenordner öffnen	Datenordner öffnen
+Zurück zum lokalen Standardordner	Zurück zum lokalen Standardordner
+Datenordner ändern	Datenordner ändern
+Datenordner: {0}	Datenordner: {0}
+(lokaler Standardordner)	(lokaler Standardordner)
+Datenbank, importierte Bilder und Dokumente liegen dort.	Datenbank, importierte Bilder und Dokumente liegen dort.
+Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen.	Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen.
+Neuen Datenordner wählen (z. B. ein Ordner in Synology Drive)	Neuen Datenordner wählen (z. B. ein Ordner in Synology Drive)
+Das ist bereits der aktuelle Datenordner.	Das ist bereits der aktuelle Datenordner.
+Der neue Datenordner darf nicht innerhalb des bisherigen liegen (und umgekehrt).	Der neue Datenordner darf nicht innerhalb des bisherigen liegen (und umgekehrt).
+Die App startet danach neu.	Die App startet danach neu.
+Das Kopieren ist fehlgeschlagen: {0}	Das Kopieren ist fehlgeschlagen: {0}
+Trotzdem diesen Ordner verwenden?	Trotzdem diesen Ordner verwenden?
+Der bisherige Datenordner wird weiter verwendet.	Der bisherige Datenordner wird weiter verwendet.
+Ist die Synchronisation schon abgeschlossen?	Ist die Synchronisation schon abgeschlossen?
+Automatische Sicherung	Automatische Sicherung
+Beim Beenden automatisch sichern	Beim Beenden automatisch sichern
+Anzahl behalten:	Anzahl behalten:
+Jetzt sichern	Jetzt sichern
+Aus Sicherung wiederherstellen …	Aus Sicherung wiederherstellen …
+Sicherungsordner öffnen	Sicherungsordner öffnen
+Sicherung & Export	Sicherung & Export
+Sicherung	Sicherung
+Wiederherstellen	Wiederherstellen
+Noch keine Sicherung vorhanden.	Noch keine Sicherung vorhanden.
+Letzte Sicherung: {0} Uhr  ·  {1} Sicherung(en) im Ordner „{2}“	Letzte Sicherung: {0} Uhr  ·  {1} Sicherung(en) im Ordner „{2}“
+Sicherung erstellt: {0}	Sicherung erstellt: {0}
+Die Sicherung ist fehlgeschlagen: {0}	Die Sicherung ist fehlgeschlagen: {0}
+Sicherung zum Wiederherstellen auswählen	Sicherung zum Wiederherstellen auswählen
+Inventar-Sicherung|*.db	Inventar-Sicherung|*.db
+Sicherung vom {0} Uhr mit {1} Geräten wiederherstellen?	Sicherung vom {0} Uhr mit {1} Geräten wiederherstellen?
+Der aktuelle Stand wird vorher als Sicherung „vor Wiederherstellung“ abgelegt und kann so zurückgeholt werden.	Der aktuelle Stand wird vorher als Sicherung „vor Wiederherstellung“ abgelegt und kann so zurückgeholt werden.
+Die Wiederherstellung ist fehlgeschlagen: {0}	Die Wiederherstellung ist fehlgeschlagen: {0}
+Die gewählte Datei ist keine gültige Inventar-Datenbank.	Die gewählte Datei ist keine gültige Inventar-Datenbank.
+Die Datei ist keine gültige Inventar-Datenbank.	Die Datei ist keine gültige Inventar-Datenbank.
+Das ist die aktuell verwendete Datenbank.	Das ist die aktuell verwendete Datenbank.
+Beim Beenden wird die Datenbank in den Unterordner „Sicherungen“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).	Beim Beenden wird die Datenbank in den Unterordner „Sicherungen“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).
+Über	Über
+Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.	Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.
+Online-Quellen: Reverb (Angebote/Fotos), ModularGrid (Eurorack), Produktseiten der Hersteller, Wikipedia/Wikimedia Commons als Rückfall, optional Claude API mit Websuche.	Online-Quellen: Reverb (Angebote/Fotos), ModularGrid (Eurorack), Produktseiten der Hersteller, Wikipedia/Wikimedia Commons als Rückfall, optional Claude API mit Websuche.
+Hinweis: Das Inventar ist gerade auf „{0}“ geöffnet.	Hinweis: Das Inventar ist gerade auf „{0}“ geöffnet.
+Achtung – Konfliktkopien im Datenordner: {0}	Achtung – Konfliktkopien im Datenordner: {0}
+Rechnungen, Handbücher, Software, Presets, Samples, Firmware und Treiber liegen in diesen Ordnern (Unterordner erlaubt); die Datenbank speichert nur Verweise. Neue Dateien werden beim Programmstart erkannt. Ein geänderter Ordner gilt für neue Dateien und den Start-Scan – bereits verknüpfte Dateien bleiben, wo sie sind.	Rechnungen, Handbücher, Software, Presets, Samples, Firmware und Treiber liegen in diesen Ordnern (Unterordner erlaubt); die Datenbank speichert nur Verweise. Neue Dateien werden beim Programmstart erkannt. Ein geänderter Ordner gilt für neue Dateien und den Start-Scan – bereits verknüpfte Dateien bleiben, wo sie sind.
+Standard	Standard
+Ändern …	Ändern …
+{0}-Ordner wählen	{0}-Ordner wählen
+# --- Online research
+Hersteller und Modell, z. B. Waldorf Protein	Hersteller und Modell, z. B. Waldorf Protein
+Suchen (kostenlos)	Suchen (kostenlos)
+KI-Recherche	KI-Recherche
+KI-Recherche (Websuche)	KI-Recherche (Websuche)
+Kostenlos: Reverb (Angebote, Fotos, Gebrauchtpreise), ModularGrid (Eurorack), Herstellerseiten; Wikipedia nur als Rückfall	Kostenlos: Reverb (Angebote, Fotos, Gebrauchtpreise), ModularGrid (Eurorack), Herstellerseiten; Wikipedia nur als Rückfall
+Noch keine Bilder gefunden. Starte eine Suche oder füge unten die Adresse einer Produktseite bzw. eines Bildes ein.	Noch keine Bilder gefunden. Starte eine Suche oder füge unten die Adresse einer Produktseite bzw. eines Bildes ein.
+Adresse einer Produktseite oder eines Bildes einfügen (https://…)	Adresse einer Produktseite oder eines Bildes einfügen (https://…)
+Aus Zwischenablage	Aus Zwischenablage
+Ausgewählte Bilder werden importiert – nur für private Nutzung.	Ausgewählte Bilder werden importiert – nur für private Nutzung.
+Auswahl übernehmen	Auswahl übernehmen
+Wird durch die Suche gefüllt – du kannst den Text vor dem Übernehmen anpassen.	Wird durch die Suche gefüllt – du kannst den Text vor dem Übernehmen anpassen.
+vorhandene Daten ersetzen (sonst ergänzen)	vorhandene Daten ersetzen (sonst ergänzen)
+Technische Daten liefert die KI-Recherche (Herstellerseiten, Synthmania, Händler); bei Eurorack-Modulen zusätzlich ModularGrid.	Technische Daten liefert die KI-Recherche (Herstellerseiten, Synthmania, Händler); bei Eurorack-Modulen zusätzlich ModularGrid.
+Gebrauchtpreise und Angebote kommen von Reverb („Suchen“), Neupreise bei deutschen Händlern von der KI-Recherche.	Gebrauchtpreise und Angebote kommen von Reverb („Suchen“), Neupreise bei deutschen Händlern von der KI-Recherche.
+Reverb – aktuelle Angebote (Angebotspreise, keine Verkaufspreise)	Reverb – aktuelle Angebote (Angebotspreise, keine Verkaufspreise)
+Alle Angebote auf Reverb ansehen  →	Alle Angebote auf Reverb ansehen  →
+Links & Firmware	Links & Firmware
+Noch keine Links gefunden.	Noch keine Links gefunden.
+Quellen & Hinweise	Quellen & Hinweise
+Im Browser:	Im Browser:
+Google Bilder	Google Bilder
+Herstellerseite	Herstellerseite
+Suche bei Reverb	Suche bei Reverb
+Suche abgebrochen.	Suche abgebrochen.
+Fehler bei der Suche: {0}	Fehler bei der Suche: {0}
+KI-Recherche läuft	KI-Recherche läuft
+KI-Recherche abgebrochen.	KI-Recherche abgebrochen.
+KI-Recherche abgeschlossen – bitte Angaben prüfen, bevor du sie übernimmst. Lade Produktfotos …	KI-Recherche abgeschlossen – bitte Angaben prüfen, bevor du sie übernimmst. Lade Produktfotos …
+KI-Recherche abgeschlossen · {0} Bild(er) · bitte Angaben prüfen, bevor du sie übernimmst.	KI-Recherche abgeschlossen · {0} Bild(er) · bitte Angaben prüfen, bevor du sie übernimmst.
+Für die KI-Recherche (technische Daten, aktuelle Preise, Links) wird ein eigener Claude-API-Key benötigt.	Für die KI-Recherche (technische Daten, aktuelle Preise, Links) wird ein eigener Claude-API-Key benötigt.
+Einen Key erhältst du in der Claude Console (console.anthropic.com). Die Kosten werden pro Abfrage über deinen Key abgerechnet.	Einen Key erhältst du in der Claude Console (console.anthropic.com). Die Kosten werden pro Abfrage über deinen Key abgerechnet.
+Jetzt die Einstellungen öffnen?	Jetzt die Einstellungen öffnen?
+Benötigt einen Claude-API-Key (Einstellungen)	Benötigt einen Claude-API-Key (Einstellungen)
+KI-Recherche: Kosten laufen über deinen Claude-API-Key (typisch wenige Cent pro Abfrage).	KI-Recherche: Kosten laufen über deinen Claude-API-Key (typisch wenige Cent pro Abfrage).
+Tipp: Mit einem Claude-API-Key (Einstellungen) liefert die KI-Recherche auch technische Daten und aktuelle Preise.	Tipp: Mit einem Claude-API-Key (Einstellungen) liefert die KI-Recherche auch technische Daten und aktuelle Preise.
+Technische Daten & Neupreise: „KI-Recherche“	Technische Daten & Neupreise: „KI-Recherche“
+Keine Verbindung zur Claude-API: {0}	Keine Verbindung zur Claude-API: {0}
+Bild aus der Zwischenablage hinzugefügt.	Bild aus der Zwischenablage hinzugefügt.
+Bild hinzugefügt.	Bild hinzugefügt.
+Lade Bild …	Lade Bild …
+Die Zwischenablage enthält kein Bild und keine Adresse.	Die Zwischenablage enthält kein Bild und keine Adresse.
+Unter dieser Adresse wurde kein Bild gefunden.	Unter dieser Adresse wurde kein Bild gefunden.
+Zwischenablage konnte nicht gelesen werden: {0}	Zwischenablage konnte nicht gelesen werden: {0}
+Übernehmen fehlgeschlagen: {0}	Übernehmen fehlgeschlagen: {0}
+Reverb nicht erreichbar	Reverb nicht erreichbar
+Reverb: keine passenden Angebote	Reverb: keine passenden Angebote
+Reverb: {0} passende Angebote	Reverb: {0} passende Angebote
+Reverb, nur {0} Angebot(e)	Reverb, nur {0} Angebot(e)
+Keine gebrauchten Angebote	Keine gebrauchten Angebote
+Gebraucht (Median): {0} · {1} Angebote	Gebraucht (Median): {0} · {1} Angebote
+Median von {0} Reverb-Gebrauchtangeboten	Median von {0} Reverb-Gebrauchtangeboten
+Übliche Spanne: {0} – {1}	Übliche Spanne: {0} – {1}
+Spanne: –	Spanne: –
+günstigstes Neu-Angebot auf Reverb	günstigstes Neu-Angebot auf Reverb
+Neupreis laut KI-Recherche	Neupreis laut KI-Recherche
+Mittel der Gebrauchtpreise laut KI-Recherche	Mittel der Gebrauchtpreise laut KI-Recherche
+laut KI-Recherche	laut KI-Recherche
+Quelle: KI-Recherche	Quelle: KI-Recherche
+Quelle: Wikipedia – {0} (Rückfall, bitte prüfen)	Quelle: Wikipedia – {0} (Rückfall, bitte prüfen)
+Beschreibung aus Wikipedia	Beschreibung aus Wikipedia
+Marktwert ≈ {0} speichern ({1})	Marktwert ≈ {0} speichern ({1})
+Neupreis {0} als Anschaffungspreis übernehmen – bisher leer ({1})	Neupreis {0} als Anschaffungspreis übernehmen – bisher leer ({1})
+Neupreis {0} als Zielpreis übernehmen ({1})	Neupreis {0} als Zielpreis übernehmen ({1})
+Breite laut ModularGrid: {0} HP (bisher {1} HP) – übernehmen	Breite laut ModularGrid: {0} HP (bisher {1} HP) – übernehmen
+Breite {0} HP ins Feld „Breite (HP)“ übernehmen	Breite {0} HP ins Feld „Breite (HP)“ übernehmen
+ModularGrid: gefunden	ModularGrid: gefunden
+ModularGrid: Modul nicht gefunden (Button „ModularGrid“ sucht im Browser)	ModularGrid: Modul nicht gefunden (Button „ModularGrid“ sucht im Browser)
+Stromaufnahme +12 V	Stromaufnahme +12 V
+Stromaufnahme −12 V	Stromaufnahme −12 V
+Stromaufnahme +5 V	Stromaufnahme +5 V
+Tiefe	Tiefe
+Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version über „Bearbeiten“ ein, dann wird sie künftig abgeglichen.	Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version über „Bearbeiten“ ein, dann wird sie künftig abgeglichen.
+Firmware {0} ist aktuell (laut Recherche {1}) – Status auf „Aktuell“ setzen	Firmware {0} ist aktuell (laut Recherche {1}) – Status auf „Aktuell“ setzen
+Installiert {0}, verfügbar {1} – Status auf „Update verfügbar“ setzen	Installiert {0}, verfügbar {1} – Status auf „Update verfügbar“ setzen
+nicht gefunden	nicht gefunden
+# --- Manufacturer research
+Neu suchen	Neu suchen
+Herstellerseite & Support	Herstellerseite & Support
+Handbücher	Handbücher
+Software & Firmware	Software & Firmware
+YouTube: Videos zum Produkt	YouTube: Videos zum Produkt
+Selbst suchen (Browser, kostenlos)	Selbst suchen (Browser, kostenlos)
+Als Link am Gerät speichern	Als Link am Gerät speichern
+Bereits als Link am Gerät	Bereits als Link am Gerät
+bereits am Gerät	bereits am Gerät
+Handbuch herunterladen und unter Dokumente ablegen	Handbuch herunterladen und unter Dokumente ablegen
+Es gibt schon ein Handbuch in dieser Sprache am Gerät	Es gibt schon ein Handbuch in dieser Sprache am Gerät
+Keine passenden Links gefunden.	Keine passenden Links gefunden.
+Nichts gefunden.	Nichts gefunden.
+Abgebrochen.	Abgebrochen.
+Die Recherche ist fehlgeschlagen: {0}	Die Recherche ist fehlgeschlagen: {0}
+Hersteller-Recherche – {0}	Hersteller-Recherche – {0}
+Claude sucht Herstellerseite, Handbücher, Downloads und Videos …	Claude sucht Herstellerseite, Handbücher, Downloads und Videos …
+Prüfe {0} gefundene Links …	Prüfe {0} gefundene Links …
+Vermutete Hersteller-Domain: {0}	Vermutete Hersteller-Domain: {0}
+nicht prüfbar	nicht prüfbar
+nicht prüfbar (Seite blockiert automatische Abrufe)	nicht prüfbar (Seite blockiert automatische Abrufe)
+Herstellerseite suchen	Herstellerseite suchen
+Handbuch (PDF) suchen	Handbuch (PDF) suchen
+Firmware & Software suchen	Firmware & Software suchen
+Handbücher bei ManualsLib	Handbücher bei ManualsLib
+Support & Downloads (Hersteller)	Support & Downloads (Hersteller)
+Produktseite auf {0} suchen	Produktseite auf {0} suchen
+Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).	Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).
+Bis dahin findest du hier fertige Suchen für den Browser – und kannst die YouTube-Suche als Link am Gerät speichern.	Bis dahin findest du hier fertige Suchen für den Browser – und kannst die YouTube-Suche als Link am Gerät speichern.
+Die Antwort enthielt keine auswertbaren Daten. Bitte erneut versuchen.	Die Antwort enthielt keine auswertbaren Daten. Bitte erneut versuchen.
+Die Antwort war kein gültiges JSON. Bitte erneut versuchen.	Die Antwort war kein gültiges JSON. Bitte erneut versuchen.
+# --- API errors
+API-Key ungültig oder abgelaufen.	API-Key ungültig oder abgelaufen.
+Die Claude-API ist gerade überlastet – bitte später erneut versuchen.	Die Claude-API ist gerade überlastet – bitte später erneut versuchen.
+Kein API-Key hinterlegt (Einstellungen).	Kein API-Key hinterlegt (Einstellungen).
+Zu viele Anfragen bzw. Limit erreicht – bitte kurz warten.	Zu viele Anfragen bzw. Limit erreicht – bitte kurz warten.
+Zugriff verweigert: {0}	Zugriff verweigert: {0}
+Fehler {0}: {1}	Fehler {0}: {1}
+Reverb antwortet mit Fehler {0}	Reverb antwortet mit Fehler {0}
+Reverb hat die Anfrage blockiert (HTTP 403, Zugriffsschutz). Bitte später erneut versuchen; Details in online.log.	Reverb hat die Anfrage blockiert (HTTP 403, Zugriffsschutz). Bitte später erneut versuchen; Details in online.log.
+Reverb verweigert den Zugriff (HTTP 403)	Reverb verweigert den Zugriff (HTTP 403)
+Token ungültig oder abgelaufen – bitte neu erstellen und speichern.	Token ungültig oder abgelaufen – bitte neu erstellen und speichern.
+Zu viele Anfragen an Reverb – bitte kurz warten.	Zu viele Anfragen an Reverb – bitte kurz warten.
+Die Seite enthielt keine lesbaren Produktdaten.	Die Seite enthielt keine lesbaren Produktdaten.
+Seite nicht erreichbar: {0}	Seite nicht erreichbar: {0}
+Thomann hat mit {0} {1} geantwortet.	Thomann hat mit {0} {1} geantwortet.
+Zeitüberschreitung beim Laden der Seite.	Zeitüberschreitung beim Laden der Seite.
+# --- App start
+Es ist ein Fehler aufgetreten:\n\n{0}	Es ist ein Fehler aufgetreten:\n\n{0}
+Die Datenbank konnte nicht geöffnet werden:\n\n{0}	Die Datenbank konnte nicht geöffnet werden:\n\n{0}
+FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?
+FU Studio Inventar – bereits geöffnet	FU Studio Inventar – bereits geöffnet
+FU Studio Inventar – Datenordner	FU Studio Inventar – Datenordner
+FU Studio Inventar – Synchronisationskonflikt	FU Studio Inventar – Synchronisationskonflikt
+Der Datenordner wurde nicht gefunden:	Der Datenordner wurde nicht gefunden:
+Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.
+Ja = erneut versuchen	Ja = erneut versuchen
+Nein = nur für diese Sitzung den lokalen Standardordner verwenden	Nein = nur für diese Sitzung den lokalen Standardordner verwenden
+Abbrechen = App beenden	Abbrechen = App beenden
+Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet	Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet
+(seit {0}, zuletzt aktiv {1} Uhr).	(seit {0}, zuletzt aktiv {1} Uhr).
+Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an	Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an
+und Änderungen können verloren gehen. Bitte die App dort zuerst schließen und warten, bis die	und Änderungen können verloren gehen. Bitte die App dort zuerst schließen und warten, bis die
+Synchronisation abgeschlossen ist.\n\nTrotzdem öffnen?	Synchronisation abgeschlossen ist.\n\nTrotzdem öffnen?
+Synchronisation abgeschlossen ist.	Synchronisation abgeschlossen ist.
+Trotzdem öffnen?	Trotzdem öffnen?
+Im Datenordner liegen Konfliktkopien der Datenbank:	Im Datenordner liegen Konfliktkopien der Datenbank:
+Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App verwendet weiterhin „inventar.db“.	Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App verwendet weiterhin „inventar.db“.
+Änderungen, die nur in einer Konfliktkopie stehen, bitte von Hand übertragen und die Kopie danach löschen	Änderungen, die nur in einer Konfliktkopie stehen, bitte von Hand übertragen und die Kopie danach löschen
+oder umbenennen.\n\nDatenordner jetzt öffnen?	oder umbenennen.\n\nDatenordner jetzt öffnen?
+oder umbenennen.	oder umbenennen.
+Datenordner jetzt öffnen?	Datenordner jetzt öffnen?
+# --- PDF reports
+FU Studio Inventar  ·  erstellt am {0}	FU Studio Inventar  ·  erstellt am {0}
+Gerätedatenblatt – {0}	Gerätedatenblatt – {0}
+Gesamtwert: {0}	Gesamtwert: {0}
+Alle Geräte	Alle Geräte
+Inventarliste Studio	Inventarliste Studio
+{0} Positionen  ·  Stand {1}	{0} Positionen  ·  Stand {1}
+Seriennr.	Seriennr.
+Belegung  ·  Stand {0}	Belegung  ·  Stand {0}
+Studio-Plan {0}	Studio-Plan {0}
+Beschriftung (je Reihe)	Beschriftung (je Reihe)
+Oben: Quelle	Oben: Quelle
+Unten: Ziel	Unten: Ziel
+Eingangskanäle	Eingangskanäle
+MIDI-Eingänge	MIDI-Eingänge
+MIDI-Ausgänge	MIDI-Ausgänge
+MIDI-Kanäle	MIDI-Kanäle
+Empfangskanäle der Geräte  ·  Stand {0}	Empfangskanäle der Geräte  ·  Stand {0}
+frei	frei
+Versicherungsliste Studio-Equipment	Versicherungsliste Studio-Equipment
+Versicherungsnehmer	Versicherungsnehmer
+Versicherung / Police	Versicherung / Police
+Anzahl Positionen	Anzahl Positionen
+Summe Kaufpreise	Summe Kaufpreise
+Summe Zeitwert (geschätzt)	Summe Zeitwert (geschätzt)
+Zeitwert	Zeitwert
+Kaufpreis	Kaufpreis
+Anschaffungspreis	Anschaffungspreis
+Zwischensumme	Zwischensumme
+Ohne Kategorie	Ohne Kategorie
+Fehlende Angaben	Fehlende Angaben
+Datum fehlt	Datum fehlt
+Belege	Belege
+Beleg: ja	Beleg: ja
+Beleg: nein	Beleg: nein
+Status: {0}	Status: {0}
+Zeitwert: geschätzter Marktwert aus Online-Angeboten (Reverb u. a.) zum angegebenen Datum;	Zeitwert: geschätzter Marktwert aus Online-Angeboten (Reverb u. a.) zum angegebenen Datum;
+wo keine Schätzung vorliegt, ist der Kaufpreis eingesetzt (*). Kaufbelege liegen digital vor, wo „Beleg: ja“ vermerkt ist.	wo keine Schätzung vorliegt, ist der Kaufpreis eingesetzt (*). Kaufbelege liegen digital vor, wo „Beleg: ja“ vermerkt ist.
+… und {0} ältere Einträge	… und {0} ältere Einträge
+Checkliste Neuinstallation – {0}	Checkliste Neuinstallation – {0}
+{0} Programme  ·  Stand {1}	{0} Programme  ·  Stand {1}
+Zuerst installieren: Lizenz-Manager & Konten	Zuerst installieren: Lizenz-Manager & Konten
+Lizenz / Verwaltung	Lizenz / Verwaltung
+Aktiv.	Aktiv.
+Installer / Download	Installer / Download
+Tipp: Vor dem Plattmachen des alten Rechners Aktivierungen freigeben (iLok, Native Access, Herstellerkonten), damit sie auf dem neuen Rechner wieder zur Verfügung stehen. Lizenzschlüssel stehen vollständig in der App.	Tipp: Vor dem Plattmachen des alten Rechners Aktivierungen freigeben (iLok, Native Access, Herstellerkonten), damit sie auf dem neuen Rechner wieder zur Verfügung stehen. Lizenzschlüssel stehen vollständig in der App.
+# --- Dialog filters / misc
+Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*	Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*
+PDF-Dokument|*.pdf	PDF-Dokument|*.pdf
+Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*	Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*
+Alle Dateien (*.*)|*.*	Alle Dateien (*.*)|*.*
+Dokumente, Presets, Firmware, Treiber|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Alle Dateien|*.*	Dokumente, Presets, Firmware, Treiber|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Alle Dateien|*.*
+Belege (PDF, Bilder)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Alle Dateien|*.*	Belege (PDF, Bilder)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Alle Dateien|*.*
+CSV (Semikolon, Excel)|*.csv	CSV (Semikolon, Excel)|*.csv
+SQLite-Datenbank|*.db	SQLite-Datenbank|*.db
+(noch nicht vorhanden)	(noch nicht vorhanden)
+eigener Ordner	eigener Ordner
+# --- composed messages
+{0} Funde – bitte prüfen und auswählen, was übernommen werden soll. Alle Links wurden auf Erreichbarkeit geprüft	{0} Funde – bitte prüfen und auswählen, was übernommen werden soll. Alle Links wurden auf Erreichbarkeit geprüft
+ ({0} nicht vorhandene aussortiert).	 ({0} nicht vorhandene aussortiert).
+Hinweis: {0}	Hinweis: {0}
+Für die automatische Recherche (Herstellerseite, Handbuch-PDFs, Downloads mit Version, YouTube-Videos) wird ein Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).	Für die automatische Recherche (Herstellerseite, Handbuch-PDFs, Downloads mit Version, YouTube-Videos) wird ein Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).
+Lade {0} …	Lade {0} …
+{0} Link gespeichert, {1} Handbuch als PDF abgelegt{2}	{0} Link gespeichert, {1} Handbuch als PDF abgelegt{2}
+{0} Links gespeichert, {1} Handbücher als PDF abgelegt{2}	{0} Links gespeichert, {1} Handbücher als PDF abgelegt{2}
+{0} Link gespeichert, {1} Handbücher als PDF abgelegt{2}	{0} Link gespeichert, {1} Handbücher als PDF abgelegt{2}
+{0} Links gespeichert, {1} Handbuch als PDF abgelegt{2}	{0} Links gespeichert, {1} Handbuch als PDF abgelegt{2}
+, Firmware-Status aktualisiert.	, Firmware-Status aktualisiert.
+Nicht als PDF ladbar (bleibt als Link verfügbar, falls ausgewählt):	Nicht als PDF ladbar (bleibt als Link verfügbar, falls ausgewählt):
+{0} Gerät aktualisiert, {1} neu angelegt.	{0} Gerät aktualisiert, {1} neu angelegt.
+{0} Geräte aktualisiert, {1} neu angelegt.	{0} Geräte aktualisiert, {1} neu angelegt.
+{0} Rechnung erledigt.	{0} Rechnung erledigt.
+{0} Rechnungen erledigt.	{0} Rechnungen erledigt.
+{0} Rechnung erledigt, {1} ignoriert.	{0} Rechnung erledigt, {1} ignoriert.
+{0} Rechnungen erledigt, {1} ignoriert.	{0} Rechnungen erledigt, {1} ignoriert.
+{0} Rechnung bleibt offen (Anlegen abgebrochen oder Fehler) und erscheint beim nächsten Mal wieder.	{0} Rechnung bleibt offen (Anlegen abgebrochen oder Fehler) und erscheint beim nächsten Mal wieder.
+{0} Rechnungen bleiben offen (Anlegen abgebrochen oder Fehler) und erscheinen beim nächsten Mal wieder.	{0} Rechnungen bleiben offen (Anlegen abgebrochen oder Fehler) und erscheinen beim nächsten Mal wieder.
+{0} Datei mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).	{0} Datei mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).
+{0} Dateien mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).	{0} Dateien mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).
+Bestandteil von „{0}“	Bestandteil von „{0}“
+Übernommen: Name, Hersteller{0}. Bitte prüfen und speichern.	Übernommen: Name, Hersteller{0}. Bitte prüfen und speichern.
+Die Produktseite ließ sich nicht lesen ({0}). Name und Hersteller wurden aus dem Link abgeleitet – „Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.	Die Produktseite ließ sich nicht lesen ({0}). Name und Hersteller wurden aus dem Link abgeleitet – „Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.
+Technische Daten, Preise und Links per Claude ({0}) mit Websuche – kostenpflichtig über deinen API-Key	Technische Daten, Preise und Links per Claude ({0}) mit Websuche – kostenpflichtig über deinen API-Key
+Technische Daten, Preise und Links per Claude ({0}) – kostenpflichtig über deinen API-Key	Technische Daten, Preise und Links per Claude ({0}) – kostenpflichtig über deinen API-Key
+KI-Recherche läuft (mit Websuche) – das dauert meist 20–90 Sekunden …	KI-Recherche läuft (mit Websuche) – das dauert meist 20–90 Sekunden …
+KI-Recherche läuft – das dauert meist 20–90 Sekunden …	KI-Recherche läuft – das dauert meist 20–90 Sekunden …
+Letzte KI-Abfrage: {0} Websuche(n), {1} Tokens ≈ {2} US-$ (Schätzung)	Letzte KI-Abfrage: {0} Websuche(n), {1} Tokens ≈ {2} US-$ (Schätzung)
+{0}  ·  {1}  ·  {2} Anschlüsse, davon {3} verbunden	{0}  ·  {1}  ·  {2} Anschlüsse, davon {3} verbunden
+Das Inventar (Datenbank, Bilder und Dokumente) wird kopiert nach:	Das Inventar (Datenbank, Bilder und Dokumente) wird kopiert nach:
+Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.\n\nFortfahren?	Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.\n\nFortfahren?
+Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.	Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.
+Fortfahren?	Fortfahren?
+Fertig. Das Inventar liegt jetzt in:	Fertig. Das Inventar liegt jetzt in:
+Auf dem zweiten Rechner anschließend denselben Ordner auswählen.	Auf dem zweiten Rechner anschließend denselben Ordner auswählen.
+Auf dem zweiten Rechner nach der Synchronisation unter Einstellungen → „Datenordner ändern …“ denselben Ordner wählen.	Auf dem zweiten Rechner nach der Synchronisation unter Einstellungen → „Datenordner ändern …“ denselben Ordner wählen.
+Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.	Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.
+In diesem Ordner liegt bereits ein Inventar mit {0} Geräten.\n\n{1}	In diesem Ordner liegt bereits ein Inventar mit {0} Geräten.\n\n{1}
+Dieses Inventar ab jetzt verwenden? Die Daten im bisherigen Ordner bleiben unverändert erhalten,	Dieses Inventar ab jetzt verwenden? Die Daten im bisherigen Ordner bleiben unverändert erhalten,
+werden aber nicht übernommen.	werden aber nicht übernommen.
+Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.	Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.
+Im Zielordner liegt bereits eine inventar.db.	Im Zielordner liegt bereits eine inventar.db.
+Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner	Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner
+gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.
+FU Studio Inventar {0}.{1}.{2}	FU Studio Inventar {0}.{1}.{2}
+Wünsche (0)	Wünsche (0)
+Wünsche ({0})	Wünsche ({0})
+„{0}“ als gekauft markieren und ins Inventar übernehmen?	„{0}“ als gekauft markieren und ins Inventar übernehmen?
+Video: {0}	Video: {0}
+Gebraucht: {0}	Gebraucht: {0}
+Neupreis: {0}	Neupreis: {0}
+Wikipedia: {0}	Wikipedia: {0}
+Reverb: {0}	Reverb: {0}
+ModularGrid: {0}	ModularGrid: {0}
+und auf gespeicherten Herstellerseiten …	und auf gespeicherten Herstellerseiten …
+Zwischenablage	Zwischenablage
+Export	Export
+·   vor Wiederherstellung	·   vor Wiederherstellung
+{0} fällig	{0} fällig
+Thomann-Artikelnr.	Thomann-Artikelnr.
+aus	aus
+{0} Monate	{0} Monate
+Rechnungsimport	Rechnungsimport
+Neue PDF-Rechnungen im Ablageordner „Rechnungen“ (siehe unten) werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.	Neue PDF-Rechnungen im Ablageordner „Rechnungen“ (siehe unten) werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.
+Bitte unter „Ablageordner“ einen Ordner wählen.	Bitte unter „Ablageordner“ einen Ordner wählen.
+Aktiv: {0}	Aktiv: {0}
+vor {0} Min.	vor {0} Min.
+vor {0} Std.	vor {0} Std.
+vor {0} Tagen	vor {0} Tagen
+gestern	gestern
+Heute, {0}	Heute, {0}
+Gestern, {0}	Gestern, {0}
+Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.
+Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen. Auf dem zweiten Rechner anschließend denselben Ordner auswählen.	Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen. Auf dem zweiten Rechner anschließend denselben Ordner auswählen.
+Beim Beenden wird die Datenbank in den Unterordner „Backups“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).	Beim Beenden wird die Datenbank in den Unterordner „Backups“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).
+# --- stored link titles (shown translated)
+Herstellerseite ({0})	Herstellerseite ({0})
+Bei Thomann ansehen	Bei Thomann ansehen
+{0} bei Thomann	{0} bei Thomann
+Dokumentation & Handbücher	Dokumentation & Handbücher
+Firmware & Software Downloads	Firmware & Software Downloads
+Handbuch ({0}): {1}	Handbuch ({0}): {1}
+Handbuch ({0})	Handbuch ({0})
+Handbuch: {0}	Handbuch: {0}
+YouTube-Suche: {0}	YouTube-Suche: {0}
+Produktseite	Produktseite
+Firmware Downloads	Firmware Downloads
+Treiber & Software	Treiber & Software
+# --- Image gallery
+Alle Bilder deiner Geräte auf einen Blick – Klick auf ein Bild öffnet das Gerät.	Alle Bilder deiner Geräte auf einen Blick – Klick auf ein Bild öffnet das Gerät.
+Gerät, Hersteller, Kategorie oder Inventar-ID suchen …	Gerät, Hersteller, Kategorie oder Inventar-ID suchen …
+Alle Bilder	Alle Bilder
+Nur Hauptbilder	Nur Hauptbilder
+Nur Inventar	Nur Inventar
+Nur Wishlist	Nur Wishlist
+1 Bild	1 Bild
+{0} Bilder von {1} Geräten	{0} Bilder von {1} Geräten
+Keine Bilder gefunden. Bilder fügst du in der Detailansicht eines Geräts hinzu – per Import, Ziehen aus dem Browser, Strg+V oder Online-Recherche.	Keine Bilder gefunden. Bilder fügst du in der Detailansicht eines Geräts hinzu – per Import, Ziehen aus dem Browser, Strg+V oder Online-Recherche.
+Zurück zu den Gerätebildern	Zurück zu den Gerätebildern
+Von Thomann übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)	Von Thomann übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)
+Link aus der Zwischenablage übernommen. {0}	Link aus der Zwischenablage übernommen. {0}
+{0} technische Daten	{0} technische Daten
+# --- Shops
+Shops	Shops
+Shop hinzufügen	Shop hinzufügen
+Shop hinzufügen …	Shop hinzufügen …
+Aus Produktseiten dieser Shops übernimmt „Neues Gerät“ Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Foto – ein kopierter Link wird automatisch erkannt. Favoriten erscheinen als „Bei … suchen“ im Dialog „Neues Gerät“ und als Preisvergleich in der Wishlist.	Aus Produktseiten dieser Shops übernimmt „Neues Gerät“ Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Foto – ein kopierter Link wird automatisch erkannt. Favoriten erscheinen als „Bei … suchen“ im Dialog „Neues Gerät“ und als Preisvergleich in der Wishlist.
+Testen	Testen
+Abruf mit dem gespeicherten Produktlink prüfen	Abruf mit dem gespeicherten Produktlink prüfen
+Shop entfernen	Shop entfernen
+Shop „{0}“ entfernen?	Shop „{0}“ entfernen?
+Abruf getestet	Abruf getestet
+Abruf fehlgeschlagen	Abruf fehlgeschlagen
+nicht getestet	nicht getestet
+Link zu einer Produktseite des Shops (für den Test) *	Link zu einer Produktseite des Shops (für den Test) *
+z. B. https://www.musicstore.de/de_DE/EUR/…/art-…	z. B. https://www.musicstore.de/de_DE/EUR/…/art-…
+Öffne im Browser irgendein Produkt des Shops und kopiere den Link hierher. Name und Domain werden daraus vorgeschlagen; beim Speichern wird geprüft, ob die App die Daten abrufen kann.	Öffne im Browser irgendein Produkt des Shops und kopiere den Link hierher. Name und Domain werden daraus vorgeschlagen; beim Speichern wird geprüft, ob die App die Daten abrufen kann.
+z. B. Music Store	z. B. Music Store
+Domain(s)	Domain(s)
+z. B. musicstore.de, musicstore.com	z. B. musicstore.de, musicstore.com
+Suchadresse (optional, {q} = Suchbegriff)	Suchadresse (optional, {q} = Suchbegriff)
+leer = Google-Suche auf der Domain	leer = Google-Suche auf der Domain
+Favorit – „Bei … suchen“ im Dialog „Neues Gerät“ und Preisvergleich in der Wishlist	Favorit – „Bei … suchen“ im Dialog „Neues Gerät“ und Preisvergleich in der Wishlist
+Noch nicht getestet	Noch nicht getestet
+Jetzt testen	Jetzt testen
+Testen & speichern	Testen & speichern
+Teste Abruf …	Teste Abruf …
+Abruf erfolgreich	Abruf erfolgreich
+Abruf nicht möglich	Abruf nicht möglich
+Getestet am {0}	Getestet am {0}
+Name: {0}	Name: {0}
+Hersteller: {0}	Hersteller: {0}
+Preis: {0}	Preis: {0}
+Kategorie: {0}	Kategorie: {0}
+Beschreibung: {0}	Beschreibung: {0}
+Technische Daten: {0}	Technische Daten: {0}
+Produktfotos: {0}	Produktfotos: {0}
+ja	ja
+Aus dem Link abgeleitet: {0}	Aus dem Link abgeleitet: {0}
+Bitte den Link zu einer Produktseite einfügen.	Bitte den Link zu einer Produktseite einfügen.
+Bitte die Domain eingeben (z. B. musicstore.de).	Bitte die Domain eingeben (z. B. musicstore.de).
+Die Suchadresse braucht den Platzhalter {q}.	Die Suchadresse braucht den Platzhalter {q}.
+Bitte einen Produktlink für den Test eingeben.	Bitte einen Produktlink für den Test eingeben.
+Der Abruf der Produktdaten hat nicht geklappt. Den Shop trotzdem speichern?\n\nLinks dieses Shops werden dann übernommen, aber evtl. nur Name und Hersteller aus dem Link abgeleitet.	Der Abruf der Produktdaten hat nicht geklappt. Den Shop trotzdem speichern?\n\nLinks dieses Shops werden dann übernommen, aber evtl. nur Name und Hersteller aus dem Link abgeleitet.
+{0} hat mit {1} {2} geantwortet.	{0} hat mit {1} {2} geantwortet.
+Aus einem Shop übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)	Aus einem Shop übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)
+https://www.thomann.de/… oder https://www.musicstore.de/…	https://www.thomann.de/… oder https://www.musicstore.de/…
+Bitte den Link zu einer Produktseite einfügen (z. B. von Thomann oder Music Store).	Bitte den Link zu einer Produktseite einfügen (z. B. von Thomann oder Music Store).
+Tipp: Diesen Shop unter Einstellungen → Shops eintragen, dann werden kopierte Links automatisch übernommen.	Tipp: Diesen Shop unter Einstellungen → Shops eintragen, dann werden kopierte Links automatisch übernommen.
+Noch kein Link? Suchen:	Noch kein Link? Suchen:
+Bei {0} suchen	Bei {0} suchen
+Sucht den eingetragenen Gerätenamen im Shop – Link der Produktseite dann kopieren	Sucht den eingetragenen Gerätenamen im Shop – Link der Produktseite dann kopieren
+Bitte zuerst Name oder Hersteller eingeben.	Bitte zuerst Name oder Hersteller eingeben.
+Bei {0} ansehen	Bei {0} ansehen
+{0}-Artikelnr.	{0}-Artikelnr.
+Preisvergleich	Preisvergleich
+In deinen Favoriten-Shops suchen (Einstellungen → Shops)	In deinen Favoriten-Shops suchen (Einstellungen → Shops)
+In allen Favoriten suchen	In allen Favoriten suchen
+Noch keine Favoriten-Shops. Unter Einstellungen → Shops einen Shop als Favorit markieren.	Noch keine Favoriten-Shops. Unter Einstellungen → Shops einen Shop als Favorit markieren.
+# --- Date picker
+Datum im Kalender wählen	Datum im Kalender wählen
+Heute	Heute
+Leeren	Leeren
+# --- 1.23.0: Dateien (Dokumente · Firmware · Software & Treiber · Sounds & Presets)
+Dateien	Dateien
+Zurück zu Dateien	Zurück zu Dateien
+Handbücher und Belege, Firmware, Software & Treiber sowie Sounds & Presets deines Studios.	Handbücher und Belege, Firmware, Software & Treiber sowie Sounds & Presets deines Studios.
+Firmware	Firmware
+Software & Treiber	Software & Treiber
+Sounds & Presets	Sounds & Presets
+Firmware ({0})	Firmware ({0})
+Software & Treiber ({0})	Software & Treiber ({0})
+Sounds & Presets ({0})	Sounds & Presets ({0})
+Ablageordner dieses Bereichs im Explorer öffnen	Ablageordner dieses Bereichs im Explorer öffnen
+Dateien, Geräte oder Software suchen …	Dateien, Geräte oder Software suchen …
+Keine Dokumente. Handbücher und Belege fügst du in der Detailansicht eines Geräts hinzu oder legst sie in den Ordner Manuals.	Keine Dokumente. Handbücher und Belege fügst du in der Detailansicht eines Geräts hinzu oder legst sie in den Ordner Manuals.
+Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein; Update-Dateien legst du in den Ordner Firmware.	Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein; Update-Dateien legst du in den Ordner Firmware.
+Keine Software. Software trägst du auf der Seite Software ein; Treiber legst du in den Ordner Treiber.	Keine Software. Software trägst du auf der Seite Software ein; Treiber legst du in den Ordner Treiber.
+Keine Sounds oder Presets. Lege SysEx-Dateien, Presets und Sample-Packs in die Ordner Presets bzw. Samples – sie werden beim Start zugeordnet.	Keine Sounds oder Presets. Lege SysEx-Dateien, Presets und Sample-Packs in die Ordner Presets bzw. Samples – sie werden beim Start zugeordnet.
+{0} Update(s) verfügbar	{0} Update(s) verfügbar
+davon {0} Treiber	davon {0} Treiber
+Installer starten / öffnen	Installer starten / öffnen
+Notiz bearbeiten …	Notiz bearbeiten …
+Notiz zu „{0}“ (z. B. „Bass für Song X“):	Notiz zu „{0}“ (z. B. „Bass für Song X“):
+„{0}“ aus der Liste entfernen? Die Datei selbst bleibt im Ordner.	„{0}“ aus der Liste entfernen? Die Datei selbst bleibt im Ordner.
+Als Update-Datei markieren	Als Update-Datei markieren
+Als Changelog markieren	Als Changelog markieren
+Als Anleitung markieren	Als Anleitung markieren
+Als Update-Tool markieren	Als Update-Tool markieren
+Update	Update
+Changelog	Changelog
+Anleitung	Anleitung
+Update-Tool	Update-Tool
+1 Datei	1 Datei
+{0} Dateien	{0} Dateien
+Datei {0}	Datei {0}
+Firmware-Stand über „Bearbeiten“ eintragen; Update-Dateien und Changelogs hier hinzufügen.	Firmware-Stand über „Bearbeiten“ eintragen; Update-Dateien und Changelogs hier hinzufügen.
+Firmware-Datei hinzufügen	Firmware-Datei hinzufügen
+Update-Datei, Changelog oder Update-Programm – wird im Ordner Firmware abgelegt	Update-Datei, Changelog oder Update-Programm – wird im Ordner Firmware abgelegt
+Firmware-Dateien hinzufügen	Firmware-Dateien hinzufügen
+Verknüpfen	Verknüpfen
+Vorhandene Software oder Treiber mit diesem Gerät verknüpfen oder neu anlegen	Vorhandene Software oder Treiber mit diesem Gerät verknüpfen oder neu anlegen
+Editor, Librarian oder Treiber verknüpfen – eine Software kann zu mehreren Geräten gehören.	Editor, Librarian oder Treiber verknüpfen – eine Software kann zu mehreren Geräten gehören.
+SysEx-Dateien, Presets oder Sample-Packs – werden im Ordner Presets bzw. Samples abgelegt	SysEx-Dateien, Presets oder Sample-Packs – werden im Ordner Presets bzw. Samples abgelegt
+SysEx-Dateien, Presets oder Sample-Packs hinzufügen – mit Notiz, z. B. „Bass für Song X“.	SysEx-Dateien, Presets oder Sample-Packs hinzufügen – mit Notiz, z. B. „Bass für Song X“.
+Handbücher, Kurzanleitungen oder Rechnungen hinzufügen (PDF & Co.).	Handbücher, Kurzanleitungen oder Rechnungen hinzufügen (PDF & Co.).
+Sounds & Presets hinzufügen	Sounds & Presets hinzufügen
+Sounds, Presets, Samples|*.syx;*.mid;*.midi;*.zip;*.wav;*.aif;*.aiff;*.flac;*.fxp;*.fxb;*.vstpreset;*.prg;*.pdf;*.txt|Alle Dateien|*.*	Sounds, Presets, Samples|*.syx;*.mid;*.midi;*.zip;*.wav;*.aif;*.aiff;*.flac;*.fxp;*.fxb;*.vstpreset;*.prg;*.pdf;*.txt|Alle Dateien|*.*
+Alle Dateien|*.*	Alle Dateien|*.*
+auch für {0}	auch für {0}
+Verknüpfung mit diesem Gerät lösen	Verknüpfung mit diesem Gerät lösen
+Neue Software oder neuen Treiber anlegen …	Neue Software oder neuen Treiber anlegen …
+Vorhandene verknüpfen	Vorhandene verknüpfen
+Gehört zu Gerät(en) – Editor, Treiber, Soundset …	Gehört zu Gerät(en) – Editor, Treiber, Soundset …
+– kein Gerät (hinzufügen …) –	– kein Gerät (hinzufügen …) –
++ weiteres Gerät hinzufügen …	+ weiteres Gerät hinzufügen …
+Verknüpfung entfernen	Verknüpfung entfernen
+SysEx	SysEx
+Sample	Sample
+Paket	Paket
+Preset	Preset
+Live Pack	Live Pack
+Dateien neu geordnet: {0}	Dateien neu geordnet: {0}
+Art	Art
+# --- 1.24.0: i18n/l10n (Einzahl/Mehrzahl, Region, Anzeigentext)
+Gestern	Gestern
+Datum & Zahlen	Datum & Zahlen
+Automatisch (passend zur Sprache)	Automatisch (passend zur Sprache)
+Sprache der Oberfläche und Format für Datum, Zahlen und Preise. Die Wahl gilt für diesen Rechner und wirkt sofort. Gespeicherte Daten (Kategorien, Status …) sind sprachneutral und werden in der gewählten Sprache angezeigt.	Sprache der Oberfläche und Format für Datum, Zahlen und Preise. Die Wahl gilt für diesen Rechner und wirkt sofort. Gespeicherte Daten (Kategorien, Status …) sind sprachneutral und werden in der gewählten Sprache angezeigt.
+Letzte Sicherung: {0} Uhr	Letzte Sicherung: {0} Uhr
+{0} Sicherung im Ordner „{1}“	{0} Sicherung im Ordner „{1}“
+{0} Sicherungen im Ordner „{1}“	{0} Sicherungen im Ordner „{1}“
+{0} Bild	{0} Bild
+{0} Bilder	{0} Bilder
+Reverb, nur {0} Angebot	Reverb, nur {0} Angebot
+Reverb, nur {0} Angebote	Reverb, nur {0} Angebote
+KI-Recherche abgeschlossen	KI-Recherche abgeschlossen
+bitte Angaben prüfen, bevor du sie übernimmst.	bitte Angaben prüfen, bevor du sie übernimmst.
+Letzte KI-Abfrage: {0} Websuche, {1} Tokens ≈ {2} US-$ (Schätzung)	Letzte KI-Abfrage: {0} Websuche, {1} Tokens ≈ {2} US-$ (Schätzung)
+Letzte KI-Abfrage: {0} Websuchen, {1} Tokens ≈ {2} US-$ (Schätzung)	Letzte KI-Abfrage: {0} Websuchen, {1} Tokens ≈ {2} US-$ (Schätzung)
+{0} Update verfügbar	{0} Update verfügbar
+{0} Updates verfügbar	{0} Updates verfügbar
+{0} Datei	{0} Datei
+defekt / Bastler	defekt / Bastler
+Ich verkaufe hier {0} ({1}).	Ich verkaufe hier {0} ({1}).
+Zustand:	Zustand:
+neuwertig – kaum benutzt, keine Gebrauchsspuren.	neuwertig – kaum benutzt, keine Gebrauchsspuren.
+sehr gut – voll funktionsfähig, nur minimale Gebrauchsspuren.	sehr gut – voll funktionsfähig, nur minimale Gebrauchsspuren.
+gut – voll funktionsfähig, leichte Gebrauchsspuren.	gut – voll funktionsfähig, leichte Gebrauchsspuren.
+voll funktionsfähig, mit sichtbaren Gebrauchsspuren (siehe Fotos).	voll funktionsfähig, mit sichtbaren Gebrauchsspuren (siehe Fotos).
+defekt bzw. als Bastlerware – bitte die Beschreibung und Fotos beachten.	defekt bzw. als Bastlerware – bitte die Beschreibung und Fotos beachten.
+Eckdaten:	Eckdaten:
+Lieferumfang:	Lieferumfang:
+(siehe Fotos)	(siehe Fotos)
+im {0}	im {0}
+bei {0}	bei {0}
+die Originalrechnung liegt bei	die Originalrechnung liegt bei
+Die Originalrechnung liegt bei	Die Originalrechnung liegt bei
+Garantie laut Rechnung bis {0}	Garantie laut Rechnung bis {0}
+Preis:	Preis:
+VB	VB
+(Festpreis)	(Festpreis)
+Nur Abholung.	Nur Abholung.
+Versand möglich, die Versandkosten trägt der Käufer.	Versand möglich, die Versandkosten trägt der Käufer.
+Abholung oder Versand (Versandkosten trägt der Käufer).	Abholung oder Versand (Versandkosten trägt der Käufer).
+Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme.	Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme.

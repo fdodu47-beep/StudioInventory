@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Markup;
+using FUStudioInventar.Models;
 using FUStudioInventar.Services;
 
 namespace FUStudioInventar.Views;
@@ -34,7 +35,7 @@ public partial class DateField : UserControl
     {
         InitializeComponent();
         Box.TextChanged += (_, _) => { if (Text != Box.Text) Text = Box.Text; };
-        Cal.Language = XmlLanguage.GetLanguage(Loc.IsEnglish ? "en-GB" : "de-DE");
+        Cal.Language = XmlLanguage.GetLanguage(Loc.IsEnglish ? (Fmt.Region.StartsWith("en") ? Fmt.Region : "en-GB") : "de-DE");
         TodayButton.Content = Loc.T("Heute");
         ClearButton.Content = Loc.T("Leeren");
     }
@@ -45,8 +46,8 @@ public partial class DateField : UserControl
     private static DateTime? Parse(string s)
     {
         s = (s ?? "").Trim();
-        string[] formats = { "dd.MM.yyyy", "d.M.yyyy", "dd.MM.yy", "d.M.yy", "MM.yyyy", "M.yyyy", "yyyy", "yyyy-MM-dd" };
-        return DateTime.TryParseExact(s, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null;
+        // gleiche Regeln wie beim Speichern (Region: 15.04.2025, 15/04/2025 bzw. 04/15/2025)
+        return Fmt.TryParseFlexDate(s, out var stored) ? Fmt.FlexDateStart(stored) : null;
     }
 
     private void Pick_Checked(object sender, RoutedEventArgs e)
@@ -61,7 +62,7 @@ public partial class DateField : UserControl
     private void Cal_SelectedDatesChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_picking || Cal.SelectedDate is not DateTime d) return;
-        Box.Text = d.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
+        Box.Text = Fmt.Date(d);
         PickButton.IsChecked = false;
         Mouse.Capture(null);   // Kalender hält sonst die Maus fest (nächster Klick ginge verloren)
         Box.Focus();
@@ -70,7 +71,7 @@ public partial class DateField : UserControl
 
     private void Today_Click(object sender, RoutedEventArgs e)
     {
-        Box.Text = DateTime.Today.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
+        Box.Text = Fmt.Date(DateTime.Today);
         PickButton.IsChecked = false;
     }
 

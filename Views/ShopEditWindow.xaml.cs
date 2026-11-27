@@ -163,7 +163,7 @@ public partial class ShopEditWindow : Window
         _shop.TestUrl = TestUrlBox.Text.Trim();
         _shop.TestOk = _testOk;
         _shop.TestSummary = _testSummary;
-        _shop.TestedAt = DateTime.Now.ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture);
+        _shop.TestedAt = Models.Fmt.DateAndTime(DateTime.Now);
         Result = _shop;
         DialogResult = true;
     }

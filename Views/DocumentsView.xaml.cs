@@ -126,7 +126,7 @@ public partial class DocumentsView : UserControl
         SetHeader("", "Firmware", list.Count,
             "Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein; Update-Dateien legst du in den Ordner Firmware.");
         int updates = _fw.Count(f => f.DisplayState == "Update verfügbar");
-        ListInfo.Text = updates > 0 ? Loc.F("{0} Update(s) verfügbar", updates) : "";
+        ListInfo.Text = updates > 0 ? Loc.N(updates, "{0} Update verfügbar", "{0} Updates verfügbar") : "";
 
         foreach (var f in list)
         {

@@ -143,7 +143,7 @@ public partial class OnlineLookupWindow : Window
                 await Task.WhenAll(commons.Select(u => AddImageAsync(u, "Wikimedia Commons", ct)));
             }
 
-            notes.Insert(0, $"{_images.Count} Bild(er)");
+            notes.Insert(0, Loc.N(_images.Count, "{0} Bild", "{0} Bilder"));
             if (AppSettings.HasApiKey) notes.Add("Technische Daten & Neupreise: „KI-Recherche“");
             SetStatus(string.Join(" · ", notes));
         }
@@ -177,7 +177,7 @@ public partial class OnlineLookupWindow : Window
         ReverbPanel.Visibility = Visibility.Visible;
         _reverbItems.Clear();
         var cur = r.Currency == "EUR" ? " €" : " " + r.Currency;
-        string F(double? v) => v.HasValue ? v.Value.ToString("N0", Fmt.De) + cur : "–";
+        string F(double? v) => v.HasValue ? v.Value.ToString("N0", Fmt.UI) + cur : "–";
 
         ReverbMedianText.Text = r.UsedCount > 0 ? $"Gebraucht (Median): {F(r.UsedMedian)} · {r.UsedCount} Angebote" : "Keine gebrauchten Angebote";
         ReverbRangeText.Text = r.UsedCount > 1 ? $"Übliche Spanne: {F(r.UsedLow)} – {F(r.UsedHigh)}" : "Spanne: –";
@@ -231,7 +231,7 @@ public partial class OnlineLookupWindow : Window
 
         if (reverbEur && _reverb.UsedCount >= 3) { value = _reverb.UsedMedian; source = $"Median von {_reverb.UsedCount} Reverb-Gebrauchtangeboten"; }
         else if (_ai?.UsedPriceMin != null) { value = Math.Round(((_ai.UsedPriceMin ?? 0) + (_ai.UsedPriceMax ?? _ai.UsedPriceMin ?? 0)) / 2); source = "Mittel der Gebrauchtpreise laut KI-Recherche"; }
-        else if (reverbEur) { value = _reverb.UsedMedian; source = $"Reverb, nur {_reverb.UsedCount} Angebot(e)"; }
+        else if (reverbEur) { value = _reverb.UsedMedian; source = Loc.N(_reverb.UsedCount, "Reverb, nur {0} Angebot", "Reverb, nur {0} Angebote"); }
         else if (_ai?.NewPriceEur != null) { value = _ai.NewPriceEur; source = "Neupreis laut KI-Recherche"; }
 
         _marketValue = value;
@@ -302,7 +302,7 @@ public partial class OnlineLookupWindow : Window
             tasks.AddRange(res.ImageUrls.Take(6).Select(u => AddImageAsync(u, HostOf(u), ct)));
             await Task.WhenAll(tasks);
 
-            SetStatus($"KI-Recherche abgeschlossen · {_images.Count} Bild(er) · bitte Angaben prüfen, bevor du sie übernimmst.");
+            SetStatus(Loc.T("KI-Recherche abgeschlossen") + " · " + Loc.N(_images.Count, "{0} Bild", "{0} Bilder") + " · " + Loc.T("bitte Angaben prüfen, bevor du sie übernimmst."));
         }
         catch (OperationCanceledException) { SetStatus("KI-Recherche abgebrochen."); }
         catch (ClaudeException ex) { SetStatus(ex.Message, true); }
@@ -377,7 +377,8 @@ public partial class OnlineLookupWindow : Window
         var m = AppSettings.Model;
         (double inP, double outP) = m.Contains("haiku") ? (0.10, 0.50) : m.Contains("opus") ? (4.0, 20.0) : (2.0, 10.0);
         double usd = r.InputTokens / 1e6 * inP + r.OutputTokens / 1e6 * outP + r.SearchCount * 0.01;
-        return $"Letzte KI-Abfrage: {r.SearchCount} Websuche(n), {(r.InputTokens + r.OutputTokens).ToString("N0", Fmt.De)} Tokens ≈ {usd.ToString("0.00", Fmt.De)} US-$ (Schätzung)";
+        return Loc.N(r.SearchCount, "Letzte KI-Abfrage: {0} Websuche, {1} Tokens ≈ {2} US-$ (Schätzung)", "Letzte KI-Abfrage: {0} Websuchen, {1} Tokens ≈ {2} US-$ (Schätzung)",
+            (r.InputTokens + r.OutputTokens).ToString("N0", Fmt.UI), usd.ToString("0.00", Fmt.UI));
     }
 
     // ------------------------------------------------------------ Bilder

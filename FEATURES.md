@@ -61,5 +61,5 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Synchronisation** | Datenordner frei wählbar (Standard im Projekt: `Data`, z. B. in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
 | **Automatische Sicherung** | Sicherung beim Beenden in `Data\Backups` (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
 | **Skins** | Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium – live umschaltbar, pro Rechner. |
-| **Sprache** | Deutsch oder Englisch, pro Rechner (Neustart). Übersetzt werden Oberfläche, Meldungen und PDF-Berichte; gespeicherte Daten bleiben deutsch und werden übersetzt angezeigt. Wörterbuch: `Localization/en.txt`. |
+| **Sprache & Region** | Deutsch oder Englisch und Format für Datum, Zahlen und Preise (Deutschland, UK, USA), pro Rechner, umschaltbar ohne Neustart. Übersetzt werden Oberfläche, Meldungen, PDF-Berichte und Anzeigentexte, mit Einzahl/Mehrzahl; gespeicherte Werte sind sprachneutral. Sprachdateien: `Localization/<Sprache>.txt` (`de.txt` = Vorlage). |
 | **Fenster** | Dialoge passen sich automatisch an die Bildschirmhöhe an; Kontextmenüs verwenden immer die normale Schrift; Datumsfelder mit Kalender in den Farben des Skins. |

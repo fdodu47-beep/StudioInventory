@@ -51,7 +51,7 @@ public static class BackupService
         public string Path { get; init; } = "";
         public DateTime Created { get; init; }
         public long Size { get; init; }
-        public string Label => Created.ToString("dd.MM.yyyy  HH:mm", CultureInfo.GetCultureInfo("de-DE"))
+        public string Label => Models.Fmt.DateAndTime(Created)
                                + "   ·   " + Models.Fmt.Size(Size)
                                + (System.IO.Path.GetFileName(Path).Contains("vor-wiederherstellung") ? "   ·   vor Wiederherstellung" : "")
                                + (System.IO.Path.GetFileName(Path).Contains("manuell") ? "   ·   manuell" : "");

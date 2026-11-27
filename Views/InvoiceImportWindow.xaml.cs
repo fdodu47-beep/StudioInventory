@@ -172,7 +172,7 @@ public partial class InvoiceImportWindow : Window
         });
         var notes = new List<string>();
         if (it.IsBundle) notes.Add("Bundle – Bestandteile folgen einzeln");
-        if (it.Bundle != null) notes.Add("Bestandteil von „" + it.Bundle.Name + "“" + (it.Bundle.UnitPrice > 0 ? $" ({it.Bundle.UnitPrice.ToString("N2", Fmt.De)} €)" : ""));
+        if (it.Bundle != null) notes.Add("Bestandteil von „" + it.Bundle.Name + "“" + (it.Bundle.UnitPrice > 0 ? $" ({it.Bundle.UnitPrice.ToString("N2", Fmt.UI)} €)" : ""));
         if (it.IsBStock) notes.Add("B-Stock");
         if (it.ArticleNumber.Length > 0) notes.Add((inv.Vendor == "Amazon" ? "ASIN " : "Art.-Nr. ") + it.ArticleNumber);
         if (notes.Count > 0)
@@ -183,7 +183,7 @@ public partial class InvoiceImportWindow : Window
         var price = new TextBox
         {
             Height = 36, HorizontalContentAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 0, 12, 0),
-            Text = it.UnitPrice > 0 ? it.UnitPrice.ToString("N2", Fmt.De) : "", Tag = "Preis €",
+            Text = it.UnitPrice > 0 ? it.UnitPrice.ToString("N2", Fmt.UI) : "", Tag = "Preis €",
             ToolTip = "Einzelpreis in € (wird als Kaufpreis übernommen)"
         };
         Grid.SetColumn(price, 2);
@@ -224,7 +224,7 @@ public partial class InvoiceImportWindow : Window
         foreach (var r in _entries.Where(x => x.IgnoreBox.IsChecked != true).SelectMany(x => x.Rows))
         {
             var t = r.Price.Text.Trim().Replace("€", "").Trim();
-            if (t.Length > 0 && !double.TryParse(t, NumberStyles.Number, Fmt.De, out _))
+            if (t.Length > 0 && !double.TryParse(t, NumberStyles.Number, Fmt.UI, out _))
             {
                 Dlg.Show(this, $"„{r.Item.Name}“: Der Preis „{r.Price.Text}“ ist keine gültige Zahl.", "Rechnungen", MessageBoxButton.OK, MessageBoxImage.Warning);
                 r.Price.Focus();
@@ -250,7 +250,7 @@ public partial class InvoiceImportWindow : Window
             {
                 if (r.Target.SelectedItem is not InvoiceTarget target || target.Kind == InvoiceTarget.Kinds.Ignore) continue;
                 var pt = r.Price.Text.Trim().Replace("€", "").Trim();
-                double? price = pt.Length > 0 && double.TryParse(pt, NumberStyles.Number, Fmt.De, out var pv) && pv > 0 ? pv : null;
+                double? price = pt.Length > 0 && double.TryParse(pt, NumberStyles.Number, Fmt.UI, out var pv) && pv > 0 ? pv : null;
                 try
                 {
                     if (target.Kind == InvoiceTarget.Kinds.Device)

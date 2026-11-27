@@ -40,7 +40,7 @@ public class ParsedInvoice
     public int WarrantyMonths => Vendor == "Thomann" ? 36 : 24;
 
     public string DisplayDate => DateTime.TryParseExact(Date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
-        ? d.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture) : "";
+        ? Fmt.Date(d) : "";
 
     public string Title => $"Rechnung {(Vendor.Length > 0 ? Vendor + " " : "")}{Number}{(DisplayDate.Length > 0 ? " vom " + DisplayDate : "")}".Trim();
 }

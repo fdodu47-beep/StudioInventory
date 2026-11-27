@@ -100,7 +100,7 @@ public partial class EditDeviceWindow : Window
             if (!Catalog.ModuleTypes.Contains(d.ModuleType) && !string.IsNullOrWhiteSpace(d.ModuleType))
                 ModuleTypeBox.ItemsSource = Catalog.ModuleTypes.Append(d.ModuleType).ToList();
             ModuleTypeBox.SelectedItem = d.ModuleType;
-            PriceBox.Text = d.Price.HasValue ? d.Price.Value.ToString("N2", Fmt.De) : "";
+            PriceBox.Text = d.Price.HasValue ? d.Price.Value.ToString("N2", Fmt.UI) : "";
             HpBox.Text = d.Hp?.ToString(CultureInfo.InvariantCulture) ?? "";
             CaseBox.Text = d.CaseName;
             DescriptionBox.Text = d.Description;
@@ -298,7 +298,7 @@ public partial class EditDeviceWindow : Window
         PurchaseDateBox.Text = inv.DisplayDate;
         DealerBox.Text = inv.Dealer;
         if (takeWarranty && DateTime.TryParseExact(inv.Date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d))
-            WarrantyBox.Text = d.AddMonths(inv.WarrantyMonths).ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
+            WarrantyBox.Text = Fmt.Date(d.AddMonths(inv.WarrantyMonths));
         ThomannPanel.Visibility = Visibility.Collapsed;
         LookupAfterSave.IsChecked = false;
         TitleText.Text = "Neues Gerät aus " + inv.Title;
@@ -308,7 +308,7 @@ public partial class EditDeviceWindow : Window
     {
         if (!string.IsNullOrWhiteSpace(p.Name)) NameBox.Text = p.Name;
         if (!string.IsNullOrWhiteSpace(p.Manufacturer)) ManufacturerBox.Text = p.Manufacturer;
-        if (p.Price.HasValue) PriceBox.Text = p.Price.Value.ToString("N2", Fmt.De);
+        if (p.Price.HasValue) PriceBox.Text = p.Price.Value.ToString("N2", Fmt.UI);
 
         if (!string.IsNullOrWhiteSpace(p.Category))
         {

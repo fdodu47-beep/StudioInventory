@@ -2,6 +2,20 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## Nächste Version (in Arbeit, noch nicht gebaut)
+- **Internationalisierung (i18n/l10n):**
+  - Sprachdateien je Sprache (`Localization/de.txt` als Vorlage aller Texte, `en.txt` Englisch), Verfahren wie gettext:
+    der deutsche Text ist der Schlüssel; eine weitere Sprache braucht nur eine neue Datei.
+  - **Sprache und Region ohne Neustart umschalten** (Einstellungen → Erscheinungsbild): das Hauptfenster baut sich sofort
+    in der neuen Sprache auf.
+  - **Datum, Zahlen und Preise nach Region:** Deutschland (15.04.2025 · 1.299,00 €), United Kingdom (15/04/2025 ·
+    €1,299.00), United States (04/15/2025 · €1,299.00) oder automatisch passend zur Sprache. Eingaben werden im Format
+    der Region gelesen; Preise mit Komma oder Punkt als Dezimaltrenner werden immer richtig erkannt.
+  - **Einzahl/Mehrzahl** statt „Update(s)“, „Bild(er)“, „Sicherung(en)“ usw.
+  - Gespeicherte Werte (Kategorien, Status, Typen) bleiben sprachneutrale Schlüssel und werden überall in der gewählten
+    Sprache angezeigt; PDF-Berichte und der Anzeigentext für Kleinanzeigen (auch die KI-Formulierung) erscheinen in der
+    gewählten Sprache.
+
 ## 1.23.1 – 27.11.2026
 - Fehler behoben: Beim Anlegen von Treibern aus dem Ordner Treiber wurden verschiedene Treiber zu einem Eintrag
   zusammengefasst (der Ordnername „Treiber“ zählte als Namenstreffer). Ein Treiber gilt jetzt nur bei gleicher Datei oder

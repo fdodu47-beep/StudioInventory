@@ -14,36 +14,93 @@ public abstract class Observable : INotifyPropertyChanged
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
 
-/// <summary>Formatierung (deutsch).</summary>
+/// <summary>
+/// Formatierung nach Sprache/Region (ab 1.24.0): Datum, Zahlen und Preise richten sich nach <see cref="UI"/>
+/// (Einstellungen → Sprache &amp; Region). Gespeichert wird weiterhin sprachneutral (Datum „yyyy-MM-dd“, Zahlen als REAL).
+/// </summary>
 public static class Fmt
 {
-    public static readonly CultureInfo De = new("de-DE");
+    /// <summary>Verfügbare Regionen für Datum/Zahlen.</summary>
+    public static readonly (string Code, string Name)[] Regions =
+    {
+        ("de-DE", "Deutschland (15.04.2025 · 1.299,00 €)"),
+        ("en-GB", "United Kingdom (15/04/2025 · €1,299.00)"),
+        ("en-US", "United States (04/15/2025 · €1,299.00)")
+    };
 
-    public static string Price(double? p) => p.HasValue ? p.Value.ToString("N2", De) + " €" : "–";
+    private static CultureInfo _ui = MakeCulture("de-DE");
+
+    /// <summary>Kultur der Oberfläche (Datum, Zahlen).</summary>
+    public static CultureInfo UI => _ui;
+
+    /// <summary>Kürzel der Region, z. B. „de-DE“.</summary>
+    public static string Region => _ui.Name;
+
+    /// <summary>Monat vor Tag (USA: 04/15/2025)?</summary>
+    public static bool MonthFirst => _ui.Name == "en-US";
+
+    /// <summary>Deutsches Zahlenformat (Komma als Dezimaltrenner)?</summary>
+    public static bool GermanNumbers => _ui.TwoLetterISOLanguageName == "de";
+
+    public static void SetRegion(string code) => _ui = MakeCulture(Regions.Any(r => r.Code == code) ? code : "de-DE");
+
+    private static CultureInfo MakeCulture(string code)
+    {
+        var c = (CultureInfo)CultureInfo.GetCultureInfo(code).Clone();
+        c.NumberFormat.CurrencySymbol = "€";
+        c.DateTimeFormat.ShortDatePattern = DatePattern(code);
+        return c;
+    }
+
+    private static string DatePattern(string code) => code switch
+    {
+        "en-US" => "MM/dd/yyyy",
+        "en-GB" => "dd/MM/yyyy",
+        _ => "dd.MM.yyyy"
+    };
+
+    /// <summary>Datumsformat der Region, z. B. „dd.MM.yyyy“.</summary>
+    public static string DateFormat => DatePattern(Region);
+    /// <summary>Monat + Jahr, z. B. „04.2025“ bzw. „04/2025“.</summary>
+    public static string MonthFormat => GermanNumbers ? "MM.yyyy" : "MM/yyyy";
+
+    public static string Date(DateTime t) => t.ToString(DateFormat, CultureInfo.InvariantCulture);
+    public static string Date(DateTime? t) => t.HasValue ? Date(t.Value) : "";
+    public static string DateAndTime(DateTime t) => t.ToString(DateFormat + " HH:mm", CultureInfo.InvariantCulture);
+    public static string Month(DateTime t) => t.ToString(MonthFormat, CultureInfo.InvariantCulture);
+
+    /// <summary>Betrag ohne Währung im Zahlenformat der Region („1.299,00“ bzw. „1,299.00“).</summary>
+    public static string Number(double v, string format = "N2") => v.ToString(format, UI);
+
+    public static string Price(double? p) => p.HasValue ? Money(p.Value, "N2") : "–";
+
+    /// <summary>Betrag mit €: deutsch „1.299,00 €“, englisch „€1,299.00“.</summary>
+    public static string Money(double v, string format = "N2") =>
+        GermanNumbers ? v.ToString(format, UI) + " €" : (v < 0 ? "-€" : "€") + Math.Abs(v).ToString(format, UI);
 
     public static string Relative(DateTime t)
     {
         var diff = DateTime.Now - t;
-        if (diff.TotalMinutes < 1) return "gerade eben";
-        if (diff.TotalMinutes < 60) return $"vor {(int)diff.TotalMinutes} Min.";
-        if (t.Date == DateTime.Today) return $"vor {(int)diff.TotalHours} Std.";
-        if (t.Date == DateTime.Today.AddDays(-1)) return "gestern";
+        if (diff.TotalMinutes < 1) return Services.Loc.T("gerade eben");
+        if (diff.TotalMinutes < 60) return Services.Loc.F("vor {0} Min.", (int)diff.TotalMinutes);
+        if (t.Date == DateTime.Today) return Services.Loc.F("vor {0} Std.", (int)diff.TotalHours);
+        if (t.Date == DateTime.Today.AddDays(-1)) return Services.Loc.T("gestern");
         int days = (DateTime.Today - t.Date).Days;
-        if (days < 30) return $"vor {days} Tagen";
-        return t.ToString("dd.MM.yyyy", De);
+        if (days < 30) return Services.Loc.F("vor {0} Tagen", days);
+        return Date(t);
     }
 
     public static string Stamp(DateTime t)
     {
-        if (t.Date == DateTime.Today) return "Heute, " + t.ToString("HH:mm", De);
-        if (t.Date == DateTime.Today.AddDays(-1)) return "Gestern, " + t.ToString("HH:mm", De);
-        return t.ToString("dd.MM.yyyy, HH:mm", De);
+        if (t.Date == DateTime.Today) return Services.Loc.T("Heute") + ", " + t.ToString("HH:mm", UI);
+        if (t.Date == DateTime.Today.AddDays(-1)) return Services.Loc.T("Gestern") + ", " + t.ToString("HH:mm", UI);
+        return Date(t) + ", " + t.ToString("HH:mm", UI);
     }
 
     public static string Size(long bytes)
     {
-        if (bytes >= 1024 * 1024) return (bytes / 1048576.0).ToString("0.0", De) + " MB";
-        if (bytes >= 1024) return (bytes / 1024.0).ToString("0", De) + " KB";
+        if (bytes >= 1024 * 1024) return (bytes / 1048576.0).ToString("0.0", UI) + " MB";
+        if (bytes >= 1024) return (bytes / 1024.0).ToString("0", UI) + " KB";
         return bytes + " B";
     }
 
@@ -56,7 +113,14 @@ public static class Fmt
         stored = "";
         var t = (text ?? "").Trim();
         if (t.Length == 0) return true;
-        t = t.Replace('/', '.').Replace(" ", "");
+        t = t.Replace(" ", "");
+        // USA: 04/15/2025 → Monat zuerst
+        if (MonthFirst && Regex.IsMatch(t, @"^\d{1,2}/\d{1,2}/(\d{2}|\d{4})$"))
+        {
+            var q = t.Split('/');
+            t = $"{q[1]}.{q[0]}.{q[2]}";
+        }
+        t = t.Replace('/', '.');
         int Year(string y) { int v = int.Parse(y, CultureInfo.InvariantCulture); return v < 100 ? 2000 + v : v; }
         Match m;
         if ((m = Regex.Match(t, @"^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$")).Success)
@@ -87,10 +151,11 @@ public static class Fmt
     {
         if (string.IsNullOrWhiteSpace(stored)) return "";
         var p = stored.Split('-');
+        var sep = GermanNumbers ? "." : "/";
         return p.Length switch
         {
-            3 => $"{p[2]}.{p[1]}.{p[0]}",
-            2 => $"{p[1]}.{p[0]}",
+            3 => MonthFirst ? $"{p[1]}/{p[2]}/{p[0]}" : $"{p[2]}{sep}{p[1]}{sep}{p[0]}",
+            2 => $"{p[1]}{sep}{p[0]}",
             _ => stored
         };
     }
@@ -130,15 +195,16 @@ public static class Fmt
     {
         value = null;
         if (string.IsNullOrWhiteSpace(text)) return true;
-        var t = text.Replace("€", "").Replace("EUR", "").Replace(" ", "").Trim();
-        // "1299.00" (Punkt als Dezimaltrenner) erkennen
-        if (t.Contains('.') && !t.Contains(','))
-        {
-            int idx = t.LastIndexOf('.');
-            int decimals = t.Length - idx - 1;
-            if (decimals is 1 or 2) t = t.Substring(0, idx).Replace(".", "") + "," + t.Substring(idx + 1);
-        }
-        if (double.TryParse(t, NumberStyles.Number, De, out var v)) { value = v; return true; }
+        var t = text.Replace("€", "").Replace("EUR", "").Replace(" ", "").Replace("\u00a0", "").Trim();
+        // Dezimaltrenner unabhängig von der Region erkennen: das letzte Komma bzw. der letzte Punkt mit
+        // 1–2 folgenden Ziffern ist der Dezimaltrenner, alle anderen Trenner sind Tausenderpunkte
+        int last = t.LastIndexOfAny(new[] { ',', '.' });
+        string norm;
+        if (last >= 0 && t.Length - last - 1 is 1 or 2)
+            norm = t[..last].Replace(".", "").Replace(",", "") + "." + t[(last + 1)..];
+        else
+            norm = t.Replace(".", "").Replace(",", "");
+        if (double.TryParse(norm, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var v)) { value = v; return true; }
         return false;
     }
 }
@@ -339,7 +405,7 @@ public class Device : Observable
     }
 
     public string MarketText => MarketValue.HasValue
-        ? "Marktwert ≈ " + Fmt.Price(MarketValue) + (MarketCheckedAt.HasValue ? $" ({MarketCheckedAt.Value:dd.MM.yyyy})" : "")
+        ? "Marktwert ≈ " + Fmt.Price(MarketValue) + (MarketCheckedAt.HasValue ? $" ({Fmt.Date(MarketCheckedAt.Value)})" : "")
         : "";
 }
 
@@ -385,7 +451,7 @@ public class DeviceDocument
 
     public string Meta => string.IsNullOrWhiteSpace(Language) ? DocType : $"{DocType}  ·  {Language}";
     public string SizeText => Fmt.Size(SizeBytes);
-    public string DateText => AddedAt.ToString("dd.MM.yyyy", Fmt.De);
+    public string DateText => Fmt.Date(AddedAt);
     public string Extension => (System.IO.Path.GetExtension(Path) ?? "").TrimStart('.').ToUpperInvariant() is { Length: > 0 } e ? e : "DOC";
     public bool Exists => File.Exists(Path);
 }
@@ -428,7 +494,7 @@ public class FirmwareEntry
     public string VersionText => HasUpdateFile ? $"{Version} → {AvailableVersion}"
         : string.IsNullOrWhiteSpace(Version) && AvailableVersion.Length > 0 ? "Datei " + AvailableVersion : Version;
 
-    public string FilesText => Files.Count == 0 ? "" : Files.Count == 1 ? "1 Datei" : $"{Files.Count} Dateien";
+    public string FilesText => Files.Count == 0 ? "" : Services.Loc.N(Files.Count, "{0} Datei", "{0} Dateien");
 
     public Brush StateBrush => DisplayState switch
     {
@@ -485,7 +551,7 @@ public class SoundItem
     public string OwnerName => DeviceName.Length > 0 ? DeviceName : SoftwareName;
     public string Meta => string.IsNullOrWhiteSpace(Notes) ? Kind : $"{Kind}  ·  {Notes}";
     public string SizeText { get { try { return Fmt.Size(new FileInfo(Path).Length); } catch { return ""; } } }
-    public string DateText => AddedAt.ToString("dd.MM.yyyy", Fmt.De);
+    public string DateText => Fmt.Date(AddedAt);
     public string Extension => (System.IO.Path.GetExtension(Path) ?? "").TrimStart('.').ToUpperInvariant() is { Length: > 0 } e ? e : "DAT";
     public bool Exists => File.Exists(Path);
 
@@ -666,12 +732,12 @@ public class MaintenanceDue
                 int months = (DateTime.Today.Year - DueDate.Year) * 12 + DateTime.Today.Month - DueDate.Month;
                 return months >= 1 ? $"seit {months} Monat{(months == 1 ? "" : "en")} fällig" : "fällig";
             }
-            if (DueSoon) return "fällig am " + DueDate.ToString("dd.MM.yyyy");
-            return "nächstes Mal " + DueDate.ToString("MM.yyyy");
+            if (DueSoon) return "fällig am " + Fmt.Date(DueDate);
+            return "nächstes Mal " + Fmt.Month(DueDate);
         }
     }
 
-    public string LastText => LastDone.HasValue ? "zuletzt " + LastDone.Value.ToString("dd.MM.yyyy") : "noch kein Eintrag";
+    public string LastText => LastDone.HasValue ? "zuletzt " + Fmt.Date(LastDone.Value) : "noch kein Eintrag";
     public string Title => $"{Kind} · alle {IntervalMonths} Monate";
 }
 

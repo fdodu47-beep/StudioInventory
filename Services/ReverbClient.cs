@@ -14,7 +14,7 @@ public class ReverbListing
     public string Condition { get; set; } = "";
     public bool IsNew { get; set; }
     public string ImageUrl { get; set; }
-    public string PriceText => Price.ToString("N0", CultureInfo.GetCultureInfo("de-DE")) + (Currency == "EUR" ? " €" : " " + Currency);
+    public string PriceText => Currency == "EUR" ? Models.Fmt.Money(Price, "N0") : Price.ToString("N0", Models.Fmt.UI) + " " + Currency;
 }
 
 public class ReverbResult

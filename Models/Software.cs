@@ -96,7 +96,7 @@ public class Software
             if (!IsSubscription || RenewalDate is not DateTime r) return "";
             int days = (r.Date - DateTime.Today).Days;
             var cost = SubscriptionCostYear is > 0 ? $"  ·  {Fmt.Price(SubscriptionCostYear)}/Jahr" : "";
-            return days < 0 ? $"Abo abgelaufen am {r:dd.MM.yyyy}" : $"verlängert sich am {r:dd.MM.yyyy} (in {days} Tagen){cost}";
+            return days < 0 ? $"Abo abgelaufen am {Fmt.Date(r)}" : $"verlängert sich am {Fmt.Date(r)} (in {days} Tagen){cost}";
         }
     }
 

@@ -23,7 +23,7 @@ public partial class MaintenanceEntryWindow : Window
         KindBox.Text = _entry.Kind;
         DateBox.Text = Fmt.FlexDate(_entry.Date);
         DetailsBox.Text = _entry.Details;
-        CostBox.Text = _entry.Cost.HasValue ? _entry.Cost.Value.ToString("0.00", Fmt.De) : "";
+        CostBox.Text = _entry.Cost.HasValue ? _entry.Cost.Value.ToString("0.00", Fmt.UI) : "";
         DeleteButton.Visibility = _isNew ? Visibility.Collapsed : Visibility.Visible;
 
         if (_isNew && string.IsNullOrEmpty(_entry.Details)) SuggestDetails(device);

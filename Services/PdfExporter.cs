@@ -125,7 +125,7 @@ public static class PdfExporter
     public static void ExportInventory(IList<Device> devices, string title)
     {
         var doc = NewDocument();
-        doc.Blocks.Add(Header(title, $"{devices.Count} Positionen  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+        doc.Blocks.Add(Header(title, $"{devices.Count} Positionen  ·  Stand {Fmt.Date(DateTime.Now)}"));
 
         doc.Blocks.Add(GridTable(new[] { "Inventar-ID", "Gerät", "Hersteller", "Kategorie", "Seriennr.", "Kauf", "Status", "Preis" },
             new double[] { 1.0, 2.3, 1.4, 1.4, 1.4, 0.9, 1.1, 1.1 },
@@ -156,7 +156,7 @@ public static class PdfExporter
 
         var doc = NewDocument();
         doc.Blocks.Add(Header($"{dev.RoutingRole}: {(string.IsNullOrWhiteSpace(dev.Manufacturer) || dev.Name.StartsWith(dev.Manufacturer, StringComparison.OrdinalIgnoreCase) ? dev.Name : dev.Manufacturer + " " + dev.Name)}",
-            $"Belegung  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+            $"Belegung  ·  Stand {Fmt.Date(DateTime.Now)}"));
 
         if (dev.RoutingRole == RoutingRoles.Patchbay)
         {
@@ -221,13 +221,13 @@ public static class PdfExporter
     public static void ExportMidiChannels(List<Device> devices, Func<string, HashSet<int>> parse)
     {
         var doc = NewDocument();
-        doc.Blocks.Add(Header("MIDI-Kanäle", $"Empfangskanäle der Geräte  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+        doc.Blocks.Add(Header("MIDI-Kanäle", $"Empfangskanäle der Geräte  ·  Stand {Fmt.Date(DateTime.Now)}"));
         var rows = Enumerable.Range(1, 16).Select(ch =>
         {
             var on = devices.Where(d => parse(d.MidiChannel).Contains(ch)).Select(d => d.Name).ToList();
             return new[] { ch.ToString(), on.Count == 0 ? "frei" : string.Join(", ", on), on.Count > 1 ? "mehrfach" : "" };
         });
-        doc.Blocks.Add(GridTable(new[] { "Kanal", "Gerät(e)", "Hinweis" }, new double[] { 0.6, 5.0, 1.0 }, rows));
+        doc.Blocks.Add(GridTable(new[] { "Kanal", "Geräte", "Hinweis" }, new double[] { 0.6, 5.0, 1.0 }, rows));
         doc.Blocks.Add(Footer());
         Print(doc, "MIDI-Kanäle");
     }
@@ -243,7 +243,7 @@ public static class PdfExporter
             .ToList();
         var doc = NewDocument();
         doc.Blocks.Add(Header("Checkliste Neuinstallation" + (string.IsNullOrEmpty(computer) ? "" : " – " + computer),
-            $"{items.Count} Programme  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+            $"{items.Count} Programme  ·  Stand {Fmt.Date(DateTime.Now)}"));
 
         var managers = items.Select(s => s.LicenseManager).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().OrderBy(m => m).ToList();
         if (managers.Count > 0)
@@ -317,7 +317,7 @@ public static class PdfExporter
 
         var doc = NewDocument();
         doc.Blocks.Add(Header("Versicherungsliste Studio-Equipment",
-            $"{devices.Count} Positionen  ·  Stand {DateTime.Now:dd.MM.yyyy}"));
+            $"{devices.Count} Positionen  ·  Stand {Fmt.Date(DateTime.Now)}"));
 
         var head = new List<(string, string)>();
         if (!string.IsNullOrWhiteSpace(o.Owner)) head.Add(("Versicherungsnehmer", o.Owner));
@@ -434,7 +434,7 @@ public static class PdfExporter
             if (d.MarketCheckedAt.HasValue)
             {
                 mPara.Inlines.Add(new LineBreak());
-                mPara.Inlines.Add(new Run(d.MarketCheckedAt.Value.ToString("dd.MM.yyyy")) { Foreground = Muted, FontSize = 9 });
+                mPara.Inlines.Add(new Run(Fmt.Date(d.MarketCheckedAt.Value)) { Foreground = Muted, FontSize = 9 });
             }
             r.Cells.Add(Wrap(mPara));
             body.Rows.Add(r);
@@ -492,7 +492,7 @@ public static class PdfExporter
     private static Block Text(string text) => new Paragraph(new Run(text)) { Margin = new Thickness(0, 6, 0, 0), LineHeight = 17 };
 
     private static Block Footer()
-        => new Paragraph(new Run($"FU Studio Inventar  ·  erstellt am {DateTime.Now:dd.MM.yyyy HH:mm}"))
+        => new Paragraph(new Run($"FU Studio Inventar  ·  erstellt am {Fmt.DateAndTime(DateTime.Now)}"))
         { FontSize = 9, Foreground = Muted, Margin = new Thickness(0, 24, 0, 0) };
 
     private static Table KeyValueTable(List<(string Key, string Value)> rows)

@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Markup;
 using System.Windows.Threading;
 using FUStudioInventar.Data;
+using FUStudioInventar.Models;
 using FUStudioInventar.Services;
 using Microsoft.Data.Sqlite;
 
@@ -17,17 +18,13 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
-        var de = new CultureInfo("de-DE");
-        CultureInfo.DefaultThreadCurrentCulture = de;
-        CultureInfo.DefaultThreadCurrentUICulture = de;
-        Thread.CurrentThread.CurrentCulture = de;
-        Thread.CurrentThread.CurrentUICulture = de;
+        // Sprache und Region (Datum/Zahlen) dieses Rechners laden – setzt auch die Kultur des Programms
+        Loc.Init();
         FrameworkElement.LanguageProperty.OverrideMetadata(
             typeof(FrameworkElement),
-            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("de-DE")));
+            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(Fmt.Region)));
 
         DispatcherUnhandledException += OnUnhandled;
-        Loc.Init();
         // Kein Fenster höher als der freie Bildschirm (sonst verschwindet die Fußleiste mit „Speichern“ hinter der Taskleiste)
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(FitToWorkArea));
         Services.SkinManager.ApplySaved();
@@ -105,7 +102,7 @@ public partial class App : Application
 
         var r = Dlg.Show(
             $"Das Inventar ist gerade auf dem Rechner „{info.Machine}“ geöffnet\n" +
-            $"(seit {info.Started:dd.MM.yyyy HH:mm}, zuletzt aktiv {info.LastSeen:HH:mm} Uhr).\n\n" +
+            $"(seit {Fmt.DateAndTime(info.Started)}, zuletzt aktiv {info.LastSeen:HH:mm} Uhr).\n\n" +
             "Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an " +
             "und Änderungen können verloren gehen. Bitte die App dort zuerst schließen und warten, bis die " +
             "Synchronisation abgeschlossen ist.\n\nTrotzdem öffnen?",
@@ -135,6 +132,8 @@ public partial class App : Application
 
     private static void FitToWorkArea(object sender, RoutedEventArgs e)
     {
+        // nach einem Sprach-/Regionswechsel ohne Neustart: neue Fenster mit der aktuellen Region
+        if (sender is Window lw && lw.Language.IetfLanguageTag != Fmt.Region) lw.Language = XmlLanguage.GetLanguage(Fmt.Region);
         if (sender is not Window w || w.WindowState != WindowState.Normal) return;
         var wa = SystemParameters.WorkArea;
         if (w.ActualHeight > wa.Height) { w.Height = wa.Height; }

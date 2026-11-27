@@ -33,7 +33,7 @@ public partial class SaleTextWindow : Window
         ConditionBox.SelectedItem = Conditions.Contains(d.SaleCondition) ? d.SaleCondition : "Sehr gut";
         ShippingBox.SelectedItem = Shippings.Contains(d.SaleShipping) ? d.SaleShipping : Shippings[0];
         ExtrasBox.Text = d.SaleExtras;
-        PriceBox.Text = d.AskingPrice.HasValue ? d.AskingPrice.Value.ToString("N2", Fmt.De) : "";
+        PriceBox.Text = d.AskingPrice.HasValue ? d.AskingPrice.Value.ToString("N2", Fmt.UI) : "";
         VbBox.IsChecked = d.SaleNegotiable;
 
         bool hasReceipt = _det.Documents.Any(x => x.DocType == "Rechnung");
@@ -64,7 +64,7 @@ public partial class SaleTextWindow : Window
     private double? Price()
     {
         var t = PriceBox.Text.Replace("€", "").Trim();
-        return double.TryParse(t, NumberStyles.Number, Fmt.De, out var p) && p > 0 ? p : null;
+        return double.TryParse(t, NumberStyles.Number, Fmt.UI, out var p) && p > 0 ? p : null;
     }
 
     private void Input_Changed(object sender, RoutedEventArgs e)
@@ -81,23 +81,23 @@ public partial class SaleTextWindow : Window
         var name = string.IsNullOrWhiteSpace(d.Manufacturer) || d.Name.StartsWith(d.Manufacturer, StringComparison.OrdinalIgnoreCase)
             ? d.Name : d.Manufacturer + " " + d.Name;
 
-        var title = name + (condition == "Defekt / Bastlerware" ? " – defekt / Bastler" : condition is "Neuwertig" or "Sehr gut" ? " – " + condition.ToLowerInvariant() : "");
+        var title = name + (condition == "Defekt / Bastlerware" ? " – " + Loc.T("defekt / Bastler") : condition is "Neuwertig" or "Sehr gut" ? " – " + Loc.T(condition).ToLowerInvariant() : "");
         if (title.Length > 65) title = name.Length > 65 ? name[..65].Trim() : name;
         AdTitleBox.Text = title;
 
         var sb = new StringBuilder();
-        sb.AppendLine($"Ich verkaufe hier {name} ({d.Category}).");
+        sb.AppendLine(Loc.F("Ich verkaufe hier {0} ({1}).", name, Loc.T(d.Category)));
         var desc = ShortDescription(d.Description);
         if (desc.Length > 0) sb.AppendLine().AppendLine(desc);
 
-        sb.AppendLine().AppendLine("Zustand: " + condition switch
+        sb.AppendLine().AppendLine(Loc.T("Zustand:") + " " + Loc.T(condition switch
         {
             "Neuwertig" => "neuwertig – kaum benutzt, keine Gebrauchsspuren.",
             "Sehr gut" => "sehr gut – voll funktionsfähig, nur minimale Gebrauchsspuren.",
             "Gut" => "gut – voll funktionsfähig, leichte Gebrauchsspuren.",
             "Gebrauchsspuren" => "voll funktionsfähig, mit sichtbaren Gebrauchsspuren (siehe Fotos).",
             _ => "defekt bzw. als Bastlerware – bitte die Beschreibung und Fotos beachten."
-        });
+        }));
 
         if (SpecsBox.IsChecked == true)
         {
@@ -106,34 +106,34 @@ public partial class SaleTextWindow : Window
                                               && !skip.Any(k => s.Key.Contains(k, StringComparison.OrdinalIgnoreCase))).Take(8).ToList();
             if (specs.Count > 0)
             {
-                sb.AppendLine().AppendLine("Eckdaten:");
+                sb.AppendLine().AppendLine(Loc.T("Eckdaten:"));
                 foreach (var s in specs) sb.AppendLine($"• {s.Key}: {s.Value}");
             }
         }
 
         var extras = ExtrasBox.Text.Trim();
-        sb.AppendLine().AppendLine("Lieferumfang: " + (extras.Length > 0 ? extras.Replace("\r\n", ", ").Replace("\n", ", ") : name + " (siehe Fotos)") + ".");
+        sb.AppendLine().AppendLine(Loc.T("Lieferumfang:") + " " + (extras.Length > 0 ? extras.Replace("\r\n", ", ").Replace("\n", ", ") : name + " " + Loc.T("(siehe Fotos)")) + ".");
 
         var bought = new List<string>();
         var start = Fmt.FlexDateStart(d.PurchaseDate);
-        if (start.HasValue) bought.Add((d.PurchaseDate.Length >= 7 ? "im " + start.Value.ToString("MM/yyyy", CultureInfo.InvariantCulture) : start.Value.Year.ToString(CultureInfo.InvariantCulture)));
-        if (!string.IsNullOrWhiteSpace(d.Dealer)) bought.Add("bei " + d.Dealer);
-        var buyLine = bought.Count > 0 ? "Gekauft " + string.Join(" ", bought) : "";
-        if (ReceiptBox.IsChecked == true) buyLine += (buyLine.Length > 0 ? ", " : "") + (buyLine.Length > 0 ? "die Originalrechnung liegt bei" : "Die Originalrechnung liegt bei");
+        if (start.HasValue) bought.Add(d.PurchaseDate.Length >= 7 ? Loc.F("im {0}", start.Value.ToString("MM/yyyy", CultureInfo.InvariantCulture)) : start.Value.Year.ToString(CultureInfo.InvariantCulture));
+        if (!string.IsNullOrWhiteSpace(d.Dealer)) bought.Add(Loc.F("bei {0}", d.Dealer));
+        var buyLine = bought.Count > 0 ? Loc.T("Gekauft") + " " + string.Join(" ", bought) : "";
+        if (ReceiptBox.IsChecked == true) buyLine += (buyLine.Length > 0 ? ", " : "") + Loc.T(buyLine.Length > 0 ? "die Originalrechnung liegt bei" : "Die Originalrechnung liegt bei");
         if (WarrantyBox.IsChecked == true && !string.IsNullOrWhiteSpace(d.WarrantyUntil))
-            buyLine += (buyLine.Length > 0 ? "; " : "") + "Garantie laut Rechnung bis " + Fmt.FlexDate(d.WarrantyUntil);
+            buyLine += (buyLine.Length > 0 ? "; " : "") + Loc.F("Garantie laut Rechnung bis {0}", Fmt.FlexDate(d.WarrantyUntil));
         if (buyLine.Length > 0) sb.AppendLine().AppendLine(buyLine.TrimEnd('.') + ".");
 
         var price = Price();
         sb.AppendLine();
-        if (price.HasValue) sb.AppendLine($"Preis: {price.Value.ToString(price.Value % 1 == 0 ? "N0" : "N2", Fmt.De)} €{(VbBox.IsChecked == true ? " VB" : " (Festpreis)")}");
-        sb.AppendLine((ShippingBox.SelectedItem as string) switch
+        if (price.HasValue) sb.AppendLine(Loc.T("Preis:") + " " + Fmt.Money(price.Value, price.Value % 1 == 0 ? "N0" : "N2") + Loc.T(VbBox.IsChecked == true ? " VB" : " (Festpreis)"));
+        sb.AppendLine(Loc.T((ShippingBox.SelectedItem as string) switch
         {
             "Nur Abholung" => "Nur Abholung.",
             "Nur Versand" => "Versand möglich, die Versandkosten trägt der Käufer.",
             _ => "Abholung oder Versand (Versandkosten trägt der Käufer)."
-        });
-        sb.AppendLine().Append("Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme.");
+        }));
+        sb.AppendLine().Append(Loc.T("Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme."));
         BodyBox.Text = sb.ToString();
         StatusText.Text = "";
     }
@@ -157,7 +157,7 @@ public partial class SaleTextWindow : Window
         StatusText.Text = "Claude formuliert den Text …";
         try
         {
-            var prompt = "Formuliere diese Verkaufsanzeige für kleinanzeigen.de freundlich, sachlich und gut lesbar auf Deutsch um. " +
+            var prompt = $"Formuliere diese Verkaufsanzeige für kleinanzeigen.de freundlich, sachlich und gut lesbar auf {(Loc.IsEnglish ? "Englisch" : "Deutsch")} um. " +
                          "Verwende ausschließlich die Angaben aus dem Text – erfinde keine Eigenschaften, Mängel oder Zubehörteile dazu. " +
                          "Behalte Preis, VB/Festpreis, Übergabe, Rechnungs-/Garantiehinweis und den letzten Satz zur Sachmängelhaftung inhaltlich bei. " +
                          "Aufzählungen dürfen mit • bleiben. Antworte nur mit dem Anzeigentext, ohne Titel und ohne Einleitung.\n\n" + BodyBox.Text;
