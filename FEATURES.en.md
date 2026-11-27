@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 27.11.2026 · version 1.22.1 · German version: `FEATURES.md`
+As of 27.11.2026 · version 1.22.2 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -13,7 +13,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Device catalog** | All devices with search, filters (category, status), sorting, favourites; list view (default) or tiles. |
 | **Device details** | Images (import, drag from the browser, Ctrl+V), formatted notes, specifications, purchase & warranty, documents, firmware & linked software, links, maintenance. The back link returns to the page you came from. |
 | **New device from a shop** | Take over name, manufacturer, category, price, description, specifications and product photo from the product page of a registered shop (Thomann, Music Store, your own); a copied link is recognised automatically, favourite shops offer "Search at …". |
-| **Shops** | Shop list in the settings with favourites and a fetch test; price comparison in the favourite shops from the wishlist. |
+| **Shops** | Shop list in the settings (pre-filled with Thomann, Music Store, Just Music, Kirstein, Session, Musik Produktiv, Schneidersladen, Bax-Shop, Gear4music and others) with favourites and a fetch test; shops with bot protection are read via the Edge engine (WebView2); price comparison in the favourite shops from the wishlist. |
 | **Image gallery** | All device images as tiles with search and filters; a click opens the device. |
 | **Serial number, purchase & warranty** | Serial number, purchase date, dealer, price, warranty (can be calculated from the purchase date) and receipts per device. |
 | **Wishlist** | Wanted devices with target price and dealer link; move to the inventory as bought with one click. |

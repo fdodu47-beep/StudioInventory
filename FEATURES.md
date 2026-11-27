@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 27.11.2026 · Version 1.22.1 · English version: `FEATURES.en.md`
+Stand: 27.11.2026 · Version 1.22.2 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -13,7 +13,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Gerätekatalog** | Alle Geräte mit Suche, Filter (Kategorie, Status), Sortierung, Favoriten; Listenansicht (Standard) oder Kacheln. |
 | **Gerätedetails** | Bilder (Import, Ziehen aus dem Browser, Strg+V), Notizen mit Formatierung, technische Daten, Kauf & Garantie, Dokumente, Firmware & verknüpfte Software, Links, Wartung. Zurück-Link führt zur Herkunftsseite. |
 | **Neues Gerät aus einem Shop** | Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto aus der Produktseite eines eingetragenen Shops (Thomann, Music Store, eigene) übernehmen; ein kopierter Link wird automatisch erkannt, Favoriten-Shops bieten „Bei … suchen“. |
-| **Shops** | Shop-Liste in den Einstellungen mit Favoriten und Abruf-Test; Preisvergleich in den Favoriten-Shops aus der Wishlist. |
+| **Shops** | Shop-Liste in den Einstellungen (vorbelegt u. a. Thomann, Music Store, Just Music, Kirstein, Session, Musik Produktiv, Schneidersladen, Bax-Shop, Gear4music) mit Favoriten und Abruf-Test; Shops mit Bot-Schutz werden über die Edge-Engine (WebView2) gelesen; Preisvergleich in den Favoriten-Shops aus der Wishlist. |
 | **Bildergalerie** | Alle Gerätebilder als Kacheln mit Suche und Filtern; Klick öffnet das Gerät. |
 | **Seriennummer, Kauf & Garantie** | Seriennummer, Kaufdatum, Händler, Preis, Garantie (aus Kaufdatum berechenbar) und Kaufbelege je Gerät. |
 | **Wishlist** | Wunschgeräte mit Zielpreis und Händler-Link; mit einem Klick als gekauft ins Inventar übernehmen. |

@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 27.11.2026 · current version: 1.22.1 · German version: `ROADMAP.md`
+As of 27.11.2026 · current version: 1.22.2 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -51,6 +51,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
+- [x] Shop fetch via the Edge engine when a shop blocks bots (Music Store), more shops suggested (1.22.2)
 - [x] Image gallery, shops with favourites and fetch test, date picker with calendar (1.22.0)
 - [x] Folder structure unified: Data (with Backups), Source (source code, updated after every build) (1.21.0)
 - [x] Bilingual interface (German/English, switch in the settings) and configurable storage folders (1.20.0)

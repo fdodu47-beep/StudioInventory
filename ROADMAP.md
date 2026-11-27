@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 27.11.2026 · aktuelle Version: 1.22.1 · English version: `ROADMAP.en.md`
+Stand: 27.11.2026 · aktuelle Version: 1.22.2 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -52,6 +52,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Shop-Abruf über die Edge-Engine bei Bot-Schutz (Music Store), weitere Shops vorgeschlagen (1.22.2)
 - [x] Bildergalerie, Shops mit Favoriten und Abruf-Test, Datumsauswahl per Kalender (1.22.0)
 - [x] Ordnerstruktur vereinheitlicht: Data (mit Backups), Source (Quellcode, nach jedem Build aktualisiert) (1.21.0)
 - [x] Oberfläche zweisprachig (Deutsch/Englisch, Umschaltung in den Einstellungen) und einstellbare Ablageordner (1.20.0)

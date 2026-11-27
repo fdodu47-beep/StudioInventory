@@ -2,7 +2,7 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
-## Nächste Version (in Arbeit, noch nicht gebaut)
+## 1.22.2 – 27.11.2026
 - **Music Store & andere Shops mit Bot-Schutz:** Lehnt ein Shop den Abruf ab (z. B. „403 Forbidden“), lädt das Programm
   die Produktseite unsichtbar mit der Edge-Engine (WebView2, in Windows 11 enthalten) und liest die Daten von dort.
 - **Weitere Shops vorgeschlagen:** Just Music, Musikhaus Kirstein, Session, Musik Produktiv, Schneidersladen, Bax-Shop und
