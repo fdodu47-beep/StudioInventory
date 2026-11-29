@@ -2,7 +2,7 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
-## Nächste Version (in Arbeit, noch nicht gebaut)
+## 1.24.0 – 29.11.2026
 - **Internationalisierung (i18n/l10n):**
   - Sprachdateien je Sprache (`Localization/de.txt` als Vorlage aller Texte, `en.txt` Englisch), Verfahren wie gettext:
     der deutsche Text ist der Schlüssel; eine weitere Sprache braucht nur eine neue Datei.

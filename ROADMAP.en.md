@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 29.11.2026 · current version: 1.23.2 · German version: `ROADMAP.md`
+As of 29.11.2026 · current version: 1.24.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -11,16 +11,6 @@ Completed items are ticked off and marked with the version in which they were im
   Who has what since when; marked in overview and catalog, return note.
 
 ## Priority 2 – everyday use & setup
-
-- [ ] **Internationalisation (i18n/l10n)**
-  Real multi-language support instead of dictionary translation:
-  texts via keys with one language file per language (more languages = just a new file);
-  date, number and currency formats by language/region;
-  categories, statuses and types stored as neutral codes in the database (automatic conversion);
-  singular/plural;
-  switching language without a restart;
-  PDF reports and ad texts in the selected language.
-  Basis for the later port to other platforms.
 
 - [ ] **Check firmware updates online**
   Query the latest firmware version from the manufacturer and compare it with the installed version or the update file in the Firmware folder.
@@ -83,6 +73,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
+- [x] Internationalisation (i18n/l10n) using the gettext approach: one language file per language (de.txt = template), dates/numbers/prices by region (DE, UK, US), singular/plural, switching language and region without a restart, PDFs and ad texts in the selected language (1.24.0)
 - [x] Files reorganised: page "Files" with documents, firmware (with update files and version detection), software & drivers (several devices per software), sounds & presets with notes; automatic conversion (1.23.0)
 - [x] Shop fetch via the Edge engine when a shop blocks bots (Music Store), more shops suggested (1.22.2)
 - [x] Image gallery, shops with favourites and fetch test, date picker with calendar (1.22.0)

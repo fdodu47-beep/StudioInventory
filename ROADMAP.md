@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 29.11.2026 · aktuelle Version: 1.23.2 · English version: `ROADMAP.en.md`
+Stand: 29.11.2026 · aktuelle Version: 1.24.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -11,16 +11,6 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
   Wer hat was seit wann; Kennzeichnung in Übersicht und Katalog, Rückgabe-Vermerk.
 
 ## Priorität 2 – Alltag & Setup
-
-- [ ] **Internationalisierung (i18n/l10n)**
-  Echte Mehrsprachigkeit statt Übersetzung per Wörterbuch:
-  Texte über Schlüssel mit einer Sprachdatei je Sprache (weitere Sprachen = nur eine neue Datei);
-  Datum, Zahlen und Währung nach Sprache/Region;
-  Kategorien, Status und Typen als neutrale Codes in der Datenbank (automatische Umstellung);
-  Einzahl/Mehrzahl;
-  Sprachwechsel ohne Neustart;
-  PDF-Berichte und Anzeigentexte in der gewählten Sprache.
-  Grundlage für die spätere Portierung auf andere Plattformen.
 
 - [ ] **Firmware-Updates online prüfen**
   Neueste Firmware-Version beim Hersteller abfragen und mit dem Stand bzw. der Update-Datei im Ordner Firmware vergleichen.
@@ -84,6 +74,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Internationalisierung (i18n/l10n) nach dem gettext-Verfahren: Sprachdateien je Sprache (de.txt = Vorlage), Datum/Zahlen/Preise nach Region (DE, UK, US), Einzahl/Mehrzahl, Sprach- und Regionswechsel ohne Neustart, PDFs und Anzeigentexte in der gewählten Sprache (1.24.0)
 - [x] Dateien neu geordnet: Seite „Dateien“ mit Dokumente, Firmware (mit Update-Dateien und Versionserkennung), Software & Treiber (mehrere Geräte je Software), Sounds & Presets mit Notizen; automatische Umstellung (1.23.0)
 - [x] Shop-Abruf über die Edge-Engine bei Bot-Schutz (Music Store), weitere Shops vorgeschlagen (1.22.2)
 - [x] Bildergalerie, Shops mit Favoriten und Abruf-Test, Datumsauswahl per Kalender (1.22.0)
