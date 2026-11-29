@@ -1321,3 +1321,4 @@ Handbuch als PDF	Manuel en PDF
 Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	Enregistrer ou imprimer le manuel complet dans la langue choisie en PDF
 In der Hilfe suchen …	Rechercher dans l'aide …
 Zurück zur Hilfe	Retour à l'aide
+{0} Gerät	{0} appareil

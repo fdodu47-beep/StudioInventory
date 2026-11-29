@@ -1359,3 +1359,4 @@ Handbuch als PDF	Handbuch als PDF
 Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken
 In der Hilfe suchen …	In der Hilfe suchen …
 Zurück zur Hilfe	Zurück zur Hilfe
+{0} Gerät	{0} Gerät

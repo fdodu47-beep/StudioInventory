@@ -1376,3 +1376,4 @@ Handbuch als PDF	Manual as PDF
 Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	Save or print the complete manual in the selected language as PDF
 In der Hilfe suchen …	Search the help …
 Zurück zur Hilfe	Back to help
+{0} Gerät	{0} device

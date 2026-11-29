@@ -1321,3 +1321,4 @@ Handbuch als PDF	Handleiding als pdf
 Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	De volledige handleiding in de gekozen taal als pdf opslaan of afdrukken
 In der Hilfe suchen …	Zoeken in de help …
 Zurück zur Hilfe	Terug naar de help
+{0} Gerät	{0} apparaat

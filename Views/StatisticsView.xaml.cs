@@ -44,7 +44,7 @@ public partial class StatisticsView : UserControl
         double maxCat = byCat.Count > 0 ? Math.Max(1, byCat.Max(x => x.Value)) : 1;
         CategoryBars.ItemsSource = byCat.Select(x => new BarItem
         {
-            Label = $"{x.Label} ({x.Count})", ValueText = Fmt.Price(x.Value), Fraction = x.Value / maxCat
+            Label = $"{Loc.T(x.Label)} ({x.Count})", ValueText = Fmt.Price(x.Value), Fraction = x.Value / maxCat
         }).ToList();
 
         // Geräte nach Hersteller
@@ -54,7 +54,7 @@ public partial class StatisticsView : UserControl
         double maxMan = byMan.Count > 0 ? byMan.Max(x => x.Count) : 1;
         ManufacturerBars.ItemsSource = byMan.Select(x => new BarItem
         {
-            Label = x.Label, ValueText = x.Count == 1 ? "1 Gerät" : $"{x.Count} Geräte", Fraction = x.Count / maxMan,
+            Label = x.Label, ValueText = Loc.N(x.Count, "{0} Gerät", "{0} Geräte"), Fraction = x.Count / maxMan,
             Fill = Brushes2.Make("#5AA9F0")
         }).ToList();
 
