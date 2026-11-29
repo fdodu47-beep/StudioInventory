@@ -1322,3 +1322,18 @@ Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	
 In der Hilfe suchen …	Rechercher dans l'aide …
 Zurück zur Hilfe	Retour à l'aide
 {0} Gerät	{0} appareil
+# --- 1.27.0 Installer je Plattform
+Installer (je Plattform, z. B. Windows und macOS; Ablage im Ordner Software)	Installeurs (par plateforme, p. ex. Windows et macOS ; rangés dans le dossier Software)
+Installer hinzufügen …	Ajouter un installeur …
+Kein Installer. Die Plattform wird an der Endung erkannt (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux).	Aucun installeur. La plateforme est reconnue à l'extension (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux).
+Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage|Alle Dateien (*.*)|*.*	Installeurs (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage|Tous les fichiers (*.*)|*.*
+wird beim Speichern abgelegt	sera rangé à l'enregistrement
+Datei fehlt	Fichier manquant
+Plattform (an Endung bzw. Dateiname erkannt, änderbar)	Plateforme (reconnue à l'extension ou au nom du fichier, modifiable)
+Alle Plattformen	Toutes plateformes
+Aus der Liste entfernen (die Datei bleibt erhalten)	Retirer de la liste (le fichier est conservé)
+Installer ({0})	Installeur ({0})
+Installer ({0}) starten / öffnen	Lancer / ouvrir l'installeur ({0})
+Installer ({0}) im Explorer anzeigen	Afficher l'installeur ({0}) dans l'Explorateur
+{0} weitere Installer in die Installer-Liste übernommen	{0} installeurs supplémentaires repris dans la liste des installeurs
+Installer	Installeur

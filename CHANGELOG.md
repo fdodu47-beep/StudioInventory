@@ -2,6 +2,21 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.27.0 – 29.11.2026
+- **Installer je Plattform:** Eine Software kann jetzt beliebig viele Installer haben, z. B. Windows und macOS.
+  - Im Bearbeiten-Fenster ersetzt eine **Installer-Liste** das bisherige Einzelfeld („Installer hinzufügen …“, mehrere
+    Dateien auf einmal). Die Plattform wird an der Endung erkannt (.exe/.msi → Windows, .dmg/.pkg → macOS,
+    .deb/.AppImage → Linux; bei .zip/.iso an Hinweisen wie „mac“ oder „win“ im Dateinamen) und ist je Eintrag änderbar.
+  - Anzeige als „Installer (Windows)“ / „Installer (macOS)“ in den Menüs der Seiten Software, Dateien und Gerätedetails;
+    der Explorer-Knopf in der Software-Liste bietet bei mehreren Installern eine Auswahl.
+  - **Checkliste Neuinstallation:** je Rechner nur der passende Installer (Rechnername mit „mac“ → macOS, sonst Windows),
+    für alle Rechner alle Installer mit Plattform.
+  - Der Start-Scan hängt weitere Installer (z. B. das .pkg neben dem .exe) an dieselbe Software statt an die Dokumente.
+  - Einmalige Umstellung: bisherige Software-Dokumente vom Typ „Installer“ wandern in die Installer-Liste (vorher Sicherung
+    „vor-installer-liste“). Der Haupt-Installer (Windows) steht weiterhin auch im alten Feld, damit ältere Versionen auf
+    einem anderen Rechner ihn sehen.
+- Statistik: Kategorienamen und „x Geräte“ werden jetzt übersetzt (mit Einzahl/Mehrzahl).
+
 ## 1.26.0 – 29.11.2026
 - **Hilfe & Handbuch:** neuer Menüpunkt **Hilfe** mit Inhaltsverzeichnis und Suche; **F1** öffnet auf jeder Seite den
   passenden Abschnitt (in den Gerätedetails „Gerätedetails“). **„Handbuch als PDF“** erzeugt aus demselben Text das

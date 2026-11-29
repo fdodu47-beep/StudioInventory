@@ -685,12 +685,14 @@ public partial class DeviceDetailView : UserControl
             var pill = new Border { CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3, 10, 3), BorderThickness = new Thickness(1), BorderBrush = sw.StatusBrush, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 4, 0) };
             pill.Child = new TextBlock { Text = sw.Status, FontSize = 12.5, Foreground = sw.StatusBrush };
             Grid.SetColumn(pill, 1); g.Children.Add(pill);
-            var installer = sw.InstallerPath;
             var acts = new List<(string, Action)> { ("Bearbeiten", () => EditSoftware(id)) };
-            if (!string.IsNullOrWhiteSpace(installer))
+            var installers = sw.Installers.OrderBy(i => InstallerPlatforms.Order(i.Platform)).ToList();
+            foreach (var i in installers)
             {
-                acts.Add(("Installer starten / öffnen", () => OpenFile(installer)));
-                acts.Add(("Im Explorer anzeigen", () => Shell.ShowInExplorer(installer)));
+                var path = i.Path;
+                var multi = installers.Count > 1 && i.Platform.Length > 0;
+                acts.Add((multi ? $"Installer ({i.Platform}) starten / öffnen" : "Installer starten / öffnen", () => OpenFile(path)));
+                acts.Add((multi ? $"Installer ({i.Platform}) im Explorer anzeigen" : "Im Explorer anzeigen", () => Shell.ShowInExplorer(path)));
             }
             acts.Add(("Verknüpfung mit diesem Gerät lösen", () => { App.Db.UnlinkSoftwareDevice(id, _id); RenderSoftware(App.Db.GetSoftwareForDevice(_id)); }));
             var menu = MenuButton(acts.ToArray());

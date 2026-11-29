@@ -208,14 +208,23 @@ public partial class DocumentsView : UserControl
 
         foreach (var s in list)
         {
+            var installers = s.Installers.OrderBy(i => InstallerPlatforms.Order(i.Platform)).ToList();
             var file = string.IsNullOrWhiteSpace(s.InstallerPath) ? "" : System.IO.Path.GetFileName(s.InstallerPath);
             var ext = string.IsNullOrEmpty(file) ? "–" : (System.IO.Path.GetExtension(file).TrimStart('.').ToUpperInvariant() is { Length: > 0 } e ? e : "EXE");
-            var meta = string.Join("  ·  ", new[] { s.Type, string.IsNullOrWhiteSpace(s.Version) ? "" : "v" + s.Version.TrimStart('v', 'V'), file }.Where(x => !string.IsNullOrWhiteSpace(x)));
-            var actions = new List<(string, Action)> { ("Bearbeiten", () => EditSoftware(s.Id)) };
-            if (file.Length > 0)
+            var files = installers.Count switch
             {
-                actions.Add(("Installer starten / öffnen", () => OpenFile(s.InstallerPath)));
-                actions.Add(("Im Explorer anzeigen", () => Shell.ShowInExplorer(s.InstallerPath)));
+                0 => "",
+                1 => installers[0].FileName,
+                _ => string.Join("  ·  ", installers.Select(i => (i.Platform.Length > 0 ? i.Platform : Loc.T("Alle Plattformen")) + ": " + i.FileName))
+            };
+            var meta = string.Join("  ·  ", new[] { s.Type, string.IsNullOrWhiteSpace(s.Version) ? "" : "v" + s.Version.TrimStart('v', 'V'), files }.Where(x => !string.IsNullOrWhiteSpace(x)));
+            var actions = new List<(string, Action)> { ("Bearbeiten", () => EditSoftware(s.Id)) };
+            foreach (var i in installers)
+            {
+                var path = i.Path;
+                var multi = installers.Count > 1 && i.Platform.Length > 0;
+                actions.Add((multi ? $"Installer ({i.Platform}) starten / öffnen" : "Installer starten / öffnen", () => OpenFile(path)));
+                actions.Add((multi ? $"Installer ({i.Platform}) im Explorer anzeigen" : "Im Explorer anzeigen", () => Shell.ShowInExplorer(path)));
             }
             var ownerName = s.DeviceNames.Count switch { 0 => "", 1 => s.DeviceNames[0], _ => Loc.F("{0} Geräte", s.DeviceNames.Count) };
             var firstDev = s.DeviceId ?? 0;

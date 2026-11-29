@@ -52,7 +52,10 @@ public class Software
     public string InstallPath { get; set; } = "";
     public double? SizeGb { get; set; }
     public string DownloadUrl { get; set; } = "";
+    /// <summary>Haupt-Installer (Windows bzw. erster Eintrag); alle Installer in <see cref="Installers"/>.</summary>
     public string InstallerPath { get; set; } = "";
+    /// <summary>Alle Installer (ab 1.27.0), z. B. Windows und macOS.</summary>
+    public List<SoftwareInstaller> Installers { get; set; } = new();
     public string Requirements { get; set; } = "";
 
     /// <summary>Erstes verknüpftes Gerät (Kompatibilität); alle Geräte in <see cref="DeviceIds"/>.</summary>
@@ -123,6 +126,65 @@ public class Software
     };
 
     public string PriceText => Price.HasValue ? Fmt.Price(Price) : (LicenseType == "Kostenlos" ? "kostenlos" : "–");
+}
+
+/// <summary>Installer-Datei einer Software für eine Plattform (ab 1.27.0).</summary>
+public class SoftwareInstaller
+{
+    public long Id { get; set; }
+    public long SoftwareId { get; set; }
+    public string Path { get; set; } = "";
+    /// <summary>Von Hand gewählte Plattform; leer = an Endung bzw. Dateiname erkannt, „-“ = alle Plattformen.</summary>
+    public string PlatformOverride { get; set; } = "";
+    public string Version { get; set; } = "";
+    public DateTime AddedAt { get; set; } = DateTime.Now;
+
+    public string Platform => string.IsNullOrWhiteSpace(PlatformOverride) ? InstallerPlatforms.Detect(Path)
+                            : PlatformOverride == "-" ? InstallerPlatforms.Any : PlatformOverride;
+    public string FileName => System.IO.Path.GetFileName(Path ?? "");
+    public string VersionText => !string.IsNullOrWhiteSpace(Version) ? Version : FwVersion.FromFileName(Path ?? "") ?? "";
+    /// <summary>„Installer (macOS)“ bzw. „Installer“, wenn die Plattform offen ist (deutscher Text, Übersetzung über Loc).</summary>
+    public string Label => InstallerPlatforms.Label(Platform);
+}
+
+/// <summary>Plattformen für Installer und ihre Erkennung.</summary>
+public static class InstallerPlatforms
+{
+    public const string Windows = "Windows", MacOS = "macOS", Linux = "Linux", Any = "";
+    public static readonly string[] All = { Windows, MacOS, Linux, Any };
+
+    /// <summary>Plattform aus Endung bzw. Dateiname: .exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.rpm/.AppImage → Linux;
+    /// bei .zip/.iso usw. entscheiden Hinweise im Namen (mac, osx, win, linux); sonst leer (alle bzw. unbekannt).</summary>
+    public static string Detect(string path)
+    {
+        var name = System.IO.Path.GetFileName(path ?? "").ToLowerInvariant();
+        var ext = System.IO.Path.GetExtension(name);
+        switch (ext)
+        {
+            case ".exe": case ".msi": case ".msix": case ".appx": return Windows;
+            case ".dmg": case ".pkg": case ".mpkg": return MacOS;
+            case ".deb": case ".rpm": case ".appimage": case ".snap": case ".flatpak": return Linux;
+        }
+        var stem = System.Text.RegularExpressions.Regex.Replace(System.IO.Path.GetFileNameWithoutExtension(name), @"[^a-z0-9]+", " ");
+        bool Has(string rx) => System.Text.RegularExpressions.Regex.IsMatch(" " + stem + " ", rx);
+        if (Has(@"\s(mac|macos|osx|darwin|apple|universal\s?mac)\s") || stem.Contains("macos") || stem.Contains("osx")) return MacOS;
+        if (Has(@"\s(win|win32|win64|windows|x64\s?win)\s") || stem.Contains("windows")) return Windows;
+        if (Has(@"\s(linux|ubuntu|debian)\s")) return Linux;
+        return Any;
+    }
+
+    /// <summary>Plattform eines Rechners nach seinem Namen (enthält „mac“ → macOS, „linux“ → Linux, sonst Windows).</summary>
+    public static string OfComputer(string computer)
+    {
+        var c = (computer ?? "").ToLowerInvariant();
+        if (c.Contains("mac")) return MacOS;
+        if (c.Contains("linux") || c.Contains("ubuntu")) return Linux;
+        return Windows;
+    }
+
+    public static string Label(string platform) => string.IsNullOrEmpty(platform) ? "Installer" : $"Installer ({platform})";
+    public static string Name(string platform) => string.IsNullOrEmpty(platform) ? "Alle Plattformen" : platform;
+    public static int Order(string platform) => platform switch { Windows => 0, MacOS => 1, Linux => 2, _ => 3 };
 }
 
 public class SoftwareDocument

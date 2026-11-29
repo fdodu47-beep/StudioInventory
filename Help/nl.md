@@ -100,7 +100,8 @@ Alles wat op je computers draait: DAW, plug-ins, samplebibliotheken, editors, dr
 
 - **Licentie:** soort, licentiebeheer (iLok, Native Access …), account (e-mail), licentiesleutel (verborgen; tonen/kopiëren), activeringen, overdraagbaarheid. Wachtwoorden worden bewust niet opgeslagen.
 - **Abonnementen:** verlenging, kosten per jaar en opzegtermijn – melding 60 dagen van tevoren.
-- **Installatie:** op welke computer (de huidige is gemarkeerd), pad, grootte, installatiebestand, downloadpagina, systeemvereisten.
+- **Installatie:** op welke computer (de huidige is gemarkeerd), pad, grootte, downloadpagina, systeemvereisten.
+- **Installatiebestanden:** zoveel installatiebestanden per software als nodig, bijv. voor Windows en macOS. Het platform wordt aan de extensie herkend (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux; bij .zip aan de bestandsnaam) en kan in de lijst worden gewijzigd. De checklist herinstallatie toont per computer het passende installatiebestand.
 - **Apparaten:** één programma kan bij meerdere apparaten horen (bijv. één driver voor twee apparaten).
 - **Checklist herinstallatie:** pdf per computer – eerst licentiebeheer en accounts, daarna elk programma om af te vinken.
 
@@ -110,7 +111,7 @@ De pagina „Bestanden” toont alle bestanden van je studio in vier tabbladen:
 
 - **Documenten:** handleidingen, snelstartgidsen, facturen en aankoopbewijzen.
 - **Firmware:** firmware-items van alle apparaten met hun bestanden; de rol van een bestand (update, changelog, instructies, updateprogramma) wijzig je via het menu.
-- **Software en drivers:** alle software met installatiebestand en apparaten.
+- **Software en drivers:** alle software met de installatiebestanden (per platform) en apparaten.
 - **Sounds en presets:** SysEx-bestanden, presets en samplepacks met notities.
 
 Elke regel heeft een menu (⋯) met Openen, Weergeven in Verkenner en Verwijderen; „Map openen” springt naar de bijbehorende opslagmap.

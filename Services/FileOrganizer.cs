@@ -69,9 +69,9 @@ public static class FileOrganizer
             App.Db.AddSound(new SoundItem { SoftwareId = softwareId, Title = Path.GetFileName(path), Path = path, Kind = SoundItem.KindOf(path), AddedAt = DateTime.Now });
             return;
         }
-        var sw = App.Db.GetSoftware(softwareId);
-        if (sw != null && string.IsNullOrWhiteSpace(sw.InstallerPath) && FileLibrary.IsInstaller(path))
-            App.Db.SetInstallerPath(softwareId, path);
+        // Installer (auch weitere Plattformen, z. B. .pkg/.dmg für macOS) → Installer-Liste
+        if (FileLibrary.IsInstaller(path))
+            App.Db.AddInstaller(softwareId, path);
         else
         {
             var described = Helpers.FileStore.Describe(path).DocType;
@@ -102,13 +102,14 @@ public static class FileOrganizer
         // nur dieselbe Datei oder derselbe Treiber in anderer Version (gleicher Name ohne Versionsnummer) gilt als vorhanden –
         // keine unscharfe Namenssuche, sonst passt z. B. „… Treiber“ auf jede Datei im Ordner Treiber
         var stem = FileLibrary.GuessSoftware(path).Name;
-        var existing = all.FirstOrDefault(s => string.Equals(s.InstallerPath, path, StringComparison.OrdinalIgnoreCase))
-                       ?? all.FirstOrDefault(s => s.IsDriver && !string.IsNullOrWhiteSpace(s.InstallerPath)
-                                                  && string.Equals(FileLibrary.GuessSoftware(s.InstallerPath).Name, stem, StringComparison.OrdinalIgnoreCase));
+        bool HasFile(Models.Software s) => s.Installers.Any(i => string.Equals(i.Path, path, StringComparison.OrdinalIgnoreCase));
+        var existing = all.FirstOrDefault(HasFile)
+                       ?? all.FirstOrDefault(s => s.IsDriver && s.Installers.Any(i =>
+                                                  string.Equals(FileLibrary.GuessSoftware(i.Path).Name, stem, StringComparison.OrdinalIgnoreCase)));
         if (existing != null)
         {
             foreach (var d in ids) App.Db.LinkSoftwareDevice(existing.Id, d);
-            if (!string.Equals(existing.InstallerPath, path, StringComparison.OrdinalIgnoreCase)) AttachToSoftware(existing.Id, path);
+            if (!HasFile(existing)) AttachToSoftware(existing.Id, path);
             return existing;
         }
         bool driver = FileLibrary.KindOf(path) == FileLibrary.KindDrivers || Helpers.FileStore.Describe(path).DocType == "Treiber";

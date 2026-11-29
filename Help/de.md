@@ -100,7 +100,8 @@ Alles, was auf deinen Rechnern läuft: DAW, Plugins, Sample-Libraries, Editoren,
 
 - **Lizenz:** Art, Lizenz-Manager (iLok, Native Access …), Konto (E-Mail), Lizenzschlüssel (verdeckt; Anzeigen/Kopieren), Aktivierungen, Übertragbarkeit. Passwörter werden bewusst nicht gespeichert.
 - **Abos:** Verlängerung, Kosten pro Jahr und Kündigungsfrist – Hinweise 60 Tage vorher.
-- **Installation:** auf welchem Rechner (der aktuelle ist markiert), Pfad, Größe, Installer-Datei, Download-Seite, Systemanforderungen.
+- **Installation:** auf welchem Rechner (der aktuelle ist markiert), Pfad, Größe, Download-Seite, Systemanforderungen.
+- **Installer:** beliebig viele Installer-Dateien je Software, z. B. für Windows und macOS. Die Plattform wird an der Endung erkannt (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux; bei .zip am Dateinamen) und lässt sich in der Liste ändern. Die Checkliste Neuinstallation zeigt je Rechner den passenden Installer.
 - **Geräte:** eine Software kann zu mehreren Geräten gehören (z. B. ein Treiber für zwei Geräte).
 - **Checkliste Neuinstallation:** PDF je Rechner – erst Lizenz-Manager und Konten, dann jede Software zum Abhaken.
 
@@ -110,7 +111,7 @@ Die Seite „Dateien“ zeigt alle Dateien deines Studios in vier Reitern:
 
 - **Dokumente:** Handbücher, Kurzanleitungen, Rechnungen und Belege.
 - **Firmware:** Firmware-Einträge aller Geräte mit ihren Dateien; Rolle einer Datei (Update, Changelog, Anleitung, Update-Tool) per Menü änderbar.
-- **Software & Treiber:** alle Software mit Installer-Datei und Geräten.
+- **Software & Treiber:** alle Software mit ihren Installern (je Plattform) und Geräten.
 - **Sounds & Presets:** SysEx-Dateien, Presets und Sample-Packs mit Notiz.
 
 Jede Zeile hat ein Menü (⋯) mit Öffnen, Im Explorer anzeigen und Entfernen; „Ordner öffnen“ springt in den passenden Ablageordner.

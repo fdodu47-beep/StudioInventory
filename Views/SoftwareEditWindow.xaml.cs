@@ -23,6 +23,7 @@ public partial class SoftwareEditWindow : Window
     private readonly List<long> _removedDocs = new();
     private readonly Dictionary<string, CheckBox> _pcs = new();
     private readonly List<long> _deviceIds = new();
+    private readonly List<SoftwareInstaller> _installers = new();
     private List<DeviceChoice> _allDevices = new();
     private bool _renderingDevices;
 
@@ -136,7 +137,10 @@ public partial class SoftwareEditWindow : Window
 
         InstallPathBox.Text = s.InstallPath;
         SizeBox.Text = s.SizeGb?.ToString("0.##", Fmt.UI) ?? "";
-        InstallerBox.Text = s.InstallerPath;
+        _installers.AddRange(s.Installers.Select(i => new SoftwareInstaller
+            { Id = i.Id, Path = i.Path, PlatformOverride = i.PlatformOverride, Version = i.Version, AddedAt = i.AddedAt }));
+        if (_installers.Count == 0 && !string.IsNullOrWhiteSpace(s.InstallerPath)) _installers.Add(new SoftwareInstaller { Path = s.InstallerPath });
+        RenderInstallers();
         DownloadBox.Text = s.DownloadUrl;
         RequirementsBox.Text = s.Requirements;
         NotesBox.Text = s.Notes;
@@ -223,27 +227,78 @@ public partial class SoftwareEditWindow : Window
         var dlg = new OpenFileDialog
         {
             Title = Loc.T("Installer auswählen"),
-            Filter = Loc.T("Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*")
+            Multiselect = true,
+            Filter = Loc.T("Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage|Alle Dateien (*.*)|*.*")
         };
-        var start = !string.IsNullOrWhiteSpace(InstallerBox.Text) ? Path.GetDirectoryName(InstallerBox.Text) : Services.FileLibrary.Software;
+        var last = _installers.LastOrDefault()?.Path;
+        var start = !string.IsNullOrWhiteSpace(last) ? Path.GetDirectoryName(last) : Services.FileLibrary.Software;
         try { if (start != null && Directory.Exists(start)) dlg.InitialDirectory = Path.GetFullPath(start); } catch { }
-        if (dlg.ShowDialog(this) == true)
+        if (dlg.ShowDialog(this) != true) return;
+        foreach (var f in dlg.FileNames)
         {
-            InstallerBox.Text = dlg.FileName;
+            if (_installers.Any(i => string.Equals(i.Path, f, StringComparison.OrdinalIgnoreCase))) continue;
+            _installers.Add(new SoftwareInstaller { Path = f, AddedAt = DateTime.Now });
             // Version aus dem Dateinamen übernehmen, wenn noch leer (z. B. OXI_Desktop_v2.1.0_Installer.exe)
             if (string.IsNullOrWhiteSpace(VersionBox.Text))
             {
-                var m = System.Text.RegularExpressions.Regex.Match(Path.GetFileName(dlg.FileName), @"v?(\d+\.\d+(?:\.\d+){0,2})");
+                var m = System.Text.RegularExpressions.Regex.Match(Path.GetFileName(f), @"v?(\d+\.\d+(?:\.\d+){0,2})");
                 if (m.Success) VersionBox.Text = m.Groups[1].Value;
             }
         }
+        RenderInstallers();
     }
 
-    private void ShowInstaller_Click(object sender, RoutedEventArgs e)
+    /// <summary>Installer-Liste: Datei, Plattform (änderbar), Version, Explorer, Entfernen.</summary>
+    private void RenderInstallers()
     {
-        var p = InstallerBox.Text.Trim();
-        if (File.Exists(p)) Shell.ShowInExplorer(p);
-        else ShowError("Installer nicht gefunden.");
+        InstallersPanel.Children.Clear();
+        foreach (var inst in _installers.OrderBy(i => InstallerPlatforms.Order(i.Platform)).ThenBy(i => i.FileName, StringComparer.CurrentCultureIgnoreCase))
+        {
+            var i = inst;
+            var g = new Grid { Margin = new Thickness(0, 0, 0, 6) };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+            var open = new Button { Style = (Style)FindResource("LinkButton"), HorizontalAlignment = HorizontalAlignment.Left, ToolTip = i.Path };
+            var sp = new StackPanel { Orientation = Orientation.Horizontal };
+            sp.Children.Add(new TextBlock { Style = (Style)FindResource("Icon"), Text = "\uE896", Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center });
+            sp.Children.Add(new TextBlock { Text = i.FileName, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
+            var info = new List<string>();
+            if (!string.IsNullOrWhiteSpace(i.VersionText)) info.Add("v" + i.VersionText.TrimStart('v', 'V'));
+            if (i.Id == 0 && !Services.FileLibrary.IsInLibrary(i.Path)) info.Add("wird beim Speichern abgelegt");
+            else if (!File.Exists(i.Path)) info.Add("Datei fehlt");
+            if (info.Count > 0)
+                sp.Children.Add(new TextBlock { Text = "   " + string.Join("  ·  ", info), Style = (Style)FindResource("Muted"), FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center });
+            open.Content = sp;
+            open.Click += (_, _) => { if (File.Exists(i.Path)) Shell.ShowInExplorer(i.Path); else ShowError("Installer nicht gefunden."); };
+            g.Children.Add(open);
+
+            var box = new ComboBox { Width = 170, Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+                ToolTip = Loc.T("Plattform (an Endung bzw. Dateiname erkannt, änderbar)") };
+            foreach (var pl in InstallerPlatforms.All) box.Items.Add(new ComboBoxItem { Content = Loc.T(InstallerPlatforms.Name(pl)), Tag = pl });
+            box.SelectedIndex = Array.IndexOf(InstallerPlatforms.All, i.Platform) is var ix and >= 0 ? ix : 3;
+            box.SelectionChanged += (_, _) =>
+            {
+                var pl = (box.SelectedItem as ComboBoxItem)?.Tag as string ?? "";
+                i.PlatformOverride = pl == InstallerPlatforms.Detect(i.Path) ? "" : (pl.Length == 0 ? "-" : pl);
+            };
+            Grid.SetColumn(box, 1);
+            g.Children.Add(box);
+
+            var ex = new Button { Style = (Style)FindResource("IconButton"), Content = "\uE838", ToolTip = Loc.T("Im Explorer zeigen"), Margin = new Thickness(6, 0, 0, 0) };
+            ex.Click += (_, _) => { if (File.Exists(i.Path)) Shell.ShowInExplorer(i.Path); else ShowError("Installer nicht gefunden."); };
+            Grid.SetColumn(ex, 2);
+            g.Children.Add(ex);
+
+            var rm = new Button { Style = (Style)FindResource("RowRemove"), ToolTip = Loc.T("Aus der Liste entfernen (die Datei bleibt erhalten)") };
+            rm.Click += (_, _) => { _installers.Remove(i); RenderInstallers(); };
+            Grid.SetColumn(rm, 3);
+            g.Children.Add(rm);
+            InstallersPanel.Children.Add(g);
+        }
+        NoInstallers.Visibility = _installers.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void OpenDownload_Click(object sender, RoutedEventArgs e)
@@ -378,12 +433,19 @@ public partial class SoftwareEditWindow : Window
         s.InstalledOn = string.Join(",", _pcs.Where(kv => kv.Value.IsChecked == true).Select(kv => kv.Key));
         s.InstallPath = InstallPathBox.Text.Trim();
         s.SizeGb = size;
-        s.InstallerPath = InstallerBox.Text.Trim().Trim('"');
-        if (s.InstallerPath.Length > 0 && File.Exists(s.InstallerPath) && !Services.FileLibrary.IsInLibrary(s.InstallerPath))
+        var installers = new List<SoftwareInstaller>();
+        foreach (var i in _installers)
         {
-            try { s.InstallerPath = Services.FileLibrary.Place(s.InstallerPath, Services.FileLibrary.KindSoftware); }
-            catch (Exception ex) { ShowError("Installer konnte nicht in den Ordner Software kopiert werden: " + ex.Message); return; }
+            var path = (i.Path ?? "").Trim().Trim('"');
+            if (path.Length > 0 && File.Exists(path) && !Services.FileLibrary.IsInLibrary(path))
+            {
+                try { path = Services.FileLibrary.Place(path, Services.FileLibrary.KindSoftware); }
+                catch (Exception ex) { ShowError("Installer konnte nicht in den Ordner Software kopiert werden: " + ex.Message); return; }
+            }
+            installers.Add(new SoftwareInstaller { Path = path, PlatformOverride = i.PlatformOverride, Version = i.Version, AddedAt = i.AddedAt });
         }
+        s.Installers = installers;
+        s.InstallerPath = ""; // Haupt-Installer bestimmt die Datenbank aus der Liste
         s.DownloadUrl = DownloadBox.Text.Trim();
         s.Requirements = RequirementsBox.Text.Trim();
         s.Notes = NotesBox.Text.TrimEnd();

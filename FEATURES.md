@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 29.11.2026 · Version 1.26.0 · English version: `FEATURES.en.md`
+Stand: 29.11.2026 · Version 1.27.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -28,8 +28,9 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 |---|---|
 | **Software-Verwaltung** | DAW, Plugins, Sample-Libraries, Editoren, Treiber und Utilities mit Version, Format und Kategorie, mit beliebig vielen Geräten verknüpfbar (z. B. ein Treiber für mehrere Geräte). |
 | **Lizenzen & Abos** | Lizenzverwaltung (iLok, Native Access …), Konto, verdeckter Lizenzschlüssel (Anzeigen/Kopieren), Aktivierungen, Übertragbarkeit; Abos mit Verlängerung, Kosten/Jahr und Kündigungsfrist. Hinweise 60 Tage vorher. |
-| **Installation** | Installiert auf welchem Rechner (der aktuelle Rechner ist markiert), Pfad, Größe, Installer-Datei, Download-Seite, Systemanforderungen. |
-| **Checkliste Neuinstallation** | PDF je Rechner oder für alle: erst Lizenz-Manager und Konten, dann jede Software zum Abhaken (Schlüssel nur maskiert). |
+| **Installation** | Installiert auf welchem Rechner (der aktuelle Rechner ist markiert), Pfad, Größe, Download-Seite, Systemanforderungen. |
+| **Installer je Plattform** | Beliebig viele Installer je Software (z. B. Windows und macOS); Plattform an der Endung erkannt (.exe/.msi, .dmg/.pkg, .deb/.AppImage) und änderbar; Anzeige als „Installer (macOS)“; der Start-Scan hängt weitere Installer an dieselbe Software. |
+| **Checkliste Neuinstallation** | PDF je Rechner oder für alle: erst Lizenz-Manager und Konten, dann jede Software zum Abhaken, mit dem zum Rechner passenden Installer (Schlüssel nur maskiert). |
 
 ## Dateien & Dokumente
 

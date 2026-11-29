@@ -67,7 +67,8 @@ public partial class Database
         using (var r = cmd.ExecuteReader())
             while (r.Read()) list.Add(ReadSoftware(r));
         var map = ReadSoftwareDevices(c);
-        foreach (var s in list) ApplyDevices(s, map);
+        var inst = ReadInstallers(c);
+        foreach (var s in list) { ApplyDevices(s, map); ApplyInstallers(s, inst); }
         return list;
     }
 
@@ -78,7 +79,7 @@ public partial class Database
         using (var cmd = Cmd(c, null, SoftwareSelect + " WHERE s.id=$id", ("$id", id)))
         using (var r = cmd.ExecuteReader())
             sw = r.Read() ? ReadSoftware(r) : null;
-        if (sw != null) ApplyDevices(sw, ReadSoftwareDevices(c));
+        if (sw != null) { ApplyDevices(sw, ReadSoftwareDevices(c)); ApplyInstallers(sw, ReadInstallers(c, id)); }
         return sw;
     }
 
@@ -88,6 +89,7 @@ public partial class Database
     public long SaveSoftware(Software s, IEnumerable<SoftwareLink> links)
     {
         var now = Now();
+        SyncInstallers(s);
         var p = new (string, object)[]
         {
             ("$name", s.Name.Trim()), ("$man", s.Manufacturer ?? ""), ("$type", s.Type ?? ""), ("$format", s.Format ?? ""), ("$cat", s.Category ?? ""),
@@ -121,6 +123,7 @@ device_id=$dev,notes=$notes,updated_at=$now WHERE id=$id", p);
         }
         var devIds = s.DeviceIds?.Count > 0 ? s.DeviceIds : (s.DeviceId is long one ? new List<long> { one } : new List<long>());
         WriteSoftwareDevices(c, tx, id, devIds);
+        WriteInstallers(c, tx, id, s.Installers);
         if (links != null)
         {
             using (var del = Cmd(c, tx, "DELETE FROM software_links WHERE software_id=$id", ("$id", id))) del.ExecuteNonQuery();
@@ -206,12 +209,8 @@ device_id=$dev,notes=$notes,updated_at=$now WHERE id=$id", p);
         cmd.ExecuteNonQuery();
     }
 
-    public void SetInstallerPath(long softwareId, string path)
-    {
-        using var c = Open();
-        using var cmd = Cmd(c, null, "UPDATE software SET installer_path=$p WHERE id=$id", ("$p", StoreLoose(path)), ("$id", softwareId));
-        cmd.ExecuteNonQuery();
-    }
+    /// <summary>Installer hinzufügen (ab 1.27.0 Teil der Installer-Liste).</summary>
+    public void SetInstallerPath(long softwareId, string path) => AddInstaller(softwareId, path);
 
     /// <summary>Vom Nutzer als „nicht zuordnen“ markierte Dateien (Pfad relativ zum Datenordner).</summary>
     public HashSet<string> GetIgnoredFiles()

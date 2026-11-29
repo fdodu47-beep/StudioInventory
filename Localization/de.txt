@@ -1360,3 +1360,18 @@ Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	
 In der Hilfe suchen …	In der Hilfe suchen …
 Zurück zur Hilfe	Zurück zur Hilfe
 {0} Gerät	{0} Gerät
+# --- 1.27.0 Installer je Plattform
+Installer (je Plattform, z. B. Windows und macOS; Ablage im Ordner Software)	Installer (je Plattform, z. B. Windows und macOS; Ablage im Ordner Software)
+Installer hinzufügen …	Installer hinzufügen …
+Kein Installer. Die Plattform wird an der Endung erkannt (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux).	Kein Installer. Die Plattform wird an der Endung erkannt (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux).
+Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage|Alle Dateien (*.*)|*.*	Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage|Alle Dateien (*.*)|*.*
+wird beim Speichern abgelegt	wird beim Speichern abgelegt
+Datei fehlt	Datei fehlt
+Plattform (an Endung bzw. Dateiname erkannt, änderbar)	Plattform (an Endung bzw. Dateiname erkannt, änderbar)
+Alle Plattformen	Alle Plattformen
+Aus der Liste entfernen (die Datei bleibt erhalten)	Aus der Liste entfernen (die Datei bleibt erhalten)
+Installer ({0})	Installer ({0})
+Installer ({0}) starten / öffnen	Installer ({0}) starten / öffnen
+Installer ({0}) im Explorer anzeigen	Installer ({0}) im Explorer anzeigen
+{0} weitere Installer in die Installer-Liste übernommen	{0} weitere Installer in die Installer-Liste übernommen
+Installer	Installer

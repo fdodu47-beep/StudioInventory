@@ -43,6 +43,7 @@ INSERT OR IGNORE INTO software_devices(software_id, device_id)
     SELECT s.id, s.device_id FROM software s JOIN devices d ON d.id=s.device_id WHERE s.device_id IS NOT NULL;
 ");
         cmd.ExecuteNonQuery();
+        EnsureInstallersSchema(c);
     }
 
     // ------------------------------------------------------------ Software ↔ Geräte

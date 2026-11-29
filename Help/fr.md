@@ -100,7 +100,8 @@ Tout ce qui tourne sur tes ordinateurs : DAW, plugins, banques de sons, éditeur
 
 - **Licence :** type, gestionnaire de licences (iLok, Native Access …), compte (e-mail), clé de licence (masquée ; afficher/copier), activations, transférabilité. Les mots de passe ne sont volontairement pas enregistrés.
 - **Abonnements :** renouvellement, coût annuel et délai de résiliation – rappel 60 jours à l'avance.
-- **Installation :** sur quel ordinateur (l'ordinateur actuel est signalé), chemin, taille, fichier d'installation, page de téléchargement, configuration requise.
+- **Installation :** sur quel ordinateur (l'ordinateur actuel est signalé), chemin, taille, page de téléchargement, configuration requise.
+- **Installeurs :** autant de fichiers d'installation que nécessaire par logiciel, p. ex. pour Windows et macOS. La plateforme est reconnue à l'extension (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux ; pour .zip d'après le nom du fichier) et peut être modifiée dans la liste. La check-list de réinstallation indique l'installeur adapté à chaque ordinateur.
 - **Appareils :** un logiciel peut appartenir à plusieurs appareils (p. ex. un pilote pour deux appareils).
 - **Liste de réinstallation :** PDF par ordinateur – d'abord gestionnaires de licences et comptes, puis chaque logiciel à cocher.
 
@@ -110,7 +111,7 @@ La page « Fichiers » montre tous les fichiers de ton studio dans quatre onglet
 
 - **Documents :** manuels, guides de démarrage, factures et justificatifs.
 - **Firmware :** entrées de firmware de tous les appareils avec leurs fichiers ; le rôle d'un fichier (mise à jour, journal des modifications, instructions, outil de mise à jour) se change dans le menu.
-- **Logiciels et pilotes :** tous les logiciels avec fichier d'installation et appareils.
+- **Logiciels et pilotes :** tous les logiciels avec leurs installeurs (par plateforme) et appareils.
 - **Sons et presets :** fichiers SysEx, presets et packs d'échantillons avec notes.
 
 Chaque ligne a un menu (⋯) avec Ouvrir, Afficher dans l'Explorateur et Supprimer ; « Ouvrir le dossier » mène au dossier de rangement correspondant.

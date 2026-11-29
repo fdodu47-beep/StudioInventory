@@ -1322,3 +1322,18 @@ Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	
 In der Hilfe suchen …	Zoeken in de help …
 Zurück zur Hilfe	Terug naar de help
 {0} Gerät	{0} apparaat
+# --- 1.27.0 Installer je Plattform
+Installer (je Plattform, z. B. Windows und macOS; Ablage im Ordner Software)	Installatiebestanden (per platform, bijv. Windows en macOS; opgeslagen in de map Software)
+Installer hinzufügen …	Installatiebestand toevoegen …
+Kein Installer. Die Plattform wird an der Endung erkannt (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux).	Geen installatiebestand. Het platform wordt aan de extensie herkend (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux).
+Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage|Alle Dateien (*.*)|*.*	Installatiebestanden (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage|Alle bestanden (*.*)|*.*
+wird beim Speichern abgelegt	wordt bij het opslaan opgeslagen
+Datei fehlt	Bestand ontbreekt
+Plattform (an Endung bzw. Dateiname erkannt, änderbar)	Platform (herkend aan extensie of bestandsnaam, te wijzigen)
+Alle Plattformen	Alle platforms
+Aus der Liste entfernen (die Datei bleibt erhalten)	Uit de lijst verwijderen (het bestand blijft bewaard)
+Installer ({0})	Installatiebestand ({0})
+Installer ({0}) starten / öffnen	Installatiebestand ({0}) starten / openen
+Installer ({0}) im Explorer anzeigen	Installatiebestand ({0}) in Verkenner tonen
+{0} weitere Installer in die Installer-Liste übernommen	{0} extra installatiebestanden overgenomen in de lijst
+Installer	Installatiebestand

@@ -169,6 +169,16 @@ public partial class App : Application
             var organized = FileOrganizer.MigrateOnce();
             if (!string.IsNullOrEmpty(organized))
                 LibraryMessage = string.IsNullOrEmpty(LibraryMessage) ? organized : LibraryMessage + "  ·  " + organized;
+            if (Db.GetMeta("installers_127") != "1")
+            {
+                try { BackupService.Create("vor-installer-liste"); } catch { }
+                var inst = Db.MigrateInstallerDocuments();
+                if (inst > 0)
+                {
+                    var msg = $"{inst} weitere Installer in die Installer-Liste übernommen";
+                    LibraryMessage = string.IsNullOrEmpty(LibraryMessage) ? msg : LibraryMessage + "  ·  " + msg;
+                }
+            }
             FileLibrary.Scan();
         }
         catch (Exception ex)

@@ -332,7 +332,8 @@ public static class FileLibrary
         foreach (var d in docs) if (!string.IsNullOrEmpty(d.Path)) referenced.Add(Path.GetFullPath(d.Path));
         foreach (var d in App.Db.GetAllSoftwareDocuments()) if (!string.IsNullOrEmpty(d.Path)) referenced.Add(Path.GetFullPath(d.Path));
         var software = App.Db.GetSoftware();
-        foreach (var s in software) if (!string.IsNullOrWhiteSpace(s.InstallerPath)) referenced.Add(Path.GetFullPath(s.InstallerPath));
+        foreach (var s in software)
+            foreach (var i in s.Installers) if (!string.IsNullOrWhiteSpace(i.Path)) referenced.Add(Path.GetFullPath(i.Path));
         foreach (var p in App.Db.GetOrganizedPaths()) if (!string.IsNullOrEmpty(p)) referenced.Add(Path.GetFullPath(p));
         var ignored = App.Db.GetIgnoredFiles();
 

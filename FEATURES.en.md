@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 29.11.2026 · version 1.26.0 · German version: `FEATURES.md`
+As of 29.11.2026 · version 1.27.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -28,8 +28,9 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 |---|---|
 | **Software management** | DAWs, plugins, sample libraries, editors, drivers and utilities with version, format and category, linkable to any number of devices (e.g. one driver for several devices). |
 | **Licenses & subscriptions** | License management (iLok, Native Access …), account, hidden license key (show/copy), activations, transferability; subscriptions with renewal, cost per year and notice period. Notices 60 days in advance. |
-| **Installation** | Installed on which computer (the current computer is marked), path, size, installer file, download page, system requirements. |
-| **Reinstall checklist** | PDF per computer or for all: license managers and accounts first, then every piece of software to tick off (keys masked only). |
+| **Installation** | Installed on which computer (the current computer is marked), path, size, download page, system requirements. |
+| **Installers per platform** | Any number of installers per software (e.g. Windows and macOS); platform detected from the extension (.exe/.msi, .dmg/.pkg, .deb/.AppImage) and changeable; shown as "Installer (macOS)"; the start scan attaches further installers to the same software. |
+| **Reinstall checklist** | PDF per computer or for all: license managers and accounts first, then every piece of software to tick off, with the installer matching the computer (keys masked only). |
 
 ## Files & documents
 

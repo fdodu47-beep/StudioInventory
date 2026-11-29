@@ -271,7 +271,7 @@ public static class PdfExporter
                     s.LicenseType + (string.IsNullOrWhiteSpace(s.LicenseManager) ? "" : "\n" + s.LicenseManager)
                         + (string.IsNullOrWhiteSpace(s.LicenseKey) ? "" : "\nKey: " + MaskKey(s.LicenseKey)),
                     s.ActivationsTotal is > 0 ? $"{s.ActivationsUsed ?? 0}/{s.ActivationsTotal}" : "",
-                    string.Join("\n", new[] { string.IsNullOrWhiteSpace(s.InstallerPath) ? "" : System.IO.Path.GetFileName(s.InstallerPath), s.DownloadUrl }
+                    string.Join("\n", ChecklistInstallers(s, computer).Append(s.DownloadUrl)
                         .Where(x => !string.IsNullOrWhiteSpace(x)))
                 })));
         }
@@ -279,6 +279,21 @@ public static class PdfExporter
         doc.Blocks.Add(Text("Tipp: Vor dem Plattmachen des alten Rechners Aktivierungen freigeben (iLok, Native Access, Herstellerkonten), damit sie auf dem neuen Rechner wieder zur Verfügung stehen. Lizenzschlüssel stehen vollständig in der App."));
         doc.Blocks.Add(Footer());
         Print(doc, "Checkliste Neuinstallation");
+    }
+
+    /// <summary>Installer für die Checkliste: für einen Rechner nur die passende Plattform (plus plattformunabhängige),
+    /// für alle Rechner alle Installer mit Plattform.</summary>
+    private static IEnumerable<string> ChecklistInstallers(Software s, string computer)
+    {
+        var list = s.Installers.OrderBy(i => InstallerPlatforms.Order(i.Platform)).ToList();
+        if (!string.IsNullOrEmpty(computer))
+        {
+            var pl = InstallerPlatforms.OfComputer(computer);
+            var fit = list.Where(i => i.Platform == pl || i.Platform == InstallerPlatforms.Any).ToList();
+            if (fit.Count > 0) list = fit;
+        }
+        bool label = list.Select(i => i.Platform).Distinct().Count() > 1 || list.Any(i => i.Platform != InstallerPlatforms.Windows);
+        return list.Select(i => label && i.Platform.Length > 0 ? i.Platform + ": " + i.FileName : i.FileName);
     }
 
     public static string MaskKey(string key)

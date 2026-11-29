@@ -100,7 +100,8 @@ Everything that runs on your computers: DAWs, plugins, sample libraries, editors
 
 - **License:** type, license manager (iLok, Native Access …), account (e-mail), license key (hidden; show/copy), activations, transferability. Passwords are deliberately not stored.
 - **Subscriptions:** renewal, cost per year and notice period – notices 60 days in advance.
-- **Installation:** on which computer (the current one is marked), path, size, installer file, download page, system requirements.
+- **Installation:** on which computer (the current one is marked), path, size, download page, system requirements.
+- **Installers:** any number of installer files per software, e.g. for Windows and macOS. The platform is detected from the extension (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux; for .zip from the file name) and can be changed in the list. The reinstall checklist shows the matching installer per computer.
 - **Devices:** one piece of software can belong to several devices (e.g. one driver for two devices).
 - **Reinstall checklist:** PDF per computer – first license managers and accounts, then every piece of software to tick off.
 
@@ -110,7 +111,7 @@ The "Files" page shows all files of your studio in four tabs:
 
 - **Documents:** manuals, quick start guides, invoices and receipts.
 - **Firmware:** firmware entries of all devices with their files; the role of a file (update, changelog, instructions, update tool) can be changed in the menu.
-- **Software & drivers:** all software with installer file and devices.
+- **Software & drivers:** all software with its installers (per platform) and devices.
 - **Sounds & presets:** SysEx files, presets and sample packs with notes.
 
 Every row has a menu (⋯) with Open, Show in Explorer and Remove; "Open folder" jumps to the matching storage folder.

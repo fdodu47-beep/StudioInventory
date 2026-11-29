@@ -214,10 +214,30 @@ public partial class SoftwareView : UserControl
 
         // Schnellaktionen
         var acts = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        if (!string.IsNullOrWhiteSpace(s.InstallerPath))
+        if (s.Installers.Count > 0)
         {
-            var b = new Button { Style = Res<Style>("IconButton"), Content = "", ToolTip = "Installer im Explorer zeigen\n" + s.InstallerPath };
-            b.Click += (_, e) => { e.Handled = true; if (File.Exists(s.InstallerPath)) Shell.ShowInExplorer(s.InstallerPath); else Dlg.Show("Der Installer wurde nicht gefunden:\n" + s.InstallerPath, "Software", MessageBoxButton.OK, MessageBoxImage.Warning); };
+            var installers = s.Installers.OrderBy(i => InstallerPlatforms.Order(i.Platform)).ToList();
+            var tip = Loc.T("Installer im Explorer zeigen") + "\n" + string.Join("\n", installers.Select(i => Loc.T(i.Label) + ": " + i.FileName));
+            var b = new Button { Style = Res<Style>("IconButton"), Content = "", ToolTip = tip };
+            void Show(SoftwareInstaller i)
+            {
+                if (File.Exists(i.Path)) Shell.ShowInExplorer(i.Path);
+                else Dlg.Show("Der Installer wurde nicht gefunden:\n" + i.Path, "Software", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            b.Click += (_, e) =>
+            {
+                e.Handled = true;
+                if (installers.Count == 1) { Show(installers[0]); return; }
+                var cm = new ContextMenu { PlacementTarget = b, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+                foreach (var i in installers)
+                {
+                    var mi = new MenuItem { Header = Loc.T(i.Label) + "  ·  " + i.FileName };
+                    var inst = i;
+                    mi.Click += (_, _) => Show(inst);
+                    cm.Items.Add(mi);
+                }
+                cm.IsOpen = true;
+            };
             b.MouseLeftButtonUp += (_, e) => e.Handled = true;
             acts.Children.Add(b);
         }

@@ -225,15 +225,17 @@
                         </StackPanel>
 
                         <StackPanel Grid.Row="2" Grid.ColumnSpan="3">
-                            <TextBlock Style="{StaticResource FieldLabel}" Text="Installer (lokale Datei, z. B. im Ordner Software)" />
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBox x:Name="InstallerBox" Tag="Pfad zur Setup-Datei" />
-                                <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="Durchsuchen …" Margin="10,0,0,0" Click="BrowseInstaller_Click" />
-                                <Button Grid.Column="2" Style="{StaticResource IconButton}" Content="&#xE838;" ToolTip="Im Explorer zeigen" Margin="6,0,0,0" Click="ShowInstaller_Click" />
+                                <TextBlock Style="{StaticResource FieldLabel}" VerticalAlignment="Bottom"
+                                           Text="Installer (je Plattform, z. B. Windows und macOS; Ablage im Ordner Software)" />
+                                <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="Installer hinzufügen …" Margin="10,0,0,8" Click="BrowseInstaller_Click" />
                             </Grid>
+                            <TextBlock x:Name="NoInstallers" Style="{StaticResource Muted}" FontSize="13.5"
+                                       Text="Kein Installer. Die Plattform wird an der Endung erkannt (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux)." TextWrapping="Wrap" />
+                            <StackPanel x:Name="InstallersPanel" />
                         </StackPanel>
 
                         <StackPanel Grid.Row="4">

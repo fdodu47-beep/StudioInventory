@@ -1377,3 +1377,18 @@ Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	
 In der Hilfe suchen …	Search the help …
 Zurück zur Hilfe	Back to help
 {0} Gerät	{0} device
+# --- 1.27.0 Installer je Plattform
+Installer (je Plattform, z. B. Windows und macOS; Ablage im Ordner Software)	Installers (per platform, e.g. Windows and macOS; stored in the Software folder)
+Installer hinzufügen …	Add installer …
+Kein Installer. Die Plattform wird an der Endung erkannt (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux).	No installer. The platform is detected from the file extension (.exe/.msi → Windows, .dmg/.pkg → macOS, .deb/.AppImage → Linux).
+Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage|Alle Dateien (*.*)|*.*	Installers (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg;*.deb;*.AppImage|All files (*.*)|*.*
+wird beim Speichern abgelegt	will be stored when saving
+Datei fehlt	File missing
+Plattform (an Endung bzw. Dateiname erkannt, änderbar)	Platform (detected from extension or file name, can be changed)
+Alle Plattformen	All platforms
+Aus der Liste entfernen (die Datei bleibt erhalten)	Remove from the list (the file is kept)
+Installer ({0})	Installer ({0})
+Installer ({0}) starten / öffnen	Run / open installer ({0})
+Installer ({0}) im Explorer anzeigen	Show installer ({0}) in Explorer
+{0} weitere Installer in die Installer-Liste übernommen	{0} additional installers moved to the installer list
+Installer	Installer
