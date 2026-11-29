@@ -342,17 +342,27 @@ public static class Loc
     public static void TranslateDocument(FlowDocument doc)
     {
         if (!IsEnglish || doc == null) return;
-        foreach (var run in Runs(doc.Blocks)) run.Text = T(run.Text);
+        // erst alle Textstücke einsammeln, dann ändern – Änderungen während der Aufzählung sind nicht erlaubt
+        foreach (var run in Runs(doc.Blocks).ToList()) run.Text = T(run.Text);
+    }
+
+    private static IEnumerable<Run> InlineRuns(IEnumerable<Inline> inlines)
+    {
+        foreach (var i in inlines.ToList())
+        {
+            if (i is Run r) yield return r;
+            else if (i is Span sp) foreach (var x in InlineRuns(sp.Inlines)) yield return x;
+        }
     }
 
     private static IEnumerable<Run> Runs(IEnumerable<Block> blocks)
     {
-        foreach (var b in blocks)
+        foreach (var b in blocks.ToList())
         {
             switch (b)
             {
                 case Paragraph p:
-                    foreach (var r in p.Inlines.OfType<Run>()) yield return r;
+                    foreach (var r in InlineRuns(p.Inlines)) yield return r;
                     break;
                 case Section s:
                     foreach (var r in Runs(s.Blocks)) yield return r;

@@ -2,6 +2,11 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.23.2 – 29.11.2026
+- Fehler behoben: In der englischen Oberfläche brach jeder PDF-Export und jeder Druck mit „Die Sammlung wurde geändert“
+  ab. Beim Übersetzen des Berichts wurden Texte geändert, während sie noch aufgezählt wurden. Übersetzt werden jetzt
+  auch fett oder farbig hervorgehobene Textteile.
+
 ## 1.23.1 – 27.11.2026
 - Fehler behoben: Beim Anlegen von Treibern aus dem Ordner Treiber wurden verschiedene Treiber zu einem Eintrag
   zusammengefasst (der Ordnername „Treiber“ zählte als Namenstreffer). Ein Treiber gilt jetzt nur bei gleicher Datei oder

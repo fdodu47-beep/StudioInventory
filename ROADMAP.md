@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 27.11.2026 · aktuelle Version: 1.23.1 · English version: `ROADMAP.en.md`
+Stand: 29.11.2026 · aktuelle Version: 1.23.2 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
