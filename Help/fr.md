@@ -1,0 +1,158 @@
+# FU Studio Inventar – Manuel d'utilisation
+
+FU Studio Inventar gère ton home studio : appareils, logiciels, fichiers, câblage et valeurs. Ce manuel décrit toutes les parties du programme. Dans le programme, **F1** ouvre la section correspondant à la page affichée.
+
+## Premiers pas {#start}
+
+Le programme est un fichier unique (FUStudioInventar.exe) et ne nécessite aucune installation. Toutes les données se trouvent dans le dossier **Data**, à côté des dossiers de rangement (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization). Si ce dossier de projet se trouve dans un dossier synchronisé comme Synology Drive, tu travailles avec les mêmes données sur plusieurs ordinateurs.
+
+- La navigation se trouve à gauche, le contenu de la page choisie à droite.
+- Presque toutes les listes peuvent être recherchées et filtrées ; un clic sur une entrée ouvre ses détails.
+- Les modifications sont enregistrées immédiatement. À la fermeture, le programme crée automatiquement une sauvegarde.
+- Si l'inventaire est ouvert sur un autre ordinateur, un avertissement s'affiche au démarrage afin qu'aucune modification ne soit écrasée.
+
+## Vue d'ensemble {#overview}
+
+La page d'accueil montre ton studio d'un coup d'œil :
+
+- **Chiffres clés :** appareils, images, liste d'envies et modules Eurorack. Un clic sur « Images des appareils » ouvre la galerie.
+- **Modifiés récemment :** les derniers appareils modifiés.
+- **Points forts de la liste d'envies, aperçu Eurorack et état des données** (p. ex. images ou liens manquants).
+- **Bandeaux d'information** pour les nouvelles factures, les nouveaux fichiers, l'entretien à faire, les renouvellements d'abonnement et les mises à jour de firmware disponibles.
+
+## Appareils {#devices}
+
+Le catalogue contient tous les appareils de ton inventaire.
+
+- **Recherche** par fabricant, modèle, catégorie ou n° d'inventaire ; **filtres** par catégorie et statut ; **tri** p. ex. par « Modifié récemment ».
+- Basculer entre **liste et vignettes**. À droite, un aperçu montre l'appareil choisi avec « Ouvrir les détails » et « Modifier ».
+- **Nouvel appareil :** nom, fabricant, catégorie, statut, prix, date d'achat, garantie, numéro de série, etc.
+- **Reprendre depuis une boutique :** dans « Nouvel appareil », colle le lien d'une page produit (p. ex. Thomann, Music Store) et clique sur « Récupérer les données » – nom, fabricant, catégorie, prix, description, caractéristiques et photo sont repris. Un lien copié est reconnu automatiquement. « Rechercher chez … » ouvre la recherche de tes boutiques favorites.
+- **Statut :** en inventaire, prêté, en réparation, à vendre, vendu ou liste d'envies.
+- Le **cœur** marque les favoris.
+
+### Galerie d'images {#images}
+
+Toutes les images des appareils en vignettes, avec recherche et filtres. Un clic sur une vignette ouvre l'appareil.
+
+## Détails de l'appareil {#details}
+
+La page de détails réunit tout ce qui concerne un appareil :
+
+- **Images :** importer, glisser depuis le navigateur ou coller avec Ctrl+V ; la première image est l'image principale.
+- **Aperçu et caractéristiques**, **notes** avec mise en forme (gras, italique, listes ; enregistrées automatiquement).
+- **Achat et garantie :** numéro de série, date d'achat, revendeur, prix, garantie jusqu'au, justificatifs.
+- **Documents :** manuels, guides de démarrage, factures.
+- **Firmware :** version saisie avec fichiers de mise à jour, journaux des modifications et programmes de mise à jour. Si un fichier de mise à jour est plus récent que la version saisie, « Mise à jour disponible » s'affiche.
+- **Logiciels et pilotes :** éditeurs, pilotes ou banques de sons liés. « Lier » choisit un logiciel existant ou en crée un nouveau ; un logiciel peut appartenir à plusieurs appareils.
+- **Sons et presets :** fichiers SysEx, presets et packs d'échantillons avec une note (p. ex. « basse pour le morceau X »).
+- **Liens, entretien et soin.**
+
+Les actions sont en haut : **Modifier, Recherche en ligne, Recherche fabricant, Kleinanzeigen, Vendre, Importer une image, Exporter en PDF**. Le lien retour ramène à la page d'origine.
+
+### Recherche en ligne {#research}
+
+Trouve images, description et prix d'occasion (Reverb) ainsi que les données Eurorack (ModularGrid) – gratuitement. Avec ta propre clé API Claude (paramètres), s'ajoutent caractéristiques, prix neufs, liens et versions de firmware via une recherche web. Tu vérifies chaque proposition avant de l'appliquer.
+
+### Recherche fabricant
+
+Trouve la page produit, les manuels PDF, les téléchargements de logiciels et de firmware ainsi que des vidéos YouTube. Les manuels sont rangés directement dans le dossier Manuals.
+
+### Entretien et soin
+
+Entrées comme changement de cordes, réglage ou nettoyage avec date et coût. Avec un rappel (en mois), l'appareil apparaît à temps sous « Entretien à faire » dans la vue d'ensemble.
+
+## Liste d'envies {#wishlist}
+
+Les appareils que tu as en vue – avec prix cible et lien vers le revendeur.
+
+- **Nouvelle envie** fonctionne comme « Nouvel appareil », y compris la reprise depuis un lien de boutique.
+- **Boutique, Kleinanzeigen, Comparer les prix :** ouvre la page produit, la recherche sur kleinanzeigen.de ou la recherche dans tes boutiques favorites.
+- **Acheté** transfère l'envie dans l'inventaire en un clic.
+
+## Vente {#sale}
+
+Les appareils avec le statut « à vendre ».
+
+- **Prix suggéré** à partir de la médiane des prix d'occasion Reverb.
+- **Texte d'annonce** pour Kleinanzeigen : choisis l'état, le contenu, l'expédition et le prix – le texte est créé automatiquement et peut être reformulé par IA. Il apparaît dans la langue choisie.
+- **Vendu :** saisis le montant et la date ; l'appareil passe dans l'historique des ventes.
+
+## Eurorack {#eurorack}
+
+Tes boîtiers à leur largeur réelle (p. ex. 2 × 140 HP) avec tous les modules installés.
+
+- Déplace les modules par **glisser-déposer** – dans un boîtier, entre boîtiers et vers le rack virtuel « Non installé ».
+- Un clic sur un module ouvre ses détails.
+
+## Plan du studio {#studio}
+
+Le câblage de ton studio :
+
+- **Patchbay, table de mixage, interface audio et routeur MIDI :** pour chaque connexion, désignation, source ou destination, signal et note.
+- **Canaux MIDI :** quel appareil reçoit sur quel canal – les doubles affectations sont signalées.
+- **Où est branché … ?** trouve toutes les connexions d'un appareil.
+- Chaque plan peut être exporté **en PDF**.
+
+## Logiciels {#software}
+
+Tout ce qui tourne sur tes ordinateurs : DAW, plugins, banques de sons, éditeurs, pilotes et utilitaires.
+
+- **Licence :** type, gestionnaire de licences (iLok, Native Access …), compte (e-mail), clé de licence (masquée ; afficher/copier), activations, transférabilité. Les mots de passe ne sont volontairement pas enregistrés.
+- **Abonnements :** renouvellement, coût annuel et délai de résiliation – rappel 60 jours à l'avance.
+- **Installation :** sur quel ordinateur (l'ordinateur actuel est signalé), chemin, taille, fichier d'installation, page de téléchargement, configuration requise.
+- **Appareils :** un logiciel peut appartenir à plusieurs appareils (p. ex. un pilote pour deux appareils).
+- **Liste de réinstallation :** PDF par ordinateur – d'abord gestionnaires de licences et comptes, puis chaque logiciel à cocher.
+
+## Fichiers {#files}
+
+La page « Fichiers » montre tous les fichiers de ton studio dans quatre onglets :
+
+- **Documents :** manuels, guides de démarrage, factures et justificatifs.
+- **Firmware :** entrées de firmware de tous les appareils avec leurs fichiers ; le rôle d'un fichier (mise à jour, journal des modifications, instructions, outil de mise à jour) se change dans le menu.
+- **Logiciels et pilotes :** tous les logiciels avec fichier d'installation et appareils.
+- **Sons et presets :** fichiers SysEx, presets et packs d'échantillons avec notes.
+
+Chaque ligne a un menu (⋯) avec Ouvrir, Afficher dans l'Explorateur et Supprimer ; « Ouvrir le dossier » mène au dossier de rangement correspondant.
+
+### Dossiers de rangement et analyse au démarrage
+
+Les fichiers se trouvent dans des dossiers à côté du dossier de données : **Rechnungen (factures), Manuals, Software, Firmware, Treiber (pilotes), Presets, Samples** (sous-dossiers autorisés) ; la base de données ne stocke que des références. Au démarrage, le programme détecte les nouveaux fichiers et les attribue automatiquement à l'appareil ou au logiciel correspondant – selon le dossier comme document, fichier de firmware, pilote ou son. Les cas incertains apparaissent dans la boîte de dialogue « Attribuer les nouveaux fichiers ». Les nouvelles factures PDF (Thomann, Amazon, Gear4music, etc.) sont lues ; date d'achat, revendeur, prix et garantie sont repris.
+
+## Statistiques et PDF {#statistics}
+
+- **Statistiques :** valeur totale, valeur de marché estimée, valeur par catégorie, appareils par fabricant.
+- **Rapports PDF :** liste d'inventaire, liste d'envies, liste pour l'assurance (avec photos, numéros de série, valeurs actuelles et sous-totaux) – avec aperçu, enregistrement direct en PDF ou impression.
+- **Export CSV** de l'inventaire pour Excel.
+
+## Paramètres {#settings}
+
+- **Apparence :** choisir un thème (Studio Teal, Clair, Vintage Amp, Synthwave, Aluminium) – valable pour cet ordinateur.
+- **Langue et « Date et nombres » :** effet immédiat, sans redémarrage (voir « Langue et traductions »).
+- **Recherche IA :** saisir et tester ta propre clé API Claude ; la clé est enregistrée de façon chiffrée.
+- **Dossiers de rangement :** modifier l'emplacement des sept dossiers.
+- **Boutiques :** ajouter tes propres boutiques avec une adresse de recherche, choisir des favorites et tester la récupération des données.
+- **Données et sauvegarde :** choisir le dossier de données, afficher et restaurer les sauvegardes, définir le nombre de sauvegardes conservées.
+
+## Données, synchronisation et sauvegarde {#data}
+
+- La base de données se trouve dans **Data\inventar.db**. Avec Synology Drive ou équivalent, tu travailles avec les mêmes données sur plusieurs ordinateurs – mais sur un seul à la fois.
+- À la fermeture, une **sauvegarde** est créée dans Data\Backups (uniquement après des modifications). La restauration se fait via les paramètres.
+- Avant les conversions importantes, le programme crée en plus sa propre sauvegarde.
+- Si le programme détecte des copies de conflit de la synchronisation, il t'avertit au démarrage.
+
+## Langue et traductions {#language}
+
+- **Langue :** allemand, anglais, français ou néerlandais – à changer dans les paramètres, effet immédiat.
+- **Date et nombres :** format des dates, nombres et prix (p. ex. France 15/04/2025 · 1 299,00 €) ou automatiquement selon la langue.
+- Les valeurs enregistrées comme les catégories et les statuts sont neutres et affichées dans la langue choisie.
+- **Traductions personnelles :** dans le dossier **Localization** (dossier de projet), un fichier comme **fr.txt** complète ou corrige les textes intégrés – une ligne par texte : texte allemand, tabulation, traduction. Un nouveau fichier (p. ex. **it.txt**) est une nouvelle langue. Les textes sans traduction sont notés dans **fehlend-xx.txt**. « Recharger les traductions » dans les paramètres applique les modifications sans redémarrage. Les détails figurent dans LIESMICH.txt dans le même dossier.
+- Ce manuel peut aussi être adapté : un fichier **help-xx.md** dans le dossier Localization remplace l'aide intégrée de la langue xx.
+
+## Astuces et raccourcis {#tips}
+
+- **F1 :** aide pour la page actuelle.
+- **Ctrl+V** dans les détails d'un appareil : coller une image du presse-papiers.
+- Glisse des **images depuis le navigateur** directement sur la zone d'images d'un appareil.
+- Les champs de date acceptent aussi des formes courtes comme « 04/2025 » ou « 2025 » ; l'icône calendrier ouvre le sélecteur de date.
+- Tu peux saisir les prix avec une virgule ou un point.

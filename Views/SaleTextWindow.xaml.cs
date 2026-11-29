@@ -157,7 +157,7 @@ public partial class SaleTextWindow : Window
         StatusText.Text = "Claude formuliert den Text …";
         try
         {
-            var prompt = $"Formuliere diese Verkaufsanzeige für kleinanzeigen.de freundlich, sachlich und gut lesbar auf {(Loc.IsEnglish ? "Englisch" : "Deutsch")} um. " +
+            var prompt = $"Formuliere diese Verkaufsanzeige für kleinanzeigen.de freundlich, sachlich und gut lesbar auf {Loc.Current switch { "en" => "Englisch", "fr" => "Französisch", "nl" => "Niederländisch", _ => "Deutsch" }} um. " +
                          "Verwende ausschließlich die Angaben aus dem Text – erfinde keine Eigenschaften, Mängel oder Zubehörteile dazu. " +
                          "Behalte Preis, VB/Festpreis, Übergabe, Rechnungs-/Garantiehinweis und den letzten Satz zur Sachmängelhaftung inhaltlich bei. " +
                          "Aufzählungen dürfen mit • bleiben. Antworte nur mit dem Anzeigentext, ohne Titel und ohne Einleitung.\n\n" + BodyBox.Text;

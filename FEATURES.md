@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 29.11.2026 · Version 1.25.0 · English version: `FEATURES.en.md`
+Stand: 29.11.2026 · Version 1.26.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -61,6 +61,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Synchronisation** | Datenordner frei wählbar (Standard im Projekt: `Data`, z. B. in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
 | **Automatische Sicherung** | Sicherung beim Beenden in `Data\Backups` (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
 | **Skins** | Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium – live umschaltbar, pro Rechner. |
-| **Sprache & Region** | Deutsch oder Englisch und Format für Datum, Zahlen und Preise (Deutschland, UK, USA), pro Rechner, umschaltbar ohne Neustart. Übersetzt werden Oberfläche, Meldungen, PDF-Berichte und Anzeigentexte, mit Einzahl/Mehrzahl; gespeicherte Werte sind sprachneutral. Sprachdateien: `Localization/<Sprache>.txt` (`de.txt` = Vorlage). |
+| **Hilfe & Handbuch** | Menüpunkt „Hilfe“ mit Inhaltsverzeichnis und Suche, F1 öffnet den Abschnitt zur aktuellen Seite; „Handbuch als PDF“ erzeugt das komplette Handbuch in der gewählten Sprache. Eigene Hilfe: `Localization/help-xx.md`. |
+| **Sprache & Region** | Deutsch, Englisch, Französisch oder Niederländisch und Format für Datum, Zahlen und Preise (Deutschland, UK, USA, Frankreich, Niederlande), pro Rechner, umschaltbar ohne Neustart. Übersetzt werden Oberfläche, Meldungen, PDF-Berichte und Anzeigentexte, mit Einzahl/Mehrzahl; gespeicherte Werte sind sprachneutral. Sprachdateien: `Localization/<Sprache>.txt` (`de.txt` = Vorlage). |
 | **Eigene Übersetzungen** | Ordner `Localization` im Projektordner: `en.txt` korrigiert/ergänzt die englischen Texte, neue Dateien (z. B. `fr.txt`) sind neue Sprachen; fehlende Übersetzungen werden in `fehlend-en.txt` notiert; „Übersetzungen neu laden“ ohne Neustart. |
 | **Fenster** | Dialoge passen sich automatisch an die Bildschirmhöhe an; Kontextmenüs verwenden immer die normale Schrift; Datumsfelder mit Kalender in den Farben des Skins. |

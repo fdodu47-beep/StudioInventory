@@ -25,7 +25,9 @@ public static class Fmt
     {
         ("de-DE", "Deutschland (15.04.2025 · 1.299,00 €)"),
         ("en-GB", "United Kingdom (15/04/2025 · €1,299.00)"),
-        ("en-US", "United States (04/15/2025 · €1,299.00)")
+        ("en-US", "United States (04/15/2025 · €1,299.00)"),
+        ("fr-FR", "France (15/04/2025 · 1 299,00 €)"),
+        ("nl-NL", "Nederland (15-04-2025 · € 1.299,00)")
     };
 
     private static CultureInfo _ui = MakeCulture("de-DE");
@@ -55,14 +57,18 @@ public static class Fmt
     private static string DatePattern(string code) => code switch
     {
         "en-US" => "MM/dd/yyyy",
-        "en-GB" => "dd/MM/yyyy",
+        "en-GB" or "fr-FR" => "dd/MM/yyyy",
+        "nl-NL" => "dd-MM-yyyy",
         _ => "dd.MM.yyyy"
     };
+
+    /// <summary>Trennzeichen im Datum der Region („.“, „/“ oder „-“).</summary>
+    public static string DateSep => Region switch { "de-DE" => ".", "nl-NL" => "-", _ => "/" };
 
     /// <summary>Datumsformat der Region, z. B. „dd.MM.yyyy“.</summary>
     public static string DateFormat => DatePattern(Region);
     /// <summary>Monat + Jahr, z. B. „04.2025“ bzw. „04/2025“.</summary>
-    public static string MonthFormat => GermanNumbers ? "MM.yyyy" : "MM/yyyy";
+    public static string MonthFormat => "MM" + DateSep + "yyyy";
 
     public static string Date(DateTime t) => t.ToString(DateFormat, CultureInfo.InvariantCulture);
     public static string Date(DateTime? t) => t.HasValue ? Date(t.Value) : "";
@@ -76,7 +82,7 @@ public static class Fmt
 
     /// <summary>Betrag mit €: deutsch „1.299,00 €“, englisch „€1,299.00“.</summary>
     public static string Money(double v, string format = "N2") =>
-        GermanNumbers ? v.ToString(format, UI) + " €" : (v < 0 ? "-€" : "€") + Math.Abs(v).ToString(format, UI);
+        v.ToString(format == "N0" ? "C0" : "C2", UI);   // Stellung des €-Zeichens nach Region (1.299,00 € · €1,299.00 · € 1.299,00)
 
     public static string Relative(DateTime t)
     {
@@ -114,6 +120,8 @@ public static class Fmt
         var t = (text ?? "").Trim();
         if (t.Length == 0) return true;
         t = t.Replace(" ", "");
+        // Niederlande: 15-04-2025 bzw. 04-2025 (ISO 2025-04-15 bleibt unberührt)
+        if (Regex.IsMatch(t, @"^\d{1,2}-\d{1,2}(-\d{2,4})?$|^\d{1,2}-\d{4}$")) t = t.Replace('-', '.');
         // USA: 04/15/2025 → Monat zuerst
         if (MonthFirst && Regex.IsMatch(t, @"^\d{1,2}/\d{1,2}/(\d{2}|\d{4})$"))
         {
@@ -151,7 +159,7 @@ public static class Fmt
     {
         if (string.IsNullOrWhiteSpace(stored)) return "";
         var p = stored.Split('-');
-        var sep = GermanNumbers ? "." : "/";
+        var sep = DateSep;
         return p.Length switch
         {
             3 => MonthFirst ? $"{p[1]}/{p[2]}/{p[0]}" : $"{p[2]}{sep}{p[1]}{sep}{p[0]}",
@@ -195,7 +203,7 @@ public static class Fmt
     {
         value = null;
         if (string.IsNullOrWhiteSpace(text)) return true;
-        var t = text.Replace("€", "").Replace("EUR", "").Replace(" ", "").Replace("\u00a0", "").Trim();
+        var t = text.Replace("€", "").Replace("EUR", "").Replace(" ", "").Replace("\u00a0", "").Replace("\u202f", "").Trim();
         // Dezimaltrenner unabhängig von der Region erkennen: das letzte Komma bzw. der letzte Punkt mit
         // 1–2 folgenden Ziffern ist der Dezimaltrenner, alle anderen Trenner sind Tausenderpunkte
         int last = t.LastIndexOfAny(new[] { ',', '.' });

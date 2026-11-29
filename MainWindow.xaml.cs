@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using FUStudioInventar.Services;
 using FUStudioInventar.Views;
 
 namespace FUStudioInventar;
@@ -28,11 +29,27 @@ public partial class MainWindow : Window
             SaveBounds();
         };
         NavOverview.IsChecked = true;
+        PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key != System.Windows.Input.Key.F1) return;
+            e.Handled = true;
+            OpenHelp(ContentHost.Content is DeviceDetailView ? "details" : HelpContent.SectionFor(_page));
+        };
+    }
+
+    private string _helpSection;
+
+    /// <summary>Hilfe öffnen, optional bei einem bestimmten Abschnitt (F1: Abschnitt zur aktuellen Seite).</summary>
+    public void OpenHelp(string section = null)
+    {
+        _helpSection = section;
+        if (NavHelp.IsChecked == true) ShowPage(Page.Help); else NavHelp.IsChecked = true;
+        _helpSection = null;
     }
 
     // ------------------------------------------------------------ Navigation
 
-    public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Software, Documents, Images, Statistics, Settings }
+    public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Software, Documents, Images, Statistics, Settings, Help }
 
     private RadioButton NavFor(Page page) => page switch
         {
@@ -45,6 +62,7 @@ public partial class MainWindow : Window
             Page.Documents => NavDocuments,
             Page.Statistics => NavStats,
             Page.Settings => NavSettings,
+            Page.Help => NavHelp,
             _ => NavOverview
         };
 
@@ -61,6 +79,7 @@ public partial class MainWindow : Window
         Page.Documents => "Zurück zu Dateien",
         Page.Statistics => "Zurück zur Statistik",
         Page.Settings => "Zurück zu den Einstellungen",
+        Page.Help => "Zurück zur Hilfe",
         _ => "Zurück zum Gerätekatalog"
     };
 
@@ -125,6 +144,7 @@ public partial class MainWindow : Window
         else if (sender == NavDocuments) ShowPage(Page.Documents);
         else if (sender == NavStats) ShowPage(Page.Statistics);
         else if (sender == NavSettings) ShowPage(Page.Settings);
+        else if (sender == NavHelp) ShowPage(Page.Help);
         else ShowPage(Page.Overview);
     }
 
@@ -144,6 +164,7 @@ public partial class MainWindow : Window
             Page.Documents => new DocumentsView(),
             Page.Statistics => new StatisticsView(),
             Page.Settings => new SettingsView(),
+            Page.Help => new HelpView(_helpSection),
             _ => (object)new DashboardView()
         };
     }

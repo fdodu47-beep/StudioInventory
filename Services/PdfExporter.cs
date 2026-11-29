@@ -466,6 +466,28 @@ public static class PdfExporter
         return c;
     }
 
+    // ------------------------------------------------------------------ Handbuch
+
+    /// <summary>Handbuch (Hilfe) in der gewählten Sprache als PDF – Inhalt wie in der eingebauten Hilfe.</summary>
+    public static void ExportManual()
+    {
+        var (title, intro, sections) = HelpContent.Parse(HelpContent.Markdown());
+        var doc = NewDocument();
+        Loc.SetSkip(doc, true);   // Text liegt bereits in der gewählten Sprache vor
+        var v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "";
+        doc.Blocks.Add(Header(title, $"Version {v}  ·  {Fmt.Date(DateTime.Now)}"));
+        var st = new HelpContent.Style { Text = Ink, Muted = Muted, Accent = Accent, Font = new FontFamily("Segoe UI"), Size = 11.5 };
+        if (intro.Length > 0) HelpContent.AddLines(doc, intro.Split('\n'), st);
+        // Inhaltsverzeichnis
+        var toc = new List { MarkerStyle = TextMarkerStyle.Decimal, Margin = new Thickness(0, 8, 0, 4), Padding = new Thickness(22, 0, 0, 0) };
+        foreach (var sec in sections) toc.ListItems.Add(new ListItem(new Paragraph(new Run(sec.Title)) { Margin = new Thickness(0, 0, 0, 2) }));
+        doc.Blocks.Add(toc);
+        doc.Blocks.Add(new Paragraph { BreakPageBefore = true, Margin = new Thickness(0) });
+        HelpContent.AddSections(doc, sections, st);
+        doc.Blocks.Add(new Paragraph(new Run($"FU Studio Inventar {v}")) { FontSize = 9, Foreground = Muted, Margin = new Thickness(0, 24, 0, 0) });
+        Print(doc, title);
+    }
+
     // ------------------------------------------------------------------
 
     private static FlowDocument NewDocument() => new()
@@ -555,8 +577,9 @@ public static class PdfExporter
     /// <summary>Zeigt die Vorschau mit „Als PDF speichern“ (direkt, ohne Druckertreiber) und „Drucken …“.</summary>
     private static void Print(FlowDocument doc, string jobName)
     {
+        bool skip = Loc.GetSkip(doc);
         Loc.TranslateDocument(doc);
-        jobName = Loc.T(jobName);
+        if (!skip) jobName = Loc.T(jobName);
         var owner = Application.Current?.MainWindow; // Hauptfenster: Dialoge, die den Export auslösen, dürfen sich danach schließen
         var w = new Views.PdfPreviewWindow(doc, jobName);
         if (owner != null && owner.IsVisible) w.Owner = owner;

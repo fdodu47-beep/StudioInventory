@@ -1352,3 +1352,10 @@ Eigene Übersetzungen (z. B. en.txt), neue Sprachen und die Liste fehlender Text
 {0} Texte ohne Übersetzung notiert	{0} Texte ohne Übersetzung notiert
 {0} eigene	{0} eigene
 Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner.	Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner.
+Hilfe	Hilfe
+Hilfe und Handbuch (F1)	Hilfe und Handbuch (F1)
+Funktionen und Optionen des Programms – F1 öffnet jeweils den Abschnitt zur aktuellen Seite.	Funktionen und Optionen des Programms – F1 öffnet jeweils den Abschnitt zur aktuellen Seite.
+Handbuch als PDF	Handbuch als PDF
+Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken
+In der Hilfe suchen …	In der Hilfe suchen …
+Zurück zur Hilfe	Zurück zur Hilfe

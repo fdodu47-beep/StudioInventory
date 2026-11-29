@@ -2,6 +2,16 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.26.0 – 29.11.2026
+- **Hilfe & Handbuch:** neuer Menüpunkt **Hilfe** mit Inhaltsverzeichnis und Suche; **F1** öffnet auf jeder Seite den
+  passenden Abschnitt (in den Gerätedetails „Gerätedetails“). **„Handbuch als PDF“** erzeugt aus demselben Text das
+  komplette Handbuch mit Inhaltsverzeichnis – zum Speichern oder Drucken. Hilfe und Handbuch gibt es auf Deutsch,
+  Englisch, Französisch und Niederländisch; eine Datei `Localization/help-xx.md` ersetzt die eingebaute Hilfe.
+- **Französisch und Niederländisch:** neue Sprachen der Oberfläche mit eigenen Formaten für Datum, Zahlen und Preise
+  (France 15/04/2025 · 1 299,00 €, Nederland 15-04-2025 · € 1.299,00); im Französischen gilt 0 als Einzahl.
+  Die KI-Formulierung von Anzeigentexten folgt ebenfalls der gewählten Sprache.
+- Preise werden je Region mit dem €-Zeichen an der üblichen Stelle angezeigt.
+
 ## 1.25.0 – 29.11.2026
 - **Eigene Übersetzungen ohne neue Version:** Im Projektordner gibt es den Ordner `Localization` (gilt auf allen Rechnern).
   - `en.txt` dort ergänzt bzw. korrigiert die eingebauten englischen Texte – nur die Zeilen, die du ändern willst.

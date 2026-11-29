@@ -1368,3 +1368,11 @@ Eigene Übersetzungen (z. B. en.txt), neue Sprachen und die Liste fehlender Text
 {0} Texte ohne Übersetzung notiert	{0} texts without translation noted
 {0} eigene	{0} own
 Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner.	Own or corrected translations: file "en.txt" in the Localization folder (project folder) – one line per text: German text, tab, translation. A new file such as "fr.txt" is a new language. Texts without a translation are noted in "fehlend-en.txt". Instructions: LIESMICH.txt in the same folder.
+# --- 1.26.0: Hilfe & Handbuch, Französisch, Niederländisch
+Hilfe	Help
+Hilfe und Handbuch (F1)	Help and manual (F1)
+Funktionen und Optionen des Programms – F1 öffnet jeweils den Abschnitt zur aktuellen Seite.	Functions and options of the program – F1 opens the section for the current page.
+Handbuch als PDF	Manual as PDF
+Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	Save or print the complete manual in the selected language as PDF
+In der Hilfe suchen …	Search the help …
+Zurück zur Hilfe	Back to help

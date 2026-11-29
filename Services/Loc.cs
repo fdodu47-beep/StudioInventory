@@ -28,7 +28,7 @@ public static class Loc
     public const string English = "en";
 
     /// <summary>Eingebaute Sprachen.</summary>
-    private static readonly (string Code, string Name)[] BuiltIn = { (German, "Deutsch"), (English, "English") };
+    private static readonly (string Code, string Name)[] BuiltIn = { (German, "Deutsch"), (English, "English"), ("fr", "Français"), ("nl", "Nederlands") };
 
     /// <summary>
     /// Eigener Sprachordner (Projektordner\Localization, ab 1.25.0): Dateien „&lt;code&gt;.txt“ dort ergänzen bzw. überschreiben
@@ -150,7 +150,7 @@ Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ 
     }
 
     /// <summary>Region, die zur Sprache passt, wenn keine eigene gewählt ist.</summary>
-    public static string DefaultRegion(string lang) => lang == German ? "de-DE" : "en-GB";
+    public static string DefaultRegion(string lang) => lang switch { German => "de-DE", "fr" => "fr-FR", "nl" => "nl-NL", _ => "en-GB" };
 
     public static string Current { get; private set; } = German;
     public static bool IsEnglish => Current == English;
@@ -206,7 +206,8 @@ Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ 
     public static string N(int count, string singular, string plural, params object[] more)
     {
         var args = new object[] { count }.Concat(more ?? Array.Empty<object>()).ToArray();
-        return F(count == 1 ? singular : plural, args);
+        bool one = count == 1 || (Current == "fr" && count == 0);   // Französisch: 0 und 1 = Einzahl
+        return F(one ? singular : plural, args);
     }
 
     public static bool ResourceFound { get; private set; }
@@ -474,9 +475,19 @@ Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ 
         finally { _walking = false; }
     }
 
+    /// <summary>Bereich nicht übersetzen (z. B. Hilfetexte, die schon in der gewählten Sprache vorliegen).</summary>
+    public static readonly DependencyProperty SkipProperty =
+        DependencyProperty.RegisterAttached("Skip", typeof(bool), typeof(Loc), new PropertyMetadata(false));
+    public static void SetSkip(DependencyObject d, bool v) => d.SetValue(SkipProperty, v);
+    public static bool GetSkip(DependencyObject d) => (bool)d.GetValue(SkipProperty);
+
     private static void Walk(DependencyObject d)
     {
-        if (d is FrameworkElement fe) Apply(fe);
+        if (d is FrameworkElement fe)
+        {
+            if ((bool)fe.GetValue(SkipProperty)) return;
+            Apply(fe);
+        }
         int n;
         try { n = VisualTreeHelper.GetChildrenCount(d); } catch { return; }
         for (int i = 0; i < n; i++) Walk(VisualTreeHelper.GetChild(d, i));
@@ -599,7 +610,7 @@ Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ 
     /// <summary>Alle Läufe eines FlowDocuments übersetzen (PDF-Berichte).</summary>
     public static void TranslateDocument(FlowDocument doc)
     {
-        if (!IsTranslating || doc == null) return;
+        if (!IsTranslating || doc == null || (bool)doc.GetValue(SkipProperty)) return;
         // erst alle Textstücke einsammeln, dann ändern – Änderungen während der Aufzählung sind nicht erlaubt
         foreach (var run in Runs(doc.Blocks).ToList()) run.Text = T(run.Text);
     }

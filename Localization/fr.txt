@@ -1,0 +1,1323 @@
+# Sprache: Français
+# FU Studio Inventar – Français. Format: deutscher Text<TAB>Übersetzung. {0}, {1} … sind Platzhalter, \n = Zeilenumbruch.
+Übersicht	Vue d'ensemble
+Geräte	Appareils
+Wishlist	Liste d'envies
+Verkauf	Vente
+Eurorack	Eurorack
+Studio-Plan	Plan du studio
+Software	Logiciels
+Dokumente  ·  Firmware	Documents  ·  Firmware
+Statistik  ·  PDF	Statistiques  ·  PDF
+Einstellungen	Paramètres
+Datenbank verbunden	Base de données connectée
+Maximieren	Agrandir
+Minimieren	Réduire
+Verkleinern	Restaurer
+Schließen	Fermer
+Zurück zum Gerätekatalog	Retour au catalogue
+Zurück zur Übersicht	Retour à la vue d'ensemble
+Zurück zur Wishlist	Retour à la liste d'envies
+Zurück zur Verkaufsliste	Retour à la liste des ventes
+Zurück zur Rackansicht	Retour à la vue du rack
+Zurück zum Studio-Plan	Retour au plan du studio
+Zurück zur Software	Retour aux logiciels
+Zurück zu Dokumente & Firmware	Retour aux documents et firmware
+Zurück zur Statistik	Retour aux statistiques
+Zurück zu den Einstellungen	Retour aux paramètres
+Im Inventar	En inventaire
+Verliehen	Prêté
+In Reparatur	En réparation
+Verkauft	Vendu
+Drum-Synthesizer	Synthé de batterie
+Drum-Computer	Boîte à rythmes
+Eurorack-Modul	Module Eurorack
+Eurorack-Gehäuse	Boîtier Eurorack
+Effektgerät	Effet
+Mikrofon	Microphone
+Kopfhörer	Casque
+Kabel & Zubehör	Câbles et accessoires
+Sonstiges	Autre
+E-Gitarre	Guitare électrique
+Akustikgitarre	Guitare acoustique
+Gitarrenverstärker	Ampli guitare
+MIDI-Interface	Interface MIDI
+Studiomöbel & Racks	Mobilier de studio et racks
+Tischgerät	Appareil de table
+19"-Rackgerät	Appareil rack 19"
+Zubehör	Accessoire
+Instrument	Instrument
+Aktuell	À jour
+Update verfügbar	Mise à jour disponible
+Unbekannt	Inconnu
+Saitenwechsel	Changement de cordes
+Halseinstellung	Réglage du manche
+Bundpflege	Entretien des frettes
+Reinigung & Pflege	Nettoyage et entretien
+Elektronik / Potis reinigen	Nettoyer l'électronique / les potentiomètres
+Batteriewechsel	Changement de pile
+Kalibrierung	Calibrage
+Reparatur	Réparation
+Mischpult	Table de mixage
+Normalisiert	Normalisé
+Halb-normalisiert	Semi-normalisé
+Durchgeschleift (Thru)	Thru
+Getrennt	Isolé
+Instrument (Hi-Z)	Instrument (Hi-Z)
+DIN 5-polig	DIN 5 broches
+TRS Typ A	TRS type A
+TRS Typ B	TRS type B
+USB-Gerät	Appareil USB
+Netzwerk	Réseau
+Rechnung	Facture
+Handbuch	Manuel
+Kurzanleitung	Guide de démarrage
+Referenz	Référence
+Preset-Übersicht	Liste de presets
+Dokument	Document
+Garantie	Garantie
+Treiber	Pilotes
+Deutsch	Allemand
+Englisch	Anglais
+Mehrsprachig	Multilingue
+Neuwertig	Comme neuf
+Sehr gut	Très bon
+Gut	Bon
+Gebrauchsspuren	Traces d'usure
+Defekt / Bastlerware	Défectueux / pour pièces
+Abholung oder Versand	Retrait ou envoi
+Nur Abholung	Retrait uniquement
+Nur Versand	Envoi uniquement
+Plugin-Instrument	Instrument plugin
+Plugin-Effekt	Effet plugin
+Sample-Library	Banque de sons
+Editor / Librarian	Éditeur / librarian
+Kauf	Achat
+Abo	Abonnement
+Kostenlos	Gratuit
+Bundle-Beigabe	Extra de bundle
+Crossgrade / Upgrade	Crossgrade / mise à niveau
+Herstellerkonto	Compte fabricant
+Ableton-Konto	Compte Ableton
+Seriennummer / Keyfile	Numéro de série / fichier clé
+Aktiv	Actif
+Nicht installiert	Non installé
+Nicht registriert	Non enregistré
+Abgelaufen	Expiré
+nicht installiert	non installé
+Abo abgelaufen am {0}	Abonnement expiré le {0}
+verlängert sich am {0} (in {1} Tagen){2}	se renouvelle le {0} (dans {1} jours){2}
+Laptop	Portable
+Dunkel mit Türkis – das Original	Sombre avec turquoise – l'original
+Gebürstetes Grau mit kühlem Blau	Gris brossé avec bleu froid
+Hell	Clair
+Hell (Tageslicht)	Clair (lumière du jour)
+Helle Flächen, dunkle Schrift	Surfaces claires, texte sombre
+Nachtviolett mit Neon-Pink und Cyan	Violet nuit avec rose néon et cyan
+Tolex-Braun, Creme und warmes Orange	Tolex marron, crème et orange chaud
+Aktiver Skin	Thème actif
+Diesen Skin verwenden	Utiliser ce thème
+Abbrechen	Annuler
+Speichern	Enregistrer
+Bearbeiten	Modifier
+Löschen	Supprimer
+Entfernen	Retirer
+Öffnen	Ouvrir
+Hinzufügen	Ajouter
+Übernehmen	Appliquer
+übernehmen	appliquer
+Fertig	Terminé
+Später	Plus tard
+Kopieren	Copier
+Einfügen	Coller
+Suchen	Rechercher
+Suche	Rechercher
+Stopp	Arrêter
+Anzeigen	Afficher
+Ausblenden	Masquer
+Ignorieren	Ignorer
+Zuordnen	Attribuer
+Rückgängig	Annuler l'action
+Durchsuchen …	Parcourir …
+Im Explorer anzeigen	Afficher dans l'Explorateur
+Im Explorer zeigen	Afficher dans l'Explorateur
+Im Browser öffnen	Ouvrir dans le navigateur
+Link hinzufügen	Ajouter un lien
+Zeile hinzufügen	Ajouter une ligne
+Zeile entfernen	Supprimer la ligne
+Datei hinzufügen	Ajouter un fichier
+Datei öffnen	Ouvrir le fichier
+Datei nicht gefunden.	Fichier introuvable.
+Ordner öffnen	Ouvrir le dossier
+Ordner:	Dossier :
+Hinweis:	Remarque :
+Fehler:	Erreurs :
+Name *	Nom *
+Name	Nom
+Hersteller	Fabricant
+Kategorie	Catégorie
+Status	Statut
+Preis	Prix
+Preis (€)	Prix (€)
+Preis €	Prix €
+Preis in €	Prix en €
+Datum	Date
+Datum *	Date *
+Version	Version
+Titel	Titre
+Text	Texte
+Details	Détails
+Notizen	Notes
+Notiz	Note
+Beschreibung	Description
+Format	Format
+Typ	Type
+Links	Liens
+Gesamt	Total
+Gesamt:	Total :
+Summe	Somme
+Kosten	Coûts
+Anzahl	Nombre
+Gerät	Appareil
+Gerät(e)	Appareil(s)
+Händler	Revendeur
+Seriennummer	Numéro de série
+Kaufdatum	Date d'achat
+Inventar-ID	N° d'inventaire
+Inventar-Nr.	N° d'inventaire
+Modultyp	Type de module
+Favorit	Favori
+Kategorien	Catégories
+Optionen	Options
+Daten	Données
+Bilder	Images
+Dokumente	Documents
+Preise	Prix
+Quelle	Source
+Ziel	Destination
+Eingang	Entrée
+Ausgang	Sortie
+Eingänge	Entrées
+Ausgänge	Sorties
+Kanal	Canal
+Signal	Signal
+Modus	Mode
+Breite	Largeur
+Größe	Taille
+Foto	Photo
+Konto	Compte
+Verwaltung	Gestion
+Hinweis	Remarque
+Programme	Programmes
+Komponente	Composant
+Adresse	Adresse
+Zustand	État
+Übergabe	Remise
+Shop	Boutique
+Gekauft	Acheté
+Module	Modules
+Gehäuse	Boîtiers
+Gesamtbreite	Largeur totale
+Zoom	Zoom
+TT.MM.JJJJ	JJ/MM/AAAA
+TT.MM.JJJJ oder MM.JJJJ	JJ/MM/AAAA ou MM/AAAA
+Heute,	Aujourd'hui,
+Gestern,	Hier,
+gerade eben	à l'instant
+noch kein Eintrag	pas encore d'entrée
+fällig	à faire
+fällig am	à faire le
+nächstes Mal	prochaine fois
+läuft diesen Monat ab	expire ce mois-ci
+Marktwert ≈	Valeur de marché ≈
+Noch keine Beschreibung hinterlegt.	Pas encore de description.
+1 Gerät	1 appareil
+Alle Dateien	Tous les fichiers
+Mein Studio	Mon studio
+Deine Instrumente und Studioausstattung auf einen Blick.	Tes instruments et ton matériel de studio d'un coup d'œil.
+Zuletzt bearbeitet	Modifiés récemment
+Alle Geräte öffnen  →	Ouvrir tous les appareils  →
+Wishlist Highlights	Points forts de la liste d'envies
+Deine Wishlist ist leer.	Ta liste d'envies est vide.
+Zur Wishlist  →	Vers la liste d'envies  →
+Eurorack Überblick	Aperçu Eurorack
+Alle Module  →	Tous les modules  →
+Noch keine Module erfasst.	Pas encore de modules.
+Noch keine Geräte erfasst.	Pas encore d'appareils.
+Lege dein erstes Instrument an – Bilder, Handbücher und Firmware kannst du danach ergänzen.	Ajoute ton premier instrument – images, manuels et firmware peuvent être ajoutés ensuite.
+Neues Gerät anlegen	Ajouter un appareil
+Datenstatus	État des données
+Bilder vorhanden	Images présentes
+Fehlende Links	Liens manquants
+Firmware-Einträge	Entrées de firmware
+Fällige Wartung	Entretien à faire
+Alle als heute erledigt eintragen …	Tout marquer comme fait aujourd'hui …
+Trägt für jede angezeigte fällige Wartung einen Eintrag mit dem heutigen Datum ein (z. B. wenn die Saiten tatsächlich schon gewechselt wurden).	Ajoute une entrée datée d'aujourd'hui pour chaque entretien affiché comme à faire (p. ex. si les cordes ont déjà été changées).
+Gerät öffnen	Ouvrir l'appareil
+Jetzt zuordnen	Attribuer maintenant
+1 neue Rechnung	1 nouvelle facture
+{0} neue Rechnungen	{0} nouvelles factures
+1 neue Datei	1 nouveau fichier
+{0} neue Dateien	{0} nouveaux fichiers
+Neue Dateien	Nouveaux fichiers
+Dateiablage	Rangement des fichiers
+OK	OK
+Zur Software	Vers les logiciels
+Wartung erledigt	Entretien effectué
+Als erledigt eingetragen (Übersicht)	Marqué comme fait (vue d'ensemble)
+Für alle {0} fälligen Wartungen einen Eintrag mit dem heutigen Datum anlegen?	Ajouter une entrée datée d'aujourd'hui pour les {0} entretiens à faire ?
+Sinnvoll, wenn z. B. die Saiten tatsächlich schon gewechselt wurden. Die Einträge lassen sich am Gerät unter „Wartung & Pflege“ wieder löschen.	Utile p. ex. si les cordes ont déjà été changées. Les entrées peuvent être supprimées sur l'appareil sous « Entretien et soin ».
+{0} überfällig	{0} en retard
+{0} in den nächsten 30 Tagen	{0} dans les 30 prochains jours
+Automatisch zugeordnet: {0}	Attribué automatiquement : {0}
+{0} Dokumente aus dem Datenordner übernommen ({1} mit vorhandener Datei in Rechnungen/Manuals verknüpft, {2} dorthin verschoben).	{0} documents repris du dossier de données ({1} liés à des fichiers existants dans Rechnungen/Manuals, {2} déplacés).
+Dateiablage konnte nicht geprüft werden: {0}	Le rangement des fichiers n'a pas pu être vérifié : {0}
+Abo verlängert sich am {0}{1} – in {2} Tagen{3}	L'abonnement se renouvelle le {0}{1} – dans {2} jours{3}
+Abo abgelaufen am {0} – verlängern oder Status anpassen	Abonnement expiré le {0} – renouveler ou changer le statut
+noch nicht registriert / freigeschaltet	pas encore enregistré / activé
+kostenlose Updates nur noch bis {0}	mises à jour gratuites seulement jusqu'au {0}
+  ·  Kündigungsfrist bereits verstrichen	  ·  délai de résiliation déjà dépassé
+  ·  kündigen bis {0}	  ·  résilier avant le {0}
+Gerätekatalog	Catalogue des appareils
+Durchsuche und verwalte dein Studioequipment.	Parcours et gère ton matériel de studio.
+Hersteller, Modell, Kategorie oder Inventar-ID suchen …	Rechercher fabricant, modèle, catégorie ou n° d'inventaire …
+Neues Gerät	Nouvel appareil
+Von Thomann-Link	Depuis un lien Thomann
+Neues Gerät aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)	Créer un appareil depuis une page produit Thomann (le lien du presse-papiers est utilisé)
+Kachelansicht	Vue en vignettes
+Listenansicht	Vue en liste
+Sortierung:	Tri :
+Geräte (0)	Appareils (0)
+Geräte ({0})	Appareils ({0})
+Keine Geräte gefunden.	Aucun appareil trouvé.
+Wähle ein Gerät aus, um Details zu sehen.	Choisis un appareil pour voir les détails.
+Details öffnen	Ouvrir les détails
+Bild importieren	Importer une image
+Alle Kategorien	Toutes les catégories
+Alle Status	Tous les statuts
+Favoriten zuerst	Favoris d'abord
+Name (A–Z)	Nom (A–Z)
+Preis (absteigend)	Prix (décroissant)
+Preis (aufsteigend)	Prix (croissant)
+Gerätebilder importieren	Importer des images d'appareil
+Online-Recherche	Recherche en ligne
+Online-Recherche …	Recherche en ligne …
+Bilder, Beschreibung, technische Daten und Preise online suchen	Rechercher en ligne images, description, caractéristiques et prix
+Hersteller-Recherche	Recherche fabricant
+Herstellerseite, Handbücher (PDF), Software-/Firmware-Downloads und YouTube-Videos finden	Trouver la page du fabricant, les manuels (PDF), les téléchargements de logiciels/firmware et des vidéos YouTube
+Kleinanzeigen	Kleinanzeigen
+Bei Kleinanzeigen suchen	Rechercher sur Kleinanzeigen
+Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise	Rechercher des offres sur kleinanzeigen.de (toute l'Allemagne) – p. ex. pour les prix d'occasion
+Verkaufen	Vendre
+Auf die Verkaufsliste setzen – mit Preisvorschlag und Anzeigentext	Mettre sur la liste des ventes – avec prix suggéré et texte d'annonce
+In der Verkaufsliste	Sur la liste des ventes
+Als PDF exportieren	Exporter en PDF
+Als Hauptbild festlegen	Définir comme image principale
+Bild entfernen	Supprimer l'image
+Bilder importieren …	Importer des images …
+Bild aus Zwischenablage einfügen (Strg+V)	Coller l'image du presse-papiers (Ctrl+V)
+Vorheriges Bild	Image précédente
+Nächstes Bild	Image suivante
+Noch kein Bild – „Online-Recherche“, Bild hierher ziehen (auch aus dem Browser) oder Strg+V	Pas encore d'image – « Recherche en ligne », glisse une image ici (aussi depuis le navigateur) ou Ctrl+V
+wird automatisch gespeichert	enregistré automatiquement
+Fett (Strg+B)	Gras (Ctrl+B)
+Kursiv (Strg+I)	Italique (Ctrl+I)
+Unterstrichen (Strg+U)	Souligné (Ctrl+U)
+Aufzählung	Puces
+Nummerierung	Numérotation
+Technische Daten	Caractéristiques
+Noch keine technischen Daten – über „Bearbeiten“ ergänzen.	Pas encore de caractéristiques – ajoute-les via « Modifier ».
+Kauf & Garantie	Achat et garantie
+Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie über „Bearbeiten“ ergänzen.	Pas encore de données d'achat – ajoute numéro de série, date d'achat, revendeur et garantie via « Modifier ».
+Beleg anhängen …	Joindre un justificatif …
+Rechnung oder Garantiebeleg (PDF, Foto …) zu diesem Gerät hinzufügen	Ajouter une facture ou un justificatif de garantie (PDF, photo …) à cet appareil
+Rechnung / Beleg hinzufügen	Ajouter facture / justificatif
+Kein Beleg hinterlegt.	Aucun justificatif enregistré.
+Beleg:	Justificatif :
+(unter Dokumente)	(sous documents)
+Dokument hinzufügen	Ajouter un document
+Dokumente hinzufügen	Ajouter des documents
+Dokument entfernen	Retirer le document
+Handbücher, Rechnungen oder Preset-Listen hinzufügen (PDF & Co.).	Ajoute manuels, factures ou listes de presets (PDF, etc.).
+Firmware & Software	Firmware et logiciels
+Auf Updates prüfen  ⟳	Rechercher des mises à jour  ⟳
+Öffnet die Download-Seite des Herstellers	Ouvre la page de téléchargement du fabricant
+Firmware-Stände über „Bearbeiten“ eintragen.	Saisis les versions de firmware via « Modifier ».
+Software verknüpfen	Lier un logiciel
+Editor, Librarian, Treiber oder Soundset in der Software-Verwaltung anlegen	Créer un éditeur, librarian, pilote ou banque de sons dans la gestion des logiciels
+Software bearbeiten	Modifier le logiciel
+Hersteller & Ressourcen	Fabricant et ressources
+Herstellerseite, Handbuch-Download oder Shop über „Bearbeiten“ verlinken.	Lie la page du fabricant, le téléchargement du manuel ou la boutique via « Modifier ».
+Zum Kopieren markieren	Sélectionner pour copier
+Wartung & Pflege	Entretien et soin
+Eintrag hinzufügen	Ajouter une entrée
+Wartung mit heutigem Datum eintragen	Ajouter un entretien daté d'aujourd'hui
+Erledigt …	Fait …
+Erinnerungen …	Rappels …
+Intervalle für Saitenwechsel, Setup usw. festlegen	Définir les intervalles pour changement de cordes, réglage, etc.
+Noch keine Wartung eingetragen – z. B. Saitenwechsel, Setup oder Reinigung über „Eintrag hinzufügen“.	Aucun entretien enregistré – p. ex. changement de cordes, réglage ou nettoyage via « Ajouter une entrée ».
+  ·  Kosten gesamt {0}	  ·  coût total {0}
+Zuletzt bearbeitet: {0}	Dernière modification : {0}
+Bild laden	Charger une image
+Bild konnte nicht geladen werden: {0}	L'image n'a pas pu être chargée : {0}
+Die Datei wurde nicht gefunden: {0}	Le fichier est introuvable : {0}
+Die Zwischenablage enthält kein Bild und keine Bild-Adresse.	Le presse-papiers ne contient ni image ni adresse d'image.
+Dieses Bild entfernen?	Supprimer cette image ?
+Einfügen fehlgeschlagen: {0}	Échec du collage : {0}
+Unter dieser Adresse wurde kein Bild gefunden: {0}	Aucune image trouvée à cette adresse : {0}
+Konnte nicht geöffnet werden: {0}	Impossible d'ouvrir : {0}
+Händler / Verkäufer	Revendeur / vendeur
+Garantie bis	Garantie jusqu'au
+Gerät bearbeiten	Modifier l'appareil
+Bearbeiten – {0}	Modifier – {0}
+Neues Gerät aus {0}	Nouvel appareil depuis {0}
+Stammdaten	Données de base
+Gerätename *	Nom de l'appareil *
+z. B. Waldorf Protein	p. ex. Waldorf Protein
+z. B. Waldorf	p. ex. Waldorf
+Anschaffungspreis / Zielpreis (€)	Prix d'achat / prix cible (€)
+Breite (HP, Eurorack)	Largeur (HP, Eurorack)
+Gehäuse (Eurorack)	Boîtier (Eurorack)
+z. B. Rack A	p. ex. Rack A
+Kurzbeschreibung des Geräts …	Brève description de l'appareil …
+vom Typenschild	sur la plaque signalétique
+z. B. 15.04.2025 oder 04.2025	p. ex. 15/04/2025 ou 04/2025
+z. B. Thomann, Reverb, privat	p. ex. Thomann, Reverb, particulier
+Garantie berechnen ab Kaufdatum	Calculer la garantie à partir de la date d'achat
+2 Jahre	2 ans
+3 Jahre	3 ans
+5 Jahre	5 ans
+Rechnungen und Garantiebelege in der Geräteansicht unter „Kauf & Garantie → Beleg anhängen“ hinzufügen.	Ajoute factures et justificatifs de garantie dans la vue de l'appareil sous « Achat et garantie → Joindre un justificatif ».
+Eigenschaft (z. B. Stimmen)	Propriété (p. ex. voix)
+Wert (z. B. 8, multitimbral)	Valeur (p. ex. 8, multitimbral)
+Komponente (Firmware, Editor …)	Composant (firmware, éditeur …)
+Version (z. B. v2.1.3)	Version (p. ex. v2.1.3)
+Hersteller & Ressourcen (Links)	Fabricant et ressources (liens)
+Titel (z. B. Firmware Downloads)	Titre (p. ex. téléchargements firmware)
+Gerät löschen	Supprimer l'appareil
+Danach online recherchieren (Bilder, Daten, Preise)	Ensuite rechercher en ligne (images, données, prix)
+Von Thomann übernehmen – Link zur Produktseite einfügen	Reprendre depuis Thomann – colle le lien de la page produit
+Daten abrufen	Récupérer les données
+Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto werden übernommen und können vor dem Speichern geändert werden.	Nom, fabricant, catégorie, prix, description, caractéristiques et photo sont repris et peuvent être modifiés avant l'enregistrement.
+Bitte einen Gerätenamen eingeben.	Saisis un nom d'appareil.
+Bitte einen Link zu einer Thomann-Produktseite einfügen (z. B. https://www.thomann.de/de/….htm).	Colle un lien vers une page produit Thomann (p. ex. https://www.thomann.de/de/….htm).
+Bitte zuerst das Kaufdatum eintragen.	Saisis d'abord la date d'achat.
+Garantiedatum ungültig (z. B. 15.04.2028).	Date de garantie invalide (p. ex. 15/04/2028).
+HP muss eine ganze Zahl sein.	Les HP doivent être un nombre entier.
+Kaufdatum ungültig (z. B. 15.04.2025, 04.2025 oder 2025).	Date d'achat invalide (p. ex. 15/04/2025, 04/2025 ou 2025).
+Preis ist ungültig.	Prix invalide.
+Lade Produktseite …	Chargement de la page produit …
+Lade Produktfoto …	Chargement de la photo du produit …
+Abruf abgebrochen (Zeitüberschreitung).	Récupération annulée (délai dépassé).
+Abruf fehlgeschlagen: {0}	Échec de la récupération : {0}
+„{0}“ wirklich löschen?\n\nBilder, Dokumente, Firmware-Einträge und Links dieses Geräts werden ebenfalls entfernt.	Vraiment supprimer « {0} » ?\n\nLes images, documents, entrées de firmware et liens de cet appareil seront également supprimés.
+„Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.	« Rechercher en ligne après l'enregistrement » ajoute image, données et prix.
+Dokumente & Firmware	Documents et firmware
+Alle Handbücher, Belege und Firmware-Stände deines Studios an einem Ort.	Tous les manuels, justificatifs et versions de firmware de ton studio au même endroit.
+Dokumente, Geräte oder Firmware suchen …	Rechercher documents, appareils ou firmware …
+Dokumente (0)	Documents (0)
+Dokumente ({0})	Documents ({0})
+Firmware & Software (0)	Firmware et logiciels (0)
+Firmware & Software ({0})	Firmware et logiciels ({0})
+Keine Dokumente. Dokumente fügst du in der Detailansicht eines Geräts hinzu.	Aucun document. Ajoute des documents dans la vue détaillée d'un appareil.
+Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein.	Aucune entrée de firmware. Saisis les versions via « Modifier » sur l'appareil.
+Deine Module nach Gehäuse – mit Breite in HP.	Tes modules par boîtier – avec largeur en HP.
+Neues Modul	Nouveau module
+Module mit der Maus an eine andere Stelle, in eine andere Reihe, ein anderes Gehäuse oder ins virtuelle Rack „Nicht eingebaut“ ziehen. Klick öffnet die Details.	Fais glisser les modules avec la souris vers une autre position, rangée, boîtier ou dans le rack virtuel « Non installé ». Un clic ouvre les détails.
+Noch keine Eurorack-Module erfasst. Lege mit „Neues Modul“ dein erstes Modul an (Kategorie „Eurorack-Modul“, HP und Gehäuse angeben).	Pas encore de modules Eurorack. Crée ton premier module avec « Nouveau module » (catégorie « Module Eurorack », saisir HP et boîtier).
+Nicht eingebaut	Non installé
+  ·  virtuelles Rack für Module, die gerade nicht im Gehäuse stecken	  ·  rack virtuel pour les modules qui ne sont pas dans un boîtier
+Passt nicht	Ne rentre pas
+„{0}“ braucht {1} HP – in dieser Reihe sind nur noch {2} HP frei.	« {0} » nécessite {1} HP – seulement {2} HP libres dans cette rangée.
+Tipp: Platz schaffen, indem du ein anderes Modul nach „Nicht eingebaut“ oder in eine andere Reihe ziehst.	Astuce : fais de la place en glissant un autre module vers « Non installé » ou dans une autre rangée.
+Gehäusebreite unbekannt – angezeigt in Reihen à 84 HP. Tipp: beim Gehäuse unter Technische Daten z. B. „Breite: 2x 140 HP“ eintragen.	Largeur du boîtier inconnue – affiché en rangées de 84 HP. Astuce : saisis p. ex. « Breite: 2x 140 HP » dans les caractéristiques du boîtier.
+Mehr Reihen als das Gehäuse hat ({0}) – bitte Module umsortieren oder nach „Nicht eingebaut“ ziehen.	Plus de rangées que le boîtier n'en a ({0}) – réorganise les modules ou glisse-les vers « Non installé ».
+{0} von {1} HP	{0} sur {1} HP
+{0} HP frei	{0} HP libres
+Geräte, die du im Blick hast – mit Zielpreis und Händler-Link.	Les appareils que tu as en vue – avec prix cible et lien vers le revendeur.
+Neuer Wunsch	Nouvelle envie
+Wunsch aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)	Créer une envie depuis une page produit Thomann (le lien du presse-papiers est utilisé)
+Deine Wishlist ist leer. Lege mit „Neuer Wunsch“ einen Eintrag an.	Ta liste d'envies est vide. Ajoute une entrée avec « Nouvelle envie ».
+Ins Inventar übernehmen	Transférer dans l'inventaire
+Gebrauchtangebote bei kleinanzeigen.de suchen (deutschlandweit)	Rechercher des offres d'occasion sur kleinanzeigen.de (toute l'Allemagne)
+Geräte, die du verkaufen möchtest – mit Preisvorschlag aus Reverb und fertigem Anzeigentext.	Les appareils que tu veux vendre – avec prix suggéré par Reverb et texte d'annonce prêt.
+Gerät hinzufügen …	Ajouter un appareil …
+zum Verkauf	à vendre
+Summe deiner Preise	Somme de tes prix
+Summe deiner Preise ({0} ohne Preis)	Somme de tes prix ({0} sans prix)
+Erlös verkaufter Geräte	Recettes des appareils vendus
+Zum Verkauf (0)	À vendre (0)
+Zum Verkauf ({0})	À vendre ({0})
+Verkauft (0)	Vendus (0)
+Verkauft ({0})	Vendus ({0})
+Noch nichts auf der Verkaufsliste. Über „Gerät hinzufügen …“ oder in den Gerätedetails mit „Verkaufen“ ein Gerät aufnehmen.	Rien sur la liste des ventes. Ajoute un appareil via « Ajouter un appareil … » ou avec « Vendre » dans les détails de l'appareil.
+Gerätedetails öffnen	Ouvrir les détails de l'appareil
+Gerät zum Verkauf hinzufügen	Mettre un appareil en vente
+Dein Preis	Ton prix
+Preisvorschlag	Prix suggéré
+Erlös	Recette
+Erlös ({0} verkauft)	Recette ({0} vendus)
+Erlös ({0} verkauft, {1} ggü. Kaufpreis)	Recette ({0} vendus, {1} par rapport au prix d'achat)
+Anzeigentext …	Texte d'annonce …
+Anzeigentext für Kleinanzeigen & Co. erzeugen und kopieren	Générer et copier un texte d'annonce pour Kleinanzeigen, etc.
+Verkauft …	Vendu …
+Als verkauft markieren (Erlös und Datum)	Marquer comme vendu (montant et date)
+Nicht mehr verkaufen	Ne plus vendre
+Aktuelle Gebrauchtpreise bei Reverb abfragen (Median und übliche Spanne)	Interroger les prix d'occasion actuels sur Reverb (médiane et fourchette habituelle)
+Vergleichsangebote bei kleinanzeigen.de ansehen	Voir des offres comparables sur kleinanzeigen.de
+Frage Reverb ab …	Interrogation de Reverb …
+Reverb-Abfrage nicht möglich: {0}	Interrogation de Reverb impossible : {0}
+Reverb hat gerade keine Gebrauchtangebote für dieses Modell. Tipp: „Kleinanzeigen“ zum Vergleichen.	Reverb n'a actuellement aucune offre d'occasion pour ce modèle. Astuce : compare avec « Kleinanzeigen ».
+Vorschlag: {0} – Reverb-Median aus {1} Gebrauchtangeboten{2}	Suggestion : {0} – médiane Reverb de {1} offres d'occasion{2}
+, übliche Spanne {0} – {1}	, fourchette habituelle {0} – {1}
+; neu ab {0}	; neuf à partir de {0}
+Noch keine Kauf- oder Marktwertdaten.	Pas encore de données d'achat ou de valeur de marché.
+Bitte eine Zahl eingeben.	Saisis un nombre.
+Verkauf rückgängig	Annuler la vente
+Wieder ins Inventar und auf die Verkaufsliste	Retour dans l'inventaire et sur la liste des ventes
+„{0}“ wieder ins Inventar und auf die Verkaufsliste setzen?	Remettre « {0} » dans l'inventaire et sur la liste des ventes ?
+auf der Liste seit {0}	sur la liste depuis le {0}
+Zustand: {0}	État : {0}
+gegenüber Kaufpreis {0}	par rapport au prix d'achat {0}
+Als verkauft markieren	Marquer comme vendu
+Das Gerät bekommt den Status „Verkauft“ und zählt nicht mehr zum Inventar, Studio-Plan oder zur Versicherungsliste. Daten, Bilder und Belege bleiben erhalten.	L'appareil reçoit le statut « Vendu » et ne compte plus dans l'inventaire, le plan du studio ni la liste pour l'assurance. Données, images et justificatifs sont conservés.
+Verkaufsdatum	Date de vente
+Verkaufspreis (€)	Prix de vente (€)
+Bitte ein Datum wie 25.11.2026 eingeben.	Saisis une date comme 25/11/2026.
+Anzeigentext	Texte d'annonce
+Anzeigentext – {0}	Texte d'annonce – {0}
+Lieferumfang / Zubehör	Contenu / accessoires
+z. B. Netzteil, Originalkarton, Handbuch	p. ex. alimentation, carton d'origine, manuel
+Rechnung erwähnen	Mentionner la facture
+Restgarantie erwähnen	Mentionner la garantie restante
+Restgarantie erwähnen (keine)	Mentionner la garantie restante (aucune)
+Restgarantie erwähnen ({0})	Mentionner la garantie restante ({0})
+Keine Rechnung als Beleg am Gerät	Aucune facture jointe à l'appareil
+Technische Daten aufzählen	Lister les caractéristiques
+Neu erzeugen	Régénérer
+Mit KI formulieren	Reformuler par IA
+Claude formuliert den Text freundlicher und flüssiger (nur die Angaben aus dem Text, kostet wenige Cent)	Claude reformule le texte de façon plus aimable et fluide (uniquement les faits du texte, coûte quelques centimes)
+Text kopieren	Copier le texte
+Kleinanzeigen öffnen	Ouvrir Kleinanzeigen
+kleinanzeigen.de öffnen, um die Anzeige aufzugeben (Titel und Text vorher kopieren)	Ouvrir kleinanzeigen.de pour publier l'annonce (copie d'abord titre et texte)
+Änderungen links erzeugen den Text neu. Eigene Anpassungen rechts bleiben erhalten, bis du „Neu erzeugen“ wählst oder links etwas änderst.	Les modifications à gauche régénèrent le texte. Tes propres modifications à droite sont conservées jusqu'à ce que tu choisisses « Régénérer » ou modifies quelque chose à gauche.
+Bitte einen gültigen Preis eingeben.	Saisis un prix valide.
+Claude formuliert den Text …	Claude reformule le texte …
+Von Claude formuliert – bitte kurz gegenlesen.	Reformulé par Claude – merci de relire.
+KI-Formulierung nicht möglich: {0}	Reformulation par IA impossible : {0}
+Gespeicherter Text geladen.	Texte enregistré chargé.
+Zwischenablage gerade nicht verfügbar – bitte erneut versuchen.	Presse-papiers indisponible pour le moment – réessaie.
+{0} in die Zwischenablage kopiert.	{0} copié dans le presse-papiers.
+DAW, Plugins, Libraries und Editoren – mit Lizenzen, Abos und Installationen.	DAW, plugins, banques de sons et éditeurs – avec licences, abonnements et installations.
+Checkliste Neuinstallation	Liste de réinstallation
+PDF: Was auf einen neuen Rechner gehört – mit Installer, Lizenzverwaltung, Konto und Aktivierungen	PDF : ce qu'il faut sur un nouvel ordinateur – avec installeur, gestion des licences, compte et activations
+Neue Software	Nouveau logiciel
+Programme & Plugins	Programmes et plugins
+Programme & Plugins ({0} Plugins)	Programmes et plugins ({0} plugins)
+Kaufwert der Lizenzen	Valeur d'achat des licences
+Abo-Kosten pro Jahr	Coûts d'abonnement par an
+Abo-Kosten pro Jahr ({0} Abos)	Coûts d'abonnement par an ({0} abonnements)
+noch nicht registriert	pas encore enregistré
+Zu beachten	Attention
+Name, Hersteller, Kategorie oder Lizenzverwaltung suchen …	Rechercher nom, fabricant, catégorie ou gestion des licences …
+Software (0)	Logiciels (0)
+Software ({0})	Logiciels ({0})
+Software ({0} von {1})	Logiciels ({0} sur {1})
+Noch keine Software erfasst. Mit „Neue Software“ legst du DAW, Plugins, Libraries oder Editoren an.	Pas encore de logiciels. Ajoute DAW, plugins, banques de sons ou éditeurs avec « Nouveau logiciel ».
+Keine Software passt zu den Filtern.	Aucun logiciel ne correspond aux filtres.
+Alle Typen	Tous les types
+Alle Rechner	Tous les ordinateurs
+Alle Software	Tous les logiciels
+Nur {0}	Seulement {0}
+Installiert: {0}	Installé : {0}
+Zugehöriges Gerät öffnen	Ouvrir l'appareil associé
+Installer im Explorer zeigen	Afficher l'installeur dans l'Explorateur
+Download-Seite öffnen	Ouvrir la page de téléchargement
+Der Installer wurde nicht gefunden: {0}	Installeur introuvable : {0}
+Die Checkliste konnte nicht erstellt werden: {0}	La liste n'a pas pu être créée : {0}
+Gehört zu Gerät (Editor, Firmware-Tool, Soundset …)	Appartient à l'appareil (éditeur, outil firmware, banque de sons …)
+– kein Gerät –	– aucun appareil –
+Kategorie (frei)	Catégorie (texte libre)
+z. B. Synth, Reverb, Kompressor, Drums	p. ex. synthé, réverb, compresseur, batterie
+z. B. Ableton Live 12 Suite	p. ex. Ableton Live 12 Suite
+z. B. Arturia	p. ex. Arturia
+Lizenz	Licence
+Lizenzverwaltung	Gestion des licences
+Lizenztyp	Type de licence
+Aktivierungen (genutzt / max.)	Activations (utilisées / max.)
+z. B. 3	p. ex. 3
+Lizenzschlüssel / Seriennummer	Clé de licence / numéro de série
+Schlüssel anzeigen / verbergen	Afficher / masquer la clé
+Schlüssel in die Zwischenablage kopieren	Copier la clé dans le presse-papiers
+Schlüssel kopiert	Clé copiée
+Konto (E-Mail / Benutzername)	Compte (e-mail / nom d'utilisateur)
+Passwörter gehören in den Passwort-Manager, nicht hierher	Les mots de passe vont dans un gestionnaire de mots de passe, pas ici
+Lizenz übertragbar (Weiterverkauf möglich)	Licence transférable (revente possible)
+Nächste Verlängerung	Prochain renouvellement
+Kosten pro Jahr (€)	Coût par an (€)
+z. B. 119,88	p. ex. 119,88
+Kündigungsfrist (Tage)	Délai de résiliation (jours)
+z. B. 30	p. ex. 30
+Die Übersicht und das Dashboard erinnern dich 60 Tage vorher an Verlängerung und Kündigungstermin.	La vue d'ensemble et le tableau de bord te rappellent le renouvellement et le délai de résiliation 60 jours à l'avance.
+Händler / Shop	Revendeur / boutique
+z. B. Plugin Boutique	p. ex. Plugin Boutique
+z. B. 149,00	p. ex. 149,00
+Kostenlose Updates bis	Mises à jour gratuites jusqu'au
+Installation	Installation
+Installiert auf	Installé sur
+(dieser Rechner)	(cet ordinateur)
+Installationspfad / Content-Ordner	Chemin d'installation / dossier de contenu
+z. B. D:\Libraries\Spitfire	p. ex. D:\Libraries\Spitfire
+Größe (GB)	Taille (Go)
+z. B. 42	p. ex. 42
+Installer (lokale Datei, z. B. im Ordner Software)	Installeur (fichier local, p. ex. dans le dossier Software)
+Pfad zur Setup-Datei	Chemin du fichier d'installation
+Download-Seite	Page de téléchargement
+Systemanforderungen	Configuration requise
+z. B. Win 10+, 8 GB RAM	p. ex. Win 10+, 8 Go de RAM
+Handbuch, Produktseite, Tutorials, Release Notes …	Manuel, page produit, tutoriels, notes de version …
+Titel (z. B. Handbuch)	Titre (p. ex. manuel)
+Belege & Dokumente	Justificatifs et documents
+Rechnung, Lizenzzertifikat, Keyfile, Handbuch-PDF … (Ablage in Rechnungen, Manuals bzw. Software)	Facture, certificat de licence, fichier clé, manuel PDF … (rangés dans le dossier Rechnungen, Manuals ou Software)
+z. B. Presets gesichert unter …, Besonderheiten bei der Aktivierung	p. ex. presets sauvegardés sous …, particularités d'activation
+Software löschen	Supprimer le logiciel
+Installer auswählen	Choisir l'installeur
+Beleg / Dokument hinzufügen	Ajouter un justificatif / document
+Bitte einen Namen eingeben.	Saisis un nom.
+Preis ist keine gültige Zahl.	Le prix n'est pas un nombre valide.
+Abo-Kosten sind keine gültige Zahl.	Les coûts d'abonnement ne sont pas un nombre valide.
+Größe ist keine gültige Zahl.	La taille n'est pas un nombre valide.
+Aktivierungen bitte als ganze Zahlen.	Saisis les activations en nombres entiers.
+Kündigungsfrist bitte in Tagen.	Saisis le délai de résiliation en jours.
+Kaufdatum nicht erkannt (TT.MM.JJJJ).	Date d'achat non reconnue (JJ/MM/AAAA).
+Datum „Updates bis“ nicht erkannt.	Date « Mises à jour jusqu'au » non reconnue.
+Verlängerungsdatum nicht erkannt.	Date de renouvellement non reconnue.
+Installer nicht gefunden.	Installeur introuvable.
+Installer konnte nicht in den Ordner Software kopiert werden: {0}	L'installeur n'a pas pu être copié dans le dossier Software : {0}
+Speichern fehlgeschlagen: {0}	Échec de l'enregistrement : {0}
+„{0}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben in Rechnungen, Manuals bzw. Software).	Vraiment supprimer « {0} » ?\n\nLes liens et justificatifs seront également retirés (les fichiers eux-mêmes restent dans Rechnungen, Manuals ou Software).
+{0} · wird beim Speichern abgelegt	{0} · sera enregistré à la sauvegarde
+Lizenzschlüssel stehen vollständig in der App.	Les clés de licence complètes se trouvent dans l'application.
+Neue Dateien zuordnen	Attribuer les nouveaux fichiers
+Diese Dateien liegen in Manuals, Presets, Samples, Firmware, Treiber bzw. Software, passen aber nicht eindeutig zu einem Gerät oder einer Software. Ziel wählen und „Zuordnen“ – oder „Ignorieren“, dann wird die Datei nicht mehr angezeigt.	Ces fichiers se trouvent dans Manuals, Presets, Samples, Firmware, Treiber ou Software mais ne correspondent clairement à aucun appareil ni logiciel. Choisis une cible et « Attribuer » – ou « Ignorer » pour ne plus afficher le fichier.
+Projektordner öffnen	Ouvrir le dossier du projet
+Alle Dateien sind zugeordnet.	Tous les fichiers sont attribués.
+– Gerät oder Software wählen –	– choisir un appareil ou un logiciel –
+– Gerät wählen –	– choisir un appareil –
++ Neue Software anlegen …	+ Créer un nouveau logiciel …
+Software: {0}	Logiciel : {0}
+Datei nicht mehr anzeigen (bleibt im Ordner)	Ne plus afficher le fichier (il reste dans le dossier)
+Bitte zuerst ein Gerät oder eine Software wählen.	Choisis d'abord un appareil ou un logiciel.
+Ablageordner	Dossiers de rangement
+Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router – und welche MIDI-Kanäle belegt sind.	Câblage de la patchbay, de la table de mixage, de l'interface audio et du routeur MIDI – et quels canaux MIDI sont utilisés.
+Gerät hinzufügen	Ajouter un appareil
+Als PDF	En PDF
+Anschluss	Connexion
+Bezeichnung	Désignation
+Wo hängt …?	Où est branché … ?
+Wo ist ein Gerät angeschlossen?	Où un appareil est-il branché ?
+Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.	Pas encore d'appareil dans le plan du studio. Ajoute une patchbay, une table de mixage, une interface audio ou un routeur MIDI avec « Ajouter un appareil ».
+Belegung der Punkte	Affectation des points
+Belegung speichern	Enregistrer l'affectation
+Belegung gespeichert.	Affectation enregistrée.
+Anzahl ändern / entfernen …	Changer le nombre / retirer …
+Oben: Quelle (Gerät · Ausgang)	En haut : source (appareil · sortie)
+Unten: Ziel (Gerät · Eingang)	En bas : destination (appareil · entrée)
+Quelle (Gerät · Ausgang)	Source (appareil · sortie)
+Ziel (Gerät · Eingang)	Destination (appareil · entrée)
+Quelle (Gerät · MIDI Out)	Source (appareil · MIDI out)
+Ziel (Gerät · MIDI In)	Destination (appareil · MIDI in)
+Ausgang →	Sortie →
+Eingang ←	Entrée ←
+Belegung der MIDI-Kanäle	Affectation des canaux MIDI
+Empfangskanal je Gerät	Canal de réception par appareil
+MIDI-Kanäle speichern	Enregistrer les canaux MIDI
+Eingabe z. B. „1“, „10“, „1-4“, „1, 3“ oder „alle“. Leer = kein MIDI-Empfang bzw. nicht erfasst.	Saisis p. ex. « 1 », « 10 », « 1-4 », « 1, 3 » ou « alle ». Vide = pas de réception MIDI ou non renseigné.
+Mehrfachbelegung kann gewollt sein (z. B. Layer). Orange markiert sie nur zur Kontrolle.	Une utilisation multiple peut être voulue (p. ex. couches). L'orange la signale seulement pour vérification.
+mehrfach belegt	utilisé plusieurs fois
+Für dieses Gerät ist noch keine Verbindung eingetragen.	Aucune connexion enregistrée pour cet appareil.
+Alle Geräte sind mindestens einmal verbunden.	Tous les appareils sont branchés au moins une fois.
+Noch nicht im Studio-Plan verkabelt	Pas encore câblé dans le plan du studio
+Punkt {0}	Point {0}
+Gerät in den Studio-Plan aufnehmen	Ajouter l'appareil au plan du studio
+Aus dem Studio-Plan entfernen	Retirer du plan du studio
+Modell *	Modèle *
+z. B. Behringer	p. ex. Behringer
+z. B. Ultrapatch PX3000	p. ex. Ultrapatch PX3000
+Anzahl Punkte	Nombre de points
+Punkte pro Reihe	Points par rangée
+Ausgänge (Main, Aux, Subgruppen)	Sorties (main, aux, sous-groupes)
+Bitte das Modell des neuen Geräts angeben.	Saisis le modèle du nouvel appareil.
+Jeder Punkt hat oben (Rückseite) die Quelle und unten das Ziel. Übliche Größen: 48 Punkte in 2 Reihen à 24.	Chaque point a la source en haut (arrière) et la destination en bas. Tailles courantes : 48 points en 2 rangées de 24.
+Pro Eingang das sendende Gerät, pro Ausgang das empfangende Gerät; Routen und Kanäle als Notiz.	Par entrée l'appareil émetteur, par sortie l'appareil récepteur ; routes et canaux en remarque.
+Pro Eingang die Quelle, pro Ausgang das Ziel.	Par entrée la source, par sortie la destination.
+Pro Kanal wird die Quelle eingetragen, pro Ausgang das Ziel.	Par canal on saisit la source, par sortie la destination.
+„{0}“ aus dem Studio-Plan entfernen? Die eingetragene Belegung wird gelöscht – das Gerät selbst bleibt erhalten.	Retirer « {0} » du plan du studio ? L'affectation enregistrée sera supprimée – l'appareil lui-même est conservé.
+„{0}“: bitte eine Zahl von 0 bis 256.	« {0} » : un nombre de 0 à 256, s'il te plaît.
+„{0}“: bitte eine Zahl von 1 bis 256.	« {0} » : un nombre de 1 à 256, s'il te plaît.
+➕  Neues Gerät anlegen …	➕  Créer un nouvel appareil …
+＋ Neues Gerät anlegen …	＋ Créer un nouvel appareil …
+Route / Kanäle / Filter, z. B. In 1 → Kanal 1–4	Route / canaux / filtre, p. ex. In 1 → canal 1–4
+z. B. sendet auf Kanal 1, Clock	p. ex. envoie sur le canal 1, horloge
+Gerät wählen	Choisir l'appareil
+Suchen: Name, Hersteller, Kategorie oder Inventar-Nr.	Recherche : nom, fabricant, catégorie ou n° d'inventaire
+Statistik & Export	Statistiques et export
+Werte, Verteilung und Inventarliste als PDF oder CSV.	Valeurs, répartition et liste d'inventaire en PDF ou CSV.
+Gesamtwert Inventar	Valeur totale de l'inventaire
+Geräte im Inventar	Appareils en inventaire
+Wishlist-Summe	Total de la liste d'envies
+Marktwert (geschätzt)	Valeur de marché (estimée)
+Marktwert (= Anschaffung)	Valeur de marché (= achat)
+Marktwert · {0}/{1} recherchiert	Valeur de marché · {0}/{1} recherchés
+Noch kein Marktwert recherchiert – es zählt der Anschaffungspreis	Aucune valeur de marché recherchée – le prix d'achat compte
+Geschätzter Marktwert: für {0} von {1} Geräten recherchiert, sonst Anschaffungspreis	Valeur de marché estimée : recherchée pour {0} appareils sur {1}, sinon prix d'achat
+Wert nach Kategorie	Valeur par catégorie
+Geräte nach Hersteller	Appareils par fabricant
+Export & Sicherung	Export et sauvegarde
+Inventarliste als PDF	Liste d'inventaire en PDF
+Wishlist als PDF	Liste d'envies en PDF
+Versicherungsliste (PDF)	Liste pour l'assurance (PDF)
+CSV exportieren (Excel)	Exporter en CSV (Excel)
+Datenbank sichern	Sauvegarder la base de données
+Inventar als CSV exportieren	Exporter l'inventaire en CSV
+CSV-Datei wurde gespeichert. Jetzt öffnen?	Fichier CSV enregistré. L'ouvrir maintenant ?
+PDF-Export nutzt den Windows-Drucker „Microsoft Print to PDF“ (wird automatisch vorausgewählt). Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ordnern Rechnungen, Manuals und Software.	La sauvegarde contient toute la base de données ; les images se trouvent dans le dossier de données, les documents dans les dossiers Rechnungen, Manuals et Software.
+Eurorack-Module	Modules Eurorack
+Gerätebilder	Images des appareils
+Gerätepositionen	Appareils
+{0} Geräte	{0} appareils
+Wartung eintragen	Ajouter un entretien
+Wartungseintrag	Entrée d'entretien
+Wartungseintrag bearbeiten	Modifier l'entrée d'entretien
+Art *	Type *
+Kosten (optional)	Coût (facultatif)
+z. B. Saiten: D'Addario EXL110 (.010–.046), Halskrümmung 0,25 mm, Saitenlage 1,8 mm am 12. Bund	p. ex. cordes : D'Addario EXL110 (.010–.046), courbure du manche 0,25 mm, action 1,8 mm à la 12e case
+Bitte die Art der Wartung angeben.	Saisis le type d'entretien.
+Bitte ein gültiges Datum eingeben (z. B. 24.11.2026).	Saisis une date valide (p. ex. 24/11/2026).
+Kosten bitte als Zahl eingeben (z. B. 12,90).	Saisis le coût sous forme de nombre (p. ex. 12,90).
+Wartungseintrag „{0}“ vom {1} löschen?	Supprimer l'entrée d'entretien « {0} » du {1} ?
+Erinnerungen	Rappels
+Wartungs-Erinnerungen	Rappels d'entretien
+Intervall in Monaten eintragen. Leer = keine Erinnerung. Gezählt wird ab dem letzten Eintrag dieser Art, sonst ab dem Kaufdatum.	Saisis l'intervalle en mois. Vide = pas de rappel. Compté depuis la dernière entrée de ce type, sinon depuis la date d'achat.
+Monate	mois
+Standard {0}	Par défaut {0}
+Die allgemeine Saitenwechsel-Erinnerung ist in den Einstellungen ausgeschaltet.	Le rappel général de changement de cordes est désactivé dans les paramètres.
+Für Saiteninstrumente gilt beim Saitenwechsel automatisch alle {0} Monate (Einstellungen). Leer lassen = Standard, 0 = keine Erinnerung für dieses Instrument.	Pour les instruments à cordes, le changement de cordes est par défaut tous les {0} mois (paramètres). Laisser vide = par défaut, 0 = pas de rappel pour cet instrument.
+„{0}“: bitte eine Zahl von 0 bis 240 eingeben.	« {0} » : saisis un nombre de 0 à 240.
+Rechnungen zuordnen	Attribuer les factures
+Rechnungen werden gelesen …	Lecture des factures …
+Kaufdatum, Händler und Preis übernehmen	Reprendre date d'achat, revendeur et prix
+Garantie ab Kaufdatum setzen (Thomann 3 Jahre, sonst 2 Jahre)	Définir la garantie à partir de la date d'achat (Thomann 3 ans, sinon 2 ans)
+Bitte prüfen und bei Bedarf ändern. Beim Übernehmen wird die Rechnung als Beleg an das Gerät gehängt.	Vérifie et modifie si nécessaire. À l'application, la facture est jointe à l'appareil comme justificatif.
+Bundle – Bestandteile folgen einzeln	Bundle – les composants suivent individuellement
+Ganze Rechnung ignorieren	Ignorer toute la facture
+Gesamte Rechnung (Positionen nicht erkannt)	Toute la facture (articles non reconnus)
+— nicht übernehmen (Zubehör, Kabel …)	— ne pas reprendre (accessoires, câbles …)
+Einzelpreis in € (wird als Kaufpreis übernommen)	Prix unitaire en € (repris comme prix d'achat)
+Kein Rechnungsdatum erkannt – Kaufdatum und Garantie bitte später am Gerät eintragen.	Aucune date de facture reconnue – saisis plus tard la date d'achat et la garantie sur l'appareil.
+Die PDF-Datei konnte nicht gelesen werden: {0}	Le fichier PDF n'a pas pu être lu : {0}
+Keine neuen Rechnungen im Ordner {0}.\nAlle PDF-Dateien dort sind bereits zugeordnet oder ignoriert.	Aucune nouvelle facture dans le dossier {0}.\nTous les fichiers PDF y sont déjà attribués ou ignorés.
+Rechnungen zugeordnet	Factures attribuées
+„{0}“: Der Preis „{1}“ ist keine gültige Zahl.	« {0} » : le prix « {1} » n'est pas un nombre valide.
+Rechnung {0}	Facture {0}
+Versicherungsliste	Liste pour l'assurance
+Versicherungsliste erstellen	Créer la liste pour l'assurance
+Erstellt ein PDF mit allen ausgewählten Geräten – mit Foto, Seriennummer, Kaufdatum, Händler, Kaufpreis und geschätztem Marktwert – z. B. für die Hausrat- oder Instrumentenversicherung.	Crée un PDF avec tous les appareils choisis – avec photo, numéro de série, date d'achat, revendeur, prix d'achat et valeur de marché estimée – p. ex. pour l'assurance habitation ou instruments.
+Versicherungsnehmer (optional)	Assuré (facultatif)
+Name, Anschrift	Nom, adresse
+Versicherung / Policen-Nr. (optional)	Assureur / n° de police (facultatif)
+z. B. Hausrat, Nr. 123 456	p. ex. habitation, n° 123 456
+Fotos einbeziehen	Inclure les photos
+Nach Kategorie gruppieren (mit Zwischensummen)	Grouper par catégorie (avec sous-totaux)
+Fehlende Angaben markieren (Seriennummer, Kaufdatum, Beleg)	Signaler les informations manquantes (numéro de série, date d'achat, justificatif)
+PDF erstellen	Créer le PDF
+PDF-Vorschau	Aperçu PDF
+Vorschau – {0}	Aperçu – {0}
+Als PDF speichern …	Enregistrer en PDF …
+Als PDF speichern	Enregistrer en PDF
+Drucken …	Imprimer …
+PDF öffnen	Ouvrir le PDF
+Erzeuge Seite {0} von {1} …	Création de la page {0} sur {1} …
+Gespeichert: {0}	Enregistré : {0}
+Beim Erzeugen der PDF-Datei ist ein Fehler aufgetreten: {0}	Une erreur s'est produite lors de la création du fichier PDF : {0}
+Die PDF-Datei konnte nicht gespeichert werden: {0}	Le fichier PDF n'a pas pu être enregistré : {0}
+Ist die Datei vielleicht noch in einem anderen Programm geöffnet?	Le fichier est-il encore ouvert dans un autre programme ?
+Erscheinungsbild, Online-Recherche, Daten und Programminfo.	Apparence, recherche en ligne, données et infos sur le programme.
+Erscheinungsbild	Apparence
+Skin wählen – die Oberfläche färbt sich sofort um. Die Wahl gilt für diesen Rechner; PDF-Berichte bleiben hell und druckfreundlich.	Choisis un thème – l'interface change de couleur immédiatement. Le choix vaut pour cet ordinateur ; les rapports PDF restent clairs et faciles à imprimer.
+Sprache	Langue
+Sprache / Language	Langue / Sprache
+Sprache der Oberfläche. Die Wahl gilt für diesen Rechner; die App startet dafür neu. Gespeicherte Daten (Kategorien, Status …) bleiben unverändert und werden nur übersetzt angezeigt.	Langue de l'interface. Le choix vaut pour cet ordinateur ; l'application redémarre. Les données enregistrées (catégories, statuts …) restent inchangées et sont seulement affichées traduites.
+Jetzt neu starten	Redémarrer maintenant
+KI-Recherche (Claude API)	Recherche IA (API Claude)
+Die „Online-Recherche“ in der Gerätedetailansicht findet Wikipedia-Texte und Bilder kostenlos. Mit einem eigenen Claude-API-Key kommen technische Daten, aktuelle Neu- und Gebrauchtpreise (per Websuche, mit Quellen), Hersteller-Links und Firmware-Stände dazu. Die Abrechnung erfolgt pro Abfrage über deinen Key – typischerweise wenige Cent; Websuchen kosten zusätzlich 0,01 US-$ je Suche. Der Key wird verschlüsselt (Windows-DPAPI, nur für dein Benutzerkonto) in der lokalen Datenbank gespeichert.	La « recherche en ligne » dans la vue détaillée trouve gratuitement textes et images Wikipédia. Avec ta propre clé API Claude, tu obtiens en plus caractéristiques, prix neufs et d'occasion actuels (via recherche web, avec sources), liens fabricant et versions de firmware. La facturation se fait par requête via ta clé – généralement quelques centimes ; chaque recherche web coûte en plus 0,01 US$. La clé est enregistrée chiffrée (Windows DPAPI, uniquement pour ton compte utilisateur) dans la base de données locale.
+API-Key	Clé API
+API-Key in der Claude Console erstellen	Créer une clé API dans la console Claude
+Modell	Modèle
+Websuche verwenden (empfohlen – nötig für aktuelle Preise und Links)	Utiliser la recherche web (recommandé – nécessaire pour les prix et liens actuels)
+Max. Websuchen pro Abfrage	Recherches web max. par requête
+Verbindung testen	Tester la connexion
+Teste Verbindung …	Test de la connexion …
+Online-Protokoll öffnen	Ouvrir le journal en ligne
+Online-Protokoll	Journal en ligne
+Bisher wurden keine Fehler bei Online-Abfragen protokolliert.	Aucune erreur des requêtes en ligne n'a été enregistrée jusqu'ici.
+Claude Haiku 5.5 – günstig & schnell	Claude Haiku 5.5 – économique et rapide
+Claude Opus 5.5 – besonders gründlich	Claude Opus 5.5 – particulièrement approfondi
+Claude Sonnet 5.5 – empfohlen	Claude Sonnet 5.5 – recommandé
+Reverb (Gebrauchtpreise & Fotos)	Reverb (prix d'occasion et photos)
+Die Suche wertet aktuelle Reverb-Angebote aus: Median und übliche Spanne der Gebrauchtpreise, günstigstes Neu-Angebot und Produktfotos. Kostenlos. Den Token erstellst du auf reverb.com unter „My Profile → API & Integrations → Personal Access Tokens“ (Berechtigung „public“ genügt). Ohne Token versucht die App den öffentlichen Zugriff.	La recherche évalue les annonces Reverb actuelles : médiane et fourchette habituelle des prix d'occasion, offre neuve la moins chère et photos. Gratuit. Crée le jeton sur reverb.com sous « My Profile → API & Integrations → Personal Access Tokens » (la portée « public » suffit). Sans jeton, l'application tente un accès public.
+Personal Access Token	Jeton d'accès personnel
+Reverb öffnen	Ouvrir Reverb
+Bitte den API-Key einfügen.	Colle la clé API.
+Bitte den Token einfügen.	Colle le jeton.
+Der Key beginnt nicht mit „sk-“. Trotzdem speichern?	La clé ne commence pas par « sk- ». Enregistrer quand même ?
+Gespeichert. Tipp: „Verbindung testen“.	Enregistré. Astuce : « Tester la connexion ».
+Gespeicherten API-Key entfernen?	Supprimer la clé API enregistrée ?
+Gespeicherten Reverb-Token entfernen?	Supprimer le jeton Reverb enregistré ?
+Kein Key vorhanden.	Aucune clé enregistrée.
+Kein Token vorhanden.	Aucun jeton enregistré.
+Key entfernt.	Clé supprimée.
+Token entfernt.	Jeton supprimé.
+Key gespeichert	Clé enregistrée
+Token gespeichert	Jeton enregistré
+kein Key	pas de clé
+kein Token	pas de jeton
+✓ Verbindung erfolgreich – der Key funktioniert.	✓ Connexion réussie – la clé fonctionne.
+✓ Verbindung erfolgreich – der Token funktioniert.	✓ Connexion réussie – le jeton fonctionne.
+✗ Keine Verbindung: {0}	✗ Pas de connexion : {0}
+✗ Zeitüberschreitung.	✗ Délai dépassé.
+Saitenwechsel erinnern alle	Rappeler le changement de cordes tous les
+Allgemeine Erinnerung an den Saitenwechsel für alle Gitarren, Bässe und Ukulelen. In der Geräteansicht unter „Erinnerungen …“ lässt sich das pro Instrument ändern oder abschalten.	Rappel général de changement de cordes pour toutes les guitares, basses et ukulélés. Il peut être modifié ou désactivé par instrument dans la vue de l'appareil sous « Rappels … ».
+Rechnungen	Factures
+Neue PDF-Rechnungen in diesem Ordner werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.	Les nouvelles factures PDF de ce dossier sont reconnues (Thomann, Amazon, Gear4music ; autres revendeurs avec date et numéro de facture). La vue d'ensemble affiche alors « Nouvelles factures » – des appareils sont suggérés ; justificatif, date d'achat, revendeur, prix et garantie sont repris.
+Ordner ändern …	Changer de dossier …
+Rechnungen jetzt zuordnen …	Attribuer les factures maintenant …
+Ordner mit den PDF-Rechnungen wählen	Choisir le dossier contenant les factures PDF
+Der Rechnungsordner existiert nicht: {0}	Le dossier des factures n'existe pas : {0}
+Kein Rechnungsordner festgelegt.	Aucun dossier de factures défini.
+Bitte über „Ordner ändern …“ einen Ordner wählen.	Choisis un dossier via « Changer de dossier … ».
+Ordner (noch nicht vorhanden): {0}	Dossier (n'existe pas encore) : {0}
+Ordner: {0}	Dossier : {0}
+Datenordner ändern …	Changer le dossier de données …
+Datenordner öffnen	Ouvrir le dossier de données
+Zurück zum lokalen Standardordner	Revenir au dossier local par défaut
+Datenordner ändern	Changer le dossier de données
+Datenordner: {0}	Dossier de données : {0}
+(lokaler Standardordner)	(dossier local par défaut)
+Datenbank, importierte Bilder und Dokumente liegen dort.	La base de données et les images importées y sont enregistrées.
+Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen.	Synchroniser avec un autre ordinateur : choisis comme dossier de données un dossier dans Synology Drive (ou OneDrive, Dropbox …).
+Neuen Datenordner wählen (z. B. ein Ordner in Synology Drive)	Choisir un nouveau dossier de données (p. ex. un dossier dans Synology Drive)
+Das ist bereits der aktuelle Datenordner.	C'est déjà le dossier de données actuel.
+Der neue Datenordner darf nicht innerhalb des bisherigen liegen (und umgekehrt).	Le nouveau dossier de données ne doit pas se trouver dans l'ancien (et inversement).
+Die App startet danach neu.	L'application redémarre ensuite.
+Das Kopieren ist fehlgeschlagen: {0}	Échec de la copie : {0}
+Trotzdem diesen Ordner verwenden?	Utiliser ce dossier quand même ?
+Der bisherige Datenordner wird weiter verwendet.	L'ancien dossier de données reste utilisé.
+Ist die Synchronisation schon abgeschlossen?	La synchronisation est-elle déjà terminée ?
+Automatische Sicherung	Sauvegarde automatique
+Beim Beenden automatisch sichern	Sauvegarder automatiquement à la fermeture
+Anzahl behalten:	Nombre à conserver :
+Jetzt sichern	Sauvegarder maintenant
+Aus Sicherung wiederherstellen …	Restaurer une sauvegarde …
+Sicherungsordner öffnen	Ouvrir le dossier des sauvegardes
+Sicherung & Export	Sauvegarde et export
+Sicherung	Sauvegarde
+Wiederherstellen	Restaurer
+Noch keine Sicherung vorhanden.	Pas encore de sauvegarde.
+Letzte Sicherung: {0} Uhr  ·  {1} Sicherung(en) im Ordner „{2}“	Dernière sauvegarde : {0}  ·  {1} sauvegarde(s) dans le dossier « {2} »
+Sicherung erstellt: {0}	Sauvegarde créée : {0}
+Die Sicherung ist fehlgeschlagen: {0}	La sauvegarde a échoué : {0}
+Sicherung zum Wiederherstellen auswählen	Choisir une sauvegarde à restaurer
+Inventar-Sicherung|*.db	Sauvegarde de l'inventaire|*.db
+Sicherung vom {0} Uhr mit {1} Geräten wiederherstellen?	Restaurer la sauvegarde du {0} avec {1} appareils ?
+Der aktuelle Stand wird vorher als Sicherung „vor Wiederherstellung“ abgelegt und kann so zurückgeholt werden.	L'état actuel est d'abord enregistré comme sauvegarde « vor Wiederherstellung » et peut être restauré à partir de celle-ci.
+Die Wiederherstellung ist fehlgeschlagen: {0}	La restauration a échoué : {0}
+Die gewählte Datei ist keine gültige Inventar-Datenbank.	Le fichier choisi n'est pas une base de données d'inventaire valide.
+Die Datei ist keine gültige Inventar-Datenbank.	Le fichier n'est pas une base de données d'inventaire valide.
+Das ist die aktuell verwendete Datenbank.	C'est la base de données actuellement utilisée.
+Beim Beenden wird die Datenbank in den Unterordner „Sicherungen“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).	À la fermeture, la base de données est copiée dans le sous-dossier « Sicherungen » du dossier de données – seulement si quelque chose a changé depuis la dernière sauvegarde. Images et documents ne sont pas inclus (les images sont dans le dossier de données, les documents dans les dossiers de rangement voisins).
+Über	À propos
+Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.	Application Windows native (WPF, .NET 8) avec base de données SQLite locale.
+Online-Quellen: Reverb (Angebote/Fotos), ModularGrid (Eurorack), Produktseiten der Hersteller, Wikipedia/Wikimedia Commons als Rückfall, optional Claude API mit Websuche.	Sources en ligne : Reverb (annonces/photos), ModularGrid (Eurorack), pages produit des fabricants, Wikipédia/Wikimedia Commons en secours, en option API Claude avec recherche web.
+Hinweis: Das Inventar ist gerade auf „{0}“ geöffnet.	Remarque : l'inventaire est actuellement ouvert sur « {0} ».
+Achtung – Konfliktkopien im Datenordner: {0}	Attention – copies de conflit dans le dossier de données : {0}
+Rechnungen, Handbücher, Software, Presets, Samples, Firmware und Treiber liegen in diesen Ordnern (Unterordner erlaubt); die Datenbank speichert nur Verweise. Neue Dateien werden beim Programmstart erkannt. Ein geänderter Ordner gilt für neue Dateien und den Start-Scan – bereits verknüpfte Dateien bleiben, wo sie sind.	Factures, manuels, logiciels, presets, échantillons, firmware et pilotes sont rangés dans ces dossiers (sous-dossiers autorisés) ; la base de données ne stocke que des références. Les nouveaux fichiers sont détectés au démarrage. Un dossier modifié s'applique aux nouveaux fichiers et à l'analyse au démarrage – les fichiers déjà liés restent où ils sont.
+Standard	Par défaut
+Ändern …	Changer …
+{0}-Ordner wählen	Choisir le dossier {0}
+Hersteller und Modell, z. B. Waldorf Protein	Fabricant et modèle, p. ex. Waldorf Protein
+Suchen (kostenlos)	Rechercher (gratuit)
+KI-Recherche	Recherche IA
+KI-Recherche (Websuche)	Recherche IA (recherche web)
+Kostenlos: Reverb (Angebote, Fotos, Gebrauchtpreise), ModularGrid (Eurorack), Herstellerseiten; Wikipedia nur als Rückfall	Gratuit : Reverb (annonces, photos, prix d'occasion), ModularGrid (Eurorack), pages fabricant ; Wikipédia seulement en secours
+Noch keine Bilder gefunden. Starte eine Suche oder füge unten die Adresse einer Produktseite bzw. eines Bildes ein.	Pas encore d'images trouvées. Lance une recherche ou colle ci-dessous l'adresse d'une page produit ou d'une image.
+Adresse einer Produktseite oder eines Bildes einfügen (https://…)	Colle l'adresse d'une page produit ou d'une image (https://…)
+Aus Zwischenablage	Depuis le presse-papiers
+Ausgewählte Bilder werden importiert – nur für private Nutzung.	Les images choisies sont importées – uniquement pour un usage privé.
+Auswahl übernehmen	Appliquer la sélection
+Wird durch die Suche gefüllt – du kannst den Text vor dem Übernehmen anpassen.	Rempli par la recherche – tu peux modifier le texte avant de l'appliquer.
+vorhandene Daten ersetzen (sonst ergänzen)	remplacer les données existantes (sinon ajouter)
+Technische Daten liefert die KI-Recherche (Herstellerseiten, Synthmania, Händler); bei Eurorack-Modulen zusätzlich ModularGrid.	Les caractéristiques proviennent de la recherche IA (pages fabricant, Synthmania, revendeurs) ; pour les modules Eurorack aussi de ModularGrid.
+Gebrauchtpreise und Angebote kommen von Reverb („Suchen“), Neupreise bei deutschen Händlern von der KI-Recherche.	Les prix et annonces d'occasion viennent de Reverb (« Rechercher »), les prix neufs chez les revendeurs allemands de la recherche IA.
+Reverb – aktuelle Angebote (Angebotspreise, keine Verkaufspreise)	Reverb – annonces actuelles (prix demandés, pas prix de vente)
+Alle Angebote auf Reverb ansehen  →	Voir toutes les annonces sur Reverb  →
+Links & Firmware	Liens et firmware
+Noch keine Links gefunden.	Pas encore de liens trouvés.
+Quellen & Hinweise	Sources et remarques
+Im Browser:	Dans le navigateur :
+Google Bilder	Google Images
+Herstellerseite	Page du fabricant
+Suche bei Reverb	Rechercher sur Reverb
+Suche abgebrochen.	Recherche annulée.
+Fehler bei der Suche: {0}	Erreur pendant la recherche : {0}
+KI-Recherche läuft	Recherche IA en cours
+KI-Recherche abgebrochen.	Recherche IA annulée.
+KI-Recherche abgeschlossen – bitte Angaben prüfen, bevor du sie übernimmst. Lade Produktfotos …	Recherche IA terminée – vérifie les informations avant de les appliquer. Chargement des photos …
+KI-Recherche abgeschlossen · {0} Bild(er) · bitte Angaben prüfen, bevor du sie übernimmst.	Recherche IA terminée · {0} image(s) · vérifie les informations avant de les appliquer.
+Für die KI-Recherche (technische Daten, aktuelle Preise, Links) wird ein eigener Claude-API-Key benötigt.	La recherche IA (caractéristiques, prix actuels, liens) nécessite ta propre clé API Claude.
+Einen Key erhältst du in der Claude Console (console.anthropic.com). Die Kosten werden pro Abfrage über deinen Key abgerechnet.	Tu obtiens une clé dans la console Claude (console.anthropic.com). Les coûts sont facturés par requête via ta clé.
+Jetzt die Einstellungen öffnen?	Ouvrir les paramètres maintenant ?
+Benötigt einen Claude-API-Key (Einstellungen)	Nécessite une clé API Claude (paramètres)
+KI-Recherche: Kosten laufen über deinen Claude-API-Key (typisch wenige Cent pro Abfrage).	Recherche IA : les coûts sont facturés via ta clé API Claude (généralement quelques centimes par requête).
+Tipp: Mit einem Claude-API-Key (Einstellungen) liefert die KI-Recherche auch technische Daten und aktuelle Preise.	Astuce : avec une clé API Claude (paramètres), la recherche IA fournit aussi caractéristiques et prix actuels.
+Technische Daten & Neupreise: „KI-Recherche“	Caractéristiques et prix neufs : « Recherche IA »
+Keine Verbindung zur Claude-API: {0}	Pas de connexion à l'API Claude : {0}
+Bild aus der Zwischenablage hinzugefügt.	Image ajoutée depuis le presse-papiers.
+Bild hinzugefügt.	Image ajoutée.
+Lade Bild …	Chargement de l'image …
+Die Zwischenablage enthält kein Bild und keine Adresse.	Le presse-papiers ne contient ni image ni adresse.
+Unter dieser Adresse wurde kein Bild gefunden.	Aucune image trouvée à cette adresse.
+Zwischenablage konnte nicht gelesen werden: {0}	Le presse-papiers n'a pas pu être lu : {0}
+Übernehmen fehlgeschlagen: {0}	Échec de l'application : {0}
+Reverb nicht erreichbar	Reverb injoignable
+Reverb: keine passenden Angebote	Reverb : aucune annonce correspondante
+Reverb: {0} passende Angebote	Reverb : {0} annonces correspondantes
+Reverb, nur {0} Angebot(e)	Reverb, seulement {0} annonce(s)
+Keine gebrauchten Angebote	Aucune annonce d'occasion
+Gebraucht (Median): {0} · {1} Angebote	Occasion (médiane) : {0} · {1} annonces
+Median von {0} Reverb-Gebrauchtangeboten	Médiane de {0} annonces d'occasion Reverb
+Übliche Spanne: {0} – {1}	Fourchette habituelle : {0} – {1}
+Spanne: –	Fourchette : –
+günstigstes Neu-Angebot auf Reverb	offre neuve la moins chère sur Reverb
+Neupreis laut KI-Recherche	Prix neuf selon la recherche IA
+Mittel der Gebrauchtpreise laut KI-Recherche	Prix d'occasion moyen selon la recherche IA
+laut KI-Recherche	selon la recherche IA
+Quelle: KI-Recherche	Source : recherche IA
+Quelle: Wikipedia – {0} (Rückfall, bitte prüfen)	Source : Wikipédia – {0} (secours, à vérifier)
+Beschreibung aus Wikipedia	Description de Wikipédia
+Marktwert ≈ {0} speichern ({1})	Enregistrer la valeur de marché ≈ {0} ({1})
+Neupreis {0} als Anschaffungspreis übernehmen – bisher leer ({1})	Prendre le prix neuf {0} comme prix d'achat – actuellement vide ({1})
+Neupreis {0} als Zielpreis übernehmen ({1})	Prendre le prix neuf {0} comme prix cible ({1})
+Breite laut ModularGrid: {0} HP (bisher {1} HP) – übernehmen	Largeur selon ModularGrid : {0} HP (actuellement {1} HP) – appliquer
+Breite {0} HP ins Feld „Breite (HP)“ übernehmen	Mettre la largeur {0} HP dans le champ « Largeur (HP) »
+ModularGrid: gefunden	ModularGrid : trouvé
+ModularGrid: Modul nicht gefunden (Button „ModularGrid“ sucht im Browser)	ModularGrid : module introuvable (le bouton « ModularGrid » cherche dans le navigateur)
+Stromaufnahme +12 V	Consommation +12 V
+Stromaufnahme −12 V	Consommation −12 V
+Stromaufnahme +5 V	Consommation +5 V
+Tiefe	Profondeur
+Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version über „Bearbeiten“ ein, dann wird sie künftig abgeglichen.	Firmware actuel selon la recherche : {0}. Saisis ta version installée via « Modifier », elle sera comparée à l'avenir.
+Firmware {0} ist aktuell (laut Recherche {1}) – Status auf „Aktuell“ setzen	Le firmware {0} est à jour (recherche : {1}) – mettre le statut sur « À jour »
+Installiert {0}, verfügbar {1} – Status auf „Update verfügbar“ setzen	Installé {0}, disponible {1} – mettre le statut sur « Mise à jour disponible »
+nicht gefunden	introuvable
+Neu suchen	Rechercher à nouveau
+Herstellerseite & Support	Page du fabricant et support
+Handbücher	Manuels
+Software & Firmware	Logiciels et firmware
+YouTube: Videos zum Produkt	YouTube : vidéos sur le produit
+Selbst suchen (Browser, kostenlos)	Chercher soi-même (navigateur, gratuit)
+Als Link am Gerät speichern	Enregistrer comme lien sur l'appareil
+Bereits als Link am Gerät	Déjà un lien sur l'appareil
+bereits am Gerät	déjà sur l'appareil
+Handbuch herunterladen und unter Dokumente ablegen	Télécharger le manuel et le ranger sous documents
+Es gibt schon ein Handbuch in dieser Sprache am Gerät	Il y a déjà un manuel dans cette langue sur l'appareil
+Keine passenden Links gefunden.	Aucun lien correspondant trouvé.
+Nichts gefunden.	Rien trouvé.
+Abgebrochen.	Annulé.
+Die Recherche ist fehlgeschlagen: {0}	La recherche a échoué : {0}
+Hersteller-Recherche – {0}	Recherche fabricant – {0}
+Claude sucht Herstellerseite, Handbücher, Downloads und Videos …	Claude cherche la page du fabricant, les manuels, les téléchargements et les vidéos …
+Prüfe {0} gefundene Links …	Vérification des {0} liens trouvés …
+Vermutete Hersteller-Domain: {0}	Domaine présumé du fabricant : {0}
+nicht prüfbar	non vérifiable
+nicht prüfbar (Seite blockiert automatische Abrufe)	non vérifiable (le site bloque les requêtes automatiques)
+Herstellerseite suchen	Chercher la page du fabricant
+Handbuch (PDF) suchen	Chercher le manuel (PDF)
+Firmware & Software suchen	Chercher firmware et logiciels
+Handbücher bei ManualsLib	Manuels sur ManualsLib
+Support & Downloads (Hersteller)	Support et téléchargements (fabricant)
+Produktseite auf {0} suchen	Chercher la page produit sur {0}
+Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).	Clé API Claude nécessaire (Paramètres → Recherche IA ; ne coûte que quelques centimes par appareil).
+Bis dahin findest du hier fertige Suchen für den Browser – und kannst die YouTube-Suche als Link am Gerät speichern.	En attendant, tu trouves ici des recherches prêtes pour le navigateur – et tu peux enregistrer la recherche YouTube comme lien sur l'appareil.
+Die Antwort enthielt keine auswertbaren Daten. Bitte erneut versuchen.	La réponse ne contenait aucune donnée exploitable. Réessaie.
+Die Antwort war kein gültiges JSON. Bitte erneut versuchen.	La réponse n'était pas un JSON valide. Réessaie.
+API-Key ungültig oder abgelaufen.	Clé API invalide ou expirée.
+Die Claude-API ist gerade überlastet – bitte später erneut versuchen.	L'API Claude est actuellement surchargée – réessaie plus tard.
+Kein API-Key hinterlegt (Einstellungen).	Aucune clé API enregistrée (paramètres).
+Zu viele Anfragen bzw. Limit erreicht – bitte kurz warten.	Trop de requêtes ou limite atteinte – patiente un instant.
+Zugriff verweigert: {0}	Accès refusé : {0}
+Fehler {0}: {1}	Erreur {0} : {1}
+Reverb antwortet mit Fehler {0}	Reverb répond avec l'erreur {0}
+Reverb hat die Anfrage blockiert (HTTP 403, Zugriffsschutz). Bitte später erneut versuchen; Details in online.log.	Reverb a bloqué la requête (HTTP 403, protection d'accès). Réessaie plus tard ; détails dans online.log.
+Reverb verweigert den Zugriff (HTTP 403)	Reverb refuse l'accès (HTTP 403)
+Token ungültig oder abgelaufen – bitte neu erstellen und speichern.	Jeton invalide ou expiré – crée et enregistre un nouveau jeton.
+Zu viele Anfragen an Reverb – bitte kurz warten.	Trop de requêtes vers Reverb – patiente un instant.
+Die Seite enthielt keine lesbaren Produktdaten.	La page ne contenait aucune donnée produit lisible.
+Seite nicht erreichbar: {0}	Page injoignable : {0}
+Thomann hat mit {0} {1} geantwortet.	Thomann a répondu {0} {1}.
+Zeitüberschreitung beim Laden der Seite.	Délai dépassé lors du chargement de la page.
+Es ist ein Fehler aufgetreten:\n\n{0}	Une erreur s'est produite :\n\n{0}
+Die Datenbank konnte nicht geöffnet werden:\n\n{0}	La base de données n'a pas pu être ouverte :\n\n{0}
+FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	FU Studio Inventar est déjà ouvert sur cet ordinateur.\n\nOuvrir quand même une deuxième fenêtre ?
+FU Studio Inventar – bereits geöffnet	FU Studio Inventar – déjà ouvert
+FU Studio Inventar – Datenordner	FU Studio Inventar – dossier de données
+FU Studio Inventar – Synchronisationskonflikt	FU Studio Inventar – conflit de synchronisation
+Der Datenordner wurde nicht gefunden:	Le dossier de données est introuvable :
+Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Synology Drive (ou le lecteur réseau) n'est peut-être pas encore connecté.
+Ja = erneut versuchen	Oui = réessayer
+Nein = nur für diese Sitzung den lokalen Standardordner verwenden	Non = utiliser le dossier local par défaut pour cette session seulement
+Abbrechen = App beenden	Annuler = quitter l'application
+Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet	L'inventaire est actuellement ouvert sur l'ordinateur « {0} »
+(seit {0}, zuletzt aktiv {1} Uhr).	(depuis {0}, dernière activité {1}).
+Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an	Si les deux ordinateurs sont utilisés en même temps, la synchronisation crée des copies de conflit
+und Änderungen können verloren gehen. Bitte die App dort zuerst schließen und warten, bis die	et des modifications peuvent être perdues. Ferme d'abord l'application là-bas et attends que
+Synchronisation abgeschlossen ist.\n\nTrotzdem öffnen?	la synchronisation soit terminée.\n\nOuvrir quand même ?
+Synchronisation abgeschlossen ist.	la synchronisation soit terminée.
+Trotzdem öffnen?	Ouvrir quand même ?
+Im Datenordner liegen Konfliktkopien der Datenbank:	Il y a des copies de conflit de la base de données dans le dossier de données :
+Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App verwendet weiterhin „inventar.db“.	Elles apparaissent lorsque deux ordinateurs ont été utilisés en même temps. L'application continue d'utiliser « inventar.db ».
+Änderungen, die nur in einer Konfliktkopie stehen, bitte von Hand übertragen und die Kopie danach löschen	Reporte à la main les modifications qui n'existent que dans une copie de conflit, puis supprime la copie
+oder umbenennen.\n\nDatenordner jetzt öffnen?	ou renomme-la.\n\nOuvrir le dossier de données maintenant ?
+oder umbenennen.	ou renomme-la.
+Datenordner jetzt öffnen?	Ouvrir le dossier de données maintenant ?
+FU Studio Inventar  ·  erstellt am {0}	FU Studio Inventar  ·  créé le {0}
+Gerätedatenblatt – {0}	Fiche technique – {0}
+Gesamtwert: {0}	Valeur totale : {0}
+Alle Geräte	Tous les appareils
+Inventarliste Studio	Liste d'inventaire du studio
+{0} Positionen  ·  Stand {1}	{0} éléments  ·  état au {1}
+Seriennr.	N° de série
+Belegung  ·  Stand {0}	Affectation  ·  état au {0}
+Studio-Plan {0}	Plan du studio {0}
+Beschriftung (je Reihe)	Désignations (par rangée)
+Oben: Quelle	En haut : source
+Unten: Ziel	En bas : destination
+Eingangskanäle	Canaux d'entrée
+MIDI-Eingänge	Entrées MIDI
+MIDI-Ausgänge	Sorties MIDI
+MIDI-Kanäle	Canaux MIDI
+Empfangskanäle der Geräte  ·  Stand {0}	Canaux de réception des appareils  ·  état au {0}
+frei	libre
+Versicherungsliste Studio-Equipment	Liste pour l'assurance du matériel de studio
+Versicherungsnehmer	Assuré
+Versicherung / Police	Assureur / police
+Anzahl Positionen	Nombre d'éléments
+Summe Kaufpreise	Somme des prix d'achat
+Summe Zeitwert (geschätzt)	Somme des valeurs actuelles (estimées)
+Zeitwert	Valeur actuelle
+Kaufpreis	Prix d'achat
+Anschaffungspreis	Prix d'achat
+Zwischensumme	Sous-total
+Ohne Kategorie	Sans catégorie
+Fehlende Angaben	Informations manquantes
+Datum fehlt	Date manquante
+Belege	Justificatifs
+Beleg: ja	Justificatif : oui
+Beleg: nein	Justificatif : non
+Status: {0}	Statut : {0}
+Zeitwert: geschätzter Marktwert aus Online-Angeboten (Reverb u. a.) zum angegebenen Datum;	Valeur actuelle : valeur de marché estimée d'après les offres en ligne (Reverb, etc.) à la date indiquée ;
+wo keine Schätzung vorliegt, ist der Kaufpreis eingesetzt (*). Kaufbelege liegen digital vor, wo „Beleg: ja“ vermerkt ist.	sans estimation, le prix d'achat est utilisé (*). Les justificatifs sont disponibles en version numérique lorsque « Justificatif : oui » est indiqué.
+… und {0} ältere Einträge	… et {0} entrées plus anciennes
+Checkliste Neuinstallation – {0}	Liste de réinstallation – {0}
+{0} Programme  ·  Stand {1}	{0} programmes  ·  état au {1}
+Zuerst installieren: Lizenz-Manager & Konten	À installer d'abord : gestionnaires de licences et comptes
+Lizenz / Verwaltung	Licence / gestion
+Aktiv.	Activ.
+Installer / Download	Installeur / téléchargement
+Tipp: Vor dem Plattmachen des alten Rechners Aktivierungen freigeben (iLok, Native Access, Herstellerkonten), damit sie auf dem neuen Rechner wieder zur Verfügung stehen. Lizenzschlüssel stehen vollständig in der App.	Astuce : avant d'effacer l'ancien ordinateur, libère les activations (iLok, Native Access, comptes fabricant) pour qu'elles soient de nouveau disponibles sur le nouvel ordinateur. Les clés de licence complètes se trouvent dans l'application.
+Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*	Images|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Tous les fichiers|*.*
+PDF-Dokument|*.pdf	Document PDF|*.pdf
+Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*	Installeurs (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Tous les fichiers (*.*)|*.*
+Alle Dateien (*.*)|*.*	Tous les fichiers (*.*)|*.*
+Dokumente, Presets, Firmware, Treiber|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Alle Dateien|*.*	Documents, presets, firmware, pilotes|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Tous les fichiers|*.*
+Belege (PDF, Bilder)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Alle Dateien|*.*	Justificatifs (PDF, images)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Tous les fichiers|*.*
+CSV (Semikolon, Excel)|*.csv	CSV (point-virgule, Excel)|*.csv
+SQLite-Datenbank|*.db	Base de données SQLite|*.db
+(noch nicht vorhanden)	(n'existe pas encore)
+eigener Ordner	dossier personnalisé
+{0} Funde – bitte prüfen und auswählen, was übernommen werden soll. Alle Links wurden auf Erreichbarkeit geprüft	{0} résultats – vérifie et choisis ce qui doit être appliqué. La disponibilité de tous les liens a été vérifiée
+ ({0} nicht vorhandene aussortiert).	 ({0} indisponibles retirés).
+Hinweis: {0}	Remarque : {0}
+Für die automatische Recherche (Herstellerseite, Handbuch-PDFs, Downloads mit Version, YouTube-Videos) wird ein Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).	La recherche automatique (page fabricant, manuels PDF, téléchargements avec version, vidéos YouTube) nécessite une clé API Claude (Paramètres → Recherche IA ; ne coûte que quelques centimes par appareil).
+Lade {0} …	Chargement de {0} …
+{0} Link gespeichert, {1} Handbuch als PDF abgelegt{2}	{0} lien enregistré, {1} manuel rangé en PDF{2}
+{0} Links gespeichert, {1} Handbücher als PDF abgelegt{2}	{0} liens enregistrés, {1} manuels rangés en PDF{2}
+{0} Link gespeichert, {1} Handbücher als PDF abgelegt{2}	{0} lien enregistré, {1} manuels rangés en PDF{2}
+{0} Links gespeichert, {1} Handbuch als PDF abgelegt{2}	{0} liens enregistrés, {1} manuel rangé en PDF{2}
+, Firmware-Status aktualisiert.	, état du firmware mis à jour.
+Nicht als PDF ladbar (bleibt als Link verfügbar, falls ausgewählt):	Non téléchargeable en PDF (reste disponible comme lien si choisi) :
+{0} Gerät aktualisiert, {1} neu angelegt.	{0} appareil mis à jour, {1} nouvellement créé(s).
+{0} Geräte aktualisiert, {1} neu angelegt.	{0} appareils mis à jour, {1} nouvellement créé(s).
+{0} Rechnung erledigt.	{0} facture traitée.
+{0} Rechnungen erledigt.	{0} factures traitées.
+{0} Rechnung erledigt, {1} ignoriert.	{0} facture traitée, {1} ignorée(s).
+{0} Rechnungen erledigt, {1} ignoriert.	{0} factures traitées, {1} ignorée(s).
+{0} Rechnung bleibt offen (Anlegen abgebrochen oder Fehler) und erscheint beim nächsten Mal wieder.	{0} facture reste ouverte (création annulée ou erreur) et réapparaîtra la prochaine fois.
+{0} Rechnungen bleiben offen (Anlegen abgebrochen oder Fehler) und erscheinen beim nächsten Mal wieder.	{0} factures restent ouvertes (création annulée ou erreur) et réapparaîtront la prochaine fois.
+{0} Datei mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).	{0} fichier avec {1} articles – dont {2} attribués à un appareil existant (★ = suggestion).
+{0} Dateien mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).	{0} fichiers avec {1} articles – dont {2} attribués à un appareil existant (★ = suggestion).
+Bestandteil von „{0}“	Fait partie de « {0} »
+Übernommen: Name, Hersteller{0}. Bitte prüfen und speichern.	Repris : nom, fabricant{0}. Vérifie et enregistre.
+Die Produktseite ließ sich nicht lesen ({0}). Name und Hersteller wurden aus dem Link abgeleitet – „Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.	La page produit n'a pas pu être lue ({0}). Nom et fabricant ont été déduits du lien – « Rechercher en ligne après l'enregistrement » ajoute image, données et prix.
+Technische Daten, Preise und Links per Claude ({0}) mit Websuche – kostenpflichtig über deinen API-Key	Caractéristiques, prix et liens via Claude ({0}) avec recherche web – facturé via ta clé API
+Technische Daten, Preise und Links per Claude ({0}) – kostenpflichtig über deinen API-Key	Caractéristiques, prix et liens via Claude ({0}) – facturé via ta clé API
+KI-Recherche läuft (mit Websuche) – das dauert meist 20–90 Sekunden …	Recherche IA en cours (avec recherche web) – dure généralement 20 à 90 secondes …
+KI-Recherche läuft – das dauert meist 20–90 Sekunden …	Recherche IA en cours – dure généralement 20 à 90 secondes …
+Letzte KI-Abfrage: {0} Websuche(n), {1} Tokens ≈ {2} US-$ (Schätzung)	Dernière requête IA : {0} recherche(s) web, {1} jetons ≈ {2} US$ (estimation)
+{0}  ·  {1}  ·  {2} Anschlüsse, davon {3} verbunden	{0}  ·  {1}  ·  {2} connexions, dont {3} branchées
+Das Inventar (Datenbank, Bilder und Dokumente) wird kopiert nach:	L'inventaire (base de données, images et documents) sera copié vers :
+Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.\n\nFortfahren?	L'ancien dossier reste inchangé comme sauvegarde. L'application redémarre ensuite.\n\nContinuer ?
+Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.	L'ancien dossier reste inchangé comme sauvegarde. L'application redémarre ensuite.
+Fortfahren?	Continuer ?
+Fertig. Das Inventar liegt jetzt in:	Terminé. L'inventaire se trouve maintenant dans :
+Auf dem zweiten Rechner anschließend denselben Ordner auswählen.	Choisis ensuite le même dossier sur le deuxième ordinateur.
+Auf dem zweiten Rechner nach der Synchronisation unter Einstellungen → „Datenordner ändern …“ denselben Ordner wählen.	Sur le deuxième ordinateur, après la synchronisation, choisis le même dossier sous Paramètres → « Changer le dossier de données … ».
+Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.	Le dossier choisi n'est pas vide. Un dossier séparé et vide est recommandé, p. ex.
+In diesem Ordner liegt bereits ein Inventar mit {0} Geräten.\n\n{1}	Ce dossier contient déjà un inventaire de {0} appareils.\n\n{1}
+Dieses Inventar ab jetzt verwenden? Die Daten im bisherigen Ordner bleiben unverändert erhalten,	Utiliser désormais cet inventaire ? Les données de l'ancien dossier restent inchangées
+werden aber nicht übernommen.	mais ne sont pas reprises.
+Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.	Le dossier contient un inventar.db illisible.
+Im Zielordner liegt bereits eine inventar.db.	Le dossier cible contient déjà un inventar.db.
+Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner	Ce dossier peut être synchronisé p. ex. via Synology Drive. N'ouvre l'application que sur un ordinateur
+gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	à la fois et attends la synchronisation avant de la lancer sur l'autre ordinateur.
+FU Studio Inventar {0}.{1}.{2}	FU Studio Inventar {0}.{1}.{2}
+Wünsche (0)	Envies (0)
+Wünsche ({0})	Envies ({0})
+„{0}“ als gekauft markieren und ins Inventar übernehmen?	Marquer « {0} » comme acheté et le transférer dans l'inventaire ?
+Video: {0}	Vidéo : {0}
+Gebraucht: {0}	Occasion : {0}
+Neupreis: {0}	Prix neuf : {0}
+Wikipedia: {0}	Wikipédia : {0}
+Reverb: {0}	Reverb : {0}
+ModularGrid: {0}	ModularGrid : {0}
+und auf gespeicherten Herstellerseiten …	et sur les pages fabricant enregistrées …
+Zwischenablage	Presse-papiers
+Export	Exporter
+·   vor Wiederherstellung	·   avant la restauration
+{0} fällig	{0} à faire
+Thomann-Artikelnr.	N° d'article Thomann
+aus	désactivé
+{0} Monate	{0} mois
+Rechnungsimport	Import des factures
+Neue PDF-Rechnungen im Ablageordner „Rechnungen“ (siehe unten) werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.	Les nouvelles factures PDF du dossier de rangement « Rechnungen » (voir ci-dessous) sont reconnues (Thomann, Amazon, Gear4music ; autres revendeurs avec date et numéro de facture). La vue d'ensemble affiche alors « Nouvelles factures » – des appareils sont suggérés ; justificatif, date d'achat, revendeur, prix et garantie sont repris.
+Bitte unter „Ablageordner“ einen Ordner wählen.	Choisis un dossier sous « Dossiers de rangement ».
+Aktiv: {0}	Actif : {0}
+vor {0} Min.	il y a {0} min
+vor {0} Std.	il y a {0} h
+vor {0} Tagen	il y a {0} jours
+gestern	hier
+Heute, {0}	Aujourd'hui, {0}
+Gestern, {0}	Hier, {0}
+Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	Ce dossier peut être synchronisé p. ex. via Synology Drive. N'ouvre l'application que sur un ordinateur à la fois et attends la fin de la synchronisation avant de la lancer sur l'autre ordinateur.
+Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen. Auf dem zweiten Rechner anschließend denselben Ordner auswählen.	Synchroniser avec un autre ordinateur : choisis comme dossier de données un dossier dans Synology Drive (ou OneDrive, Dropbox …). Choisis ensuite le même dossier sur le deuxième ordinateur.
+Beim Beenden wird die Datenbank in den Unterordner „Backups“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).	À la fermeture, la base de données est copiée dans le sous-dossier « Backups » du dossier de données – seulement si quelque chose a changé depuis la dernière sauvegarde. Images et documents ne sont pas inclus (les images sont dans le dossier de données, les documents dans les dossiers de rangement voisins).
+Herstellerseite ({0})	Page du fabricant ({0})
+Bei Thomann ansehen	Voir chez Thomann
+{0} bei Thomann	{0} chez Thomann
+Dokumentation & Handbücher	Documentation et manuels
+Firmware & Software Downloads	Téléchargements firmware et logiciels
+Handbuch ({0}): {1}	Manuel ({0}) : {1}
+Handbuch ({0})	Manuel ({0})
+Handbuch: {0}	Manuel : {0}
+YouTube-Suche: {0}	Recherche YouTube : {0}
+Produktseite	Page produit
+Firmware Downloads	Téléchargements firmware
+Treiber & Software	Pilotes et logiciels
+Alle Bilder deiner Geräte auf einen Blick – Klick auf ein Bild öffnet das Gerät.	Toutes les images de tes appareils d'un coup d'œil – un clic sur une image ouvre l'appareil.
+Gerät, Hersteller, Kategorie oder Inventar-ID suchen …	Rechercher appareil, fabricant, catégorie ou n° d'inventaire …
+Alle Bilder	Toutes les images
+Nur Hauptbilder	Images principales seulement
+Nur Inventar	Inventaire seulement
+Nur Wishlist	Liste d'envies seulement
+1 Bild	1 image
+{0} Bilder von {1} Geräten	{0} images de {1} appareils
+Keine Bilder gefunden. Bilder fügst du in der Detailansicht eines Geräts hinzu – per Import, Ziehen aus dem Browser, Strg+V oder Online-Recherche.	Aucune image trouvée. Ajoute des images dans la vue détaillée d'un appareil – par import, glisser depuis le navigateur, Ctrl+V ou recherche en ligne.
+Zurück zu den Gerätebildern	Retour aux images des appareils
+Von Thomann übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)	Reprendre depuis Thomann – colle le lien de la page produit (un lien copié est repris automatiquement)
+Link aus der Zwischenablage übernommen. {0}	Lien repris du presse-papiers. {0}
+{0} technische Daten	{0} caractéristiques
+Shops	Boutiques
+Shop hinzufügen	Ajouter une boutique
+Shop hinzufügen …	Ajouter une boutique …
+Aus Produktseiten dieser Shops übernimmt „Neues Gerät“ Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Foto – ein kopierter Link wird automatisch erkannt. Favoriten erscheinen als „Bei … suchen“ im Dialog „Neues Gerät“ und als Preisvergleich in der Wishlist.	« Nouvel appareil » reprend nom, fabricant, catégorie, prix, description, caractéristiques et photo depuis les pages produit de ces boutiques – un lien copié est reconnu automatiquement. Les favorites apparaissent comme « Rechercher chez … » dans « Nouvel appareil » et comme comparaison de prix dans la liste d'envies.
+Testen	Tester
+Abruf mit dem gespeicherten Produktlink prüfen	Vérifier la récupération avec le lien produit enregistré
+Shop entfernen	Retirer la boutique
+Shop „{0}“ entfernen?	Retirer la boutique « {0} » ?
+Abruf getestet	Récupération testée
+Abruf fehlgeschlagen	Échec de la récupération
+nicht getestet	non testé
+Link zu einer Produktseite des Shops (für den Test) *	Lien vers une page produit de la boutique (pour le test) *
+z. B. https://www.musicstore.de/de_DE/EUR/…/art-…	p. ex. https://www.musicstore.de/de_DE/EUR/…/art-…
+Öffne im Browser irgendein Produkt des Shops und kopiere den Link hierher. Name und Domain werden daraus vorgeschlagen; beim Speichern wird geprüft, ob die App die Daten abrufen kann.	Ouvre n'importe quel produit de la boutique dans le navigateur et copie le lien ici. Le nom et le domaine en sont déduits ; l'enregistrement vérifie si l'application peut récupérer les données.
+z. B. Music Store	p. ex. Music Store
+Domain(s)	Domaine(s)
+z. B. musicstore.de, musicstore.com	p. ex. musicstore.de, musicstore.com
+Suchadresse (optional, {q} = Suchbegriff)	Adresse de recherche (facultatif, {q} = terme recherché)
+leer = Google-Suche auf der Domain	vide = recherche Google sur le domaine
+Favorit – „Bei … suchen“ im Dialog „Neues Gerät“ und Preisvergleich in der Wishlist	Favorite – « Rechercher chez … » dans « Nouvel appareil » et comparaison de prix dans la liste d'envies
+Noch nicht getestet	Pas encore testé
+Jetzt testen	Tester maintenant
+Testen & speichern	Tester et enregistrer
+Teste Abruf …	Test de la récupération …
+Abruf erfolgreich	Récupération réussie
+Abruf nicht möglich	Récupération impossible
+Getestet am {0}	Testé le {0}
+Name: {0}	Nom : {0}
+Hersteller: {0}	Fabricant : {0}
+Preis: {0}	Prix : {0}
+Kategorie: {0}	Catégorie : {0}
+Beschreibung: {0}	Description : {0}
+Technische Daten: {0}	Caractéristiques : {0}
+Produktfotos: {0}	Photos du produit : {0}
+ja	oui
+Aus dem Link abgeleitet: {0}	Déduit du lien : {0}
+Bitte den Link zu einer Produktseite einfügen.	Colle le lien vers une page produit.
+Bitte die Domain eingeben (z. B. musicstore.de).	Saisis le domaine (p. ex. musicstore.de).
+Die Suchadresse braucht den Platzhalter {q}.	L'adresse de recherche nécessite le paramètre {q}.
+Bitte einen Produktlink für den Test eingeben.	Saisis un lien produit pour le test.
+Der Abruf der Produktdaten hat nicht geklappt. Den Shop trotzdem speichern?\n\nLinks dieses Shops werden dann übernommen, aber evtl. nur Name und Hersteller aus dem Link abgeleitet.	La récupération des données produit n'a pas fonctionné. Enregistrer quand même la boutique ?\n\nLes liens de cette boutique seront alors repris, mais éventuellement seulement nom et fabricant déduits du lien.
+{0} hat mit {1} {2} geantwortet.	{0} a répondu {1} {2}.
+Aus einem Shop übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)	Reprendre depuis une boutique – colle le lien de la page produit (un lien copié est repris automatiquement)
+https://www.thomann.de/… oder https://www.musicstore.de/…	https://www.thomann.de/… ou https://www.musicstore.de/…
+Bitte den Link zu einer Produktseite einfügen (z. B. von Thomann oder Music Store).	Colle le lien vers une page produit (p. ex. de Thomann ou Music Store).
+Tipp: Diesen Shop unter Einstellungen → Shops eintragen, dann werden kopierte Links automatisch übernommen.	Astuce : ajoute cette boutique sous Paramètres → Boutiques, les liens copiés seront alors repris automatiquement.
+Noch kein Link? Suchen:	Pas encore de lien ? Rechercher :
+Bei {0} suchen	Rechercher chez {0}
+Sucht den eingetragenen Gerätenamen im Shop – Link der Produktseite dann kopieren	Recherche le nom d'appareil saisi dans la boutique – copie ensuite le lien de la page produit
+Bitte zuerst Name oder Hersteller eingeben.	Saisis d'abord le nom ou le fabricant.
+Bei {0} ansehen	Voir chez {0}
+{0}-Artikelnr.	N° d'article {0}
+Preisvergleich	Comparer les prix
+In deinen Favoriten-Shops suchen (Einstellungen → Shops)	Rechercher dans tes boutiques favorites (Paramètres → Boutiques)
+In allen Favoriten suchen	Rechercher dans toutes les favorites
+Noch keine Favoriten-Shops. Unter Einstellungen → Shops einen Shop als Favorit markieren.	Pas encore de boutiques favorites. Marque une boutique comme favorite sous Paramètres → Boutiques.
+Datum im Kalender wählen	Choisir la date dans le calendrier
+Heute	Aujourd'hui
+Leeren	Effacer
+Dateien	Fichiers
+Zurück zu Dateien	Retour aux fichiers
+Handbücher und Belege, Firmware, Software & Treiber sowie Sounds & Presets deines Studios.	Manuels et justificatifs, firmware, logiciels et pilotes, sons et presets de ton studio.
+Firmware	Firmware
+Software & Treiber	Logiciels et pilotes
+Sounds & Presets	Sons et presets
+Firmware ({0})	Firmware ({0})
+Software & Treiber ({0})	Logiciels et pilotes ({0})
+Sounds & Presets ({0})	Sons et presets ({0})
+Ablageordner dieses Bereichs im Explorer öffnen	Ouvrir le dossier de rangement de cette section dans l'Explorateur
+Dateien, Geräte oder Software suchen …	Rechercher fichiers, appareils ou logiciels …
+Keine Dokumente. Handbücher und Belege fügst du in der Detailansicht eines Geräts hinzu oder legst sie in den Ordner Manuals.	Aucun document. Ajoute manuels et justificatifs dans la vue détaillée d'un appareil ou place-les dans le dossier Manuals.
+Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein; Update-Dateien legst du in den Ordner Firmware.	Aucune entrée de firmware. Saisis les versions via « Modifier » sur l'appareil ; place les fichiers de mise à jour dans le dossier Firmware.
+Keine Software. Software trägst du auf der Seite Software ein; Treiber legst du in den Ordner Treiber.	Aucun logiciel. Ajoute des logiciels sur la page Logiciels ; place les pilotes dans le dossier Treiber.
+Keine Sounds oder Presets. Lege SysEx-Dateien, Presets und Sample-Packs in die Ordner Presets bzw. Samples – sie werden beim Start zugeordnet.	Aucun son ni preset. Place fichiers SysEx, presets et packs d'échantillons dans le dossier Presets ou Samples – ils sont attribués au démarrage.
+{0} Update(s) verfügbar	{0} mise(s) à jour disponible(s)
+davon {0} Treiber	dont {0} pilotes
+Installer starten / öffnen	Lancer / ouvrir l'installeur
+Notiz bearbeiten …	Modifier la note …
+Notiz zu „{0}“ (z. B. „Bass für Song X“):	Note pour « {0} » (p. ex. « basse pour le morceau X ») :
+„{0}“ aus der Liste entfernen? Die Datei selbst bleibt im Ordner.	Retirer « {0} » de la liste ? Le fichier lui-même reste dans le dossier.
+Als Update-Datei markieren	Marquer comme fichier de mise à jour
+Als Changelog markieren	Marquer comme journal des modifications
+Als Anleitung markieren	Marquer comme instructions
+Als Update-Tool markieren	Marquer comme outil de mise à jour
+Update	Mise à jour
+Changelog	Journal des modifications
+Anleitung	Instructions
+Update-Tool	Outil de mise à jour
+1 Datei	1 fichier
+{0} Dateien	{0} fichiers
+Datei {0}	Fichier {0}
+Firmware-Stand über „Bearbeiten“ eintragen; Update-Dateien und Changelogs hier hinzufügen.	Saisis la version du firmware via « Modifier » ; ajoute ici fichiers de mise à jour et journaux des modifications.
+Firmware-Datei hinzufügen	Ajouter un fichier de firmware
+Update-Datei, Changelog oder Update-Programm – wird im Ordner Firmware abgelegt	Fichier de mise à jour, journal des modifications ou programme de mise à jour – rangé dans le dossier Firmware
+Firmware-Dateien hinzufügen	Ajouter des fichiers de firmware
+Verknüpfen	Lier
+Vorhandene Software oder Treiber mit diesem Gerät verknüpfen oder neu anlegen	Lier un logiciel ou pilote existant à cet appareil ou en créer un nouveau
+Editor, Librarian oder Treiber verknüpfen – eine Software kann zu mehreren Geräten gehören.	Lie un éditeur, librarian ou pilote – un logiciel peut appartenir à plusieurs appareils.
+SysEx-Dateien, Presets oder Sample-Packs – werden im Ordner Presets bzw. Samples abgelegt	Fichiers SysEx, presets ou packs d'échantillons – rangés dans le dossier Presets ou Samples
+SysEx-Dateien, Presets oder Sample-Packs hinzufügen – mit Notiz, z. B. „Bass für Song X“.	Ajoute fichiers SysEx, presets ou packs d'échantillons – avec une note, p. ex. « basse pour le morceau X ».
+Handbücher, Kurzanleitungen oder Rechnungen hinzufügen (PDF & Co.).	Ajoute manuels, guides de démarrage ou factures (PDF, etc.).
+Sounds & Presets hinzufügen	Ajouter des sons et presets
+Sounds, Presets, Samples|*.syx;*.mid;*.midi;*.zip;*.wav;*.aif;*.aiff;*.flac;*.fxp;*.fxb;*.vstpreset;*.prg;*.pdf;*.txt|Alle Dateien|*.*	Sons, presets, échantillons|*.syx;*.mid;*.midi;*.zip;*.wav;*.aif;*.aiff;*.flac;*.fxp;*.fxb;*.vstpreset;*.prg;*.pdf;*.txt|Tous les fichiers|*.*
+Alle Dateien|*.*	Tous les fichiers|*.*
+auch für {0}	aussi pour {0}
+Verknüpfung mit diesem Gerät lösen	Délier de cet appareil
+Neue Software oder neuen Treiber anlegen …	Créer un nouveau logiciel ou pilote …
+Vorhandene verknüpfen	Lier un existant
+Gehört zu Gerät(en) – Editor, Treiber, Soundset …	Appartient à l'appareil / aux appareils – éditeur, pilote, banque de sons …
+– kein Gerät (hinzufügen …) –	– aucun appareil (ajouter …) –
++ weiteres Gerät hinzufügen …	+ ajouter un autre appareil …
+Verknüpfung entfernen	Retirer le lien
+SysEx	SysEx
+Sample	Échantillon
+Paket	Paquet
+Preset	Preset
+Live Pack	Live Pack
+Dateien neu geordnet: {0}	Fichiers réorganisés : {0}
+Art	Type
+Gestern	Hier
+Datum & Zahlen	Date et nombres
+Automatisch (passend zur Sprache)	Automatique (selon la langue)
+Sprache der Oberfläche und Format für Datum, Zahlen und Preise. Die Wahl gilt für diesen Rechner und wirkt sofort. Gespeicherte Daten (Kategorien, Status …) sind sprachneutral und werden in der gewählten Sprache angezeigt.	Langue de l'interface et format des dates, nombres et prix. Le choix vaut pour cet ordinateur et s'applique immédiatement. Les données enregistrées (catégories, statuts …) sont neutres et affichées dans la langue choisie.
+Letzte Sicherung: {0} Uhr	Dernière sauvegarde : {0}
+{0} Sicherung im Ordner „{1}“	{0} sauvegarde dans le dossier « {1} »
+{0} Sicherungen im Ordner „{1}“	{0} sauvegardes dans le dossier « {1} »
+{0} Bild	{0} image
+{0} Bilder	{0} images
+Reverb, nur {0} Angebot	Reverb, seulement {0} annonce
+Reverb, nur {0} Angebote	Reverb, seulement {0} annonces
+KI-Recherche abgeschlossen	Recherche IA terminée
+bitte Angaben prüfen, bevor du sie übernimmst.	vérifie les informations avant de les appliquer.
+Letzte KI-Abfrage: {0} Websuche, {1} Tokens ≈ {2} US-$ (Schätzung)	Dernière requête IA : {0} recherche web, {1} jetons ≈ {2} US$ (estimation)
+Letzte KI-Abfrage: {0} Websuchen, {1} Tokens ≈ {2} US-$ (Schätzung)	Dernière requête IA : {0} recherches web, {1} jetons ≈ {2} US$ (estimation)
+{0} Update verfügbar	{0} mise à jour disponible
+{0} Updates verfügbar	{0} mises à jour disponibles
+{0} Datei	{0} fichier
+defekt / Bastler	défectueux / pour pièces
+Ich verkaufe hier {0} ({1}).	Je vends {0} ({1}).
+Zustand:	État :
+neuwertig – kaum benutzt, keine Gebrauchsspuren.	comme neuf – très peu utilisé, aucune trace d'usure.
+sehr gut – voll funktionsfähig, nur minimale Gebrauchsspuren.	très bon état – entièrement fonctionnel, traces d'usure minimes.
+gut – voll funktionsfähig, leichte Gebrauchsspuren.	bon état – entièrement fonctionnel, légères traces d'usure.
+voll funktionsfähig, mit sichtbaren Gebrauchsspuren (siehe Fotos).	entièrement fonctionnel, avec des traces d'usure visibles (voir photos).
+defekt bzw. als Bastlerware – bitte die Beschreibung und Fotos beachten.	défectueux / pour pièces – merci de tenir compte de la description et des photos.
+Eckdaten:	Caractéristiques principales :
+Lieferumfang:	Inclus :
+(siehe Fotos)	(voir photos)
+im {0}	en {0}
+bei {0}	chez {0}
+die Originalrechnung liegt bei	la facture d'origine est fournie
+Die Originalrechnung liegt bei	La facture d'origine est fournie
+Garantie laut Rechnung bis {0}	garantie selon la facture jusqu'au {0}
+Preis:	Prix :
+VB	à débattre
+(Festpreis)	(prix ferme)
+Nur Abholung.	Retrait uniquement.
+Versand möglich, die Versandkosten trägt der Käufer.	Envoi possible, les frais d'envoi sont à la charge de l'acheteur.
+Abholung oder Versand (Versandkosten trägt der Käufer).	Retrait ou envoi (frais d'envoi à la charge de l'acheteur).
+Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme.	Vente entre particuliers, sans garantie ni retour.
+Übersetzungen neu laden	Recharger les traductions
+Eigene Sprachdateien aus dem Ordner Localization neu einlesen – ohne Neustart	Relire tes propres fichiers de langue du dossier Localization – sans redémarrage
+Ordner Localization öffnen	Ouvrir le dossier Localization
+Eigene Übersetzungen (z. B. en.txt), neue Sprachen und die Liste fehlender Texte	Tes propres traductions (p. ex. fr.txt), nouvelles langues et liste des textes manquants
+{0} Text ohne Übersetzung notiert	{0} texte sans traduction noté
+{0} Texte ohne Übersetzung notiert	{0} textes sans traduction notés
+{0} eigene	{0} personnels
+Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner.	Traductions personnelles ou corrigées : fichier « fr.txt » dans le dossier Localization (dossier de projet) – une ligne par texte : texte allemand, tabulation, traduction. Un nouveau fichier comme « it.txt » est une nouvelle langue. Les textes sans traduction sont notés dans « fehlend-fr.txt ». Instructions : LIESMICH.txt dans le même dossier.
+Hilfe	Aide
+Hilfe und Handbuch (F1)	Aide et manuel (F1)
+Funktionen und Optionen des Programms – F1 öffnet jeweils den Abschnitt zur aktuellen Seite.	Fonctions et options du programme – F1 ouvre la section de la page actuelle.
+Handbuch als PDF	Manuel en PDF
+Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	Enregistrer ou imprimer le manuel complet dans la langue choisie en PDF
+In der Hilfe suchen …	Rechercher dans l'aide …
+Zurück zur Hilfe	Retour à l'aide

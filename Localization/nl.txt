@@ -1,0 +1,1323 @@
+# Sprache: Nederlands
+# FU Studio Inventar – Nederlands. Format: deutscher Text<TAB>Übersetzung. {0}, {1} … sind Platzhalter, \n = Zeilenumbruch.
+Übersicht	Overzicht
+Geräte	Apparaten
+Wishlist	Verlanglijst
+Verkauf	Verkoop
+Eurorack	Eurorack
+Studio-Plan	Studioplan
+Software	Software
+Dokumente  ·  Firmware	Documenten  ·  Firmware
+Statistik  ·  PDF	Statistiek  ·  PDF
+Einstellungen	Instellingen
+Datenbank verbunden	Database verbonden
+Maximieren	Maximaliseren
+Minimieren	Minimaliseren
+Verkleinern	Herstellen
+Schließen	Sluiten
+Zurück zum Gerätekatalog	Terug naar de apparatencatalogus
+Zurück zur Übersicht	Terug naar het overzicht
+Zurück zur Wishlist	Terug naar de verlanglijst
+Zurück zur Verkaufsliste	Terug naar de verkooplijst
+Zurück zur Rackansicht	Terug naar de rackweergave
+Zurück zum Studio-Plan	Terug naar het studioplan
+Zurück zur Software	Terug naar de software
+Zurück zu Dokumente & Firmware	Terug naar documenten en firmware
+Zurück zur Statistik	Terug naar de statistiek
+Zurück zu den Einstellungen	Terug naar de instellingen
+Im Inventar	In inventaris
+Verliehen	Uitgeleend
+In Reparatur	In reparatie
+Verkauft	Verkocht
+Drum-Synthesizer	Drumsynthesizer
+Drum-Computer	Drumcomputer
+Eurorack-Modul	Eurorack-module
+Eurorack-Gehäuse	Eurorack-behuizing
+Effektgerät	Effectapparaat
+Mikrofon	Microfoon
+Kopfhörer	Koptelefoon
+Kabel & Zubehör	Kabels en accessoires
+Sonstiges	Overig
+E-Gitarre	Elektrische gitaar
+Akustikgitarre	Akoestische gitaar
+Gitarrenverstärker	Gitaarversterker
+MIDI-Interface	MIDI-interface
+Studiomöbel & Racks	Studiomeubilair en racks
+Tischgerät	Tafelmodel
+19"-Rackgerät	19"-rackapparaat
+Zubehör	Accessoire
+Instrument	Instrument
+Aktuell	Actueel
+Update verfügbar	Update beschikbaar
+Unbekannt	Onbekend
+Saitenwechsel	Snaren vervangen
+Halseinstellung	Halsafstelling
+Bundpflege	Fretonderhoud
+Reinigung & Pflege	Reiniging en verzorging
+Elektronik / Potis reinigen	Elektronica / potmeters reinigen
+Batteriewechsel	Batterij vervangen
+Kalibrierung	Kalibratie
+Reparatur	Reparatie
+Mischpult	Mengpaneel
+Normalisiert	Genormaliseerd
+Halb-normalisiert	Half genormaliseerd
+Durchgeschleift (Thru)	Thru
+Getrennt	Geïsoleerd
+Instrument (Hi-Z)	Instrument (Hi-Z)
+DIN 5-polig	5-pins DIN
+TRS Typ A	TRS type A
+TRS Typ B	TRS type B
+USB-Gerät	USB-apparaat
+Netzwerk	Netwerk
+Rechnung	Factuur
+Handbuch	Handleiding
+Kurzanleitung	Snelstartgids
+Referenz	Referentie
+Preset-Übersicht	Presetlijst
+Dokument	Document
+Garantie	Garantie
+Treiber	Drivers
+Deutsch	Duits
+Englisch	Engels
+Mehrsprachig	Meertalig
+Neuwertig	Als nieuw
+Sehr gut	Zeer goed
+Gut	Goed
+Gebrauchsspuren	Gebruikssporen
+Defekt / Bastlerware	Defect / voor onderdelen
+Abholung oder Versand	Ophalen of verzenden
+Nur Abholung	Alleen ophalen
+Nur Versand	Alleen verzenden
+Plugin-Instrument	Plug-in-instrument
+Plugin-Effekt	Plug-in-effect
+Sample-Library	Samplebibliotheek
+Editor / Librarian	Editor / librarian
+Kauf	Aankoop
+Abo	Abonnement
+Kostenlos	Gratis
+Bundle-Beigabe	Bundel-extra
+Crossgrade / Upgrade	Crossgrade / upgrade
+Herstellerkonto	Fabrikantaccount
+Ableton-Konto	Ableton-account
+Seriennummer / Keyfile	Serienummer / sleutelbestand
+Aktiv	Actief
+Nicht installiert	Niet geïnstalleerd
+Nicht registriert	Niet geregistreerd
+Abgelaufen	Verlopen
+nicht installiert	niet geïnstalleerd
+Abo abgelaufen am {0}	Abonnement verlopen op {0}
+verlängert sich am {0} (in {1} Tagen){2}	wordt verlengd op {0} (over {1} dagen){2}
+Laptop	Laptop
+Dunkel mit Türkis – das Original	Donker met turquoise – het origineel
+Gebürstetes Grau mit kühlem Blau	Geborsteld grijs met koel blauw
+Hell	Licht
+Hell (Tageslicht)	Licht (daglicht)
+Helle Flächen, dunkle Schrift	Lichte vlakken, donkere tekst
+Nachtviolett mit Neon-Pink und Cyan	Nachtpaars met neonroze en cyaan
+Tolex-Braun, Creme und warmes Orange	Tolex-bruin, crème en warm oranje
+Aktiver Skin	Actieve skin
+Diesen Skin verwenden	Deze skin gebruiken
+Abbrechen	Annuleren
+Speichern	Opslaan
+Bearbeiten	Bewerken
+Löschen	Verwijderen
+Entfernen	Verwijderen
+Öffnen	Openen
+Hinzufügen	Toevoegen
+Übernehmen	Toepassen
+übernehmen	toepassen
+Fertig	Klaar
+Später	Later
+Kopieren	Kopiëren
+Einfügen	Plakken
+Suchen	Zoeken
+Suche	Zoeken
+Stopp	Stoppen
+Anzeigen	Tonen
+Ausblenden	Verbergen
+Ignorieren	Negeren
+Zuordnen	Toewijzen
+Rückgängig	Ongedaan maken
+Durchsuchen …	Bladeren …
+Im Explorer anzeigen	Weergeven in Verkenner
+Im Explorer zeigen	Weergeven in Verkenner
+Im Browser öffnen	Openen in browser
+Link hinzufügen	Link toevoegen
+Zeile hinzufügen	Regel toevoegen
+Zeile entfernen	Regel verwijderen
+Datei hinzufügen	Bestand toevoegen
+Datei öffnen	Bestand openen
+Datei nicht gefunden.	Bestand niet gevonden.
+Ordner öffnen	Map openen
+Ordner:	Map:
+Hinweis:	Opmerking:
+Fehler:	Fouten:
+Name *	Naam *
+Name	Naam
+Hersteller	Fabrikant
+Kategorie	Categorie
+Status	Status
+Preis	Prijs
+Preis (€)	Prijs (€)
+Preis €	Prijs €
+Preis in €	Prijs in €
+Datum	Datum
+Datum *	Datum *
+Version	Versie
+Titel	Titel
+Text	Tekst
+Details	Details
+Notizen	Notities
+Notiz	Notitie
+Beschreibung	Beschrijving
+Format	Formaat
+Typ	Type
+Links	Links
+Gesamt	Totaal
+Gesamt:	Totaal:
+Summe	Som
+Kosten	Kosten
+Anzahl	Aantal
+Gerät	Apparaat
+Gerät(e)	Apparaat/apparaten
+Händler	Verkoper
+Seriennummer	Serienummer
+Kaufdatum	Aankoopdatum
+Inventar-ID	Inventarisnummer
+Inventar-Nr.	Inventarisnr.
+Modultyp	Moduletype
+Favorit	Favoriet
+Kategorien	Categorieën
+Optionen	Opties
+Daten	Gegevens
+Bilder	Afbeeldingen
+Dokumente	Documenten
+Preise	Prijzen
+Quelle	Bron
+Ziel	Bestemming
+Eingang	Ingang
+Ausgang	Uitgang
+Eingänge	Ingangen
+Ausgänge	Uitgangen
+Kanal	Kanaal
+Signal	Signaal
+Modus	Modus
+Breite	Breedte
+Größe	Grootte
+Foto	Foto
+Konto	Account
+Verwaltung	Beheer
+Hinweis	Opmerking
+Programme	Programma's
+Komponente	Onderdeel
+Adresse	Adres
+Zustand	Staat
+Übergabe	Overdracht
+Shop	Winkel
+Gekauft	Gekocht
+Module	Modules
+Gehäuse	Behuizingen
+Gesamtbreite	Totale breedte
+Zoom	Zoom
+TT.MM.JJJJ	DD-MM-JJJJ
+TT.MM.JJJJ oder MM.JJJJ	DD-MM-JJJJ of MM-JJJJ
+Heute,	Vandaag,
+Gestern,	Gisteren,
+gerade eben	zojuist
+noch kein Eintrag	nog geen invoer
+fällig	nodig
+fällig am	nodig op
+nächstes Mal	volgende keer
+läuft diesen Monat ab	verloopt deze maand
+Marktwert ≈	Marktwaarde ≈
+Noch keine Beschreibung hinterlegt.	Nog geen beschrijving.
+1 Gerät	1 apparaat
+Alle Dateien	Alle bestanden
+Mein Studio	Mijn studio
+Deine Instrumente und Studioausstattung auf einen Blick.	Je instrumenten en studioapparatuur in één oogopslag.
+Zuletzt bearbeitet	Recent bewerkt
+Alle Geräte öffnen  →	Alle apparaten openen  →
+Wishlist Highlights	Hoogtepunten verlanglijst
+Deine Wishlist ist leer.	Je verlanglijst is leeg.
+Zur Wishlist  →	Naar de verlanglijst  →
+Eurorack Überblick	Eurorack-overzicht
+Alle Module  →	Alle modules  →
+Noch keine Module erfasst.	Nog geen modules.
+Noch keine Geräte erfasst.	Nog geen apparaten.
+Lege dein erstes Instrument an – Bilder, Handbücher und Firmware kannst du danach ergänzen.	Voeg je eerste instrument toe – afbeeldingen, handleidingen en firmware kun je daarna toevoegen.
+Neues Gerät anlegen	Nieuw apparaat toevoegen
+Datenstatus	Gegevensstatus
+Bilder vorhanden	Afbeeldingen aanwezig
+Fehlende Links	Ontbrekende links
+Firmware-Einträge	Firmware-items
+Fällige Wartung	Onderhoud nodig
+Alle als heute erledigt eintragen …	Alles vandaag als gedaan markeren …
+Trägt für jede angezeigte fällige Wartung einen Eintrag mit dem heutigen Datum ein (z. B. wenn die Saiten tatsächlich schon gewechselt wurden).	Voegt voor elk als nodig getoond onderhoud een item met de datum van vandaag toe (bijv. als de snaren al vervangen zijn).
+Gerät öffnen	Apparaat openen
+Jetzt zuordnen	Nu toewijzen
+1 neue Rechnung	1 nieuwe factuur
+{0} neue Rechnungen	{0} nieuwe facturen
+1 neue Datei	1 nieuw bestand
+{0} neue Dateien	{0} nieuwe bestanden
+Neue Dateien	Nieuwe bestanden
+Dateiablage	Bestandsopslag
+OK	OK
+Zur Software	Naar de software
+Wartung erledigt	Onderhoud uitgevoerd
+Als erledigt eingetragen (Übersicht)	Als gedaan gemarkeerd (overzicht)
+Für alle {0} fälligen Wartungen einen Eintrag mit dem heutigen Datum anlegen?	Voor alle {0} nodige onderhoudsbeurten een item met de datum van vandaag toevoegen?
+Sinnvoll, wenn z. B. die Saiten tatsächlich schon gewechselt wurden. Die Einträge lassen sich am Gerät unter „Wartung & Pflege“ wieder löschen.	Handig als bijv. de snaren al vervangen zijn. De items kun je bij het apparaat onder „Onderhoud en verzorging” verwijderen.
+{0} überfällig	{0} achterstallig
+{0} in den nächsten 30 Tagen	{0} in de komende 30 dagen
+Automatisch zugeordnet: {0}	Automatisch toegewezen: {0}
+{0} Dokumente aus dem Datenordner übernommen ({1} mit vorhandener Datei in Rechnungen/Manuals verknüpft, {2} dorthin verschoben).	{0} documenten overgenomen uit de gegevensmap ({1} gekoppeld aan bestaande bestanden in Rechnungen/Manuals, {2} daarheen verplaatst).
+Dateiablage konnte nicht geprüft werden: {0}	De bestandsopslag kon niet worden gecontroleerd: {0}
+Abo verlängert sich am {0}{1} – in {2} Tagen{3}	Abonnement wordt verlengd op {0}{1} – over {2} dagen{3}
+Abo abgelaufen am {0} – verlängern oder Status anpassen	Abonnement verlopen op {0} – verlengen of status aanpassen
+noch nicht registriert / freigeschaltet	nog niet geregistreerd / geactiveerd
+kostenlose Updates nur noch bis {0}	gratis updates alleen tot {0}
+  ·  Kündigungsfrist bereits verstrichen	  ·  opzegtermijn al verstreken
+  ·  kündigen bis {0}	  ·  opzeggen vóór {0}
+Gerätekatalog	Apparatencatalogus
+Durchsuche und verwalte dein Studioequipment.	Doorzoek en beheer je studioapparatuur.
+Hersteller, Modell, Kategorie oder Inventar-ID suchen …	Zoek op fabrikant, model, categorie of inventarisnummer …
+Neues Gerät	Nieuw apparaat
+Von Thomann-Link	Via Thomann-link
+Neues Gerät aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)	Een nieuw apparaat aanmaken vanaf een Thomann-productpagina (de link op het klembord wordt gebruikt)
+Kachelansicht	Tegelweergave
+Listenansicht	Lijstweergave
+Sortierung:	Sorteren:
+Geräte (0)	Apparaten (0)
+Geräte ({0})	Apparaten ({0})
+Keine Geräte gefunden.	Geen apparaten gevonden.
+Wähle ein Gerät aus, um Details zu sehen.	Kies een apparaat om de details te zien.
+Details öffnen	Details openen
+Bild importieren	Afbeelding importeren
+Alle Kategorien	Alle categorieën
+Alle Status	Alle statussen
+Favoriten zuerst	Favorieten eerst
+Name (A–Z)	Naam (A–Z)
+Preis (absteigend)	Prijs (aflopend)
+Preis (aufsteigend)	Prijs (oplopend)
+Gerätebilder importieren	Apparaatafbeeldingen importeren
+Online-Recherche	Online onderzoek
+Online-Recherche …	Online onderzoek …
+Bilder, Beschreibung, technische Daten und Preise online suchen	Online zoeken naar afbeeldingen, beschrijving, specificaties en prijzen
+Hersteller-Recherche	Fabrikantonderzoek
+Herstellerseite, Handbücher (PDF), Software-/Firmware-Downloads und YouTube-Videos finden	Fabrikantpagina, handleidingen (pdf), software-/firmwaredownloads en YouTube-video's vinden
+Kleinanzeigen	Kleinanzeigen
+Bei Kleinanzeigen suchen	Zoeken op Kleinanzeigen
+Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise	Aanbiedingen zoeken op kleinanzeigen.de (heel Duitsland) – bijv. voor tweedehandsprijzen
+Verkaufen	Verkopen
+Auf die Verkaufsliste setzen – mit Preisvorschlag und Anzeigentext	Op de verkooplijst zetten – met prijsvoorstel en advertentietekst
+In der Verkaufsliste	Op de verkooplijst
+Als PDF exportieren	Exporteren als pdf
+Als Hauptbild festlegen	Als hoofdafbeelding instellen
+Bild entfernen	Afbeelding verwijderen
+Bilder importieren …	Afbeeldingen importeren …
+Bild aus Zwischenablage einfügen (Strg+V)	Afbeelding uit het klembord plakken (Ctrl+V)
+Vorheriges Bild	Vorige afbeelding
+Nächstes Bild	Volgende afbeelding
+Noch kein Bild – „Online-Recherche“, Bild hierher ziehen (auch aus dem Browser) oder Strg+V	Nog geen afbeelding – „Online onderzoek”, sleep een afbeelding hierheen (ook vanuit de browser) of Ctrl+V
+wird automatisch gespeichert	automatisch opgeslagen
+Fett (Strg+B)	Vet (Ctrl+B)
+Kursiv (Strg+I)	Cursief (Ctrl+I)
+Unterstrichen (Strg+U)	Onderstrepen (Ctrl+U)
+Aufzählung	Opsommingstekens
+Nummerierung	Nummering
+Technische Daten	Specificaties
+Noch keine technischen Daten – über „Bearbeiten“ ergänzen.	Nog geen specificaties – voeg ze toe via „Bewerken”.
+Kauf & Garantie	Aankoop en garantie
+Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie über „Bearbeiten“ ergänzen.	Nog geen aankoopgegevens – voeg serienummer, aankoopdatum, verkoper en garantie toe via „Bewerken”.
+Beleg anhängen …	Bewijs bijvoegen …
+Rechnung oder Garantiebeleg (PDF, Foto …) zu diesem Gerät hinzufügen	Een factuur of garantiebewijs (pdf, foto …) aan dit apparaat toevoegen
+Rechnung / Beleg hinzufügen	Factuur / bewijs toevoegen
+Kein Beleg hinterlegt.	Geen bewijs opgeslagen.
+Beleg:	Bewijs:
+(unter Dokumente)	(bij documenten)
+Dokument hinzufügen	Document toevoegen
+Dokumente hinzufügen	Documenten toevoegen
+Dokument entfernen	Document verwijderen
+Handbücher, Rechnungen oder Preset-Listen hinzufügen (PDF & Co.).	Voeg handleidingen, facturen of presetlijsten toe (pdf enz.).
+Firmware & Software	Firmware en software
+Auf Updates prüfen  ⟳	Op updates controleren  ⟳
+Öffnet die Download-Seite des Herstellers	Opent de downloadpagina van de fabrikant
+Firmware-Stände über „Bearbeiten“ eintragen.	Firmwareversies invoeren via „Bewerken”.
+Software verknüpfen	Software koppelen
+Editor, Librarian, Treiber oder Soundset in der Software-Verwaltung anlegen	Een editor, librarian, driver of soundset aanmaken in het softwarebeheer
+Software bearbeiten	Software bewerken
+Hersteller & Ressourcen	Fabrikant en bronnen
+Herstellerseite, Handbuch-Download oder Shop über „Bearbeiten“ verlinken.	Koppel de fabrikantpagina, handleidingdownload of winkel via „Bewerken”.
+Zum Kopieren markieren	Selecteren om te kopiëren
+Wartung & Pflege	Onderhoud en verzorging
+Eintrag hinzufügen	Item toevoegen
+Wartung mit heutigem Datum eintragen	Onderhoud met de datum van vandaag toevoegen
+Erledigt …	Gedaan …
+Erinnerungen …	Herinneringen …
+Intervalle für Saitenwechsel, Setup usw. festlegen	Intervallen instellen voor snaren vervangen, afstellen enz.
+Noch keine Wartung eingetragen – z. B. Saitenwechsel, Setup oder Reinigung über „Eintrag hinzufügen“.	Nog geen onderhoud vastgelegd – bijv. snaren vervangen, afstellen of schoonmaken via „Item toevoegen”.
+  ·  Kosten gesamt {0}	  ·  totale kosten {0}
+Zuletzt bearbeitet: {0}	Laatst bewerkt: {0}
+Bild laden	Afbeelding laden
+Bild konnte nicht geladen werden: {0}	De afbeelding kon niet worden geladen: {0}
+Die Datei wurde nicht gefunden: {0}	Het bestand is niet gevonden: {0}
+Die Zwischenablage enthält kein Bild und keine Bild-Adresse.	Het klembord bevat geen afbeelding en geen afbeeldingsadres.
+Dieses Bild entfernen?	Deze afbeelding verwijderen?
+Einfügen fehlgeschlagen: {0}	Plakken mislukt: {0}
+Unter dieser Adresse wurde kein Bild gefunden: {0}	Op dit adres is geen afbeelding gevonden: {0}
+Konnte nicht geöffnet werden: {0}	Kon niet worden geopend: {0}
+Händler / Verkäufer	Verkoper / handelaar
+Garantie bis	Garantie tot
+Gerät bearbeiten	Apparaat bewerken
+Bearbeiten – {0}	Bewerken – {0}
+Neues Gerät aus {0}	Nieuw apparaat van {0}
+Stammdaten	Basisgegevens
+Gerätename *	Apparaatnaam *
+z. B. Waldorf Protein	bijv. Waldorf Protein
+z. B. Waldorf	bijv. Waldorf
+Anschaffungspreis / Zielpreis (€)	Aankoopprijs / streefprijs (€)
+Breite (HP, Eurorack)	Breedte (HP, Eurorack)
+Gehäuse (Eurorack)	Behuizing (Eurorack)
+z. B. Rack A	bijv. Rack A
+Kurzbeschreibung des Geräts …	Korte beschrijving van het apparaat …
+vom Typenschild	van het typeplaatje
+z. B. 15.04.2025 oder 04.2025	bijv. 15-04-2025 of 04-2025
+z. B. Thomann, Reverb, privat	bijv. Thomann, Reverb, particulier
+Garantie berechnen ab Kaufdatum	Garantie berekenen vanaf de aankoopdatum
+2 Jahre	2 jaar
+3 Jahre	3 jaar
+5 Jahre	5 jaar
+Rechnungen und Garantiebelege in der Geräteansicht unter „Kauf & Garantie → Beleg anhängen“ hinzufügen.	Voeg facturen en garantiebewijzen toe in de apparaatweergave onder „Aankoop en garantie → Bewijs bijvoegen”.
+Eigenschaft (z. B. Stimmen)	Eigenschap (bijv. stemmen)
+Wert (z. B. 8, multitimbral)	Waarde (bijv. 8, multitimbraal)
+Komponente (Firmware, Editor …)	Onderdeel (firmware, editor …)
+Version (z. B. v2.1.3)	Versie (bijv. v2.1.3)
+Hersteller & Ressourcen (Links)	Fabrikant en bronnen (links)
+Titel (z. B. Firmware Downloads)	Titel (bijv. firmwaredownloads)
+Gerät löschen	Apparaat verwijderen
+Danach online recherchieren (Bilder, Daten, Preise)	Daarna online onderzoeken (afbeeldingen, gegevens, prijzen)
+Von Thomann übernehmen – Link zur Produktseite einfügen	Overnemen van Thomann – plak de link van de productpagina
+Daten abrufen	Gegevens ophalen
+Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto werden übernommen und können vor dem Speichern geändert werden.	Naam, fabrikant, categorie, prijs, beschrijving, specificaties en productfoto worden overgenomen en kunnen vóór het opslaan worden aangepast.
+Bitte einen Gerätenamen eingeben.	Voer een apparaatnaam in.
+Bitte einen Link zu einer Thomann-Produktseite einfügen (z. B. https://www.thomann.de/de/….htm).	Plak een link naar een Thomann-productpagina (bijv. https://www.thomann.de/de/….htm).
+Bitte zuerst das Kaufdatum eintragen.	Voer eerst de aankoopdatum in.
+Garantiedatum ungültig (z. B. 15.04.2028).	Ongeldige garantiedatum (bijv. 15-04-2028).
+HP muss eine ganze Zahl sein.	HP moet een geheel getal zijn.
+Kaufdatum ungültig (z. B. 15.04.2025, 04.2025 oder 2025).	Ongeldige aankoopdatum (bijv. 15-04-2025, 04-2025 of 2025).
+Preis ist ungültig.	Ongeldige prijs.
+Lade Produktseite …	Productpagina laden …
+Lade Produktfoto …	Productfoto laden …
+Abruf abgebrochen (Zeitüberschreitung).	Ophalen afgebroken (time-out).
+Abruf fehlgeschlagen: {0}	Ophalen mislukt: {0}
+„{0}“ wirklich löschen?\n\nBilder, Dokumente, Firmware-Einträge und Links dieses Geräts werden ebenfalls entfernt.	„{0}” echt verwijderen?\n\nAfbeeldingen, documenten, firmware-items en links van dit apparaat worden ook verwijderd.
+„Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.	„Na het opslaan online onderzoeken” voegt afbeelding, gegevens en prijs toe.
+Dokumente & Firmware	Documenten en firmware
+Alle Handbücher, Belege und Firmware-Stände deines Studios an einem Ort.	Alle handleidingen, bewijzen en firmwareversies van je studio op één plek.
+Dokumente, Geräte oder Firmware suchen …	Zoek documenten, apparaten of firmware …
+Dokumente (0)	Documenten (0)
+Dokumente ({0})	Documenten ({0})
+Firmware & Software (0)	Firmware en software (0)
+Firmware & Software ({0})	Firmware en software ({0})
+Keine Dokumente. Dokumente fügst du in der Detailansicht eines Geräts hinzu.	Geen documenten. Voeg documenten toe in de detailweergave van een apparaat.
+Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein.	Geen firmware-items. Voer firmwareversies in via „Bewerken” bij het apparaat.
+Deine Module nach Gehäuse – mit Breite in HP.	Je modules per behuizing – met breedte in HP.
+Neues Modul	Nieuwe module
+Module mit der Maus an eine andere Stelle, in eine andere Reihe, ein anderes Gehäuse oder ins virtuelle Rack „Nicht eingebaut“ ziehen. Klick öffnet die Details.	Sleep modules met de muis naar een andere positie, rij, behuizing of naar het virtuele rack „Niet ingebouwd”. Een klik opent de details.
+Noch keine Eurorack-Module erfasst. Lege mit „Neues Modul“ dein erstes Modul an (Kategorie „Eurorack-Modul“, HP und Gehäuse angeben).	Nog geen Eurorack-modules. Maak je eerste module aan met „Nieuwe module” (categorie „Eurorack-module”, HP en behuizing invullen).
+Nicht eingebaut	Niet ingebouwd
+  ·  virtuelles Rack für Module, die gerade nicht im Gehäuse stecken	  ·  virtueel rack voor modules die nu niet in een behuizing zitten
+Passt nicht	Past niet
+„{0}“ braucht {1} HP – in dieser Reihe sind nur noch {2} HP frei.	„{0}” heeft {1} HP nodig – in deze rij zijn maar {2} HP vrij.
+Tipp: Platz schaffen, indem du ein anderes Modul nach „Nicht eingebaut“ oder in eine andere Reihe ziehst.	Tip: maak ruimte door een andere module naar „Niet ingebouwd” of naar een andere rij te slepen.
+Gehäusebreite unbekannt – angezeigt in Reihen à 84 HP. Tipp: beim Gehäuse unter Technische Daten z. B. „Breite: 2x 140 HP“ eintragen.	Breedte van de behuizing onbekend – weergegeven in rijen van 84 HP. Tip: vul bijv. „Breite: 2x 140 HP” in bij de specificaties van de behuizing.
+Mehr Reihen als das Gehäuse hat ({0}) – bitte Module umsortieren oder nach „Nicht eingebaut“ ziehen.	Meer rijen dan de behuizing heeft ({0}) – herschik de modules of sleep ze naar „Niet ingebouwd”.
+{0} von {1} HP	{0} van {1} HP
+{0} HP frei	{0} HP vrij
+Geräte, die du im Blick hast – mit Zielpreis und Händler-Link.	Apparaten die je op het oog hebt – met streefprijs en link naar de verkoper.
+Neuer Wunsch	Nieuwe wens
+Wunsch aus einer Thomann-Produktseite anlegen (Link in der Zwischenablage wird übernommen)	Een wens aanmaken vanaf een Thomann-productpagina (de link op het klembord wordt gebruikt)
+Deine Wishlist ist leer. Lege mit „Neuer Wunsch“ einen Eintrag an.	Je verlanglijst is leeg. Voeg een item toe met „Nieuwe wens”.
+Ins Inventar übernehmen	Naar de inventaris
+Gebrauchtangebote bei kleinanzeigen.de suchen (deutschlandweit)	Tweedehandsaanbod zoeken op kleinanzeigen.de (heel Duitsland)
+Geräte, die du verkaufen möchtest – mit Preisvorschlag aus Reverb und fertigem Anzeigentext.	Apparaten die je wilt verkopen – met prijsvoorstel van Reverb en kant-en-klare advertentietekst.
+Gerät hinzufügen …	Apparaat toevoegen …
+zum Verkauf	te koop
+Summe deiner Preise	Som van je prijzen
+Summe deiner Preise ({0} ohne Preis)	Som van je prijzen ({0} zonder prijs)
+Erlös verkaufter Geräte	Opbrengst van verkochte apparaten
+Zum Verkauf (0)	Te koop (0)
+Zum Verkauf ({0})	Te koop ({0})
+Verkauft (0)	Verkocht (0)
+Verkauft ({0})	Verkocht ({0})
+Noch nichts auf der Verkaufsliste. Über „Gerät hinzufügen …“ oder in den Gerätedetails mit „Verkaufen“ ein Gerät aufnehmen.	Nog niets op de verkooplijst. Voeg een apparaat toe via „Apparaat toevoegen …” of met „Verkopen” in de apparaatdetails.
+Gerätedetails öffnen	Apparaatdetails openen
+Gerät zum Verkauf hinzufügen	Apparaat te koop zetten
+Dein Preis	Jouw prijs
+Preisvorschlag	Prijsvoorstel
+Erlös	Opbrengst
+Erlös ({0} verkauft)	Opbrengst ({0} verkocht)
+Erlös ({0} verkauft, {1} ggü. Kaufpreis)	Opbrengst ({0} verkocht, {1} t.o.v. aankoopprijs)
+Anzeigentext …	Advertentietekst …
+Anzeigentext für Kleinanzeigen & Co. erzeugen und kopieren	Advertentietekst voor Kleinanzeigen enz. maken en kopiëren
+Verkauft …	Verkocht …
+Als verkauft markieren (Erlös und Datum)	Als verkocht markeren (opbrengst en datum)
+Nicht mehr verkaufen	Niet meer verkopen
+Aktuelle Gebrauchtpreise bei Reverb abfragen (Median und übliche Spanne)	Actuele tweedehandsprijzen op Reverb opvragen (mediaan en gebruikelijke bandbreedte)
+Vergleichsangebote bei kleinanzeigen.de ansehen	Vergelijkbare aanbiedingen op kleinanzeigen.de bekijken
+Frage Reverb ab …	Reverb opvragen …
+Reverb-Abfrage nicht möglich: {0}	Reverb-opvraging niet mogelijk: {0}
+Reverb hat gerade keine Gebrauchtangebote für dieses Modell. Tipp: „Kleinanzeigen“ zum Vergleichen.	Reverb heeft momenteel geen tweedehandsaanbod voor dit model. Tip: vergelijk met „Kleinanzeigen”.
+Vorschlag: {0} – Reverb-Median aus {1} Gebrauchtangeboten{2}	Voorstel: {0} – Reverb-mediaan van {1} tweedehandsaanbiedingen{2}
+, übliche Spanne {0} – {1}	, gebruikelijke bandbreedte {0} – {1}
+; neu ab {0}	; nieuw vanaf {0}
+Noch keine Kauf- oder Marktwertdaten.	Nog geen aankoop- of marktwaardegegevens.
+Bitte eine Zahl eingeben.	Voer een getal in.
+Verkauf rückgängig	Verkoop ongedaan maken
+Wieder ins Inventar und auf die Verkaufsliste	Terug naar de inventaris en op de verkooplijst
+„{0}“ wieder ins Inventar und auf die Verkaufsliste setzen?	„{0}” terugzetten in de inventaris en op de verkooplijst?
+auf der Liste seit {0}	op de lijst sinds {0}
+Zustand: {0}	Staat: {0}
+gegenüber Kaufpreis {0}	t.o.v. aankoopprijs {0}
+Als verkauft markieren	Als verkocht markeren
+Das Gerät bekommt den Status „Verkauft“ und zählt nicht mehr zum Inventar, Studio-Plan oder zur Versicherungsliste. Daten, Bilder und Belege bleiben erhalten.	Het apparaat krijgt de status „Verkocht” en telt niet meer mee voor inventaris, studioplan of verzekeringslijst. Gegevens, afbeeldingen en bewijzen blijven bewaard.
+Verkaufsdatum	Verkoopdatum
+Verkaufspreis (€)	Verkoopprijs (€)
+Bitte ein Datum wie 25.11.2026 eingeben.	Voer een datum in zoals 25-11-2026.
+Anzeigentext	Advertentietekst
+Anzeigentext – {0}	Advertentietekst – {0}
+Lieferumfang / Zubehör	Inhoud / accessoires
+z. B. Netzteil, Originalkarton, Handbuch	bijv. voeding, originele doos, handleiding
+Rechnung erwähnen	Factuur vermelden
+Restgarantie erwähnen	Resterende garantie vermelden
+Restgarantie erwähnen (keine)	Resterende garantie vermelden (geen)
+Restgarantie erwähnen ({0})	Resterende garantie vermelden ({0})
+Keine Rechnung als Beleg am Gerät	Geen factuur bij het apparaat gevoegd
+Technische Daten aufzählen	Specificaties opsommen
+Neu erzeugen	Opnieuw maken
+Mit KI formulieren	Herschrijven met AI
+Claude formuliert den Text freundlicher und flüssiger (nur die Angaben aus dem Text, kostet wenige Cent)	Claude herschrijft de tekst vriendelijker en vlotter (alleen de feiten uit de tekst, kost een paar cent)
+Text kopieren	Tekst kopiëren
+Kleinanzeigen öffnen	Kleinanzeigen openen
+kleinanzeigen.de öffnen, um die Anzeige aufzugeben (Titel und Text vorher kopieren)	kleinanzeigen.de openen om de advertentie te plaatsen (kopieer eerst titel en tekst)
+Änderungen links erzeugen den Text neu. Eigene Anpassungen rechts bleiben erhalten, bis du „Neu erzeugen“ wählst oder links etwas änderst.	Wijzigingen links maken de tekst opnieuw. Je eigen aanpassingen rechts blijven behouden tot je „Opnieuw maken” kiest of links iets wijzigt.
+Bitte einen gültigen Preis eingeben.	Voer een geldige prijs in.
+Claude formuliert den Text …	Claude herschrijft de tekst …
+Von Claude formuliert – bitte kurz gegenlesen.	Herschreven door Claude – lees het even na.
+KI-Formulierung nicht möglich: {0}	Herschrijven met AI niet mogelijk: {0}
+Gespeicherter Text geladen.	Opgeslagen tekst geladen.
+Zwischenablage gerade nicht verfügbar – bitte erneut versuchen.	Klembord momenteel niet beschikbaar – probeer het opnieuw.
+{0} in die Zwischenablage kopiert.	{0} naar het klembord gekopieerd.
+DAW, Plugins, Libraries und Editoren – mit Lizenzen, Abos und Installationen.	DAW's, plug-ins, bibliotheken en editors – met licenties, abonnementen en installaties.
+Checkliste Neuinstallation	Checklist herinstallatie
+PDF: Was auf einen neuen Rechner gehört – mit Installer, Lizenzverwaltung, Konto und Aktivierungen	Pdf: wat er op een nieuwe computer hoort – met installatiebestand, licentiebeheer, account en activeringen
+Neue Software	Nieuwe software
+Programme & Plugins	Programma's en plug-ins
+Programme & Plugins ({0} Plugins)	Programma's en plug-ins ({0} plug-ins)
+Kaufwert der Lizenzen	Aankoopwaarde van licenties
+Abo-Kosten pro Jahr	Abonnementskosten per jaar
+Abo-Kosten pro Jahr ({0} Abos)	Abonnementskosten per jaar ({0} abonnementen)
+noch nicht registriert	nog niet geregistreerd
+Zu beachten	Let op
+Name, Hersteller, Kategorie oder Lizenzverwaltung suchen …	Zoek naam, fabrikant, categorie of licentiebeheer …
+Software (0)	Software (0)
+Software ({0})	Software ({0})
+Software ({0} von {1})	Software ({0} van {1})
+Noch keine Software erfasst. Mit „Neue Software“ legst du DAW, Plugins, Libraries oder Editoren an.	Nog geen software. Voeg DAW's, plug-ins, bibliotheken of editors toe met „Nieuwe software”.
+Keine Software passt zu den Filtern.	Geen software past bij de filters.
+Alle Typen	Alle typen
+Alle Rechner	Alle computers
+Alle Software	Alle software
+Nur {0}	Alleen {0}
+Installiert: {0}	Geïnstalleerd: {0}
+Zugehöriges Gerät öffnen	Bijbehorend apparaat openen
+Installer im Explorer zeigen	Installatiebestand weergeven in Verkenner
+Download-Seite öffnen	Downloadpagina openen
+Der Installer wurde nicht gefunden: {0}	Het installatiebestand is niet gevonden: {0}
+Die Checkliste konnte nicht erstellt werden: {0}	De checklist kon niet worden gemaakt: {0}
+Gehört zu Gerät (Editor, Firmware-Tool, Soundset …)	Hoort bij apparaat (editor, firmwaretool, soundset …)
+– kein Gerät –	– geen apparaat –
+Kategorie (frei)	Categorie (vrije tekst)
+z. B. Synth, Reverb, Kompressor, Drums	bijv. synth, reverb, compressor, drums
+z. B. Ableton Live 12 Suite	bijv. Ableton Live 12 Suite
+z. B. Arturia	bijv. Arturia
+Lizenz	Licentie
+Lizenzverwaltung	Licentiebeheer
+Lizenztyp	Licentietype
+Aktivierungen (genutzt / max.)	Activeringen (gebruikt / max.)
+z. B. 3	bijv. 3
+Lizenzschlüssel / Seriennummer	Licentiesleutel / serienummer
+Schlüssel anzeigen / verbergen	Sleutel tonen / verbergen
+Schlüssel in die Zwischenablage kopieren	Sleutel naar het klembord kopiëren
+Schlüssel kopiert	Sleutel gekopieerd
+Konto (E-Mail / Benutzername)	Account (e-mail / gebruikersnaam)
+Passwörter gehören in den Passwort-Manager, nicht hierher	Wachtwoorden horen in een wachtwoordbeheerder, niet hier
+Lizenz übertragbar (Weiterverkauf möglich)	Licentie overdraagbaar (doorverkoop mogelijk)
+Nächste Verlängerung	Volgende verlenging
+Kosten pro Jahr (€)	Kosten per jaar (€)
+z. B. 119,88	bijv. 119,88
+Kündigungsfrist (Tage)	Opzegtermijn (dagen)
+z. B. 30	bijv. 30
+Die Übersicht und das Dashboard erinnern dich 60 Tage vorher an Verlängerung und Kündigungstermin.	Het overzicht en dashboard herinneren je 60 dagen van tevoren aan verlenging en opzegtermijn.
+Händler / Shop	Verkoper / winkel
+z. B. Plugin Boutique	bijv. Plugin Boutique
+z. B. 149,00	bijv. 149,00
+Kostenlose Updates bis	Gratis updates tot
+Installation	Installatie
+Installiert auf	Geïnstalleerd op
+(dieser Rechner)	(deze computer)
+Installationspfad / Content-Ordner	Installatiepad / inhoudsmap
+z. B. D:\Libraries\Spitfire	bijv. D:\Libraries\Spitfire
+Größe (GB)	Grootte (GB)
+z. B. 42	bijv. 42
+Installer (lokale Datei, z. B. im Ordner Software)	Installatiebestand (lokaal bestand, bijv. in de map Software)
+Pfad zur Setup-Datei	Pad naar het installatiebestand
+Download-Seite	Downloadpagina
+Systemanforderungen	Systeemvereisten
+z. B. Win 10+, 8 GB RAM	bijv. Win 10+, 8 GB RAM
+Handbuch, Produktseite, Tutorials, Release Notes …	Handleiding, productpagina, tutorials, release notes …
+Titel (z. B. Handbuch)	Titel (bijv. handleiding)
+Belege & Dokumente	Bewijzen en documenten
+Rechnung, Lizenzzertifikat, Keyfile, Handbuch-PDF … (Ablage in Rechnungen, Manuals bzw. Software)	Factuur, licentiecertificaat, sleutelbestand, handleiding als pdf … (opgeslagen in de map Rechnungen, Manuals of Software)
+z. B. Presets gesichert unter …, Besonderheiten bei der Aktivierung	bijv. presets opgeslagen onder …, bijzonderheden bij activering
+Software löschen	Software verwijderen
+Installer auswählen	Installatiebestand kiezen
+Beleg / Dokument hinzufügen	Bewijs / document toevoegen
+Bitte einen Namen eingeben.	Voer een naam in.
+Preis ist keine gültige Zahl.	Prijs is geen geldig getal.
+Abo-Kosten sind keine gültige Zahl.	Abonnementskosten zijn geen geldig getal.
+Größe ist keine gültige Zahl.	Grootte is geen geldig getal.
+Aktivierungen bitte als ganze Zahlen.	Voer activeringen in als gehele getallen.
+Kündigungsfrist bitte in Tagen.	Voer de opzegtermijn in dagen in.
+Kaufdatum nicht erkannt (TT.MM.JJJJ).	Aankoopdatum niet herkend (DD-MM-JJJJ).
+Datum „Updates bis“ nicht erkannt.	Datum „Updates tot” niet herkend.
+Verlängerungsdatum nicht erkannt.	Verlengingsdatum niet herkend.
+Installer nicht gefunden.	Installatiebestand niet gevonden.
+Installer konnte nicht in den Ordner Software kopiert werden: {0}	Installatiebestand kon niet naar de map Software worden gekopieerd: {0}
+Speichern fehlgeschlagen: {0}	Opslaan mislukt: {0}
+„{0}“ wirklich löschen?\n\nLinks und Beleg-Einträge werden ebenfalls entfernt (die Dateien selbst bleiben in Rechnungen, Manuals bzw. Software).	„{0}” echt verwijderen?\n\nLinks en bewijsitems worden ook verwijderd (de bestanden zelf blijven in Rechnungen, Manuals of Software).
+{0} · wird beim Speichern abgelegt	{0} · wordt bij het opslaan bewaard
+Lizenzschlüssel stehen vollständig in der App.	Volledige licentiesleutels staan in de app.
+Neue Dateien zuordnen	Nieuwe bestanden toewijzen
+Diese Dateien liegen in Manuals, Presets, Samples, Firmware, Treiber bzw. Software, passen aber nicht eindeutig zu einem Gerät oder einer Software. Ziel wählen und „Zuordnen“ – oder „Ignorieren“, dann wird die Datei nicht mehr angezeigt.	Deze bestanden staan in Manuals, Presets, Samples, Firmware, Treiber of Software, maar passen niet duidelijk bij een apparaat of software. Kies een doel en „Toewijzen” – of „Negeren” om het bestand niet meer te tonen.
+Projektordner öffnen	Projectmap openen
+Alle Dateien sind zugeordnet.	Alle bestanden zijn toegewezen.
+– Gerät oder Software wählen –	– kies apparaat of software –
+– Gerät wählen –	– kies apparaat –
++ Neue Software anlegen …	+ Nieuwe software aanmaken …
+Software: {0}	Software: {0}
+Datei nicht mehr anzeigen (bleibt im Ordner)	Bestand niet meer tonen (blijft in de map)
+Bitte zuerst ein Gerät oder eine Software wählen.	Kies eerst een apparaat of software.
+Ablageordner	Opslagmappen
+Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router – und welche MIDI-Kanäle belegt sind.	Bekabeling van patchbay, mengpaneel, audio-interface en MIDI-router – en welke MIDI-kanalen in gebruik zijn.
+Gerät hinzufügen	Apparaat toevoegen
+Als PDF	Als pdf
+Anschluss	Verbinding
+Bezeichnung	Omschrijving
+Wo hängt …?	Waar hangt …?
+Wo ist ein Gerät angeschlossen?	Waar is een apparaat aangesloten?
+Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.	Nog geen apparaat in het studioplan. Voeg een patchbay, mengpaneel, audio-interface of MIDI-router toe met „Apparaat toevoegen”.
+Belegung der Punkte	Puntbezetting
+Belegung speichern	Bezetting opslaan
+Belegung gespeichert.	Bezetting opgeslagen.
+Anzahl ändern / entfernen …	Aantal wijzigen / verwijderen …
+Oben: Quelle (Gerät · Ausgang)	Boven: bron (apparaat · uitgang)
+Unten: Ziel (Gerät · Eingang)	Onder: bestemming (apparaat · ingang)
+Quelle (Gerät · Ausgang)	Bron (apparaat · uitgang)
+Ziel (Gerät · Eingang)	Bestemming (apparaat · ingang)
+Quelle (Gerät · MIDI Out)	Bron (apparaat · MIDI out)
+Ziel (Gerät · MIDI In)	Bestemming (apparaat · MIDI in)
+Ausgang →	Uitgang →
+Eingang ←	Ingang ←
+Belegung der MIDI-Kanäle	MIDI-kanaalbezetting
+Empfangskanal je Gerät	Ontvangstkanaal per apparaat
+MIDI-Kanäle speichern	MIDI-kanalen opslaan
+Eingabe z. B. „1“, „10“, „1-4“, „1, 3“ oder „alle“. Leer = kein MIDI-Empfang bzw. nicht erfasst.	Voer bijv. „1”, „10”, „1-4”, „1, 3” of „alle” in. Leeg = geen MIDI-ontvangst of niet vastgelegd.
+Mehrfachbelegung kann gewollt sein (z. B. Layer). Orange markiert sie nur zur Kontrolle.	Meervoudig gebruik kan bewust zijn (bijv. lagen). Oranje markeert het alleen ter controle.
+mehrfach belegt	meermaals gebruikt
+Für dieses Gerät ist noch keine Verbindung eingetragen.	Voor dit apparaat is nog geen verbinding vastgelegd.
+Alle Geräte sind mindestens einmal verbunden.	Alle apparaten zijn minstens één keer aangesloten.
+Noch nicht im Studio-Plan verkabelt	Nog niet bekabeld in het studioplan
+Punkt {0}	Punt {0}
+Gerät in den Studio-Plan aufnehmen	Apparaat aan het studioplan toevoegen
+Aus dem Studio-Plan entfernen	Uit het studioplan verwijderen
+Modell *	Model *
+z. B. Behringer	bijv. Behringer
+z. B. Ultrapatch PX3000	bijv. Ultrapatch PX3000
+Anzahl Punkte	Aantal punten
+Punkte pro Reihe	Punten per rij
+Ausgänge (Main, Aux, Subgruppen)	Uitgangen (main, aux, subgroepen)
+Bitte das Modell des neuen Geräts angeben.	Voer het model van het nieuwe apparaat in.
+Jeder Punkt hat oben (Rückseite) die Quelle und unten das Ziel. Übliche Größen: 48 Punkte in 2 Reihen à 24.	Elk punt heeft de bron boven (achterkant) en de bestemming onder. Gangbare formaten: 48 punten in 2 rijen van 24.
+Pro Eingang das sendende Gerät, pro Ausgang das empfangende Gerät; Routen und Kanäle als Notiz.	Per ingang het zendende apparaat, per uitgang het ontvangende apparaat; routes en kanalen als notitie.
+Pro Eingang die Quelle, pro Ausgang das Ziel.	Per ingang de bron, per uitgang de bestemming.
+Pro Kanal wird die Quelle eingetragen, pro Ausgang das Ziel.	Per kanaal wordt de bron ingevuld, per uitgang de bestemming.
+„{0}“ aus dem Studio-Plan entfernen? Die eingetragene Belegung wird gelöscht – das Gerät selbst bleibt erhalten.	„{0}” uit het studioplan verwijderen? De vastgelegde bezetting wordt verwijderd – het apparaat zelf blijft bewaard.
+„{0}“: bitte eine Zahl von 0 bis 256.	„{0}”: graag een getal van 0 tot 256.
+„{0}“: bitte eine Zahl von 1 bis 256.	„{0}”: graag een getal van 1 tot 256.
+➕  Neues Gerät anlegen …	➕  Nieuw apparaat aanmaken …
+＋ Neues Gerät anlegen …	＋ Nieuw apparaat aanmaken …
+Route / Kanäle / Filter, z. B. In 1 → Kanal 1–4	Route / kanalen / filter, bijv. In 1 → kanaal 1–4
+z. B. sendet auf Kanal 1, Clock	bijv. zendt op kanaal 1, clock
+Gerät wählen	Apparaat kiezen
+Suchen: Name, Hersteller, Kategorie oder Inventar-Nr.	Zoeken: naam, fabrikant, categorie of inventarisnr.
+Statistik & Export	Statistiek en export
+Werte, Verteilung und Inventarliste als PDF oder CSV.	Waarden, verdeling en inventarislijst als pdf of CSV.
+Gesamtwert Inventar	Totale inventariswaarde
+Geräte im Inventar	Apparaten in inventaris
+Wishlist-Summe	Totaal verlanglijst
+Marktwert (geschätzt)	Marktwaarde (geschat)
+Marktwert (= Anschaffung)	Marktwaarde (= aankoop)
+Marktwert · {0}/{1} recherchiert	Marktwaarde · {0}/{1} onderzocht
+Noch kein Marktwert recherchiert – es zählt der Anschaffungspreis	Nog geen marktwaarde onderzocht – de aankoopprijs telt
+Geschätzter Marktwert: für {0} von {1} Geräten recherchiert, sonst Anschaffungspreis	Geschatte marktwaarde: onderzocht voor {0} van {1} apparaten, anders aankoopprijs
+Wert nach Kategorie	Waarde per categorie
+Geräte nach Hersteller	Apparaten per fabrikant
+Export & Sicherung	Export en back-up
+Inventarliste als PDF	Inventarislijst als pdf
+Wishlist als PDF	Verlanglijst als pdf
+Versicherungsliste (PDF)	Verzekeringslijst (pdf)
+CSV exportieren (Excel)	CSV exporteren (Excel)
+Datenbank sichern	Database back-uppen
+Inventar als CSV exportieren	Inventaris als CSV exporteren
+CSV-Datei wurde gespeichert. Jetzt öffnen?	CSV-bestand opgeslagen. Nu openen?
+PDF-Export nutzt den Windows-Drucker „Microsoft Print to PDF“ (wird automatisch vorausgewählt). Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ordnern Rechnungen, Manuals und Software.	De back-up bevat de volledige database; afbeeldingen staan in de gegevensmap, documenten in de mappen Rechnungen, Manuals en Software.
+Eurorack-Module	Eurorack-modules
+Gerätebilder	Apparaatafbeeldingen
+Gerätepositionen	Apparaten
+{0} Geräte	{0} apparaten
+Wartung eintragen	Onderhoud toevoegen
+Wartungseintrag	Onderhoudsitem
+Wartungseintrag bearbeiten	Onderhoudsitem bewerken
+Art *	Soort *
+Kosten (optional)	Kosten (optioneel)
+z. B. Saiten: D'Addario EXL110 (.010–.046), Halskrümmung 0,25 mm, Saitenlage 1,8 mm am 12. Bund	bijv. snaren: D'Addario EXL110 (.010–.046), halskromming 0,25 mm, snaarhoogte 1,8 mm bij de 12e fret
+Bitte die Art der Wartung angeben.	Voer de soort onderhoud in.
+Bitte ein gültiges Datum eingeben (z. B. 24.11.2026).	Voer een geldige datum in (bijv. 24-11-2026).
+Kosten bitte als Zahl eingeben (z. B. 12,90).	Voer de kosten als getal in (bijv. 12,90).
+Wartungseintrag „{0}“ vom {1} löschen?	Onderhoudsitem „{0}” van {1} verwijderen?
+Erinnerungen	Herinneringen
+Wartungs-Erinnerungen	Onderhoudsherinneringen
+Intervall in Monaten eintragen. Leer = keine Erinnerung. Gezählt wird ab dem letzten Eintrag dieser Art, sonst ab dem Kaufdatum.	Voer het interval in maanden in. Leeg = geen herinnering. Geteld vanaf het laatste item van deze soort, anders vanaf de aankoopdatum.
+Monate	maanden
+Standard {0}	Standaard {0}
+Die allgemeine Saitenwechsel-Erinnerung ist in den Einstellungen ausgeschaltet.	De algemene herinnering voor het vervangen van snaren is uitgeschakeld in de instellingen.
+Für Saiteninstrumente gilt beim Saitenwechsel automatisch alle {0} Monate (Einstellungen). Leer lassen = Standard, 0 = keine Erinnerung für dieses Instrument.	Voor snaarinstrumenten worden snaren standaard elke {0} maanden vervangen (instellingen). Leeg laten = standaard, 0 = geen herinnering voor dit instrument.
+„{0}“: bitte eine Zahl von 0 bis 240 eingeben.	„{0}”: voer een getal van 0 tot 240 in.
+Rechnungen zuordnen	Facturen toewijzen
+Rechnungen werden gelesen …	Facturen lezen …
+Kaufdatum, Händler und Preis übernehmen	Aankoopdatum, verkoper en prijs overnemen
+Garantie ab Kaufdatum setzen (Thomann 3 Jahre, sonst 2 Jahre)	Garantie instellen vanaf de aankoopdatum (Thomann 3 jaar, anders 2 jaar)
+Bitte prüfen und bei Bedarf ändern. Beim Übernehmen wird die Rechnung als Beleg an das Gerät gehängt.	Controleer en pas zo nodig aan. Bij toepassen wordt de factuur als bewijs aan het apparaat gekoppeld.
+Bundle – Bestandteile folgen einzeln	Bundel – onderdelen volgen afzonderlijk
+Ganze Rechnung ignorieren	Hele factuur negeren
+Gesamte Rechnung (Positionen nicht erkannt)	Hele factuur (artikelen niet herkend)
+— nicht übernehmen (Zubehör, Kabel …)	— niet overnemen (accessoires, kabels …)
+Einzelpreis in € (wird als Kaufpreis übernommen)	Stukprijs in € (als aankoopprijs overgenomen)
+Kein Rechnungsdatum erkannt – Kaufdatum und Garantie bitte später am Gerät eintragen.	Geen factuurdatum herkend – voer de aankoopdatum en garantie later bij het apparaat in.
+Die PDF-Datei konnte nicht gelesen werden: {0}	Het pdf-bestand kon niet worden gelezen: {0}
+Keine neuen Rechnungen im Ordner {0}.\nAlle PDF-Dateien dort sind bereits zugeordnet oder ignoriert.	Geen nieuwe facturen in de map {0}.\nAlle pdf-bestanden daar zijn al toegewezen of genegeerd.
+Rechnungen zugeordnet	Facturen toegewezen
+„{0}“: Der Preis „{1}“ ist keine gültige Zahl.	„{0}”: de prijs „{1}” is geen geldig getal.
+Rechnung {0}	Factuur {0}
+Versicherungsliste	Verzekeringslijst
+Versicherungsliste erstellen	Verzekeringslijst maken
+Erstellt ein PDF mit allen ausgewählten Geräten – mit Foto, Seriennummer, Kaufdatum, Händler, Kaufpreis und geschätztem Marktwert – z. B. für die Hausrat- oder Instrumentenversicherung.	Maakt een pdf met alle gekozen apparaten – met foto, serienummer, aankoopdatum, verkoper, aankoopprijs en geschatte marktwaarde – bijv. voor de inboedel- of instrumentenverzekering.
+Versicherungsnehmer (optional)	Verzekeringnemer (optioneel)
+Name, Anschrift	Naam, adres
+Versicherung / Policen-Nr. (optional)	Verzekeraar / polisnr. (optioneel)
+z. B. Hausrat, Nr. 123 456	bijv. inboedel, nr. 123 456
+Fotos einbeziehen	Foto's opnemen
+Nach Kategorie gruppieren (mit Zwischensummen)	Groeperen per categorie (met subtotalen)
+Fehlende Angaben markieren (Seriennummer, Kaufdatum, Beleg)	Ontbrekende gegevens markeren (serienummer, aankoopdatum, bewijs)
+PDF erstellen	Pdf maken
+PDF-Vorschau	Pdf-voorbeeld
+Vorschau – {0}	Voorbeeld – {0}
+Als PDF speichern …	Opslaan als pdf …
+Als PDF speichern	Opslaan als pdf
+Drucken …	Afdrukken …
+PDF öffnen	Pdf openen
+Erzeuge Seite {0} von {1} …	Pagina {0} van {1} maken …
+Gespeichert: {0}	Opgeslagen: {0}
+Beim Erzeugen der PDF-Datei ist ein Fehler aufgetreten: {0}	Er is een fout opgetreden bij het maken van het pdf-bestand: {0}
+Die PDF-Datei konnte nicht gespeichert werden: {0}	Het pdf-bestand kon niet worden opgeslagen: {0}
+Ist die Datei vielleicht noch in einem anderen Programm geöffnet?	Is het bestand misschien nog geopend in een ander programma?
+Erscheinungsbild, Online-Recherche, Daten und Programminfo.	Weergave, online onderzoek, gegevens en programma-info.
+Erscheinungsbild	Weergave
+Skin wählen – die Oberfläche färbt sich sofort um. Die Wahl gilt für diesen Rechner; PDF-Berichte bleiben hell und druckfreundlich.	Kies een skin – de interface verandert direct van kleur. De keuze geldt voor deze computer; pdf-rapporten blijven licht en printvriendelijk.
+Sprache	Taal
+Sprache / Language	Taal / Sprache
+Sprache der Oberfläche. Die Wahl gilt für diesen Rechner; die App startet dafür neu. Gespeicherte Daten (Kategorien, Status …) bleiben unverändert und werden nur übersetzt angezeigt.	Taal van de interface. De keuze geldt voor deze computer; de app start daarvoor opnieuw. Opgeslagen gegevens (categorieën, statussen …) blijven ongewijzigd en worden alleen vertaald getoond.
+Jetzt neu starten	Nu opnieuw starten
+KI-Recherche (Claude API)	AI-onderzoek (Claude API)
+Die „Online-Recherche“ in der Gerätedetailansicht findet Wikipedia-Texte und Bilder kostenlos. Mit einem eigenen Claude-API-Key kommen technische Daten, aktuelle Neu- und Gebrauchtpreise (per Websuche, mit Quellen), Hersteller-Links und Firmware-Stände dazu. Die Abrechnung erfolgt pro Abfrage über deinen Key – typischerweise wenige Cent; Websuchen kosten zusätzlich 0,01 US-$ je Suche. Der Key wird verschlüsselt (Windows-DPAPI, nur für dein Benutzerkonto) in der lokalen Datenbank gespeichert.	„Online onderzoek” in de detailweergave vindt gratis Wikipedia-teksten en -afbeeldingen. Met een eigen Claude-API-sleutel krijg je daarnaast specificaties, actuele nieuw- en tweedehandsprijzen (via zoeken op internet, met bronnen), fabrikantlinks en firmwareversies. Er wordt per opvraging via jouw sleutel afgerekend – meestal een paar cent; zoekopdrachten op internet kosten elk US$ 0,01 extra. De sleutel wordt versleuteld (Windows DPAPI, alleen voor jouw gebruikersaccount) in de lokale database opgeslagen.
+API-Key	API-sleutel
+API-Key in der Claude Console erstellen	API-sleutel aanmaken in de Claude Console
+Modell	Model
+Websuche verwenden (empfohlen – nötig für aktuelle Preise und Links)	Zoeken op internet gebruiken (aanbevolen – nodig voor actuele prijzen en links)
+Max. Websuchen pro Abfrage	Max. zoekopdrachten per opvraging
+Verbindung testen	Verbinding testen
+Teste Verbindung …	Verbinding testen …
+Online-Protokoll öffnen	Onlinelogboek openen
+Online-Protokoll	Onlinelogboek
+Bisher wurden keine Fehler bei Online-Abfragen protokolliert.	Er zijn nog geen fouten van online opvragingen vastgelegd.
+Claude Haiku 5.5 – günstig & schnell	Claude Haiku 5.5 – goedkoop en snel
+Claude Opus 5.5 – besonders gründlich	Claude Opus 5.5 – bijzonder grondig
+Claude Sonnet 5.5 – empfohlen	Claude Sonnet 5.5 – aanbevolen
+Reverb (Gebrauchtpreise & Fotos)	Reverb (tweedehandsprijzen en foto's)
+Die Suche wertet aktuelle Reverb-Angebote aus: Median und übliche Spanne der Gebrauchtpreise, günstigstes Neu-Angebot und Produktfotos. Kostenlos. Den Token erstellst du auf reverb.com unter „My Profile → API & Integrations → Personal Access Tokens“ (Berechtigung „public“ genügt). Ohne Token versucht die App den öffentlichen Zugriff.	De zoekfunctie analyseert actuele Reverb-advertenties: mediaan en gebruikelijke bandbreedte van tweedehandsprijzen, goedkoopste nieuwe aanbod en productfoto's. Gratis. Maak het token aan op reverb.com onder „My Profile → API & Integrations → Personal Access Tokens” (scope „public” is genoeg). Zonder token probeert de app openbare toegang.
+Personal Access Token	Persoonlijk toegangstoken
+Reverb öffnen	Reverb openen
+Bitte den API-Key einfügen.	Plak de API-sleutel.
+Bitte den Token einfügen.	Plak het token.
+Der Key beginnt nicht mit „sk-“. Trotzdem speichern?	De sleutel begint niet met „sk-”. Toch opslaan?
+Gespeichert. Tipp: „Verbindung testen“.	Opgeslagen. Tip: „Verbinding testen”.
+Gespeicherten API-Key entfernen?	De opgeslagen API-sleutel verwijderen?
+Gespeicherten Reverb-Token entfernen?	Het opgeslagen Reverb-token verwijderen?
+Kein Key vorhanden.	Geen sleutel opgeslagen.
+Kein Token vorhanden.	Geen token opgeslagen.
+Key entfernt.	Sleutel verwijderd.
+Token entfernt.	Token verwijderd.
+Key gespeichert	Sleutel opgeslagen
+Token gespeichert	Token opgeslagen
+kein Key	geen sleutel
+kein Token	geen token
+✓ Verbindung erfolgreich – der Key funktioniert.	✓ Verbinding geslaagd – de sleutel werkt.
+✓ Verbindung erfolgreich – der Token funktioniert.	✓ Verbinding geslaagd – het token werkt.
+✗ Keine Verbindung: {0}	✗ Geen verbinding: {0}
+✗ Zeitüberschreitung.	✗ Time-out.
+Saitenwechsel erinnern alle	Herinneren aan snaren vervangen elke
+Allgemeine Erinnerung an den Saitenwechsel für alle Gitarren, Bässe und Ukulelen. In der Geräteansicht unter „Erinnerungen …“ lässt sich das pro Instrument ändern oder abschalten.	Algemene herinnering voor het vervangen van snaren voor alle gitaren, basgitaren en ukeleles. Per instrument te wijzigen of uit te schakelen in de apparaatweergave onder „Herinneringen …”.
+Rechnungen	Facturen
+Neue PDF-Rechnungen in diesem Ordner werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.	Nieuwe pdf-facturen in deze map worden herkend (Thomann, Amazon, Gear4music; andere verkopers met datum en factuurnummer). Het overzicht toont dan „Nieuwe facturen” – er worden apparaten voorgesteld; bewijs, aankoopdatum, verkoper, prijs en garantie worden overgenomen.
+Ordner ändern …	Map wijzigen …
+Rechnungen jetzt zuordnen …	Facturen nu toewijzen …
+Ordner mit den PDF-Rechnungen wählen	Kies de map met de pdf-facturen
+Der Rechnungsordner existiert nicht: {0}	De factuurmap bestaat niet: {0}
+Kein Rechnungsordner festgelegt.	Geen factuurmap ingesteld.
+Bitte über „Ordner ändern …“ einen Ordner wählen.	Kies een map via „Map wijzigen …”.
+Ordner (noch nicht vorhanden): {0}	Map (bestaat nog niet): {0}
+Ordner: {0}	Map: {0}
+Datenordner ändern …	Gegevensmap wijzigen …
+Datenordner öffnen	Gegevensmap openen
+Zurück zum lokalen Standardordner	Terug naar de lokale standaardmap
+Datenordner ändern	Gegevensmap wijzigen
+Datenordner: {0}	Gegevensmap: {0}
+(lokaler Standardordner)	(lokale standaardmap)
+Datenbank, importierte Bilder und Dokumente liegen dort.	Database en geïmporteerde afbeeldingen worden daar opgeslagen.
+Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen.	Synchroniseren met een andere computer: kies als gegevensmap een map in Synology Drive (of OneDrive, Dropbox …).
+Neuen Datenordner wählen (z. B. ein Ordner in Synology Drive)	Kies een nieuwe gegevensmap (bijv. een map in Synology Drive)
+Das ist bereits der aktuelle Datenordner.	Dit is al de huidige gegevensmap.
+Der neue Datenordner darf nicht innerhalb des bisherigen liegen (und umgekehrt).	De nieuwe gegevensmap mag niet in de oude liggen (en omgekeerd).
+Die App startet danach neu.	De app start daarna opnieuw.
+Das Kopieren ist fehlgeschlagen: {0}	Kopiëren mislukt: {0}
+Trotzdem diesen Ordner verwenden?	Deze map toch gebruiken?
+Der bisherige Datenordner wird weiter verwendet.	De vorige gegevensmap blijft in gebruik.
+Ist die Synchronisation schon abgeschlossen?	Is de synchronisatie al voltooid?
+Automatische Sicherung	Automatische back-up
+Beim Beenden automatisch sichern	Automatisch back-uppen bij afsluiten
+Anzahl behalten:	Aantal bewaren:
+Jetzt sichern	Nu back-uppen
+Aus Sicherung wiederherstellen …	Back-up terugzetten …
+Sicherungsordner öffnen	Back-upmap openen
+Sicherung & Export	Back-up en export
+Sicherung	Back-up
+Wiederherstellen	Terugzetten
+Noch keine Sicherung vorhanden.	Nog geen back-up.
+Letzte Sicherung: {0} Uhr  ·  {1} Sicherung(en) im Ordner „{2}“	Laatste back-up: {0}  ·  {1} back-up(s) in de map „{2}”
+Sicherung erstellt: {0}	Back-up gemaakt: {0}
+Die Sicherung ist fehlgeschlagen: {0}	De back-up is mislukt: {0}
+Sicherung zum Wiederherstellen auswählen	Kies een back-up om terug te zetten
+Inventar-Sicherung|*.db	Inventarisback-up|*.db
+Sicherung vom {0} Uhr mit {1} Geräten wiederherstellen?	De back-up van {0} met {1} apparaten terugzetten?
+Der aktuelle Stand wird vorher als Sicherung „vor Wiederherstellung“ abgelegt und kann so zurückgeholt werden.	De huidige stand wordt eerst opgeslagen als back-up „vor Wiederherstellung” en kan daaruit worden teruggezet.
+Die Wiederherstellung ist fehlgeschlagen: {0}	Het terugzetten is mislukt: {0}
+Die gewählte Datei ist keine gültige Inventar-Datenbank.	Het gekozen bestand is geen geldige inventarisdatabase.
+Die Datei ist keine gültige Inventar-Datenbank.	Het bestand is geen geldige inventarisdatabase.
+Das ist die aktuell verwendete Datenbank.	Dit is de database die nu in gebruik is.
+Beim Beenden wird die Datenbank in den Unterordner „Sicherungen“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).	Bij het afsluiten wordt de database gekopieerd naar de submap „Sicherungen” van de gegevensmap – alleen als er sinds de laatste back-up iets is gewijzigd. Afbeeldingen en documenten worden niet meegenomen (afbeeldingen staan in de gegevensmap, documenten in de opslagmappen ernaast).
+Über	Over
+Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.	Native Windows-app (WPF, .NET 8) met een lokale SQLite-database.
+Online-Quellen: Reverb (Angebote/Fotos), ModularGrid (Eurorack), Produktseiten der Hersteller, Wikipedia/Wikimedia Commons als Rückfall, optional Claude API mit Websuche.	Onlinebronnen: Reverb (advertenties/foto's), ModularGrid (Eurorack), productpagina's van fabrikanten, Wikipedia/Wikimedia Commons als reserve, optioneel Claude API met zoeken op internet.
+Hinweis: Das Inventar ist gerade auf „{0}“ geöffnet.	Let op: de inventaris is momenteel geopend op „{0}”.
+Achtung – Konfliktkopien im Datenordner: {0}	Waarschuwing – conflictkopieën in de gegevensmap: {0}
+Rechnungen, Handbücher, Software, Presets, Samples, Firmware und Treiber liegen in diesen Ordnern (Unterordner erlaubt); die Datenbank speichert nur Verweise. Neue Dateien werden beim Programmstart erkannt. Ein geänderter Ordner gilt für neue Dateien und den Start-Scan – bereits verknüpfte Dateien bleiben, wo sie sind.	Facturen, handleidingen, software, presets, samples, firmware en drivers staan in deze mappen (submappen toegestaan); de database bewaart alleen verwijzingen. Nieuwe bestanden worden bij het starten herkend. Een gewijzigde map geldt voor nieuwe bestanden en de scan bij het starten – al gekoppelde bestanden blijven waar ze zijn.
+Standard	Standaard
+Ändern …	Wijzigen …
+{0}-Ordner wählen	Map {0} kiezen
+Hersteller und Modell, z. B. Waldorf Protein	Fabrikant en model, bijv. Waldorf Protein
+Suchen (kostenlos)	Zoeken (gratis)
+KI-Recherche	AI-onderzoek
+KI-Recherche (Websuche)	AI-onderzoek (zoeken op internet)
+Kostenlos: Reverb (Angebote, Fotos, Gebrauchtpreise), ModularGrid (Eurorack), Herstellerseiten; Wikipedia nur als Rückfall	Gratis: Reverb (advertenties, foto's, tweedehandsprijzen), ModularGrid (Eurorack), fabrikantpagina's; Wikipedia alleen als reserve
+Noch keine Bilder gefunden. Starte eine Suche oder füge unten die Adresse einer Produktseite bzw. eines Bildes ein.	Nog geen afbeeldingen gevonden. Start een zoekopdracht of plak hieronder het adres van een productpagina of afbeelding.
+Adresse einer Produktseite oder eines Bildes einfügen (https://…)	Plak het adres van een productpagina of afbeelding (https://…)
+Aus Zwischenablage	Van het klembord
+Ausgewählte Bilder werden importiert – nur für private Nutzung.	Gekozen afbeeldingen worden geïmporteerd – alleen voor privégebruik.
+Auswahl übernehmen	Selectie toepassen
+Wird durch die Suche gefüllt – du kannst den Text vor dem Übernehmen anpassen.	Ingevuld door de zoekopdracht – je kunt de tekst vóór het toepassen aanpassen.
+vorhandene Daten ersetzen (sonst ergänzen)	bestaande gegevens vervangen (anders toevoegen)
+Technische Daten liefert die KI-Recherche (Herstellerseiten, Synthmania, Händler); bei Eurorack-Modulen zusätzlich ModularGrid.	Specificaties komen uit het AI-onderzoek (fabrikantpagina's, Synthmania, verkopers); voor Eurorack-modules ook van ModularGrid.
+Gebrauchtpreise und Angebote kommen von Reverb („Suchen“), Neupreise bei deutschen Händlern von der KI-Recherche.	Tweedehandsprijzen en advertenties komen van Reverb („Zoeken”), nieuwprijzen bij Duitse verkopers uit het AI-onderzoek.
+Reverb – aktuelle Angebote (Angebotspreise, keine Verkaufspreise)	Reverb – actuele advertenties (vraagprijzen, geen verkoopprijzen)
+Alle Angebote auf Reverb ansehen  →	Alle advertenties op Reverb bekijken  →
+Links & Firmware	Links en firmware
+Noch keine Links gefunden.	Nog geen links gevonden.
+Quellen & Hinweise	Bronnen en opmerkingen
+Im Browser:	In de browser:
+Google Bilder	Google Afbeeldingen
+Herstellerseite	Fabrikantpagina
+Suche bei Reverb	Zoeken op Reverb
+Suche abgebrochen.	Zoeken geannuleerd.
+Fehler bei der Suche: {0}	Fout bij het zoeken: {0}
+KI-Recherche läuft	AI-onderzoek bezig
+KI-Recherche abgebrochen.	AI-onderzoek geannuleerd.
+KI-Recherche abgeschlossen – bitte Angaben prüfen, bevor du sie übernimmst. Lade Produktfotos …	AI-onderzoek klaar – controleer de gegevens vóór het toepassen. Productfoto's laden …
+KI-Recherche abgeschlossen · {0} Bild(er) · bitte Angaben prüfen, bevor du sie übernimmst.	AI-onderzoek klaar · {0} afbeelding(en) · controleer de gegevens vóór het toepassen.
+Für die KI-Recherche (technische Daten, aktuelle Preise, Links) wird ein eigener Claude-API-Key benötigt.	Het AI-onderzoek (specificaties, actuele prijzen, links) vereist een eigen Claude-API-sleutel.
+Einen Key erhältst du in der Claude Console (console.anthropic.com). Die Kosten werden pro Abfrage über deinen Key abgerechnet.	Een sleutel krijg je in de Claude Console (console.anthropic.com). Kosten worden per opvraging via jouw sleutel afgerekend.
+Jetzt die Einstellungen öffnen?	Nu de instellingen openen?
+Benötigt einen Claude-API-Key (Einstellungen)	Vereist een Claude-API-sleutel (instellingen)
+KI-Recherche: Kosten laufen über deinen Claude-API-Key (typisch wenige Cent pro Abfrage).	AI-onderzoek: kosten worden via jouw Claude-API-sleutel afgerekend (meestal een paar cent per opvraging).
+Tipp: Mit einem Claude-API-Key (Einstellungen) liefert die KI-Recherche auch technische Daten und aktuelle Preise.	Tip: met een Claude-API-sleutel (instellingen) levert het AI-onderzoek ook specificaties en actuele prijzen.
+Technische Daten & Neupreise: „KI-Recherche“	Specificaties en nieuwprijzen: „AI-onderzoek”
+Keine Verbindung zur Claude-API: {0}	Geen verbinding met de Claude API: {0}
+Bild aus der Zwischenablage hinzugefügt.	Afbeelding toegevoegd uit het klembord.
+Bild hinzugefügt.	Afbeelding toegevoegd.
+Lade Bild …	Afbeelding laden …
+Die Zwischenablage enthält kein Bild und keine Adresse.	Het klembord bevat geen afbeelding en geen adres.
+Unter dieser Adresse wurde kein Bild gefunden.	Op dit adres is geen afbeelding gevonden.
+Zwischenablage konnte nicht gelesen werden: {0}	Het klembord kon niet worden gelezen: {0}
+Übernehmen fehlgeschlagen: {0}	Toepassen mislukt: {0}
+Reverb nicht erreichbar	Reverb niet bereikbaar
+Reverb: keine passenden Angebote	Reverb: geen passende advertenties
+Reverb: {0} passende Angebote	Reverb: {0} passende advertenties
+Reverb, nur {0} Angebot(e)	Reverb, slechts {0} advertentie(s)
+Keine gebrauchten Angebote	Geen tweedehandsadvertenties
+Gebraucht (Median): {0} · {1} Angebote	Tweedehands (mediaan): {0} · {1} advertenties
+Median von {0} Reverb-Gebrauchtangeboten	Mediaan van {0} tweedehandsadvertenties op Reverb
+Übliche Spanne: {0} – {1}	Gebruikelijke bandbreedte: {0} – {1}
+Spanne: –	Bandbreedte: –
+günstigstes Neu-Angebot auf Reverb	goedkoopste nieuwe aanbod op Reverb
+Neupreis laut KI-Recherche	Nieuwprijs volgens AI-onderzoek
+Mittel der Gebrauchtpreise laut KI-Recherche	Gemiddelde tweedehandsprijs volgens AI-onderzoek
+laut KI-Recherche	volgens AI-onderzoek
+Quelle: KI-Recherche	Bron: AI-onderzoek
+Quelle: Wikipedia – {0} (Rückfall, bitte prüfen)	Bron: Wikipedia – {0} (reserve, controleren)
+Beschreibung aus Wikipedia	Beschrijving van Wikipedia
+Marktwert ≈ {0} speichern ({1})	Marktwaarde ≈ {0} opslaan ({1})
+Neupreis {0} als Anschaffungspreis übernehmen – bisher leer ({1})	Nieuwprijs {0} als aankoopprijs gebruiken – nu leeg ({1})
+Neupreis {0} als Zielpreis übernehmen ({1})	Nieuwprijs {0} als streefprijs gebruiken ({1})
+Breite laut ModularGrid: {0} HP (bisher {1} HP) – übernehmen	Breedte volgens ModularGrid: {0} HP (nu {1} HP) – toepassen
+Breite {0} HP ins Feld „Breite (HP)“ übernehmen	Breedte {0} HP in het veld „Breedte (HP)” zetten
+ModularGrid: gefunden	ModularGrid: gevonden
+ModularGrid: Modul nicht gefunden (Button „ModularGrid“ sucht im Browser)	ModularGrid: module niet gevonden (knop „ModularGrid” zoekt in de browser)
+Stromaufnahme +12 V	Stroomverbruik +12 V
+Stromaufnahme −12 V	Stroomverbruik −12 V
+Stromaufnahme +5 V	Stroomverbruik +5 V
+Tiefe	Diepte
+Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version über „Bearbeiten“ ein, dann wird sie künftig abgeglichen.	Actuele firmware volgens onderzoek: {0}. Voer je geïnstalleerde versie in via „Bewerken”, dan wordt die voortaan vergeleken.
+Firmware {0} ist aktuell (laut Recherche {1}) – Status auf „Aktuell“ setzen	Firmware {0} is actueel (onderzoek: {1}) – status op „Actueel” zetten
+Installiert {0}, verfügbar {1} – Status auf „Update verfügbar“ setzen	Geïnstalleerd {0}, beschikbaar {1} – status op „Update beschikbaar” zetten
+nicht gefunden	niet gevonden
+Neu suchen	Opnieuw zoeken
+Herstellerseite & Support	Fabrikantpagina en support
+Handbücher	Handleidingen
+Software & Firmware	Software en firmware
+YouTube: Videos zum Produkt	YouTube: video's over het product
+Selbst suchen (Browser, kostenlos)	Zelf zoeken (browser, gratis)
+Als Link am Gerät speichern	Als link bij het apparaat opslaan
+Bereits als Link am Gerät	Al een link bij het apparaat
+bereits am Gerät	al bij het apparaat
+Handbuch herunterladen und unter Dokumente ablegen	De handleiding downloaden en bij documenten opslaan
+Es gibt schon ein Handbuch in dieser Sprache am Gerät	Er is al een handleiding in deze taal bij het apparaat
+Keine passenden Links gefunden.	Geen passende links gevonden.
+Nichts gefunden.	Niets gevonden.
+Abgebrochen.	Geannuleerd.
+Die Recherche ist fehlgeschlagen: {0}	Het onderzoek is mislukt: {0}
+Hersteller-Recherche – {0}	Fabrikantonderzoek – {0}
+Claude sucht Herstellerseite, Handbücher, Downloads und Videos …	Claude zoekt naar fabrikantpagina, handleidingen, downloads en video's …
+Prüfe {0} gefundene Links …	{0} gevonden links controleren …
+Vermutete Hersteller-Domain: {0}	Vermoedelijk fabrikantdomein: {0}
+nicht prüfbar	niet te controleren
+nicht prüfbar (Seite blockiert automatische Abrufe)	niet te controleren (site blokkeert automatische opvragingen)
+Herstellerseite suchen	Fabrikantpagina zoeken
+Handbuch (PDF) suchen	Handleiding zoeken (pdf)
+Firmware & Software suchen	Firmware en software zoeken
+Handbücher bei ManualsLib	Handleidingen op ManualsLib
+Support & Downloads (Hersteller)	Support en downloads (fabrikant)
+Produktseite auf {0} suchen	Productpagina zoeken op {0}
+Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).	Claude-API-sleutel nodig (Instellingen → AI-onderzoek; kost maar een paar cent per apparaat).
+Bis dahin findest du hier fertige Suchen für den Browser – und kannst die YouTube-Suche als Link am Gerät speichern.	Tot die tijd vind je hier kant-en-klare zoekopdrachten voor de browser – en kun je de YouTube-zoekopdracht als link bij het apparaat opslaan.
+Die Antwort enthielt keine auswertbaren Daten. Bitte erneut versuchen.	Het antwoord bevatte geen bruikbare gegevens. Probeer het opnieuw.
+Die Antwort war kein gültiges JSON. Bitte erneut versuchen.	Het antwoord was geen geldige JSON. Probeer het opnieuw.
+API-Key ungültig oder abgelaufen.	API-sleutel ongeldig of verlopen.
+Die Claude-API ist gerade überlastet – bitte später erneut versuchen.	De Claude API is momenteel overbelast – probeer het later opnieuw.
+Kein API-Key hinterlegt (Einstellungen).	Geen API-sleutel opgeslagen (instellingen).
+Zu viele Anfragen bzw. Limit erreicht – bitte kurz warten.	Te veel opvragingen of limiet bereikt – wacht even.
+Zugriff verweigert: {0}	Toegang geweigerd: {0}
+Fehler {0}: {1}	Fout {0}: {1}
+Reverb antwortet mit Fehler {0}	Reverb antwoordt met fout {0}
+Reverb hat die Anfrage blockiert (HTTP 403, Zugriffsschutz). Bitte später erneut versuchen; Details in online.log.	Reverb heeft de opvraging geblokkeerd (HTTP 403, toegangsbeveiliging). Probeer het later opnieuw; details in online.log.
+Reverb verweigert den Zugriff (HTTP 403)	Reverb weigert toegang (HTTP 403)
+Token ungültig oder abgelaufen – bitte neu erstellen und speichern.	Token ongeldig of verlopen – maak een nieuw token aan en sla het op.
+Zu viele Anfragen an Reverb – bitte kurz warten.	Te veel opvragingen bij Reverb – wacht even.
+Die Seite enthielt keine lesbaren Produktdaten.	De pagina bevatte geen leesbare productgegevens.
+Seite nicht erreichbar: {0}	Pagina niet bereikbaar: {0}
+Thomann hat mit {0} {1} geantwortet.	Thomann antwoordde met {0} {1}.
+Zeitüberschreitung beim Laden der Seite.	Time-out bij het laden van de pagina.
+Es ist ein Fehler aufgetreten:\n\n{0}	Er is een fout opgetreden:\n\n{0}
+Die Datenbank konnte nicht geöffnet werden:\n\n{0}	De database kon niet worden geopend:\n\n{0}
+FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	FU Studio Inventar is al geopend op deze computer.\n\nToch een tweede venster openen?
+FU Studio Inventar – bereits geöffnet	FU Studio Inventar – al geopend
+FU Studio Inventar – Datenordner	FU Studio Inventar – gegevensmap
+FU Studio Inventar – Synchronisationskonflikt	FU Studio Inventar – synchronisatieconflict
+Der Datenordner wurde nicht gefunden:	De gegevensmap is niet gevonden:
+Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Misschien is Synology Drive (of de netwerkschijf) nog niet verbonden.
+Ja = erneut versuchen	Ja = opnieuw proberen
+Nein = nur für diese Sitzung den lokalen Standardordner verwenden	Nee = alleen voor deze sessie de lokale standaardmap gebruiken
+Abbrechen = App beenden	Annuleren = app afsluiten
+Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet	De inventaris is momenteel geopend op de computer „{0}”
+(seit {0}, zuletzt aktiv {1} Uhr).	(sinds {0}, laatst actief {1}).
+Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an	Als beide computers tegelijk worden gebruikt, maakt de synchronisatie conflictkopieën
+und Änderungen können verloren gehen. Bitte die App dort zuerst schließen und warten, bis die	en kunnen wijzigingen verloren gaan. Sluit de app daar eerst af en wacht tot de
+Synchronisation abgeschlossen ist.\n\nTrotzdem öffnen?	synchronisatie klaar is.\n\nToch openen?
+Synchronisation abgeschlossen ist.	synchronisatie klaar is.
+Trotzdem öffnen?	Toch openen?
+Im Datenordner liegen Konfliktkopien der Datenbank:	Er staan conflictkopieën van de database in de gegevensmap:
+Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App verwendet weiterhin „inventar.db“.	Ze ontstaan als twee computers tegelijk zijn gebruikt. De app blijft „inventar.db” gebruiken.
+Änderungen, die nur in einer Konfliktkopie stehen, bitte von Hand übertragen und die Kopie danach löschen	Neem wijzigingen die alleen in een conflictkopie staan met de hand over en verwijder daarna de kopie
+oder umbenennen.\n\nDatenordner jetzt öffnen?	of geef haar een andere naam.\n\nNu de gegevensmap openen?
+oder umbenennen.	of geef haar een andere naam.
+Datenordner jetzt öffnen?	Nu de gegevensmap openen?
+FU Studio Inventar  ·  erstellt am {0}	FU Studio Inventar  ·  gemaakt op {0}
+Gerätedatenblatt – {0}	Apparaatgegevensblad – {0}
+Gesamtwert: {0}	Totale waarde: {0}
+Alle Geräte	Alle apparaten
+Inventarliste Studio	Inventarislijst studio
+{0} Positionen  ·  Stand {1}	{0} posities  ·  stand {1}
+Seriennr.	Serienr.
+Belegung  ·  Stand {0}	Bezetting  ·  stand {0}
+Studio-Plan {0}	Studioplan {0}
+Beschriftung (je Reihe)	Omschrijvingen (per rij)
+Oben: Quelle	Boven: bron
+Unten: Ziel	Onder: bestemming
+Eingangskanäle	Ingangskanalen
+MIDI-Eingänge	MIDI-ingangen
+MIDI-Ausgänge	MIDI-uitgangen
+MIDI-Kanäle	MIDI-kanalen
+Empfangskanäle der Geräte  ·  Stand {0}	Ontvangstkanalen van de apparaten  ·  stand {0}
+frei	vrij
+Versicherungsliste Studio-Equipment	Verzekeringslijst studioapparatuur
+Versicherungsnehmer	Verzekeringnemer
+Versicherung / Police	Verzekeraar / polis
+Anzahl Positionen	Aantal posities
+Summe Kaufpreise	Som van de aankoopprijzen
+Summe Zeitwert (geschätzt)	Som van de dagwaarden (geschat)
+Zeitwert	Dagwaarde
+Kaufpreis	Aankoopprijs
+Anschaffungspreis	Aankoopprijs
+Zwischensumme	Subtotaal
+Ohne Kategorie	Zonder categorie
+Fehlende Angaben	Ontbrekende gegevens
+Datum fehlt	Datum ontbreekt
+Belege	Bewijzen
+Beleg: ja	Bewijs: ja
+Beleg: nein	Bewijs: nee
+Status: {0}	Status: {0}
+Zeitwert: geschätzter Marktwert aus Online-Angeboten (Reverb u. a.) zum angegebenen Datum;	Dagwaarde: geschatte marktwaarde op basis van online aanbiedingen (Reverb e.d.) op de vermelde datum;
+wo keine Schätzung vorliegt, ist der Kaufpreis eingesetzt (*). Kaufbelege liegen digital vor, wo „Beleg: ja“ vermerkt ist.	zonder schatting wordt de aankoopprijs gebruikt (*). Bewijzen zijn digitaal beschikbaar waar „Bewijs: ja” staat.
+… und {0} ältere Einträge	… en {0} oudere items
+Checkliste Neuinstallation – {0}	Checklist herinstallatie – {0}
+{0} Programme  ·  Stand {1}	{0} programma's  ·  stand {1}
+Zuerst installieren: Lizenz-Manager & Konten	Eerst installeren: licentiebeheer en accounts
+Lizenz / Verwaltung	Licentie / beheer
+Aktiv.	Activ.
+Installer / Download	Installatiebestand / download
+Tipp: Vor dem Plattmachen des alten Rechners Aktivierungen freigeben (iLok, Native Access, Herstellerkonten), damit sie auf dem neuen Rechner wieder zur Verfügung stehen. Lizenzschlüssel stehen vollständig in der App.	Tip: geef vóór het wissen van de oude computer de activeringen vrij (iLok, Native Access, fabrikantaccounts), zodat ze op de nieuwe computer weer beschikbaar zijn. Volledige licentiesleutels staan in de app.
+Bilder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle Dateien|*.*	Afbeeldingen|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp|Alle bestanden|*.*
+PDF-Dokument|*.pdf	Pdf-document|*.pdf
+Installer (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle Dateien (*.*)|*.*	Installatiebestanden (*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg)|*.exe;*.msi;*.zip;*.iso;*.dmg;*.pkg|Alle bestanden (*.*)|*.*
+Alle Dateien (*.*)|*.*	Alle bestanden (*.*)|*.*
+Dokumente, Presets, Firmware, Treiber|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Alle Dateien|*.*	Documenten, presets, firmware, drivers|*.pdf;*.txt;*.doc;*.docx;*.rtf;*.md;*.xls;*.xlsx;*.csv;*.zip;*.syx;*.mid;*.uf2;*.bin;*.hex;*.exe;*.msi;*.wav;*.aif|PDF|*.pdf|Alle bestanden|*.*
+Belege (PDF, Bilder)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Alle Dateien|*.*	Bewijzen (pdf, afbeeldingen)|*.pdf;*.jpg;*.jpeg;*.png;*.heic;*.tif;*.tiff|Alle bestanden|*.*
+CSV (Semikolon, Excel)|*.csv	CSV (puntkomma, Excel)|*.csv
+SQLite-Datenbank|*.db	SQLite-database|*.db
+(noch nicht vorhanden)	(bestaat nog niet)
+eigener Ordner	eigen map
+{0} Funde – bitte prüfen und auswählen, was übernommen werden soll. Alle Links wurden auf Erreichbarkeit geprüft	{0} vondsten – controleer en kies wat moet worden toegepast. Alle links zijn op beschikbaarheid gecontroleerd
+ ({0} nicht vorhandene aussortiert).	 ({0} niet-beschikbare verwijderd).
+Hinweis: {0}	Opmerking: {0}
+Für die automatische Recherche (Herstellerseite, Handbuch-PDFs, Downloads mit Version, YouTube-Videos) wird ein Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent).	Het automatische onderzoek (fabrikantpagina, handleidingen als pdf, downloads met versie, YouTube-video's) vereist een Claude-API-sleutel (Instellingen → AI-onderzoek; kost maar een paar cent per apparaat).
+Lade {0} …	{0} laden …
+{0} Link gespeichert, {1} Handbuch als PDF abgelegt{2}	{0} link opgeslagen, {1} handleiding als pdf opgeslagen{2}
+{0} Links gespeichert, {1} Handbücher als PDF abgelegt{2}	{0} links opgeslagen, {1} handleidingen als pdf opgeslagen{2}
+{0} Link gespeichert, {1} Handbücher als PDF abgelegt{2}	{0} link opgeslagen, {1} handleidingen als pdf opgeslagen{2}
+{0} Links gespeichert, {1} Handbuch als PDF abgelegt{2}	{0} links opgeslagen, {1} handleiding als pdf opgeslagen{2}
+, Firmware-Status aktualisiert.	, firmwarestatus bijgewerkt.
+Nicht als PDF ladbar (bleibt als Link verfügbar, falls ausgewählt):	Niet als pdf te downloaden (blijft als link beschikbaar als gekozen):
+{0} Gerät aktualisiert, {1} neu angelegt.	{0} apparaat bijgewerkt, {1} nieuw aangemaakt.
+{0} Geräte aktualisiert, {1} neu angelegt.	{0} apparaten bijgewerkt, {1} nieuw aangemaakt.
+{0} Rechnung erledigt.	{0} factuur verwerkt.
+{0} Rechnungen erledigt.	{0} facturen verwerkt.
+{0} Rechnung erledigt, {1} ignoriert.	{0} factuur verwerkt, {1} genegeerd.
+{0} Rechnungen erledigt, {1} ignoriert.	{0} facturen verwerkt, {1} genegeerd.
+{0} Rechnung bleibt offen (Anlegen abgebrochen oder Fehler) und erscheint beim nächsten Mal wieder.	{0} factuur blijft open (aanmaken geannuleerd of fout) en verschijnt de volgende keer opnieuw.
+{0} Rechnungen bleiben offen (Anlegen abgebrochen oder Fehler) und erscheinen beim nächsten Mal wieder.	{0} facturen blijven open (aanmaken geannuleerd of fout) en verschijnen de volgende keer opnieuw.
+{0} Datei mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).	{0} bestand met {1} posities – waarvan {2} aan een bestaand apparaat toegewezen (★ = voorstel).
+{0} Dateien mit {1} Positionen – {2} davon einem vorhandenen Gerät zugeordnet (★ = Vorschlag).	{0} bestanden met {1} posities – waarvan {2} aan een bestaand apparaat toegewezen (★ = voorstel).
+Bestandteil von „{0}“	Onderdeel van „{0}”
+Übernommen: Name, Hersteller{0}. Bitte prüfen und speichern.	Overgenomen: naam, fabrikant{0}. Controleer en sla op.
+Die Produktseite ließ sich nicht lesen ({0}). Name und Hersteller wurden aus dem Link abgeleitet – „Nach dem Speichern online recherchieren“ ergänzt Bild, Daten und Preis.	De productpagina kon niet worden gelezen ({0}). Naam en fabrikant zijn uit de link afgeleid – „Na het opslaan online onderzoeken” voegt afbeelding, gegevens en prijs toe.
+Technische Daten, Preise und Links per Claude ({0}) mit Websuche – kostenpflichtig über deinen API-Key	Specificaties, prijzen en links via Claude ({0}) met zoeken op internet – afgerekend via je API-sleutel
+Technische Daten, Preise und Links per Claude ({0}) – kostenpflichtig über deinen API-Key	Specificaties, prijzen en links via Claude ({0}) – afgerekend via je API-sleutel
+KI-Recherche läuft (mit Websuche) – das dauert meist 20–90 Sekunden …	AI-onderzoek bezig (met zoeken op internet) – duurt meestal 20–90 seconden …
+KI-Recherche läuft – das dauert meist 20–90 Sekunden …	AI-onderzoek bezig – duurt meestal 20–90 seconden …
+Letzte KI-Abfrage: {0} Websuche(n), {1} Tokens ≈ {2} US-$ (Schätzung)	Laatste AI-opvraging: {0} zoekopdracht(en), {1} tokens ≈ US$ {2} (schatting)
+{0}  ·  {1}  ·  {2} Anschlüsse, davon {3} verbunden	{0}  ·  {1}  ·  {2} verbindingen, waarvan {3} aangesloten
+Das Inventar (Datenbank, Bilder und Dokumente) wird kopiert nach:	De inventaris (database, afbeeldingen en documenten) wordt gekopieerd naar:
+Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.\n\nFortfahren?	De vorige map blijft ongewijzigd als back-up. De app start daarna opnieuw.\n\nDoorgaan?
+Der bisherige Ordner bleibt als Sicherung unverändert erhalten. Die App startet danach neu.	De vorige map blijft ongewijzigd als back-up. De app start daarna opnieuw.
+Fortfahren?	Doorgaan?
+Fertig. Das Inventar liegt jetzt in:	Klaar. De inventaris staat nu in:
+Auf dem zweiten Rechner anschließend denselben Ordner auswählen.	Kies daarna op de tweede computer dezelfde map.
+Auf dem zweiten Rechner nach der Synchronisation unter Einstellungen → „Datenordner ändern …“ denselben Ordner wählen.	Kies op de tweede computer na de synchronisatie dezelfde map onder Instellingen → „Gegevensmap wijzigen …”.
+Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.	De gekozen map is niet leeg. Een aparte, lege map wordt aanbevolen, bijv.
+In diesem Ordner liegt bereits ein Inventar mit {0} Geräten.\n\n{1}	Deze map bevat al een inventaris met {0} apparaten.\n\n{1}
+Dieses Inventar ab jetzt verwenden? Die Daten im bisherigen Ordner bleiben unverändert erhalten,	Voortaan deze inventaris gebruiken? De gegevens in de vorige map blijven ongewijzigd,
+werden aber nicht übernommen.	maar worden niet overgenomen.
+Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.	De map bevat een inventar.db die niet kon worden gelezen.
+Im Zielordner liegt bereits eine inventar.db.	De doelmap bevat al een inventar.db.
+Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner	Deze map kan bijv. via Synology Drive worden gesynchroniseerd. Open de app steeds maar op één computer
+gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	tegelijk en wacht op de synchronisatie voordat je hem op de andere computer start.
+FU Studio Inventar {0}.{1}.{2}	FU Studio Inventar {0}.{1}.{2}
+Wünsche (0)	Wensen (0)
+Wünsche ({0})	Wensen ({0})
+„{0}“ als gekauft markieren und ins Inventar übernehmen?	„{0}” als gekocht markeren en naar de inventaris verplaatsen?
+Video: {0}	Video: {0}
+Gebraucht: {0}	Tweedehands: {0}
+Neupreis: {0}	Nieuwprijs: {0}
+Wikipedia: {0}	Wikipedia: {0}
+Reverb: {0}	Reverb: {0}
+ModularGrid: {0}	ModularGrid: {0}
+und auf gespeicherten Herstellerseiten …	en op opgeslagen fabrikantpagina's …
+Zwischenablage	Klembord
+Export	Exporteren
+·   vor Wiederherstellung	·   vóór het terugzetten
+{0} fällig	{0} nodig
+Thomann-Artikelnr.	Thomann-artikelnr.
+aus	uit
+{0} Monate	{0} maanden
+Rechnungsimport	Factuurimport
+Neue PDF-Rechnungen im Ablageordner „Rechnungen“ (siehe unten) werden erkannt (Thomann, Amazon, Gear4music; andere Händler mit Datum und Rechnungsnummer). Die Übersicht zeigt dann „Neue Rechnungen“ – Geräte werden vorgeschlagen, Beleg, Kaufdatum, Händler, Preis und Garantie übernommen.	Nieuwe pdf-facturen in de opslagmap „Rechnungen” (zie hieronder) worden herkend (Thomann, Amazon, Gear4music; andere verkopers met datum en factuurnummer). Het overzicht toont dan „Nieuwe facturen” – er worden apparaten voorgesteld; bewijs, aankoopdatum, verkoper, prijs en garantie worden overgenomen.
+Bitte unter „Ablageordner“ einen Ordner wählen.	Kies een map onder „Opslagmappen”.
+Aktiv: {0}	Actief: {0}
+vor {0} Min.	{0} min geleden
+vor {0} Std.	{0} uur geleden
+vor {0} Tagen	{0} dagen geleden
+gestern	gisteren
+Heute, {0}	Vandaag, {0}
+Gestern, {0}	Gisteren, {0}
+Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	Deze map kan bijv. via Synology Drive worden gesynchroniseerd. Open de app steeds maar op één computer tegelijk en wacht tot de synchronisatie klaar is voordat je hem op de andere computer start.
+Synchronisation mit einem anderen Rechner: einen Ordner in Synology Drive (oder OneDrive, Dropbox …) als Datenordner wählen. Auf dem zweiten Rechner anschließend denselben Ordner auswählen.	Synchroniseren met een andere computer: kies als gegevensmap een map in Synology Drive (of OneDrive, Dropbox …). Kies daarna op de tweede computer dezelfde map.
+Beim Beenden wird die Datenbank in den Unterordner „Backups“ des Datenordners kopiert – nur wenn sich seit der letzten Sicherung etwas geändert hat. Bilder und Dokumente werden nicht mitgesichert (Bilder liegen im Datenordner, Rechnungen, Manuals und Software in den gleichnamigen Ordnern daneben).	Bij het afsluiten wordt de database gekopieerd naar de submap „Backups” van de gegevensmap – alleen als er sinds de laatste back-up iets is gewijzigd. Afbeeldingen en documenten worden niet meegenomen (afbeeldingen staan in de gegevensmap, documenten in de opslagmappen ernaast).
+Herstellerseite ({0})	Fabrikantpagina ({0})
+Bei Thomann ansehen	Bekijken bij Thomann
+{0} bei Thomann	{0} bij Thomann
+Dokumentation & Handbücher	Documentatie en handleidingen
+Firmware & Software Downloads	Firmware- en softwaredownloads
+Handbuch ({0}): {1}	Handleiding ({0}): {1}
+Handbuch ({0})	Handleiding ({0})
+Handbuch: {0}	Handleiding: {0}
+YouTube-Suche: {0}	YouTube-zoekopdracht: {0}
+Produktseite	Productpagina
+Firmware Downloads	Firmwaredownloads
+Treiber & Software	Drivers en software
+Alle Bilder deiner Geräte auf einen Blick – Klick auf ein Bild öffnet das Gerät.	Alle afbeeldingen van je apparaten in één oogopslag – klik op een afbeelding om het apparaat te openen.
+Gerät, Hersteller, Kategorie oder Inventar-ID suchen …	Zoek apparaat, fabrikant, categorie of inventarisnummer …
+Alle Bilder	Alle afbeeldingen
+Nur Hauptbilder	Alleen hoofdafbeeldingen
+Nur Inventar	Alleen inventaris
+Nur Wishlist	Alleen verlanglijst
+1 Bild	1 afbeelding
+{0} Bilder von {1} Geräten	{0} afbeeldingen van {1} apparaten
+Keine Bilder gefunden. Bilder fügst du in der Detailansicht eines Geräts hinzu – per Import, Ziehen aus dem Browser, Strg+V oder Online-Recherche.	Geen afbeeldingen gevonden. Voeg afbeeldingen toe in de detailweergave van een apparaat – via importeren, slepen vanuit de browser, Ctrl+V of online onderzoek.
+Zurück zu den Gerätebildern	Terug naar de apparaatafbeeldingen
+Von Thomann übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)	Overnemen van Thomann – plak de link van de productpagina (een gekopieerde link wordt automatisch overgenomen)
+Link aus der Zwischenablage übernommen. {0}	Link uit het klembord overgenomen. {0}
+{0} technische Daten	{0} specificaties
+Shops	Winkels
+Shop hinzufügen	Winkel toevoegen
+Shop hinzufügen …	Winkel toevoegen …
+Aus Produktseiten dieser Shops übernimmt „Neues Gerät“ Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Foto – ein kopierter Link wird automatisch erkannt. Favoriten erscheinen als „Bei … suchen“ im Dialog „Neues Gerät“ und als Preisvergleich in der Wishlist.	„Nieuw apparaat” neemt naam, fabrikant, categorie, prijs, beschrijving, specificaties en foto over van productpagina's van deze winkels – een gekopieerde link wordt automatisch herkend. Favorieten verschijnen als „Zoeken bij …” in „Nieuw apparaat” en als prijsvergelijking in de verlanglijst.
+Testen	Testen
+Abruf mit dem gespeicherten Produktlink prüfen	Ophalen controleren met de opgeslagen productlink
+Shop entfernen	Winkel verwijderen
+Shop „{0}“ entfernen?	Winkel „{0}” verwijderen?
+Abruf getestet	Ophalen getest
+Abruf fehlgeschlagen	Ophalen mislukt
+nicht getestet	niet getest
+Link zu einer Produktseite des Shops (für den Test) *	Link naar een productpagina van de winkel (voor de test) *
+z. B. https://www.musicstore.de/de_DE/EUR/…/art-…	bijv. https://www.musicstore.de/de_DE/EUR/…/art-…
+Öffne im Browser irgendein Produkt des Shops und kopiere den Link hierher. Name und Domain werden daraus vorgeschlagen; beim Speichern wird geprüft, ob die App die Daten abrufen kann.	Open een willekeurig product van de winkel in de browser en kopieer de link hierheen. Naam en domein worden daaruit voorgesteld; bij het opslaan wordt gecontroleerd of de app de gegevens kan ophalen.
+z. B. Music Store	bijv. Music Store
+Domain(s)	Domein(en)
+z. B. musicstore.de, musicstore.com	bijv. musicstore.de, musicstore.com
+Suchadresse (optional, {q} = Suchbegriff)	Zoekadres (optioneel, {q} = zoekterm)
+leer = Google-Suche auf der Domain	leeg = Google-zoekopdracht op het domein
+Favorit – „Bei … suchen“ im Dialog „Neues Gerät“ und Preisvergleich in der Wishlist	Favoriet – „Zoeken bij …” in „Nieuw apparaat” en prijsvergelijking in de verlanglijst
+Noch nicht getestet	Nog niet getest
+Jetzt testen	Nu testen
+Testen & speichern	Testen en opslaan
+Teste Abruf …	Ophalen testen …
+Abruf erfolgreich	Ophalen geslaagd
+Abruf nicht möglich	Ophalen niet mogelijk
+Getestet am {0}	Getest op {0}
+Name: {0}	Naam: {0}
+Hersteller: {0}	Fabrikant: {0}
+Preis: {0}	Prijs: {0}
+Kategorie: {0}	Categorie: {0}
+Beschreibung: {0}	Beschrijving: {0}
+Technische Daten: {0}	Specificaties: {0}
+Produktfotos: {0}	Productfoto's: {0}
+ja	ja
+Aus dem Link abgeleitet: {0}	Afgeleid uit de link: {0}
+Bitte den Link zu einer Produktseite einfügen.	Plak de link naar een productpagina.
+Bitte die Domain eingeben (z. B. musicstore.de).	Voer het domein in (bijv. musicstore.de).
+Die Suchadresse braucht den Platzhalter {q}.	Het zoekadres heeft de plaatshouder {q} nodig.
+Bitte einen Produktlink für den Test eingeben.	Voer een productlink in voor de test.
+Der Abruf der Produktdaten hat nicht geklappt. Den Shop trotzdem speichern?\n\nLinks dieses Shops werden dann übernommen, aber evtl. nur Name und Hersteller aus dem Link abgeleitet.	Het ophalen van de productgegevens is niet gelukt. De winkel toch opslaan?\n\nLinks van deze winkel worden dan overgenomen, maar mogelijk alleen naam en fabrikant afgeleid uit de link.
+{0} hat mit {1} {2} geantwortet.	{0} antwoordde met {1} {2}.
+Aus einem Shop übernehmen – Link zur Produktseite einfügen (ein kopierter Link wird automatisch übernommen)	Overnemen uit een winkel – plak de link van de productpagina (een gekopieerde link wordt automatisch overgenomen)
+https://www.thomann.de/… oder https://www.musicstore.de/…	https://www.thomann.de/… of https://www.musicstore.de/…
+Bitte den Link zu einer Produktseite einfügen (z. B. von Thomann oder Music Store).	Plak de link naar een productpagina (bijv. van Thomann of Music Store).
+Tipp: Diesen Shop unter Einstellungen → Shops eintragen, dann werden kopierte Links automatisch übernommen.	Tip: voeg deze winkel toe onder Instellingen → Winkels, dan worden gekopieerde links automatisch overgenomen.
+Noch kein Link? Suchen:	Nog geen link? Zoeken:
+Bei {0} suchen	Zoeken bij {0}
+Sucht den eingetragenen Gerätenamen im Shop – Link der Produktseite dann kopieren	Zoekt de ingevoerde apparaatnaam in de winkel – kopieer daarna de link van de productpagina
+Bitte zuerst Name oder Hersteller eingeben.	Voer eerst naam of fabrikant in.
+Bei {0} ansehen	Bekijken bij {0}
+{0}-Artikelnr.	{0}-artikelnr.
+Preisvergleich	Prijsvergelijking
+In deinen Favoriten-Shops suchen (Einstellungen → Shops)	Zoeken in je favoriete winkels (Instellingen → Winkels)
+In allen Favoriten suchen	Zoeken in alle favorieten
+Noch keine Favoriten-Shops. Unter Einstellungen → Shops einen Shop als Favorit markieren.	Nog geen favoriete winkels. Markeer een winkel als favoriet onder Instellingen → Winkels.
+Datum im Kalender wählen	Datum kiezen in de kalender
+Heute	Vandaag
+Leeren	Wissen
+Dateien	Bestanden
+Zurück zu Dateien	Terug naar de bestanden
+Handbücher und Belege, Firmware, Software & Treiber sowie Sounds & Presets deines Studios.	Handleidingen en bewijzen, firmware, software en drivers en sounds en presets van je studio.
+Firmware	Firmware
+Software & Treiber	Software en drivers
+Sounds & Presets	Sounds en presets
+Firmware ({0})	Firmware ({0})
+Software & Treiber ({0})	Software en drivers ({0})
+Sounds & Presets ({0})	Sounds en presets ({0})
+Ablageordner dieses Bereichs im Explorer öffnen	Opslagmap van dit onderdeel openen in Verkenner
+Dateien, Geräte oder Software suchen …	Zoek bestanden, apparaten of software …
+Keine Dokumente. Handbücher und Belege fügst du in der Detailansicht eines Geräts hinzu oder legst sie in den Ordner Manuals.	Geen documenten. Voeg handleidingen en bewijzen toe in de detailweergave van een apparaat of zet ze in de map Manuals.
+Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein; Update-Dateien legst du in den Ordner Firmware.	Geen firmware-items. Voer firmwareversies in via „Bewerken” bij het apparaat; zet updatebestanden in de map Firmware.
+Keine Software. Software trägst du auf der Seite Software ein; Treiber legst du in den Ordner Treiber.	Geen software. Voeg software toe op de pagina Software; zet drivers in de map Treiber.
+Keine Sounds oder Presets. Lege SysEx-Dateien, Presets und Sample-Packs in die Ordner Presets bzw. Samples – sie werden beim Start zugeordnet.	Geen sounds of presets. Zet SysEx-bestanden, presets en samplepacks in de map Presets of Samples – ze worden bij het starten toegewezen.
+{0} Update(s) verfügbar	{0} update(s) beschikbaar
+davon {0} Treiber	waarvan {0} drivers
+Installer starten / öffnen	Installatiebestand starten / openen
+Notiz bearbeiten …	Notitie bewerken …
+Notiz zu „{0}“ (z. B. „Bass für Song X“):	Notitie bij „{0}” (bijv. „bas voor nummer X”):
+„{0}“ aus der Liste entfernen? Die Datei selbst bleibt im Ordner.	„{0}” uit de lijst verwijderen? Het bestand zelf blijft in de map.
+Als Update-Datei markieren	Als updatebestand markeren
+Als Changelog markieren	Als changelog markeren
+Als Anleitung markieren	Als instructies markeren
+Als Update-Tool markieren	Als updateprogramma markeren
+Update	Update
+Changelog	Changelog
+Anleitung	Instructies
+Update-Tool	Updateprogramma
+1 Datei	1 bestand
+{0} Dateien	{0} bestanden
+Datei {0}	Bestand {0}
+Firmware-Stand über „Bearbeiten“ eintragen; Update-Dateien und Changelogs hier hinzufügen.	Voer de firmwareversie in via „Bewerken”; voeg hier updatebestanden en changelogs toe.
+Firmware-Datei hinzufügen	Firmwarebestand toevoegen
+Update-Datei, Changelog oder Update-Programm – wird im Ordner Firmware abgelegt	Updatebestand, changelog of updateprogramma – wordt in de map Firmware opgeslagen
+Firmware-Dateien hinzufügen	Firmwarebestanden toevoegen
+Verknüpfen	Koppelen
+Vorhandene Software oder Treiber mit diesem Gerät verknüpfen oder neu anlegen	Bestaande software of drivers aan dit apparaat koppelen of nieuwe aanmaken
+Editor, Librarian oder Treiber verknüpfen – eine Software kann zu mehreren Geräten gehören.	Koppel een editor, librarian of driver – één programma kan bij meerdere apparaten horen.
+SysEx-Dateien, Presets oder Sample-Packs – werden im Ordner Presets bzw. Samples abgelegt	SysEx-bestanden, presets of samplepacks – worden in de map Presets of Samples opgeslagen
+SysEx-Dateien, Presets oder Sample-Packs hinzufügen – mit Notiz, z. B. „Bass für Song X“.	Voeg SysEx-bestanden, presets of samplepacks toe – met een notitie, bijv. „bas voor nummer X”.
+Handbücher, Kurzanleitungen oder Rechnungen hinzufügen (PDF & Co.).	Voeg handleidingen, snelstartgidsen of facturen toe (pdf enz.).
+Sounds & Presets hinzufügen	Sounds en presets toevoegen
+Sounds, Presets, Samples|*.syx;*.mid;*.midi;*.zip;*.wav;*.aif;*.aiff;*.flac;*.fxp;*.fxb;*.vstpreset;*.prg;*.pdf;*.txt|Alle Dateien|*.*	Sounds, presets, samples|*.syx;*.mid;*.midi;*.zip;*.wav;*.aif;*.aiff;*.flac;*.fxp;*.fxb;*.vstpreset;*.prg;*.pdf;*.txt|Alle bestanden|*.*
+Alle Dateien|*.*	Alle bestanden|*.*
+auch für {0}	ook voor {0}
+Verknüpfung mit diesem Gerät lösen	Ontkoppelen van dit apparaat
+Neue Software oder neuen Treiber anlegen …	Nieuwe software of driver aanmaken …
+Vorhandene verknüpfen	Bestaande koppelen
+Gehört zu Gerät(en) – Editor, Treiber, Soundset …	Hoort bij apparaat/apparaten – editor, driver, soundset …
+– kein Gerät (hinzufügen …) –	– geen apparaat (toevoegen …) –
++ weiteres Gerät hinzufügen …	+ nog een apparaat toevoegen …
+Verknüpfung entfernen	Koppeling verwijderen
+SysEx	SysEx
+Sample	Sample
+Paket	Pakket
+Preset	Preset
+Live Pack	Live Pack
+Dateien neu geordnet: {0}	Bestanden opnieuw geordend: {0}
+Art	Soort
+Gestern	Gisteren
+Datum & Zahlen	Datum en getallen
+Automatisch (passend zur Sprache)	Automatisch (passend bij de taal)
+Sprache der Oberfläche und Format für Datum, Zahlen und Preise. Die Wahl gilt für diesen Rechner und wirkt sofort. Gespeicherte Daten (Kategorien, Status …) sind sprachneutral und werden in der gewählten Sprache angezeigt.	Taal van de interface en notatie voor datums, getallen en prijzen. De keuze geldt voor deze computer en is direct actief. Opgeslagen gegevens (categorieën, statussen …) zijn taalneutraal en worden in de gekozen taal getoond.
+Letzte Sicherung: {0} Uhr	Laatste back-up: {0}
+{0} Sicherung im Ordner „{1}“	{0} back-up in de map „{1}”
+{0} Sicherungen im Ordner „{1}“	{0} back-ups in de map „{1}”
+{0} Bild	{0} afbeelding
+{0} Bilder	{0} afbeeldingen
+Reverb, nur {0} Angebot	Reverb, slechts {0} advertentie
+Reverb, nur {0} Angebote	Reverb, slechts {0} advertenties
+KI-Recherche abgeschlossen	AI-onderzoek klaar
+bitte Angaben prüfen, bevor du sie übernimmst.	controleer de gegevens voordat je ze toepast.
+Letzte KI-Abfrage: {0} Websuche, {1} Tokens ≈ {2} US-$ (Schätzung)	Laatste AI-opvraging: {0} zoekopdracht, {1} tokens ≈ US$ {2} (schatting)
+Letzte KI-Abfrage: {0} Websuchen, {1} Tokens ≈ {2} US-$ (Schätzung)	Laatste AI-opvraging: {0} zoekopdrachten, {1} tokens ≈ US$ {2} (schatting)
+{0} Update verfügbar	{0} update beschikbaar
+{0} Updates verfügbar	{0} updates beschikbaar
+{0} Datei	{0} bestand
+defekt / Bastler	defect / voor onderdelen
+Ich verkaufe hier {0} ({1}).	Ik verkoop hier {0} ({1}).
+Zustand:	Staat:
+neuwertig – kaum benutzt, keine Gebrauchsspuren.	als nieuw – nauwelijks gebruikt, geen gebruikssporen.
+sehr gut – voll funktionsfähig, nur minimale Gebrauchsspuren.	zeer goed – volledig werkend, slechts minimale gebruikssporen.
+gut – voll funktionsfähig, leichte Gebrauchsspuren.	goed – volledig werkend, lichte gebruikssporen.
+voll funktionsfähig, mit sichtbaren Gebrauchsspuren (siehe Fotos).	volledig werkend, met zichtbare gebruikssporen (zie foto's).
+defekt bzw. als Bastlerware – bitte die Beschreibung und Fotos beachten.	defect / voor onderdelen – let op de beschrijving en foto's.
+Eckdaten:	Belangrijkste specificaties:
+Lieferumfang:	Inbegrepen:
+(siehe Fotos)	(zie foto's)
+im {0}	in {0}
+bei {0}	bij {0}
+die Originalrechnung liegt bei	de originele factuur wordt meegeleverd
+Die Originalrechnung liegt bei	De originele factuur wordt meegeleverd
+Garantie laut Rechnung bis {0}	garantie volgens de factuur tot {0}
+Preis:	Prijs:
+VB	n.o.t.k.
+(Festpreis)	(vaste prijs)
+Nur Abholung.	Alleen ophalen.
+Versand möglich, die Versandkosten trägt der Käufer.	Verzenden mogelijk, de verzendkosten zijn voor de koper.
+Abholung oder Versand (Versandkosten trägt der Käufer).	Ophalen of verzenden (verzendkosten voor de koper).
+Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme.	Particuliere verkoop zonder garantie en zonder retour.
+Übersetzungen neu laden	Vertalingen opnieuw laden
+Eigene Sprachdateien aus dem Ordner Localization neu einlesen – ohne Neustart	Je eigen taalbestanden uit de map Localization opnieuw inlezen – zonder herstart
+Ordner Localization öffnen	Map Localization openen
+Eigene Übersetzungen (z. B. en.txt), neue Sprachen und die Liste fehlender Texte	Je eigen vertalingen (bijv. nl.txt), nieuwe talen en de lijst met ontbrekende teksten
+{0} Text ohne Übersetzung notiert	{0} tekst zonder vertaling genoteerd
+{0} Texte ohne Übersetzung notiert	{0} teksten zonder vertaling genoteerd
+{0} eigene	{0} eigen
+Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner.	Eigen of verbeterde vertalingen: bestand „nl.txt” in de map Localization (projectmap) – één regel per tekst: Duitse tekst, tab, vertaling. Een nieuw bestand zoals „it.txt” is een nieuwe taal. Teksten zonder vertaling worden genoteerd in „fehlend-nl.txt”. Uitleg: LIESMICH.txt in dezelfde map.
+Hilfe	Help
+Hilfe und Handbuch (F1)	Help en handleiding (F1)
+Funktionen und Optionen des Programms – F1 öffnet jeweils den Abschnitt zur aktuellen Seite.	Functies en opties van het programma – F1 opent het hoofdstuk bij de huidige pagina.
+Handbuch als PDF	Handleiding als pdf
+Das komplette Handbuch in der gewählten Sprache als PDF speichern oder drucken	De volledige handleiding in de gekozen taal als pdf opslaan of afdrukken
+In der Hilfe suchen …	Zoeken in de help …
+Zurück zur Hilfe	Terug naar de help

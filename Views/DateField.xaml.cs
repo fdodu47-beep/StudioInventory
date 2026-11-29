@@ -35,7 +35,7 @@ public partial class DateField : UserControl
     {
         InitializeComponent();
         Box.TextChanged += (_, _) => { if (Text != Box.Text) Text = Box.Text; };
-        Cal.Language = XmlLanguage.GetLanguage(Loc.IsEnglish ? (Fmt.Region.StartsWith("en") ? Fmt.Region : "en-GB") : "de-DE");
+        Cal.Language = XmlLanguage.GetLanguage(Fmt.Region.StartsWith(Loc.Current) ? Fmt.Region : Loc.DefaultRegion(Loc.Current));
         TodayButton.Content = Loc.T("Heute");
         ClearButton.Content = Loc.T("Leeren");
     }

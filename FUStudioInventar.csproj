@@ -31,6 +31,8 @@
   <ItemGroup>
     <!-- Sprachdateien: Localization\<code>.txt (deutscher Text → Übersetzung); de.txt ist die Vorlage aller Texte -->
     <EmbeddedResource Include="Localization\*.txt" LogicalName="FUStudioInventar.Localization.%(Filename).txt" />
+    <!-- Hilfe/Handbuch je Sprache (Markdown) -->
+    <EmbeddedResource Include="Help\*.md" LogicalName="FUStudioInventar.Help.%(Filename).md" />
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\app.png" />
   </ItemGroup>

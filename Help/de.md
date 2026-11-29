@@ -1,0 +1,158 @@
+# FU Studio Inventar – Handbuch
+
+FU Studio Inventar verwaltet dein Homestudio: Geräte, Software, Dateien, Verkabelung und Werte. Dieses Handbuch erklärt alle Bereiche des Programms. In der Hilfe öffnet **F1** jeweils den Abschnitt zur Seite, auf der du gerade bist.
+
+## Erste Schritte {#start}
+
+Das Programm ist eine einzelne Datei (FUStudioInventar.exe) und muss nicht installiert werden. Alle Daten liegen im Ordner **Data** neben den Ablageordnern (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization). Liegt dieser Projektordner in einem synchronisierten Ordner wie Synology Drive, arbeitest du auf mehreren Rechnern mit denselben Daten.
+
+- Links findest du die Navigation, rechts den Inhalt der gewählten Seite.
+- Fast alle Listen lassen sich durchsuchen und filtern; ein Klick auf einen Eintrag öffnet die Details.
+- Änderungen werden sofort gespeichert. Beim Beenden legt das Programm automatisch eine Sicherung an.
+- Ist das Inventar auf einem anderen Rechner geöffnet, erscheint beim Start ein Hinweis – so werden keine Änderungen überschrieben.
+
+## Übersicht {#overview}
+
+Die Startseite zeigt dein Studio auf einen Blick:
+
+- **Kennzahlen:** Geräte, Gerätebilder, Wishlist und Eurorack-Module. Ein Klick auf „Gerätebilder“ öffnet die Bildergalerie.
+- **Zuletzt bearbeitet:** die zuletzt geänderten Geräte.
+- **Wishlist-Highlights, Eurorack-Überblick und Datenstatus** (z. B. fehlende Bilder oder Links).
+- **Hinweisleisten** erscheinen bei neuen Rechnungen, neuen Dateien in den Ablageordnern, fälliger Wartung, Abo-Verlängerungen und verfügbaren Firmware-Updates.
+
+## Geräte {#devices}
+
+Der Gerätekatalog enthält alle Geräte deines Inventars.
+
+- **Suche** nach Hersteller, Modell, Kategorie oder Inventar-Nr.; **Filter** nach Kategorie und Status; **Sortierung** z. B. nach „Zuletzt bearbeitet“.
+- Umschalten zwischen **Listen- und Kachelansicht**. Rechts zeigt eine Vorschau das gewählte Gerät mit „Details öffnen“ und „Bearbeiten“.
+- **Neues Gerät:** Name, Hersteller, Kategorie, Status, Preis, Kaufdatum, Garantie, Seriennummer und mehr eintragen.
+- **Aus einem Shop übernehmen:** Füge im Dialog „Neues Gerät“ den Link einer Produktseite (z. B. Thomann, Music Store) ein und klicke „Daten abrufen“ – Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto werden übernommen. Ein kopierter Link wird automatisch erkannt. „Bei … suchen“ öffnet die Suche deiner Favoriten-Shops.
+- **Status:** Im Inventar, Verliehen, In Reparatur, Zu verkaufen, Verkauft oder Wishlist.
+- Das **Herz-Symbol** markiert Favoriten.
+
+### Bildergalerie {#images}
+
+Alle Gerätebilder als Kacheln mit Suche und Filtern. Ein Klick auf eine Kachel öffnet das Gerät.
+
+## Gerätedetails {#details}
+
+Die Detailseite fasst alles zu einem Gerät zusammen:
+
+- **Bilder:** importieren, aus dem Browser hineinziehen oder mit Strg+V einfügen; das erste Bild ist das Titelbild.
+- **Übersicht und technische Daten**, **Notizen** mit Formatierung (fett, kursiv, Listen; werden automatisch gespeichert).
+- **Kauf & Garantie:** Seriennummer, Kaufdatum, Händler, Preis, Garantie bis, Kaufbelege.
+- **Dokumente:** Handbücher, Kurzanleitungen, Rechnungen.
+- **Firmware:** eingetragener Firmware-Stand mit Update-Dateien, Changelogs und Update-Programmen. Liegt eine neuere Update-Datei vor als der eingetragene Stand, erscheint „Update verfügbar“.
+- **Software & Treiber:** verknüpfte Editoren, Treiber oder Soundsets. „Verknüpfen“ wählt vorhandene Software aus oder legt neue an; eine Software kann zu mehreren Geräten gehören.
+- **Sounds & Presets:** SysEx-Dateien, Presets und Sample-Packs mit Notiz (z. B. „Bass für Song X“).
+- **Links, Wartung & Pflege.**
+
+Oben stehen die Aktionen: **Bearbeiten, Online-Recherche, Hersteller-Recherche, Kleinanzeigen, Verkaufen, Bild importieren, Als PDF exportieren**. Der Zurück-Link führt zur Seite, von der du gekommen bist.
+
+### Online-Recherche {#research}
+
+Sucht Bilder, Beschreibung und Gebrauchtpreise (Reverb) sowie Eurorack-Daten (ModularGrid) – kostenlos. Mit eigenem Claude-API-Key (Einstellungen) kommen technische Daten, Neupreise, Links und Firmware-Stände per Websuche hinzu. Alle Vorschläge prüfst du vor der Übernahme.
+
+### Hersteller-Recherche
+
+Findet Produktseite, Handbuch-PDFs, Software- und Firmware-Downloads sowie YouTube-Videos. Handbücher werden direkt im Ordner Manuals abgelegt.
+
+### Wartung & Pflege
+
+Einträge wie Saitenwechsel, Setup oder Reinigung mit Datum und Kosten. Mit einer Erinnerung (in Monaten) erscheint das Gerät rechtzeitig unter „Fällige Wartung“ in der Übersicht.
+
+## Wishlist {#wishlist}
+
+Geräte, die du im Blick hast – mit Zielpreis und Händler-Link.
+
+- **Neuer Wunsch** funktioniert wie „Neues Gerät“, auch mit Übernahme aus einem Shop-Link.
+- **Shop, Kleinanzeigen, Preisvergleich:** öffnet die Produktseite, die Suche auf kleinanzeigen.de bzw. die Suche in deinen Favoriten-Shops.
+- **Gekauft** übernimmt den Wunsch mit einem Klick ins Inventar.
+
+## Verkauf {#sale}
+
+Geräte mit dem Status „Zu verkaufen“.
+
+- **Preisvorschlag** aus dem Median der Reverb-Gebrauchtpreise.
+- **Anzeigentext** für Kleinanzeigen: Zustand, Lieferumfang, Versand und Preis wählen – der Text entsteht automatisch und lässt sich optional per KI umformulieren. Er erscheint in der gewählten Sprache.
+- **Verkauft:** Erlös und Datum eintragen; das Gerät wandert in die Verkaufs-Historie.
+
+## Eurorack {#eurorack}
+
+Deine Gehäuse in echter Breite (z. B. 2 × 140 HP) mit allen eingebauten Modulen.
+
+- Module per **Drag & Drop** verschieben – innerhalb eines Gehäuses, zwischen Gehäusen und in das virtuelle Rack „Nicht eingebaut“.
+- Ein Klick auf ein Modul öffnet die Details.
+
+## Studio-Plan {#studio}
+
+Die Verkabelung deines Studios:
+
+- **Patchbay, Mischpult, Audio-Interface und MIDI-Router:** je Anschluss Bezeichnung, Quelle bzw. Ziel, Signal und Notiz.
+- **MIDI-Kanäle:** welches Gerät auf welchem Kanal empfängt – Doppelbelegungen werden markiert.
+- **Wo hängt …?** findet alle Verbindungen eines Geräts.
+- Jeder Plan lässt sich **als PDF** exportieren.
+
+## Software {#software}
+
+Alles, was auf deinen Rechnern läuft: DAW, Plugins, Sample-Libraries, Editoren, Treiber und Utilities.
+
+- **Lizenz:** Art, Lizenz-Manager (iLok, Native Access …), Konto (E-Mail), Lizenzschlüssel (verdeckt; Anzeigen/Kopieren), Aktivierungen, Übertragbarkeit. Passwörter werden bewusst nicht gespeichert.
+- **Abos:** Verlängerung, Kosten pro Jahr und Kündigungsfrist – Hinweise 60 Tage vorher.
+- **Installation:** auf welchem Rechner (der aktuelle ist markiert), Pfad, Größe, Installer-Datei, Download-Seite, Systemanforderungen.
+- **Geräte:** eine Software kann zu mehreren Geräten gehören (z. B. ein Treiber für zwei Geräte).
+- **Checkliste Neuinstallation:** PDF je Rechner – erst Lizenz-Manager und Konten, dann jede Software zum Abhaken.
+
+## Dateien {#files}
+
+Die Seite „Dateien“ zeigt alle Dateien deines Studios in vier Reitern:
+
+- **Dokumente:** Handbücher, Kurzanleitungen, Rechnungen und Belege.
+- **Firmware:** Firmware-Einträge aller Geräte mit ihren Dateien; Rolle einer Datei (Update, Changelog, Anleitung, Update-Tool) per Menü änderbar.
+- **Software & Treiber:** alle Software mit Installer-Datei und Geräten.
+- **Sounds & Presets:** SysEx-Dateien, Presets und Sample-Packs mit Notiz.
+
+Jede Zeile hat ein Menü (⋯) mit Öffnen, Im Explorer anzeigen und Entfernen; „Ordner öffnen“ springt in den passenden Ablageordner.
+
+### Ablageordner und Start-Scan
+
+Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software, Firmware, Treiber, Presets, Samples** (Unterordner erlaubt); die Datenbank speichert nur Verweise. Beim Start erkennt das Programm neue Dateien und ordnet sie automatisch dem passenden Gerät bzw. der Software zu – je nach Ordner als Dokument, Firmware-Datei, Treiber oder Sound. Unklare Fälle erscheinen im Dialog „Neue Dateien zuordnen“. Neue PDF-Rechnungen (Thomann, Amazon, Gear4music u. a.) werden gelesen; Kaufdatum, Händler, Preis und Garantie werden übernommen.
+
+## Statistik & PDF {#statistics}
+
+- **Statistik:** Gesamtwert, geschätzter Marktwert, Wert nach Kategorie, Geräte nach Hersteller.
+- **PDF-Berichte:** Inventarliste, Wishlist, Versicherungsliste (mit Fotos, Seriennummern, Zeitwerten und Zwischensummen) – mit Vorschau, direkt als PDF speichern oder drucken.
+- **CSV-Export** des Inventars für Excel.
+
+## Einstellungen {#settings}
+
+- **Erscheinungsbild:** Skin wählen (Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium) – gilt für diesen Rechner.
+- **Sprache und „Datum & Zahlen“:** wirken sofort, ohne Neustart (siehe „Sprache & Übersetzungen“).
+- **KI-Recherche:** eigenen Claude-API-Key eintragen und testen; der Schlüssel wird verschlüsselt gespeichert.
+- **Ablageordner:** Speicherorte der sieben Ordner ändern.
+- **Shops:** eigene Shops mit Such-Adresse eintragen, Favoriten wählen und den Datenabruf testen.
+- **Daten & Sicherung:** Datenordner wählen, Sicherungen anzeigen und wiederherstellen, Anzahl der Sicherungen festlegen.
+
+## Daten, Synchronisation & Sicherung {#data}
+
+- Die Datenbank liegt in **Data\inventar.db**. Mit Synology Drive o. Ä. arbeitest du auf mehreren Rechnern mit denselben Daten – aber immer nur auf einem Rechner gleichzeitig.
+- Beim Beenden entsteht eine **Sicherung** in Data\Backups (nur nach Änderungen). Über die Einstellungen stellst du eine Sicherung wieder her.
+- Vor größeren Umstellungen legt das Programm zusätzlich eine eigene Sicherung an.
+- Erkennt das Programm Konfliktkopien der Synchronisation, warnt es beim Start.
+
+## Sprache & Übersetzungen {#language}
+
+- **Sprache:** Deutsch, Englisch, Französisch oder Niederländisch – Umschaltung in den Einstellungen, sofort wirksam.
+- **Datum & Zahlen:** Format für Datum, Zahlen und Preise (z. B. Deutschland 15.04.2025 · 1.299,00 €) oder automatisch passend zur Sprache.
+- Gespeicherte Werte wie Kategorien und Status sind sprachneutral und werden in der gewählten Sprache angezeigt.
+- **Eigene Übersetzungen:** Im Ordner **Localization** (Projektordner) ergänzt bzw. korrigiert eine Datei wie **en.txt** die eingebauten Texte – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei (z. B. **it.txt**) ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in **fehlend-xx.txt**. „Übersetzungen neu laden“ in den Einstellungen übernimmt Änderungen ohne Neustart. Details stehen in LIESMICH.txt im selben Ordner.
+- Auch dieses Handbuch lässt sich anpassen: Eine Datei **help-xx.md** im Ordner Localization ersetzt die eingebaute Hilfe der Sprache xx.
+
+## Tipps & Tastenkürzel {#tips}
+
+- **F1:** Hilfe zur aktuellen Seite.
+- **Strg+V** in den Gerätedetails: Bild aus der Zwischenablage einfügen.
+- **Bilder aus dem Browser** direkt auf die Bildfläche eines Geräts ziehen.
+- Datumsfelder akzeptieren auch Kurzformen wie „04.2025“ oder „2025“; das Kalendersymbol öffnet die Datumsauswahl.
+- Preise kannst du mit Komma oder Punkt eingeben.

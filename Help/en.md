@@ -1,0 +1,158 @@
+# FU Studio Inventar – User manual
+
+FU Studio Inventar manages your home studio: devices, software, files, wiring and values. This manual explains every part of the program. In the program, **F1** opens the section for the page you are on.
+
+## Getting started {#start}
+
+The program is a single file (FUStudioInventar.exe) and needs no installation. All data is stored in the **Data** folder next to the storage folders (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization). If this project folder is inside a synchronised folder such as Synology Drive, you work with the same data on several computers.
+
+- The navigation is on the left, the content of the selected page on the right.
+- Almost every list can be searched and filtered; clicking an entry opens its details.
+- Changes are saved immediately. When you close the program, a backup is created automatically.
+- If the inventory is open on another computer, a notice appears at start-up so that no changes are overwritten.
+
+## Overview {#overview}
+
+The start page shows your studio at a glance:
+
+- **Key figures:** devices, device images, wishlist and Eurorack modules. Clicking "Device images" opens the image gallery.
+- **Recently edited:** the devices changed most recently.
+- **Wishlist highlights, Eurorack overview and data status** (e.g. missing images or links).
+- **Notice bars** appear for new invoices, new files in the storage folders, maintenance due, subscription renewals and available firmware updates.
+
+## Devices {#devices}
+
+The device catalog contains all devices of your inventory.
+
+- **Search** by manufacturer, model, category or inventory ID; **filter** by category and status; **sort** e.g. by "Recently edited".
+- Switch between **list and tile view**. On the right, a preview shows the selected device with "Open details" and "Edit".
+- **New device:** enter name, manufacturer, category, status, price, purchase date, warranty, serial number and more.
+- **Take over from a shop:** in the "New device" dialog, paste the link of a product page (e.g. Thomann, Music Store) and click "Fetch data" – name, manufacturer, category, price, description, specifications and product photo are taken over. A copied link is recognised automatically. "Search at …" opens the search of your favourite shops.
+- **Status:** in inventory, lent, in repair, for sale, sold or wishlist.
+- The **heart icon** marks favourites.
+
+### Image gallery {#images}
+
+All device images as tiles with search and filters. Clicking a tile opens the device.
+
+## Device details {#details}
+
+The detail page brings together everything about a device:
+
+- **Images:** import, drag in from the browser or paste with Ctrl+V; the first image is the title image.
+- **Overview and specifications**, **notes** with formatting (bold, italic, lists; saved automatically).
+- **Purchase & warranty:** serial number, purchase date, dealer, price, warranty until, receipts.
+- **Documents:** manuals, quick start guides, invoices.
+- **Firmware:** the entered firmware version with update files, changelogs and update programs. If an update file is newer than the entered version, "Update available" is shown.
+- **Software & drivers:** linked editors, drivers or soundsets. "Link" selects existing software or creates new software; one piece of software can belong to several devices.
+- **Sounds & presets:** SysEx files, presets and sample packs with a note (e.g. "bass for song X").
+- **Links, maintenance & care.**
+
+The actions are at the top: **Edit, Online research, Manufacturer research, Kleinanzeigen, Sell, Import image, Export as PDF**. The back link returns to the page you came from.
+
+### Online research {#research}
+
+Finds images, description and used prices (Reverb) as well as Eurorack data (ModularGrid) – free of charge. With your own Claude API key (settings), specifications, new prices, links and firmware versions are added via web search. You check every suggestion before applying it.
+
+### Manufacturer research
+
+Finds the product page, manual PDFs, software and firmware downloads and YouTube videos. Manuals are stored directly in the Manuals folder.
+
+### Maintenance & care
+
+Entries such as string change, setup or cleaning with date and cost. With a reminder (in months), the device appears in time under "Maintenance due" on the overview.
+
+## Wishlist {#wishlist}
+
+Devices you have your eye on – with target price and dealer link.
+
+- **New wish** works like "New device", including taking over data from a shop link.
+- **Shop, Kleinanzeigen, Price comparison:** opens the product page, the search on kleinanzeigen.de or the search in your favourite shops.
+- **Bought** moves the wish into the inventory with one click.
+
+## Sales {#sale}
+
+Devices with the status "for sale".
+
+- **Price suggestion** from the median of Reverb used prices.
+- **Ad text** for Kleinanzeigen: choose condition, contents, shipping and price – the text is created automatically and can optionally be rephrased by AI. It appears in the selected language.
+- **Sold:** enter revenue and date; the device moves into the sales history.
+
+## Eurorack {#eurorack}
+
+Your cases at their real width (e.g. 2 × 140 HP) with all installed modules.
+
+- Move modules by **drag & drop** – within a case, between cases and into the virtual rack "Not installed".
+- Clicking a module opens its details.
+
+## Studio plan {#studio}
+
+The wiring of your studio:
+
+- **Patchbay, mixing desk, audio interface and MIDI router:** label, source or destination, signal and note for each connection.
+- **MIDI channels:** which device receives on which channel – duplicate assignments are highlighted.
+- **Where is …?** finds all connections of a device.
+- Every plan can be exported **as PDF**.
+
+## Software {#software}
+
+Everything that runs on your computers: DAWs, plugins, sample libraries, editors, drivers and utilities.
+
+- **License:** type, license manager (iLok, Native Access …), account (e-mail), license key (hidden; show/copy), activations, transferability. Passwords are deliberately not stored.
+- **Subscriptions:** renewal, cost per year and notice period – notices 60 days in advance.
+- **Installation:** on which computer (the current one is marked), path, size, installer file, download page, system requirements.
+- **Devices:** one piece of software can belong to several devices (e.g. one driver for two devices).
+- **Reinstall checklist:** PDF per computer – first license managers and accounts, then every piece of software to tick off.
+
+## Files {#files}
+
+The "Files" page shows all files of your studio in four tabs:
+
+- **Documents:** manuals, quick start guides, invoices and receipts.
+- **Firmware:** firmware entries of all devices with their files; the role of a file (update, changelog, instructions, update tool) can be changed in the menu.
+- **Software & drivers:** all software with installer file and devices.
+- **Sounds & presets:** SysEx files, presets and sample packs with notes.
+
+Every row has a menu (⋯) with Open, Show in Explorer and Remove; "Open folder" jumps to the matching storage folder.
+
+### Storage folders and start scan
+
+Files are kept in folders next to the data folder: **Rechnungen (invoices), Manuals, Software, Firmware, Treiber (drivers), Presets, Samples** (subfolders allowed); the database only stores references. At start-up, the program detects new files and assigns them automatically to the matching device or software – depending on the folder as a document, firmware file, driver or sound. Unclear cases appear in the dialog "Assign new files". New PDF invoices (Thomann, Amazon, Gear4music and others) are read; purchase date, dealer, price and warranty are taken over.
+
+## Statistics & PDF {#statistics}
+
+- **Statistics:** total value, estimated market value, value by category, devices by manufacturer.
+- **PDF reports:** inventory list, wishlist, insurance list (with photos, serial numbers, current values and subtotals) – with preview, save directly as PDF or print.
+- **CSV export** of the inventory for Excel.
+
+## Settings {#settings}
+
+- **Appearance:** choose a skin (Studio Teal, Light, Vintage Amp, Synthwave, Aluminium) – applies to this computer.
+- **Language and "Date & numbers":** take effect immediately, without a restart (see "Language & translations").
+- **AI research:** enter and test your own Claude API key; the key is stored encrypted.
+- **Storage folders:** change the locations of the seven folders.
+- **Shops:** add your own shops with a search address, choose favourites and test the data fetch.
+- **Data & backup:** choose the data folder, view and restore backups, set the number of backups to keep.
+
+## Data, synchronisation & backup {#data}
+
+- The database is stored in **Data\inventar.db**. With Synology Drive or similar you work with the same data on several computers – but only on one computer at a time.
+- When you close the program, a **backup** is created in Data\Backups (only after changes). You restore a backup via the settings.
+- Before larger conversions, the program creates an additional backup of its own.
+- If the program detects conflict copies from the synchronisation, it warns you at start-up.
+
+## Language & translations {#language}
+
+- **Language:** German, English, French or Dutch – switch in the settings, effective immediately.
+- **Date & numbers:** format for dates, numbers and prices (e.g. United Kingdom 15/04/2025 · €1,299.00) or automatically matching the language.
+- Stored values such as categories and statuses are language-neutral and shown in the selected language.
+- **Own translations:** in the **Localization** folder (project folder), a file such as **en.txt** extends or corrects the built-in texts – one line per text: German text, tab, translation. A new file (e.g. **it.txt**) is a new language. Texts without a translation are noted in **fehlend-xx.txt**. "Reload translations" in the settings applies changes without a restart. Details are in LIESMICH.txt in the same folder.
+- This manual can be adapted too: a file **help-xx.md** in the Localization folder replaces the built-in help for language xx.
+
+## Tips & shortcuts {#tips}
+
+- **F1:** help for the current page.
+- **Ctrl+V** in the device details: paste an image from the clipboard.
+- Drag **images from the browser** straight onto a device's image area.
+- Date fields also accept short forms such as "04/2025" or "2025"; the calendar icon opens the date picker.
+- You can enter prices with a comma or a dot.
