@@ -1359,3 +1359,12 @@ Nur Abholung.	Collection only.
 Versand möglich, die Versandkosten trägt der Käufer.	Shipping possible, the buyer pays the shipping costs.
 Abholung oder Versand (Versandkosten trägt der Käufer).	Collection or shipping (buyer pays the shipping costs).
 Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme.	Private sale, no warranty and no returns.
+# --- 1.25.0: eigene Übersetzungen
+Übersetzungen neu laden	Reload translations
+Eigene Sprachdateien aus dem Ordner Localization neu einlesen – ohne Neustart	Re-read your own language files from the Localization folder – no restart needed
+Ordner Localization öffnen	Open Localization folder
+Eigene Übersetzungen (z. B. en.txt), neue Sprachen und die Liste fehlender Texte	Your own translations (e.g. en.txt), new languages and the list of missing texts
+{0} Text ohne Übersetzung notiert	{0} text without translation noted
+{0} Texte ohne Übersetzung notiert	{0} texts without translation noted
+{0} eigene	{0} own
+Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner.	Own or corrected translations: file "en.txt" in the Localization folder (project folder) – one line per text: German text, tab, translation. A new file such as "fr.txt" is a new language. Texts without a translation are noted in "fehlend-en.txt". Instructions: LIESMICH.txt in the same folder.

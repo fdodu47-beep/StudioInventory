@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 29.11.2026 · version 1.24.0 · German version: `FEATURES.md`
+As of 29.11.2026 · version 1.25.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -62,4 +62,5 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Automatic backup** | Backup on exit into `Data\Backups` (only after changes), number to keep adjustable, restore via the settings. |
 | **Skins** | Studio Teal, Light, Vintage Amp, Synthwave, Aluminium – switchable live, per computer. |
 | **Language & region** | German or English and the format for dates, numbers and prices (Germany, UK, USA), per computer, switchable without a restart. Interface, messages, PDF reports and ad texts are translated, with singular/plural; stored values are language-neutral. Language files: `Localization/<language>.txt` (`de.txt` = template). |
+| **Own translations** | `Localization` folder in the project folder: `en.txt` corrects/extends the English texts, new files (e.g. `fr.txt`) are new languages; missing translations are noted in `fehlend-en.txt`; "Reload translations" without a restart. |
 | **Windows** | Dialogs automatically fit the screen height; context menus always use the normal font; date fields with a calendar in the skin colours. |

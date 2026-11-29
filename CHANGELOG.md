@@ -2,6 +2,16 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.25.0 – 29.11.2026
+- **Eigene Übersetzungen ohne neue Version:** Im Projektordner gibt es den Ordner `Localization` (gilt auf allen Rechnern).
+  - `en.txt` dort ergänzt bzw. korrigiert die eingebauten englischen Texte – nur die Zeilen, die du ändern willst.
+  - Eine neue Datei wie `fr.txt` ist eine neue Sprache und erscheint automatisch in den Einstellungen
+    (Name aus der Kopfzeile „# Sprache: Français“); `_vorlage-alle-texte.txt` enthält alle Texte als Vorlage.
+  - **Fehlende Übersetzungen:** Texte, die das Programm nicht übersetzen konnte, notiert es in `fehlend-en.txt`
+    (bereits im richtigen Format; Gerätenamen, Beschreibungen und andere eigene Daten sind ausgefiltert).
+  - Einstellungen: **„Übersetzungen neu laden“** (ohne Neustart) und „Ordner Localization öffnen“; Anleitung in
+    `LIESMICH.txt`.
+
 ## 1.24.0 – 29.11.2026
 - **Internationalisierung (i18n/l10n):**
   - Sprachdateien je Sprache (`Localization/de.txt` als Vorlage aller Texte, `en.txt` Englisch), Verfahren wie gettext:

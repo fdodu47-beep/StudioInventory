@@ -41,6 +41,15 @@
                         <ComboBox Grid.Column="3" x:Name="RegionBox" Height="40" SelectionChanged="Language_Changed" />
                     </Grid>
                     <TextBlock x:Name="LanguageStatus" Style="{StaticResource Muted}" FontSize="12" Margin="0,8,0,0" />
+                    <WrapPanel Margin="0,10,0,0">
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE72C;" Content="Übersetzungen neu laden" Click="ReloadLanguage_Click"
+                                ToolTip="Eigene Sprachdateien aus dem Ordner Localization neu einlesen – ohne Neustart" Margin="0,0,10,0" />
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B7;" Content="Ordner Localization öffnen" Click="OpenLanguageFolder_Click"
+                                ToolTip="Eigene Übersetzungen (z. B. en.txt), neue Sprachen und die Liste fehlender Texte" Margin="0,0,14,0" />
+                        <TextBlock x:Name="MissingInfo" Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center" />
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" FontSize="13"
+                               Text="Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner." />
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="13"
                                Text="Sprache der Oberfläche und Format für Datum, Zahlen und Preise. Die Wahl gilt für diesen Rechner und wirkt sofort. Gespeicherte Daten (Kategorien, Status …) sind sprachneutral und werden in der gewählten Sprache angezeigt." />
                 </StackPanel>

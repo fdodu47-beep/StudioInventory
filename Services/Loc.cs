@@ -27,8 +27,97 @@ public static class Loc
     public const string German = "de";
     public const string English = "en";
 
-    /// <summary>Verfügbare Sprachen (Code, Anzeigename in der eigenen Sprache).</summary>
-    public static readonly (string Code, string Name)[] Languages = { (German, "Deutsch"), (English, "English") };
+    /// <summary>Eingebaute Sprachen.</summary>
+    private static readonly (string Code, string Name)[] BuiltIn = { (German, "Deutsch"), (English, "English") };
+
+    /// <summary>
+    /// Eigener Sprachordner (Projektordner\Localization, ab 1.25.0): Dateien „&lt;code&gt;.txt“ dort ergänzen bzw. überschreiben
+    /// die eingebauten Übersetzungen; eine neue Datei (z. B. fr.txt) ist eine neue Sprache. Wird nach dem Öffnen der
+    /// Datenbank gesetzt (<see cref="UseFolder"/>).
+    /// </summary>
+    public static string ExternalDir { get; private set; }
+
+    private static readonly Regex LangFile = new(@"^[a-z]{2}(-[A-Z]{2})?$");
+
+    /// <summary>Verfügbare Sprachen (Code, Anzeigename in der eigenen Sprache): eingebaute plus eigene Sprachdateien.</summary>
+    public static IReadOnlyList<(string Code, string Name)> Languages
+    {
+        get
+        {
+            var list = BuiltIn.ToList();
+            try
+            {
+                if (ExternalDir != null && Directory.Exists(ExternalDir))
+                    foreach (var f in Directory.GetFiles(ExternalDir, "*.txt"))
+                    {
+                        var code = Path.GetFileNameWithoutExtension(f);
+                        if (!LangFile.IsMatch(code) || list.Any(l => l.Code == code)) continue;
+                        list.Add((code, LanguageName(code, f)));
+                    }
+            }
+            catch { }
+            return list;
+        }
+    }
+
+    /// <summary>Name einer eigenen Sprache: Kopfzeile „# Sprache: …“ bzw. „# Language: …“, sonst Name aus Windows.</summary>
+    private static string LanguageName(string code, string file)
+    {
+        try
+        {
+            foreach (var line in File.ReadLines(file).Take(10))
+            {
+                var m = Regex.Match(line, @"^#\s*(Sprache|Language)\s*:\s*(.+)$", RegexOptions.IgnoreCase);
+                if (m.Success) return m.Groups[2].Value.Trim();
+            }
+            var n = CultureInfo.GetCultureInfo(code).NativeName;
+            return n.Length > 0 ? char.ToUpper(n[0]) + n[1..] : code;
+        }
+        catch { return code; }
+    }
+
+    /// <summary>Sprachordner festlegen, Vorlage/Anleitung dort ablegen und Sprache neu laden (nach dem Öffnen der Datenbank).</summary>
+    public static void UseFolder(string dir)
+    {
+        ExternalDir = dir;
+        try
+        {
+            Directory.CreateDirectory(dir);
+            var template = ReadEmbedded(German);
+            var tf = Path.Combine(dir, "_vorlage-alle-texte.txt");
+            if (template != null && (!File.Exists(tf) || File.ReadAllText(tf) != template)) File.WriteAllText(tf, template);
+            var readme = Path.Combine(dir, "LIESMICH.txt");
+            if (!File.Exists(readme)) File.WriteAllText(readme, Readme);
+        }
+        catch (Exception ex) { Log("Sprachordner: " + ex.Message); }
+        Reload();
+    }
+
+    /// <summary>Sprachdateien neu einlesen (z. B. nach dem Bearbeiten von Localization\en.txt).</summary>
+    public static void Reload() => Apply(Saved, SavedRegion);
+
+    private const string Readme =
+@"FU Studio Inventar – eigene Übersetzungen
+==========================================
+
+Dateien in diesem Ordner ergänzen oder ersetzen die eingebauten Übersetzungen. Der Ordner liegt im Projektordner
+und gilt damit auf allen Rechnern.
+
+  en.txt               eigene bzw. korrigierte englische Texte (nur die Zeilen, die du ändern willst)
+  fr.txt, nl.txt …     neue Sprache – erscheint automatisch in Einstellungen → Sprache
+  fehlend-en.txt       vom Programm notierte Texte ohne Übersetzung (rechte Spalte ergänzen, Zeilen nach en.txt kopieren)
+  _vorlage-alle-texte.txt  alle Texte des Programms (Vorlage für eine neue Sprache; wird bei jedem Start erneuert)
+
+Format: eine Zeile pro Text – deutscher Text, ein Tabulator, Übersetzung:
+
+  Verkauf	Sales
+  vor {0} Tagen	{0} days ago
+
+{0}, {1} … sind Platzhalter (Zahlen, Namen), 
+ ist ein Zeilenumbruch, Zeilen mit # sind Kommentare.
+Name einer neuen Sprache in der ersten Zeile, z. B.:  # Sprache: Français
+Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ – ein Neustart ist nicht nötig.
+";
 
     private static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FUStudioInventar");
     private static string SettingsFile => Path.Combine(Dir, "language.txt");
@@ -42,13 +131,13 @@ public static class Loc
             try
             {
                 var v = File.Exists(SettingsFile) ? File.ReadAllText(SettingsFile).Trim() : German;
-                return Languages.Any(l => l.Code == v) ? v : German;
+                return LangFile.IsMatch(v) ? v : German;
             }
             catch { return German; }
         }
         set
         {
-            try { Directory.CreateDirectory(Dir); File.WriteAllText(SettingsFile, Languages.Any(l => l.Code == value) ? value : German); }
+            try { Directory.CreateDirectory(Dir); File.WriteAllText(SettingsFile, LangFile.IsMatch(value ?? "") ? value : German); }
             catch { }
         }
     }
@@ -61,7 +150,7 @@ public static class Loc
     }
 
     /// <summary>Region, die zur Sprache passt, wenn keine eigene gewählt ist.</summary>
-    public static string DefaultRegion(string lang) => lang == English ? "en-GB" : "de-DE";
+    public static string DefaultRegion(string lang) => lang == German ? "de-DE" : "en-GB";
 
     public static string Current { get; private set; } = German;
     public static bool IsEnglish => Current == English;
@@ -90,6 +179,7 @@ public static class Loc
     private static void Apply(string lang, string region)
     {
         Current = Languages.Any(l => l.Code == lang) ? lang : German;
+        MissingSet.Clear();
         Models.Fmt.SetRegion(string.IsNullOrWhiteSpace(region) ? DefaultRegion(Current) : region);
         var culture = Models.Fmt.UI;
         CultureInfo.DefaultThreadCurrentCulture = culture;
@@ -136,16 +226,41 @@ public static class Loc
     }
 
     /// <summary>Kurzer Zustand für die Einstellungen (Fehlersuche).</summary>
-    public static string Status => $"{Languages.First(l => l.Code == Current).Name} · {Models.Fmt.Region} · {Entries} · {Handled}/{Translated}" + (LastError.Length > 0 ? " · " + LastError : "");
+    public static string Status => $"{Languages.FirstOrDefault(l => l.Code == Current).Name ?? Current} · {Models.Fmt.Region} · {Entries} · {Handled}/{Translated}"
+        + (OwnEntries > 0 ? " · " + F("{0} eigene", OwnEntries) : "") + (LastError.Length > 0 ? " · " + LastError : "");
 
-    private static void Load(string lang)
+    /// <summary>Anzahl Einträge aus der eigenen Sprachdatei.</summary>
+    public static int OwnEntries { get; private set; }
+
+    private static string ReadEmbedded(string lang)
     {
         var asm = typeof(Loc).Assembly;
         var name = asm.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith("Localization." + lang + ".txt", StringComparison.OrdinalIgnoreCase));
         using var s = name == null ? null : asm.GetManifestResourceStream(name);
-        if (s == null) { LastError = "Ressource fehlt: " + string.Join(", ", asm.GetManifestResourceNames()); return; }
-        ResourceFound = true;
+        if (s == null) return null;
         using var r = new StreamReader(s);
+        return r.ReadToEnd();
+    }
+
+    /// <summary>Eingebaute Sprachdatei, danach die eigene aus dem Sprachordner (überschreibt einzelne Einträge).</summary>
+    private static void Load(string lang)
+    {
+        OwnEntries = 0;
+        var builtIn = ReadEmbedded(lang);
+        if (builtIn != null) { ResourceFound = true; Parse(builtIn, false); }
+        var own = ExternalDir == null ? null : Path.Combine(ExternalDir, lang + ".txt");
+        if (own != null && File.Exists(own))
+        {
+            try { OwnEntries = Parse(File.ReadAllText(own), true); }
+            catch (Exception ex) { LastError = "Eigene Sprachdatei: " + ex.Message; }
+        }
+        else if (builtIn == null) LastError = "Keine Sprachdatei für „" + lang + "“";
+    }
+
+    private static int Parse(string content, bool own)
+    {
+        int n = 0;
+        using var r = new StringReader(content);
         string line;
         while ((line = r.ReadLine()) != null)
         {
@@ -154,13 +269,17 @@ public static class Loc
             if (tab <= 0) continue;
             var de = line[..tab].Replace("\\n", "\n");
             var en = line[(tab + 1)..].Replace("\\n", "\n");
+            if (en.Trim().Length == 0) continue;   // noch nicht übersetzt (z. B. aus fehlend-en.txt kopiert)
+            n++;
             if (de.Contains("{0}"))
             {
-                // Platzhalter → Regex; das längste feste Stück dient als schneller Vorfilter
+                // Platzhalter → Regex; das längste feste Stück dient als schneller Vorfilter (eigene Einträge zuerst)
                 var parts = Regex.Split(de, @"\{\d\}");
                 var rx = "^" + string.Concat(Regex.Split(de, @"(\{\d\})").Select(p =>
                     Regex.IsMatch(p, @"^\{\d\}$") ? $"(?<p{p[1]}>.*?)" : Regex.Escape(p))) + "$";
-                Patterns.Add((new Regex(rx, RegexOptions.Singleline | RegexOptions.Compiled), parts.OrderByDescending(p => p.Length).First(), en));
+                var entry = (new Regex(rx, RegexOptions.Singleline | RegexOptions.Compiled), parts.OrderByDescending(p => p.Length).First(), en);
+                if (own) { Patterns.RemoveAll(x => x.Rx.ToString() == rx); Patterns.Insert(0, entry); }
+                else Patterns.Add(entry);
                 // „Text: {0}“ bzw. „Text {0}“ → auch „Text:“/„Text“ allein (für zusammengesetzte Meldungen)
                 foreach (var t in new[] { " {0}", "\n{0}", "\n\n{0}" })
                 {
@@ -170,6 +289,78 @@ public static class Loc
             }
             else Exact[de] = en;
         }
+        return n;
+    }
+
+    // ------------------------------------------------------------ fehlende Übersetzungen notieren
+
+    private static readonly ConcurrentDictionary<string, byte> MissingSet = new(StringComparer.Ordinal);
+
+    /// <summary>Liefert Texte aus den gespeicherten Daten (Gerätenamen, Beschreibungen …), die nicht als „fehlend“ gelten.</summary>
+    public static Func<IEnumerable<string>> DataTexts { get; set; }
+
+    /// <summary>Anzahl der in dieser Sitzung notierten Texte ohne Übersetzung.</summary>
+    public static int MissingCount => MissingSet.Count;
+
+    private static void NoteMissing(string text)
+    {
+        if (!IsTranslating || text.Length < 2 || text.Length > 200 || MissingSet.Count > 5000) return;
+        if (!text.Any(char.IsLower) || text.Contains("://") || text.Contains('\\') || text.Contains('@')) return;
+        if (Regex.IsMatch(text, @"\.[A-Za-z0-9]{2,4}$") && !text.Contains(' ')) return;      // Dateiname
+        MissingSet.TryAdd(text, 0);
+    }
+
+    private static string MissingFile => ExternalDir == null ? null : Path.Combine(ExternalDir, "fehlend-" + Current + ".txt");
+
+    /// <summary>
+    /// Notierte Texte ohne Übersetzung in „Localization\fehlend-&lt;code&gt;.txt“ schreiben: bereits vorhandene Zeilen bleiben,
+    /// inzwischen übersetzte fallen weg, Daten (Gerätenamen, Beschreibungen …) werden ausgefiltert.
+    /// </summary>
+    public static void FlushMissing()
+    {
+        var file = MissingFile;
+        if (file == null || !IsTranslating) return;
+        try
+        {
+            var data = new HashSet<string>(StringComparer.Ordinal);
+            try
+            {
+                foreach (var d in DataTexts?.Invoke() ?? Enumerable.Empty<string>())
+                {
+                    if (string.IsNullOrWhiteSpace(d)) continue;
+                    data.Add(d.Trim());
+                    foreach (var part in Regex.Split(d, @"\r?\n|  ·  | · | – |, |(?<=[.!?…])\s+")) if (part.Trim().Length > 0) data.Add(part.Trim());
+                }
+            }
+            catch { }
+            var existing = new List<string>();
+            if (File.Exists(file))
+                foreach (var line in File.ReadAllLines(file))
+                {
+                    if (line.StartsWith('#') || line.Length == 0) continue;
+                    var key = line.Split('\t')[0].Replace("\\n", "\n");
+                    if (TranslateCoreNoNote(key) == key && !data.Contains(key)) existing.Add(key);
+                }
+            var all = existing.Concat(MissingSet.Keys.Where(k => !data.Contains(k.Trim()) && TranslateCoreNoNote(k) == k))
+                .Select(k => k.Trim()).Where(k => k.Length > 1).Distinct(StringComparer.Ordinal)
+                .OrderBy(k => k, StringComparer.CurrentCultureIgnoreCase).ToList();
+            var header = $"# Texte ohne Übersetzung ({Current}) – rechte Spalte nach dem Tabulator ergänzen und die Zeilen in {Current}.txt kopieren.\n" +
+                         "# Gerätenamen, Beschreibungen und andere eigene Daten sind ausgefiltert; was trotzdem keine Übersetzung braucht, einfach löschen.\n";
+            var content = header + string.Concat(all.Select(k => k.Replace("\n", "\\n") + "\t\n"));
+            if (!File.Exists(file) || File.ReadAllText(file) != content)
+            {
+                Directory.CreateDirectory(ExternalDir);
+                File.WriteAllText(file, content);
+            }
+        }
+        catch (Exception ex) { Log("fehlend: " + ex.Message); }
+    }
+
+    private static bool _noNote;
+    private static string TranslateCoreNoNote(string text)
+    {
+        _noNote = true;
+        try { return TranslateCore(text); } finally { _noNote = false; }
     }
 
     /// <summary>Text übersetzen (bei Deutsch unverändert). Unbekannte Texte bleiben, wie sie sind.</summary>
@@ -234,6 +425,9 @@ public static class Loc
             var tr = sentences.Select(T).ToArray();
             if (!tr.SequenceEqual(sentences)) return string.Join(" ", tr);
         }
+        // nur unteilbare Texte notieren (Teile mehrteiliger Texte werden einzeln notiert)
+        if (!_noNote && sentences.Length <= 1 && !new[] { "\n", " · ", " – " }.Any(x => text.Contains(x, StringComparison.Ordinal)))
+            NoteMissing(text.Trim());
         return text;
     }
 

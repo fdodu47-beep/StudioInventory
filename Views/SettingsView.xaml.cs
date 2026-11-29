@@ -21,12 +21,14 @@ public partial class SettingsView : UserControl
         BuildShops();
         _langReady = false;
         LanguageBox.ItemsSource = Loc.Languages.Select(l => new LangChoice(l.Code, l.Name)).ToList();
-        LanguageBox.SelectedIndex = Math.Max(0, Array.FindIndex(Loc.Languages, l => l.Code == Loc.Current));
+        var langs = Loc.Languages.ToList();
+        LanguageBox.SelectedIndex = Math.Max(0, langs.FindIndex(l => l.Code == Loc.Current));
         var regions = new List<LangChoice> { new("", Loc.T("Automatisch (passend zur Sprache)")) };
         regions.AddRange(Fmt.Regions.Select(r => new LangChoice(r.Code, r.Name)));
         RegionBox.ItemsSource = regions;
         RegionBox.SelectedIndex = Math.Max(0, regions.FindIndex(r => r.Code == Loc.SavedRegion));
         LanguageStatus.Text = "Aktiv: " + Loc.Status;
+        MissingInfo.Text = Loc.IsTranslating && Loc.MissingCount > 0 ? Loc.N(Loc.MissingCount, "{0} Text ohne Übersetzung notiert", "{0} Texte ohne Übersetzung notiert") : "";
         _langReady = true;
 
         ModelBox.ItemsSource = AppSettings.Models.Select(m => m.Label).ToList();
@@ -453,6 +455,21 @@ public partial class SettingsView : UserControl
     private sealed record LangChoice(string Code, string Name) { public override string ToString() => Name; }
 
     private bool _langReady;
+
+    private void ReloadLanguage_Click(object sender, RoutedEventArgs e)
+    {
+        Loc.FlushMissing();
+        Loc.Reload();
+        Dispatcher.BeginInvoke(new Action(() => MainWindow.Rebuild(MainWindow.Page.Settings)));
+    }
+
+    private void OpenLanguageFolder_Click(object sender, RoutedEventArgs e)
+    {
+        Loc.FlushMissing();
+        var dir = Loc.ExternalDir ?? System.IO.Path.Combine(FileLibrary.ProjectRoot, "Localization");
+        System.IO.Directory.CreateDirectory(dir);
+        Shell.Open(dir);
+    }
 
     /// <summary>Sprache oder Region gewählt: sofort umschalten, Hauptfenster baut sich neu auf (kein Neustart).</summary>
     private void Language_Changed(object sender, SelectionChangedEventArgs e)

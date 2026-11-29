@@ -228,6 +228,32 @@ UPDATE devices SET updated_at=$a WHERE id=$d;",
         return list;
     }
 
+    /// <summary>Eigene Texte aus der Datenbank (Namen, Beschreibungen, Notizen …) – gelten nicht als fehlende Übersetzungen.</summary>
+    public IEnumerable<string> GetDataTexts()
+    {
+        var list = new List<string>();
+        using var c = Open();
+        foreach (var sql in new[]
+        {
+            "SELECT name FROM devices", "SELECT manufacturer FROM devices", "SELECT inventory_id FROM devices",
+            "SELECT description FROM devices", "SELECT notes FROM devices", "SELECT spec_value FROM device_specs",
+            "SELECT title FROM device_documents", "SELECT name FROM software", "SELECT manufacturer FROM software",
+            "SELECT notes FROM software", "SELECT version FROM software", "SELECT title FROM software_documents",
+            "SELECT title FROM sounds", "SELECT notes FROM sounds", "SELECT component FROM device_firmware",
+            "SELECT version FROM device_firmware", "SELECT title FROM device_links"
+        })
+        {
+            try
+            {
+                using var cmd = Cmd(c, null, sql);
+                using var r = cmd.ExecuteReader();
+                while (r.Read()) if (!r.IsDBNull(0)) list.Add(r.GetValue(0)?.ToString() ?? "");
+            }
+            catch { /* Tabelle/Spalte fehlt – egal */ }
+        }
+        return list;
+    }
+
     private static long? NLong(SqliteDataReader r, string col)
     {
         int o = r.GetOrdinal(col);

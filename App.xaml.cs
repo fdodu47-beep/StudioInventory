@@ -46,6 +46,16 @@ public partial class App : Application
         }
 
         InstanceLock.Acquire(Db.DataDir);
+        // eigene Übersetzungen aus Projektordner\Localization (gilt auf allen Rechnern)
+        try
+        {
+            Loc.DataTexts = Db.GetDataTexts;
+            Loc.UseFolder(System.IO.Path.Combine(FileLibrary.ProjectRoot, "Localization"));
+            var flush = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(2) };
+            flush.Tick += (_, _) => Loc.FlushMissing();
+            flush.Start();
+        }
+        catch { /* Übersetzung bleibt bei den eingebauten Texten */ }
         BackupService.MigrateFolder();
         WarnAboutConflicts(Db.DataDir);
         InitFileLibrary();
@@ -55,6 +65,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        try { Loc.FlushMissing(); } catch { }
         if (Db != null && !SkipAutoBackup) BackupService.AutoBackupOnExit();
         InstanceLock.Release();
         SqliteConnection.ClearAllPools();

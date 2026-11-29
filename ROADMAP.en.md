@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 29.11.2026 · current version: 1.24.0 · German version: `ROADMAP.md`
+As of 29.11.2026 · current version: 1.25.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -73,6 +73,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
+- [x] Own translations and new languages via the Localization folder, list of missing translations, "Reload translations" (1.25.0)
 - [x] Internationalisation (i18n/l10n) using the gettext approach: one language file per language (de.txt = template), dates/numbers/prices by region (DE, UK, US), singular/plural, switching language and region without a restart, PDFs and ad texts in the selected language (1.24.0)
 - [x] Files reorganised: page "Files" with documents, firmware (with update files and version detection), software & drivers (several devices per software), sounds & presets with notes; automatic conversion (1.23.0)
 - [x] Shop fetch via the Edge engine when a shop blocks bots (Music Store), more shops suggested (1.22.2)

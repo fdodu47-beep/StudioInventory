@@ -1344,3 +1344,11 @@ Nur Abholung.	Nur Abholung.
 Versand möglich, die Versandkosten trägt der Käufer.	Versand möglich, die Versandkosten trägt der Käufer.
 Abholung oder Versand (Versandkosten trägt der Käufer).	Abholung oder Versand (Versandkosten trägt der Käufer).
 Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme.	Privatverkauf unter Ausschluss jeglicher Sachmängelhaftung, keine Rücknahme.
+Übersetzungen neu laden	Übersetzungen neu laden
+Eigene Sprachdateien aus dem Ordner Localization neu einlesen – ohne Neustart	Eigene Sprachdateien aus dem Ordner Localization neu einlesen – ohne Neustart
+Ordner Localization öffnen	Ordner Localization öffnen
+Eigene Übersetzungen (z. B. en.txt), neue Sprachen und die Liste fehlender Texte	Eigene Übersetzungen (z. B. en.txt), neue Sprachen und die Liste fehlender Texte
+{0} Text ohne Übersetzung notiert	{0} Text ohne Übersetzung notiert
+{0} Texte ohne Übersetzung notiert	{0} Texte ohne Übersetzung notiert
+{0} eigene	{0} eigene
+Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner.	Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner.
