@@ -25,6 +25,21 @@ public partial class HelpView : UserControl
         Render();
     }
 
+    /// <summary>Abschnitt anzeigen (z. B. wenn F1 im offenen Hilfe-Fenster erneut gedrückt wird).</summary>
+    public void ShowSection(string section)
+    {
+        if (string.IsNullOrEmpty(section) || !_sections.Any(s => s.Id == section)) return;
+        _current = section;
+        SearchBox.Text = "";
+        Render();
+    }
+
+    /// <summary>Im eigenen Fenster: Abstände ohne die Titelleiste des Hauptfensters.</summary>
+    public void UseWindowLayout()
+    {
+        if (Content is Grid g) g.Margin = new Thickness(30, 14, 30, 24);
+    }
+
     private HelpContent.Style ScreenStyle() => new()
     {
         Text = (Brush)FindResource("TextBrush"),

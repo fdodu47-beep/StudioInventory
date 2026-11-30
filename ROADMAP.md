@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 29.11.2026 · aktuelle Version: 1.27.0 · English version: `ROADMAP.en.md`
+Stand: 29.11.2026 · aktuelle Version: 1.28.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -74,6 +74,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Hilfe per F1 im eigenen Fenster, Deckblatt für das PDF-Handbuch (1.28.0)
 - [x] Mehrere Installer je Software mit Plattform-Erkennung (Windows, macOS, Linux), passende Installer in der Checkliste Neuinstallation (1.27.0)
 - [x] Eingebaute Hilfe (F1) und PDF-Handbuch; Sprachen Französisch und Niederländisch (1.26.0)
 - [x] Eigene Übersetzungen und neue Sprachen über den Ordner Localization, Liste fehlender Übersetzungen, „Übersetzungen neu laden“ (1.25.0)

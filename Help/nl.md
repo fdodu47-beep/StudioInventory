@@ -1,6 +1,6 @@
 # FU Studio Inventar – Handleiding
 
-FU Studio Inventar beheert je thuisstudio: apparaten, software, bestanden, bekabeling en waarden. Deze handleiding beschrijft alle onderdelen van het programma. In het programma opent **F1** het hoofdstuk bij de pagina waarop je bent.
+FU Studio Inventar beheert je thuisstudio: apparaten, software, bestanden, bekabeling en waarden. Deze handleiding beschrijft alle onderdelen van het programma. In het programma opent **F1** de help in een apart venster bij het hoofdstuk van de pagina waarop je bent.
 
 ## Aan de slag {#start}
 
@@ -152,7 +152,7 @@ Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals
 
 ## Tips en sneltoetsen {#tips}
 
-- **F1:** hulp bij de huidige pagina.
+- **F1:** hulp bij de huidige pagina in een apart venster (blijft naast het programma open; Esc sluit het).
 - **Ctrl+V** in de apparaatdetails: afbeelding uit het klembord plakken.
 - Sleep **afbeeldingen uit de browser** direct op het afbeeldingsvlak van een apparaat.
 - Datumvelden accepteren ook korte vormen zoals „04-2025” of „2025”; het kalendersymbool opent de datumkiezer.

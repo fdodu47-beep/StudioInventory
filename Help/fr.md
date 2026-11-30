@@ -1,6 +1,6 @@
 # FU Studio Inventar – Manuel d'utilisation
 
-FU Studio Inventar gère ton home studio : appareils, logiciels, fichiers, câblage et valeurs. Ce manuel décrit toutes les parties du programme. Dans le programme, **F1** ouvre la section correspondant à la page affichée.
+FU Studio Inventar gère ton home studio : appareils, logiciels, fichiers, câblage et valeurs. Ce manuel décrit toutes les parties du programme. Dans le programme, **F1** ouvre l'aide dans une fenêtre séparée, à la section correspondant à la page affichée.
 
 ## Premiers pas {#start}
 
@@ -152,7 +152,7 @@ Les fichiers se trouvent dans des dossiers à côté du dossier de données : **
 
 ## Astuces et raccourcis {#tips}
 
-- **F1 :** aide pour la page actuelle.
+- **F1 :** aide pour la page actuelle dans une fenêtre séparée (reste ouverte à côté du programme ; Échap la ferme).
 - **Ctrl+V** dans les détails d'un appareil : coller une image du presse-papiers.
 - Glisse des **images depuis le navigateur** directement sur la zone d'images d'un appareil.
 - Les champs de date acceptent aussi des formes courtes comme « 04/2025 » ou « 2025 » ; l'icône calendrier ouvre le sélecteur de date.

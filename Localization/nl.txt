@@ -1337,3 +1337,8 @@ Installer ({0}) starten / öffnen	Installatiebestand ({0}) starten / openen
 Installer ({0}) im Explorer anzeigen	Installatiebestand ({0}) in Verkenner tonen
 {0} weitere Installer in die Installer-Liste übernommen	{0} extra installatiebestanden overgenomen in de lijst
 Installer	Installatiebestand
+# --- 1.28.0 Hilfe-Fenster, Deckblatt
+Inhalt	Inhoud
+Inventarverwaltung für das Homestudio	Inventarisbeheer voor de thuisstudio
+Geräte · Software · Dateien · Studio-Plan · Werte	Apparaten · Software · Bestanden · Studioplan · Waarden
+Hilfe – FU Studio Inventar	Help – FU Studio Inventar

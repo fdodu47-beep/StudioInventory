@@ -2,6 +2,14 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.28.0 – 30.11.2026
+- **Hilfe im eigenen Fenster:** **F1** öffnet die Hilfe jetzt in einem eigenen, frei verschieb- und vergrößerbaren
+  Fenster beim Abschnitt zur aktuellen Seite. Es bleibt neben dem Programm offen; ein weiteres F1 springt im selben Fenster
+  zum passenden Abschnitt, **Esc** schließt es. Der Menüpunkt „Hilfe“ zeigt die Hilfe weiterhin im Hauptfenster.
+- **Deckblatt für das PDF-Handbuch:** Programmsymbol, Name, „Handbuch“ mit Untertitel, Version, Datum und Sprache;
+  danach folgen Inhaltsverzeichnis und Kapitel. Die Vorschau öffnet sich über dem Hilfe-Fenster, wenn das Handbuch von
+  dort erstellt wird.
+
 ## 1.27.0 – 29.11.2026
 - **Installer je Plattform:** Eine Software kann jetzt beliebig viele Installer haben, z. B. Windows und macOS.
   - Im Bearbeiten-Fenster ersetzt eine **Installer-Liste** das bisherige Einzelfeld („Installer hinzufügen …“, mehrere

@@ -1,6 +1,6 @@
 # FU Studio Inventar – User manual
 
-FU Studio Inventar manages your home studio: devices, software, files, wiring and values. This manual explains every part of the program. In the program, **F1** opens the section for the page you are on.
+FU Studio Inventar manages your home studio: devices, software, files, wiring and values. This manual explains every part of the program. In the program, **F1** opens the help in a separate window at the section for the page you are on.
 
 ## Getting started {#start}
 
@@ -152,7 +152,7 @@ Files are kept in folders next to the data folder: **Rechnungen (invoices), Manu
 
 ## Tips & shortcuts {#tips}
 
-- **F1:** help for the current page.
+- **F1:** help for the current page in a separate window (stays open next to the program; Esc closes it).
 - **Ctrl+V** in the device details: paste an image from the clipboard.
 - Drag **images from the browser** straight onto a device's image area.
 - Date fields also accept short forms such as "04/2025" or "2025"; the calendar icon opens the date picker.

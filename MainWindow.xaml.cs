@@ -27,13 +27,15 @@ public partial class MainWindow : Window
         {
             (ContentHost.Content as DeviceDetailView)?.SaveNotesIfDirty();
             SaveBounds();
+            HelpWindow.CloseIfOpen();
         };
         NavOverview.IsChecked = true;
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key != System.Windows.Input.Key.F1) return;
             e.Handled = true;
-            OpenHelp(ContentHost.Content is DeviceDetailView ? "details" : HelpContent.SectionFor(_page));
+            // F1: Hilfe im eigenen Fenster, beim Abschnitt zur aktuellen Seite
+            HelpWindow.ShowSection(ContentHost.Content is DeviceDetailView ? "details" : HelpContent.SectionFor(_page));
         };
     }
 

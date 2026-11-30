@@ -1337,3 +1337,8 @@ Installer ({0}) starten / öffnen	Lancer / ouvrir l'installeur ({0})
 Installer ({0}) im Explorer anzeigen	Afficher l'installeur ({0}) dans l'Explorateur
 {0} weitere Installer in die Installer-Liste übernommen	{0} installeurs supplémentaires repris dans la liste des installeurs
 Installer	Installeur
+# --- 1.28.0 Hilfe-Fenster, Deckblatt
+Inhalt	Sommaire
+Inventarverwaltung für das Homestudio	Gestion d'inventaire pour le home studio
+Geräte · Software · Dateien · Studio-Plan · Werte	Appareils · Logiciels · Fichiers · Plan du studio · Valeurs
+Hilfe – FU Studio Inventar	Aide – FU Studio Inventar

@@ -1,6 +1,6 @@
 # FU Studio Inventar – Handbuch
 
-FU Studio Inventar verwaltet dein Homestudio: Geräte, Software, Dateien, Verkabelung und Werte. Dieses Handbuch erklärt alle Bereiche des Programms. In der Hilfe öffnet **F1** jeweils den Abschnitt zur Seite, auf der du gerade bist.
+FU Studio Inventar verwaltet dein Homestudio: Geräte, Software, Dateien, Verkabelung und Werte. Dieses Handbuch erklärt alle Bereiche des Programms. Im Programm öffnet **F1** die Hilfe in einem eigenen Fenster beim Abschnitt zur Seite, auf der du gerade bist.
 
 ## Erste Schritte {#start}
 
@@ -152,7 +152,7 @@ Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software
 
 ## Tipps & Tastenkürzel {#tips}
 
-- **F1:** Hilfe zur aktuellen Seite.
+- **F1:** Hilfe zur aktuellen Seite in einem eigenen Fenster (bleibt neben dem Programm offen; Esc schließt es).
 - **Strg+V** in den Gerätedetails: Bild aus der Zwischenablage einfügen.
 - **Bilder aus dem Browser** direkt auf die Bildfläche eines Geräts ziehen.
 - Datumsfelder akzeptieren auch Kurzformen wie „04.2025“ oder „2025“; das Kalendersymbol öffnet die Datumsauswahl.

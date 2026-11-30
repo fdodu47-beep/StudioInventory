@@ -490,7 +490,8 @@ public static class PdfExporter
         var doc = NewDocument();
         Loc.SetSkip(doc, true);   // Text liegt bereits in der gewählten Sprache vor
         var v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "";
-        doc.Blocks.Add(Header(title, $"Version {v}  ·  {Fmt.Date(DateTime.Now)}"));
+        AddManualCover(doc, title, v);
+        doc.Blocks.Add(new Paragraph(new Run(Loc.T("Inhalt"))) { BreakPageBefore = true, FontSize = 24, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 10) });
         var st = new HelpContent.Style { Text = Ink, Muted = Muted, Accent = Accent, Font = new FontFamily("Segoe UI"), Size = 11.5 };
         if (intro.Length > 0) HelpContent.AddLines(doc, intro.Split('\n'), st);
         // Inhaltsverzeichnis
@@ -501,6 +502,55 @@ public static class PdfExporter
         HelpContent.AddSections(doc, sections, st);
         doc.Blocks.Add(new Paragraph(new Run($"FU Studio Inventar {v}")) { FontSize = 9, Foreground = Muted, Margin = new Thickness(0, 24, 0, 0) });
         Print(doc, title);
+    }
+
+    /// <summary>Deckblatt des Handbuchs: Programmsymbol, Name, „Handbuch“, Untertitel, Version und Datum.</summary>
+    private static void AddManualCover(FlowDocument doc, string title, string version)
+    {
+        // „FU Studio Inventar – Handbuch“ → Name und Untertitel
+        var parts = title.Split(new[] { " – ", " - " }, 2, StringSplitOptions.None);
+        var name = parts[0].Trim();
+        var sub = parts.Length > 1 ? parts[1].Trim() : Loc.T("Handbuch");
+
+        doc.Blocks.Add(new Paragraph { Margin = new Thickness(0, 110, 0, 0), FontSize = 1 });
+        try
+        {
+            var bmp = new System.Windows.Media.Imaging.BitmapImage();
+            bmp.BeginInit();
+            bmp.UriSource = new Uri("pack://application:,,,/Assets/app.png");
+            bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+            bmp.EndInit();
+            bmp.Freeze();
+            doc.Blocks.Add(new BlockUIContainer(new Image { Source = bmp, Width = 128, Height = 128, Stretch = Stretch.Uniform })
+                { Margin = new Thickness(0, 0, 0, 26) });
+        }
+        catch { /* ohne Symbol */ }
+
+        doc.Blocks.Add(new Paragraph(new Run(name))
+        {
+            TextAlignment = TextAlignment.Center, FontSize = 40, FontWeight = FontWeights.SemiBold, Foreground = Ink, Margin = new Thickness(0)
+        });
+        doc.Blocks.Add(new BlockUIContainer(new Border { Width = 96, Height = 5, CornerRadius = new CornerRadius(2.5), Background = Accent })
+            { Margin = new Thickness(0, 18, 0, 18) });
+        doc.Blocks.Add(new Paragraph(new Run(sub))
+        {
+            TextAlignment = TextAlignment.Center, FontSize = 24, Foreground = Accent, Margin = new Thickness(0)
+        });
+        doc.Blocks.Add(new Paragraph(new Run(Loc.T("Inventarverwaltung für das Homestudio")))
+        {
+            TextAlignment = TextAlignment.Center, FontSize = 13.5, Foreground = Muted, Margin = new Thickness(0, 10, 0, 0)
+        });
+        doc.Blocks.Add(new Paragraph(new Run(Loc.T("Geräte · Software · Dateien · Studio-Plan · Werte")))
+        {
+            TextAlignment = TextAlignment.Center, FontSize = 11.5, Foreground = Muted, Margin = new Thickness(0, 4, 0, 0)
+        });
+
+        var foot = new Section { Margin = new Thickness(60, 330, 60, 0), BorderBrush = Line, BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 12, 0, 0) };
+        foot.Blocks.Add(new Paragraph(new Run($"Version {version}  ·  {Fmt.Date(DateTime.Now)}  ·  {Loc.Languages.FirstOrDefault(l => l.Code == Loc.Current).Name ?? Loc.Current}"))
+        {
+            TextAlignment = TextAlignment.Center, FontSize = 11, Foreground = Muted, Margin = new Thickness(0)
+        });
+        doc.Blocks.Add(foot);
     }
 
     // ------------------------------------------------------------------
@@ -595,7 +645,9 @@ public static class PdfExporter
         bool skip = Loc.GetSkip(doc);
         Loc.TranslateDocument(doc);
         if (!skip) jobName = Loc.T(jobName);
-        var owner = Application.Current?.MainWindow; // Hauptfenster: Dialoge, die den Export auslösen, dürfen sich danach schließen
+        // Hauptfenster: Dialoge, die den Export auslösen, dürfen sich danach schließen; aus dem Hilfe-Fenster: über diesem
+        var owner = (Window)Application.Current?.Windows.OfType<Views.HelpWindow>().FirstOrDefault(h => h.IsActive)
+                    ?? Application.Current?.MainWindow;
         var w = new Views.PdfPreviewWindow(doc, jobName);
         if (owner != null && owner.IsVisible) w.Owner = owner;
         w.Show();
