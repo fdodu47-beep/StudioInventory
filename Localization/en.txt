@@ -1397,3 +1397,61 @@ Inhalt	Contents
 Inventarverwaltung für das Homestudio	Inventory management for the home studio
 Geräte · Software · Dateien · Studio-Plan · Werte	Devices · Software · Files · Studio plan · Values
 Hilfe – FU Studio Inventar	Help – FU Studio Inventar
+# --- 1.28.0 Datenqualität, zweites Sicherungsziel
+Ohne Seriennummer	Without serial number
+Ohne Kaufbeleg	Without receipt
+Ohne Bild	Without image
+Ohne Kaufpreis oder Kaufdatum	Without purchase price or date
+Fehlende Dateien	Missing files
+Mögliche doppelte Einträge	Possible duplicate entries
+Geräte im Inventar ohne Seriennummer – wichtig für Versicherung und Diebstahl.	Devices in the inventory without a serial number – important for insurance and theft.
+Geräte im Inventar ohne Rechnung als Dokument.	Devices in the inventory without an invoice as document.
+Geräte im Inventar oder auf der Wishlist ohne Bild.	Devices in the inventory or on the wishlist without an image.
+Geräte im Inventar ohne Kaufpreis oder ohne Kaufdatum.	Devices in the inventory without purchase price or purchase date.
+Verweise auf Dateien, die es nicht mehr gibt (Bilder, Dokumente, Firmware, Sounds, Installer).	References to files that no longer exist (images, documents, firmware, sounds, installers).
+Gleiche Seriennummer oder gleicher Hersteller und Name – bei mehreren gleichen Modulen ausblenden.	Same serial number or same manufacturer and name – hide it if you own several identical modules.
+Kaufpreis und Kaufdatum fehlen	Purchase price and date missing
+Kaufpreis fehlt	Purchase price missing
+Kaufdatum fehlt	Purchase date missing
+Bild von {0}	Image of {0}
+Dokument von {0}	Document of {0}
+Firmware-Datei von {0}	Firmware file of {0}
+Sound/Preset von {0}	Sound/preset of {0}
+Installer von {0}	Installer of {0}
+gleiche Seriennummer {0}	same serial number {0}
+Datenqualität prüfen	Check data quality
+Datenqualität prüfen …	Check data quality …
+Datenqualität	Data quality
+Ausgeblendete Hinweise zeigen	Show hidden notices
+Neu prüfen	Check again
+Fehler: {0}	Error: {0}
+Keine offenen Hinweise – die Daten sind vollständig.	No open notices – the data is complete.
+{0} offener Hinweis	{0} open notice
+{0} offene Hinweise	{0} open notices
+{0} ausgeblendet	{0} hidden
+„Öffnen“ zeigt das Gerät im Hauptfenster; nach dem Korrigieren aktualisiert sich die Liste.	"Open" shows the device in the main window; the list updates after you correct it.
+Alle	All
+Der Ordner existiert nicht mehr.	The folder no longer exists.
+Wieder einblenden	Show again
+Hinweis wieder anzeigen	Show the notice again
+Diesen Hinweis nicht mehr anzeigen (z. B. ein Kabel ohne Seriennummer)	Stop showing this notice (e.g. a cable without serial number)
+Zweite Sicherung seit {0} Tag nicht gelaufen	Second backup has not run for {0} day
+Zweite Sicherung seit {0} Tagen nicht gelaufen	Second backup has not run for {0} days
+Zweite Sicherung noch nicht gelaufen	Second backup has not run yet
+Ziel nicht erreichbar – ist das Laufwerk angeschlossen?	Target not reachable – is the drive connected?
+Datenbank gesichert	Database backed up
+Dateien abgebrochen (wird beim nächsten Start fortgesetzt)	Files cancelled (continues at the next start)
+{0} neue und {1} geänderte Dateien	{0} new and {1} changed files
+{0} Dateien nicht kopiert	{0} files not copied
+Zweites Sicherungsziel	Second backup target
+Zusätzliche Kopie z. B. auf einer externen Platte – Schutz, falls ein Synchronisationsfehler sich auf alle Rechner überträgt. Die Datenbank wird beim Beenden gesichert (30 datierte Stände), Bilder und Ablageordner etwa eine Minute nach dem Start im Hintergrund abgeglichen. Im Ziel wird nie etwas gelöscht; geänderte Dateien wandern vorher nach „_Ersetzt“. Das Ziel gilt nur für diesen Rechner.	Additional copy, e.g. on an external drive – protection in case a synchronisation error spreads to all computers. The database is backed up on exit (30 dated versions); images and storage folders are synchronised in the background about a minute after start. Nothing is ever deleted in the target; changed files are first moved to "_Ersetzt". The target applies to this computer only.
+Bilder und Ablageordner (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples) mitsichern	Also back up images and storage folders (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples)
+Ziel wählen …	Choose target …
+Ziel öffnen	Open target
+Ausschalten	Turn off
+Ziel auf diesem Rechner: {0}	Target on this computer: {0}
+Kein zweites Ziel eingestellt.	No second target set.
+Sicherung läuft …	Backup running …
+Zweites Sicherungsziel wählen (z. B. externe Platte)	Choose second backup target (e.g. external drive)
+Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.	The target must not be inside the project folder (or contain it) – please choose a folder on another drive, e.g. an external drive.
+Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.	Start the first backup now? The first time all files are copied – depending on the size of the storage folders this can take a while and runs in the background.

@@ -156,6 +156,7 @@
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE838;" Content="Datenordner öffnen" Click="OpenFolder_Click" />
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE9D2;" Content="Sicherung &amp; Export" Margin="12,0,0,0" Click="Stats_Click" />
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE9F9;" Content="Online-Protokoll öffnen" Margin="12,0,0,0" Click="OpenLog_Click" />
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE9D9;" Content="Datenqualität prüfen …" Margin="12,0,0,0" Click="DataQuality_Click" />
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -239,6 +240,28 @@
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE74E;" Content="Jetzt sichern" Margin="0,0,12,0" Click="BackupNow_Click" />
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE7A7;" Content="Aus Sicherung wiederherstellen …" Margin="0,0,12,0" Click="Restore_Click" />
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE838;" Content="Sicherungsordner öffnen" Click="OpenBackupFolder_Click" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Zweites Sicherungsziel -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xEDA2;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="Zweites Sicherungsziel" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20"
+                               Text="Zusätzliche Kopie z. B. auf einer externen Platte – Schutz, falls ein Synchronisationsfehler sich auf alle Rechner überträgt. Die Datenbank wird beim Beenden gesichert (30 datierte Stände), Bilder und Ablageordner etwa eine Minute nach dem Start im Hintergrund abgeglichen. Im Ziel wird nie etwas gelöscht; geänderte Dateien wandern vorher nach „_Ersetzt“. Das Ziel gilt nur für diesen Rechner." />
+                    <TextBlock x:Name="Backup2Path" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{DynamicResource TextBrush}" />
+                    <CheckBox x:Name="Backup2FilesBox" Content="Bilder und Ablageordner (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples) mitsichern"
+                              Margin="0,0,0,10" Checked="Backup2Files_Changed" Unchecked="Backup2Files_Changed" />
+                    <TextBlock x:Name="Backup2Info" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                    <WrapPanel>
+                        <Button Style="{StaticResource PrimaryButton}" Tag="&#xE8DE;" Content="Ziel wählen …" Margin="0,0,12,0" Click="Backup2Choose_Click" />
+                        <Button x:Name="Backup2NowButton" Style="{StaticResource SecondaryButton}" Tag="&#xE74E;" Content="Jetzt sichern" Margin="0,0,12,0" Click="Backup2Now_Click" />
+                        <Button x:Name="Backup2OpenButton" Style="{StaticResource SecondaryButton}" Tag="&#xE838;" Content="Ziel öffnen" Margin="0,0,12,0" Click="Backup2Open_Click" />
+                        <Button x:Name="Backup2OffButton" Style="{StaticResource SecondaryButton}" Tag="&#xE711;" Content="Ausschalten" Click="Backup2Off_Click" />
                     </WrapPanel>
                 </StackPanel>
             </Border>

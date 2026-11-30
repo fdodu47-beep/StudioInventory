@@ -1342,3 +1342,61 @@ Inhalt	Sommaire
 Inventarverwaltung für das Homestudio	Gestion d'inventaire pour le home studio
 Geräte · Software · Dateien · Studio-Plan · Werte	Appareils · Logiciels · Fichiers · Plan du studio · Valeurs
 Hilfe – FU Studio Inventar	Aide – FU Studio Inventar
+# --- 1.28.0 Datenqualität, zweites Sicherungsziel
+Ohne Seriennummer	Sans numéro de série
+Ohne Kaufbeleg	Sans justificatif d'achat
+Ohne Bild	Sans image
+Ohne Kaufpreis oder Kaufdatum	Sans prix ou date d'achat
+Fehlende Dateien	Fichiers manquants
+Mögliche doppelte Einträge	Doublons possibles
+Geräte im Inventar ohne Seriennummer – wichtig für Versicherung und Diebstahl.	Appareils de l'inventaire sans numéro de série – important pour l'assurance et en cas de vol.
+Geräte im Inventar ohne Rechnung als Dokument.	Appareils de l'inventaire sans facture en document.
+Geräte im Inventar oder auf der Wishlist ohne Bild.	Appareils de l'inventaire ou de la liste de souhaits sans image.
+Geräte im Inventar ohne Kaufpreis oder ohne Kaufdatum.	Appareils de l'inventaire sans prix ou sans date d'achat.
+Verweise auf Dateien, die es nicht mehr gibt (Bilder, Dokumente, Firmware, Sounds, Installer).	Références à des fichiers qui n'existent plus (images, documents, firmware, sons, installeurs).
+Gleiche Seriennummer oder gleicher Hersteller und Name – bei mehreren gleichen Modulen ausblenden.	Même numéro de série ou même fabricant et nom – à masquer si tu possèdes plusieurs modules identiques.
+Kaufpreis und Kaufdatum fehlen	Prix et date d'achat manquants
+Kaufpreis fehlt	Prix d'achat manquant
+Kaufdatum fehlt	Date d'achat manquante
+Bild von {0}	Image de {0}
+Dokument von {0}	Document de {0}
+Firmware-Datei von {0}	Fichier firmware de {0}
+Sound/Preset von {0}	Son/preset de {0}
+Installer von {0}	Installeur de {0}
+gleiche Seriennummer {0}	même numéro de série {0}
+Datenqualität prüfen	Vérifier la qualité des données
+Datenqualität prüfen …	Vérifier la qualité des données …
+Datenqualität	Qualité des données
+Ausgeblendete Hinweise zeigen	Afficher les remarques masquées
+Neu prüfen	Vérifier à nouveau
+Fehler: {0}	Erreur : {0}
+Keine offenen Hinweise – die Daten sind vollständig.	Aucune remarque en suspens – les données sont complètes.
+{0} offener Hinweis	{0} remarque en suspens
+{0} offene Hinweise	{0} remarques en suspens
+{0} ausgeblendet	{0} masquée(s)
+„Öffnen“ zeigt das Gerät im Hauptfenster; nach dem Korrigieren aktualisiert sich die Liste.	« Ouvrir » affiche l'appareil dans la fenêtre principale ; la liste se met à jour après correction.
+Alle	Tous
+Der Ordner existiert nicht mehr.	Le dossier n'existe plus.
+Wieder einblenden	Réafficher
+Hinweis wieder anzeigen	Afficher à nouveau la remarque
+Diesen Hinweis nicht mehr anzeigen (z. B. ein Kabel ohne Seriennummer)	Ne plus afficher cette remarque (p. ex. un câble sans numéro de série)
+Zweite Sicherung seit {0} Tag nicht gelaufen	Deuxième sauvegarde non effectuée depuis {0} jour
+Zweite Sicherung seit {0} Tagen nicht gelaufen	Deuxième sauvegarde non effectuée depuis {0} jours
+Zweite Sicherung noch nicht gelaufen	Deuxième sauvegarde pas encore effectuée
+Ziel nicht erreichbar – ist das Laufwerk angeschlossen?	Destination inaccessible – le disque est-il branché ?
+Datenbank gesichert	Base de données sauvegardée
+Dateien abgebrochen (wird beim nächsten Start fortgesetzt)	Fichiers interrompus (reprise au prochain démarrage)
+{0} neue und {1} geänderte Dateien	{0} nouveaux et {1} fichiers modifiés
+{0} Dateien nicht kopiert	{0} fichiers non copiés
+Zweites Sicherungsziel	Deuxième destination de sauvegarde
+Zusätzliche Kopie z. B. auf einer externen Platte – Schutz, falls ein Synchronisationsfehler sich auf alle Rechner überträgt. Die Datenbank wird beim Beenden gesichert (30 datierte Stände), Bilder und Ablageordner etwa eine Minute nach dem Start im Hintergrund abgeglichen. Im Ziel wird nie etwas gelöscht; geänderte Dateien wandern vorher nach „_Ersetzt“. Das Ziel gilt nur für diesen Rechner.	Copie supplémentaire, p. ex. sur un disque externe – protection au cas où une erreur de synchronisation se propagerait à tous les ordinateurs. La base de données est sauvegardée à la fermeture (30 versions datées) ; images et dossiers de rangement sont synchronisés en arrière-plan environ une minute après le démarrage. Rien n'est jamais supprimé dans la destination ; les fichiers modifiés sont d'abord déplacés vers « _Ersetzt ». La destination ne vaut que pour cet ordinateur.
+Bilder und Ablageordner (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples) mitsichern	Sauvegarder aussi les images et les dossiers de rangement (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples)
+Ziel wählen …	Choisir la destination …
+Ziel öffnen	Ouvrir la destination
+Ausschalten	Désactiver
+Ziel auf diesem Rechner: {0}	Destination sur cet ordinateur : {0}
+Kein zweites Ziel eingestellt.	Aucune deuxième destination définie.
+Sicherung läuft …	Sauvegarde en cours …
+Zweites Sicherungsziel wählen (z. B. externe Platte)	Choisir la deuxième destination de sauvegarde (p. ex. disque externe)
+Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.	La destination ne doit pas se trouver dans le dossier du projet (ni le contenir) – choisis un dossier sur un autre disque, p. ex. un disque externe.
+Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.	Lancer la première sauvegarde maintenant ? La première fois, tous les fichiers sont copiés – selon la taille des dossiers de rangement, cela peut prendre du temps et se fait en arrière-plan.

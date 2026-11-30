@@ -504,6 +504,40 @@ public static class PdfExporter
         Print(doc, title);
     }
 
+    /// <summary>Bericht „Datenqualität“ (ab 1.28.0): offene Hinweise nach Prüfung gruppiert.</summary>
+    public static void ExportDataQuality(List<QualityIssue> issues)
+    {
+        var doc = NewDocument();
+        doc.Blocks.Add(Header("Datenqualität", Loc.N(issues.Count, "{0} offener Hinweis", "{0} offene Hinweise") + "  ·  " + Fmt.Date(DateTime.Now)));
+        if (issues.Count == 0)
+            doc.Blocks.Add(Text("Keine offenen Hinweise – die Daten sind vollständig."));
+        foreach (var g in issues.GroupBy(i => i.Check).OrderBy(g => Array.IndexOf(DataQuality.Checks, g.Key)))
+        {
+            doc.Blocks.Add(SectionTitle($"{g.Key} ({g.Count()})"));
+            doc.Blocks.Add(new Paragraph(new Run(DataQuality.Describe(g.Key))) { Foreground = Muted, FontSize = 10, Margin = new Thickness(0, 0, 0, 6) });
+            var t = new Table { CellSpacing = 0, Margin = new Thickness(0) };
+            t.Columns.Add(new TableColumn { Width = new GridLength(2, GridUnitType.Star) });
+            t.Columns.Add(new TableColumn { Width = new GridLength(3, GridUnitType.Star) });
+            var rg = new TableRowGroup();
+            foreach (var i in g)
+            {
+                var r = new TableRow();
+                var c1 = Cell(i.Title, Ink, false);
+                Loc.SetSkip(c1, true);
+                r.Cells.Add(c1);
+                var detail = string.Join("  ·  ", new[] { i.Detail, string.IsNullOrEmpty(i.Path) ? "" : FileLibrary.Relative(i.Path) }.Where(x => !string.IsNullOrWhiteSpace(x)));
+                var c2 = Cell(string.IsNullOrWhiteSpace(detail) ? "–" : detail, Muted, false);
+                Loc.SetSkip(c2, true);
+                r.Cells.Add(c2);
+                rg.Rows.Add(r);
+            }
+            t.RowGroups.Add(rg);
+            doc.Blocks.Add(t);
+        }
+        doc.Blocks.Add(Footer());
+        Print(doc, "Datenqualität");
+    }
+
     /// <summary>Deckblatt des Handbuchs: Programmsymbol, Name, „Handbuch“, Untertitel, Version und Datum.</summary>
     private static void AddManualCover(FlowDocument doc, string title, string version)
     {

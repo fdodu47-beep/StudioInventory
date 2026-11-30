@@ -1380,3 +1380,61 @@ Inhalt	Inhalt
 Inventarverwaltung für das Homestudio	Inventarverwaltung für das Homestudio
 Geräte · Software · Dateien · Studio-Plan · Werte	Geräte · Software · Dateien · Studio-Plan · Werte
 Hilfe – FU Studio Inventar	Hilfe – FU Studio Inventar
+# --- 1.28.0 Datenqualität, zweites Sicherungsziel
+Ohne Seriennummer	Ohne Seriennummer
+Ohne Kaufbeleg	Ohne Kaufbeleg
+Ohne Bild	Ohne Bild
+Ohne Kaufpreis oder Kaufdatum	Ohne Kaufpreis oder Kaufdatum
+Fehlende Dateien	Fehlende Dateien
+Mögliche doppelte Einträge	Mögliche doppelte Einträge
+Geräte im Inventar ohne Seriennummer – wichtig für Versicherung und Diebstahl.	Geräte im Inventar ohne Seriennummer – wichtig für Versicherung und Diebstahl.
+Geräte im Inventar ohne Rechnung als Dokument.	Geräte im Inventar ohne Rechnung als Dokument.
+Geräte im Inventar oder auf der Wishlist ohne Bild.	Geräte im Inventar oder auf der Wishlist ohne Bild.
+Geräte im Inventar ohne Kaufpreis oder ohne Kaufdatum.	Geräte im Inventar ohne Kaufpreis oder ohne Kaufdatum.
+Verweise auf Dateien, die es nicht mehr gibt (Bilder, Dokumente, Firmware, Sounds, Installer).	Verweise auf Dateien, die es nicht mehr gibt (Bilder, Dokumente, Firmware, Sounds, Installer).
+Gleiche Seriennummer oder gleicher Hersteller und Name – bei mehreren gleichen Modulen ausblenden.	Gleiche Seriennummer oder gleicher Hersteller und Name – bei mehreren gleichen Modulen ausblenden.
+Kaufpreis und Kaufdatum fehlen	Kaufpreis und Kaufdatum fehlen
+Kaufpreis fehlt	Kaufpreis fehlt
+Kaufdatum fehlt	Kaufdatum fehlt
+Bild von {0}	Bild von {0}
+Dokument von {0}	Dokument von {0}
+Firmware-Datei von {0}	Firmware-Datei von {0}
+Sound/Preset von {0}	Sound/Preset von {0}
+Installer von {0}	Installer von {0}
+gleiche Seriennummer {0}	gleiche Seriennummer {0}
+Datenqualität prüfen	Datenqualität prüfen
+Datenqualität prüfen …	Datenqualität prüfen …
+Datenqualität	Datenqualität
+Ausgeblendete Hinweise zeigen	Ausgeblendete Hinweise zeigen
+Neu prüfen	Neu prüfen
+Fehler: {0}	Fehler: {0}
+Keine offenen Hinweise – die Daten sind vollständig.	Keine offenen Hinweise – die Daten sind vollständig.
+{0} offener Hinweis	{0} offener Hinweis
+{0} offene Hinweise	{0} offene Hinweise
+{0} ausgeblendet	{0} ausgeblendet
+„Öffnen“ zeigt das Gerät im Hauptfenster; nach dem Korrigieren aktualisiert sich die Liste.	„Öffnen“ zeigt das Gerät im Hauptfenster; nach dem Korrigieren aktualisiert sich die Liste.
+Alle	Alle
+Der Ordner existiert nicht mehr.	Der Ordner existiert nicht mehr.
+Wieder einblenden	Wieder einblenden
+Hinweis wieder anzeigen	Hinweis wieder anzeigen
+Diesen Hinweis nicht mehr anzeigen (z. B. ein Kabel ohne Seriennummer)	Diesen Hinweis nicht mehr anzeigen (z. B. ein Kabel ohne Seriennummer)
+Zweite Sicherung seit {0} Tag nicht gelaufen	Zweite Sicherung seit {0} Tag nicht gelaufen
+Zweite Sicherung seit {0} Tagen nicht gelaufen	Zweite Sicherung seit {0} Tagen nicht gelaufen
+Zweite Sicherung noch nicht gelaufen	Zweite Sicherung noch nicht gelaufen
+Ziel nicht erreichbar – ist das Laufwerk angeschlossen?	Ziel nicht erreichbar – ist das Laufwerk angeschlossen?
+Datenbank gesichert	Datenbank gesichert
+Dateien abgebrochen (wird beim nächsten Start fortgesetzt)	Dateien abgebrochen (wird beim nächsten Start fortgesetzt)
+{0} neue und {1} geänderte Dateien	{0} neue und {1} geänderte Dateien
+{0} Dateien nicht kopiert	{0} Dateien nicht kopiert
+Zweites Sicherungsziel	Zweites Sicherungsziel
+Zusätzliche Kopie z. B. auf einer externen Platte – Schutz, falls ein Synchronisationsfehler sich auf alle Rechner überträgt. Die Datenbank wird beim Beenden gesichert (30 datierte Stände), Bilder und Ablageordner etwa eine Minute nach dem Start im Hintergrund abgeglichen. Im Ziel wird nie etwas gelöscht; geänderte Dateien wandern vorher nach „_Ersetzt“. Das Ziel gilt nur für diesen Rechner.	Zusätzliche Kopie z. B. auf einer externen Platte – Schutz, falls ein Synchronisationsfehler sich auf alle Rechner überträgt. Die Datenbank wird beim Beenden gesichert (30 datierte Stände), Bilder und Ablageordner etwa eine Minute nach dem Start im Hintergrund abgeglichen. Im Ziel wird nie etwas gelöscht; geänderte Dateien wandern vorher nach „_Ersetzt“. Das Ziel gilt nur für diesen Rechner.
+Bilder und Ablageordner (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples) mitsichern	Bilder und Ablageordner (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples) mitsichern
+Ziel wählen …	Ziel wählen …
+Ziel öffnen	Ziel öffnen
+Ausschalten	Ausschalten
+Ziel auf diesem Rechner: {0}	Ziel auf diesem Rechner: {0}
+Kein zweites Ziel eingestellt.	Kein zweites Ziel eingestellt.
+Sicherung läuft …	Sicherung läuft …
+Zweites Sicherungsziel wählen (z. B. externe Platte)	Zweites Sicherungsziel wählen (z. B. externe Platte)
+Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.	Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.
+Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.	Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.

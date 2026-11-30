@@ -17,8 +17,8 @@ La page d'accueil montre ton studio d'un coup d'œil :
 
 - **Chiffres clés :** appareils, images, liste d'envies et modules Eurorack. Un clic sur « Images des appareils » ouvre la galerie.
 - **Modifiés récemment :** les derniers appareils modifiés.
-- **Points forts de la liste d'envies, aperçu Eurorack et état des données** (p. ex. images ou liens manquants).
-- **Bandeaux d'information** pour les nouvelles factures, les nouveaux fichiers, l'entretien à faire, les renouvellements d'abonnement et les mises à jour de firmware disponibles.
+- **Points forts de la liste d'envies, aperçu Eurorack et état des données** (p. ex. images ou liens manquants). Un clic sur l'état des données ouvre « Vérifier la qualité des données ».
+- **Bandeaux d'information** pour les nouvelles factures, les nouveaux fichiers, l'entretien à faire, les renouvellements d'abonnement et les mises à jour de firmware disponibles – et quand la deuxième destination de sauvegarde n'a pas été sauvegardée depuis 14 jours.
 
 ## Appareils {#devices}
 
@@ -133,7 +133,8 @@ Les fichiers se trouvent dans des dossiers à côté du dossier de données : **
 - **Recherche IA :** saisir et tester ta propre clé API Claude ; la clé est enregistrée de façon chiffrée.
 - **Dossiers de rangement :** modifier l'emplacement des sept dossiers.
 - **Boutiques :** ajouter tes propres boutiques avec une adresse de recherche, choisir des favorites et tester la récupération des données.
-- **Données et sauvegarde :** choisir le dossier de données, afficher et restaurer les sauvegardes, définir le nombre de sauvegardes conservées.
+- **Données et sauvegarde :** choisir le dossier de données, afficher et restaurer les sauvegardes, définir le nombre de sauvegardes conservées, « Vérifier la qualité des données … ».
+- **Deuxième destination de sauvegarde :** copie supplémentaire sur un disque externe (voir « Données, synchronisation et sauvegarde »).
 
 ## Données, synchronisation et sauvegarde {#data}
 
@@ -141,6 +142,21 @@ Les fichiers se trouvent dans des dossiers à côté du dossier de données : **
 - À la fermeture, une **sauvegarde** est créée dans Data\Backups (uniquement après des modifications). La restauration se fait via les paramètres.
 - Avant les conversions importantes, le programme crée en plus sa propre sauvegarde.
 - Si le programme détecte des copies de conflit de la synchronisation, il t'avertit au démarrage.
+
+### Deuxième destination de sauvegarde
+
+- Sous Paramètres → **Deuxième destination de sauvegarde**, tu choisis un dossier hors du dossier du projet, p. ex. sur un disque externe. La destination ne vaut que pour cet ordinateur.
+- La base de données y est sauvegardée à la fermeture (état actuel et 30 versions datées). Images et dossiers de rangement sont synchronisés en arrière-plan environ une minute après le démarrage ; « Sauvegarder maintenant » lance la synchronisation tout de suite.
+- **Rien n'est jamais supprimé** dans la destination. Si un fichier disparaît du dossier du projet – p. ex. à cause d'une erreur de synchronisation –, la copie est conservée. Un fichier modifié ne remplace l'ancien qu'après le déplacement de celui-ci vers **_Ersetzt\date**.
+- Le dossier **FUStudioInventar-Sicherung** a la même structure que le dossier du projet et peut être ouvert directement comme dossier de données en cas d'urgence (Paramètres → Changer le dossier de données → le dossier Data qu'il contient).
+- Si le disque n'est pas branché, la sauvegarde est ignorée ; après 14 jours sans sauvegarde, un bandeau apparaît dans la vue d'ensemble.
+
+### Vérifier la qualité des données
+
+- Accessible depuis la vue d'ensemble (état des données) et les paramètres. Le rapport indique : appareils sans numéro de série, sans justificatif d'achat, sans prix ou date d'achat, sans image, références à des fichiers manquants et doublons possibles (même numéro de série ou même fabricant et nom).
+- Les boutons du haut filtrent par vérification. **Ouvrir** affiche l'appareil dans la fenêtre principale ; la fenêtre reste ouverte et se met à jour quand tu y reviens.
+- **Masquer** masque une remarque durablement – p. ex. pour des câbles sans numéro de série ou plusieurs modules Eurorack identiques. « Afficher les remarques masquées » les fait réapparaître.
+- **En PDF** crée le rapport des remarques en suspens.
 
 ## Langue et traductions {#language}
 

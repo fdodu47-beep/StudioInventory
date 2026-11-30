@@ -17,8 +17,8 @@ De startpagina toont je studio in één oogopslag:
 
 - **Kerncijfers:** apparaten, apparaatafbeeldingen, verlanglijst en Eurorack-modules. Een klik op „Apparaatafbeeldingen” opent de galerij.
 - **Recent bewerkt:** de laatst gewijzigde apparaten.
-- **Hoogtepunten van de verlanglijst, Eurorack-overzicht en gegevensstatus** (bijv. ontbrekende afbeeldingen of links).
-- **Meldingsbalken** verschijnen bij nieuwe facturen, nieuwe bestanden in de opslagmappen, onderhoud dat nodig is, verlengingen van abonnementen en beschikbare firmware-updates.
+- **Hoogtepunten van de verlanglijst, Eurorack-overzicht en gegevensstatus** (bijv. ontbrekende afbeeldingen of links). Een klik op de gegevensstatus opent ‘Gegevenskwaliteit controleren’.
+- **Meldingsbalken** verschijnen bij nieuwe facturen, nieuwe bestanden in de opslagmappen, onderhoud dat nodig is, verlengingen van abonnementen en beschikbare firmware-updates – en als het tweede back-updoel al 14 dagen niet is geback-upt.
 
 ## Apparaten {#devices}
 
@@ -133,7 +133,8 @@ Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals
 - **AI-onderzoek:** eigen Claude-API-sleutel invoeren en testen; de sleutel wordt versleuteld opgeslagen.
 - **Opslagmappen:** de locatie van de zeven mappen wijzigen.
 - **Winkels:** eigen winkels met zoekadres toevoegen, favorieten kiezen en het ophalen van gegevens testen.
-- **Gegevens en back-up:** gegevensmap kiezen, back-ups bekijken en terugzetten, het aantal te bewaren back-ups instellen.
+- **Gegevens en back-up:** gegevensmap kiezen, back-ups bekijken en terugzetten, het aantal te bewaren back-ups instellen, ‘Gegevenskwaliteit controleren …’.
+- **Tweede back-updoel:** extra kopie op een externe schijf (zie ‘Gegevens, synchronisatie en back-up’).
 
 ## Gegevens, synchronisatie en back-up {#data}
 
@@ -141,6 +142,21 @@ Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals
 - Bij het afsluiten wordt een **back-up** gemaakt in Data\Backups (alleen na wijzigingen). Terugzetten gaat via de instellingen.
 - Vóór grotere omzettingen maakt het programma daarnaast een eigen back-up.
 - Herkent het programma conflictkopieën van de synchronisatie, dan waarschuwt het bij het starten.
+
+### Tweede back-updoel
+
+- Onder Instellingen → **Tweede back-updoel** kies je een map buiten de projectmap, bijv. op een externe schijf. Het doel geldt alleen voor deze computer.
+- De database wordt daar bij het afsluiten geback-upt (huidige stand en 30 gedateerde versies). Afbeeldingen en opslagmappen worden ongeveer een minuut na de start op de achtergrond bijgewerkt; ‘Nu back-uppen’ start dit meteen.
+- In het doel wordt **nooit iets verwijderd**. Verdwijnt een bestand uit de projectmap – bijv. door een synchronisatiefout –, dan blijft de kopie bewaard. Een gewijzigd bestand vervangt het oude pas nadat dat naar **_Ersetzt\datum** is verplaatst.
+- De map **FUStudioInventar-Sicherung** heeft dezelfde opbouw als de projectmap en kan in noodgevallen direct als gegevensmap worden geopend (Instellingen → Gegevensmap wijzigen → de map Data daarin).
+- Is de schijf niet aangesloten, dan wordt de back-up overgeslagen; na 14 dagen zonder back-up verschijnt een melding in het overzicht.
+
+### Gegevenskwaliteit controleren
+
+- Bereikbaar via het overzicht (gegevensstatus) en de instellingen. Het rapport toont: apparaten zonder serienummer, zonder aankoopbewijs, zonder aankoopprijs of -datum, zonder afbeelding, verwijzingen naar ontbrekende bestanden en mogelijke dubbele items (zelfde serienummer of zelfde fabrikant en naam).
+- De knoppen bovenaan filteren per controle. **Openen** toont het apparaat in het hoofdvenster; het venster blijft open en wordt bijgewerkt als je terugkeert.
+- **Verbergen** verbergt een melding blijvend – bijv. voor kabels zonder serienummer of meerdere gelijke Eurorack-modules. ‘Verborgen meldingen tonen’ haalt ze terug.
+- **Als pdf** maakt het rapport van de openstaande meldingen.
 
 ## Taal en vertalingen {#language}
 

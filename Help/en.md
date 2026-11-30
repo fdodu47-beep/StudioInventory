@@ -17,8 +17,8 @@ The start page shows your studio at a glance:
 
 - **Key figures:** devices, device images, wishlist and Eurorack modules. Clicking "Device images" opens the image gallery.
 - **Recently edited:** the devices changed most recently.
-- **Wishlist highlights, Eurorack overview and data status** (e.g. missing images or links).
-- **Notice bars** appear for new invoices, new files in the storage folders, maintenance due, subscription renewals and available firmware updates.
+- **Wishlist highlights, Eurorack overview and data status** (e.g. missing images or links). Clicking the data status opens "Check data quality".
+- **Notice bars** appear for new invoices, new files in the storage folders, maintenance due, subscription renewals and available firmware updates – and when the second backup target has not been backed up for 14 days.
 
 ## Devices {#devices}
 
@@ -133,7 +133,8 @@ Files are kept in folders next to the data folder: **Rechnungen (invoices), Manu
 - **AI research:** enter and test your own Claude API key; the key is stored encrypted.
 - **Storage folders:** change the locations of the seven folders.
 - **Shops:** add your own shops with a search address, choose favourites and test the data fetch.
-- **Data & backup:** choose the data folder, view and restore backups, set the number of backups to keep.
+- **Data & backup:** choose the data folder, view and restore backups, set the number of backups to keep, "Check data quality …".
+- **Second backup target:** an additional copy on an external drive (see "Data, synchronisation & backup").
 
 ## Data, synchronisation & backup {#data}
 
@@ -141,6 +142,21 @@ Files are kept in folders next to the data folder: **Rechnungen (invoices), Manu
 - When you close the program, a **backup** is created in Data\Backups (only after changes). You restore a backup via the settings.
 - Before larger conversions, the program creates an additional backup of its own.
 - If the program detects conflict copies from the synchronisation, it warns you at start-up.
+
+### Second backup target
+
+- Under Settings → **Second backup target** you choose a folder outside the project folder, e.g. on an external drive. The target applies to this computer only.
+- The database is backed up there on exit (current version and 30 dated versions). Images and storage folders are synchronised in the background about a minute after start; "Back up now" starts it immediately.
+- **Nothing is ever deleted** in the target. If a file disappears from the project folder – e.g. through a synchronisation error – the copy is kept. A changed file only replaces the old one after the old one has been moved to **_Ersetzt\date**.
+- The folder **FUStudioInventar-Sicherung** has the same structure as the project folder and can be opened directly as data folder in an emergency (Settings → Change data folder → the Data folder inside it).
+- If the drive is not connected, the backup is skipped; after 14 days without a backup a notice appears in the overview.
+
+### Check data quality
+
+- Available from the overview (data status) and the settings. The report shows: devices without serial number, without receipt, without purchase price or date, without image, references to missing files and possible duplicate entries (same serial number or same manufacturer and name).
+- The buttons at the top filter by check. **Open** shows the device in the main window; the window stays open and updates when you return.
+- **Hide** hides a notice permanently – e.g. for cables without serial number or several identical Eurorack modules. "Show hidden notices" brings them back.
+- **As PDF** creates the report of the open notices.
 
 ## Language & translations {#language}
 

@@ -1342,3 +1342,61 @@ Inhalt	Inhoud
 Inventarverwaltung für das Homestudio	Inventarisbeheer voor de thuisstudio
 Geräte · Software · Dateien · Studio-Plan · Werte	Apparaten · Software · Bestanden · Studioplan · Waarden
 Hilfe – FU Studio Inventar	Help – FU Studio Inventar
+# --- 1.28.0 Datenqualität, zweites Sicherungsziel
+Ohne Seriennummer	Zonder serienummer
+Ohne Kaufbeleg	Zonder aankoopbewijs
+Ohne Bild	Zonder afbeelding
+Ohne Kaufpreis oder Kaufdatum	Zonder aankoopprijs of -datum
+Fehlende Dateien	Ontbrekende bestanden
+Mögliche doppelte Einträge	Mogelijke dubbele items
+Geräte im Inventar ohne Seriennummer – wichtig für Versicherung und Diebstahl.	Apparaten in de inventaris zonder serienummer – belangrijk voor verzekering en diefstal.
+Geräte im Inventar ohne Rechnung als Dokument.	Apparaten in de inventaris zonder factuur als document.
+Geräte im Inventar oder auf der Wishlist ohne Bild.	Apparaten in de inventaris of op de verlanglijst zonder afbeelding.
+Geräte im Inventar ohne Kaufpreis oder ohne Kaufdatum.	Apparaten in de inventaris zonder aankoopprijs of aankoopdatum.
+Verweise auf Dateien, die es nicht mehr gibt (Bilder, Dokumente, Firmware, Sounds, Installer).	Verwijzingen naar bestanden die niet meer bestaan (afbeeldingen, documenten, firmware, sounds, installatiebestanden).
+Gleiche Seriennummer oder gleicher Hersteller und Name – bei mehreren gleichen Modulen ausblenden.	Zelfde serienummer of zelfde fabrikant en naam – verbergen als je meerdere gelijke modules hebt.
+Kaufpreis und Kaufdatum fehlen	Aankoopprijs en -datum ontbreken
+Kaufpreis fehlt	Aankoopprijs ontbreekt
+Kaufdatum fehlt	Aankoopdatum ontbreekt
+Bild von {0}	Afbeelding van {0}
+Dokument von {0}	Document van {0}
+Firmware-Datei von {0}	Firmwarebestand van {0}
+Sound/Preset von {0}	Sound/preset van {0}
+Installer von {0}	Installatiebestand van {0}
+gleiche Seriennummer {0}	zelfde serienummer {0}
+Datenqualität prüfen	Gegevenskwaliteit controleren
+Datenqualität prüfen …	Gegevenskwaliteit controleren …
+Datenqualität	Gegevenskwaliteit
+Ausgeblendete Hinweise zeigen	Verborgen meldingen tonen
+Neu prüfen	Opnieuw controleren
+Fehler: {0}	Fout: {0}
+Keine offenen Hinweise – die Daten sind vollständig.	Geen openstaande meldingen – de gegevens zijn volledig.
+{0} offener Hinweis	{0} openstaande melding
+{0} offene Hinweise	{0} openstaande meldingen
+{0} ausgeblendet	{0} verborgen
+„Öffnen“ zeigt das Gerät im Hauptfenster; nach dem Korrigieren aktualisiert sich die Liste.	‘Openen’ toont het apparaat in het hoofdvenster; na het corrigeren wordt de lijst bijgewerkt.
+Alle	Alle
+Der Ordner existiert nicht mehr.	De map bestaat niet meer.
+Wieder einblenden	Weer tonen
+Hinweis wieder anzeigen	Melding weer tonen
+Diesen Hinweis nicht mehr anzeigen (z. B. ein Kabel ohne Seriennummer)	Deze melding niet meer tonen (bijv. een kabel zonder serienummer)
+Zweite Sicherung seit {0} Tag nicht gelaufen	Tweede back-up is al {0} dag niet uitgevoerd
+Zweite Sicherung seit {0} Tagen nicht gelaufen	Tweede back-up is al {0} dagen niet uitgevoerd
+Zweite Sicherung noch nicht gelaufen	Tweede back-up nog niet uitgevoerd
+Ziel nicht erreichbar – ist das Laufwerk angeschlossen?	Doel niet bereikbaar – is de schijf aangesloten?
+Datenbank gesichert	Database geback-upt
+Dateien abgebrochen (wird beim nächsten Start fortgesetzt)	Bestanden afgebroken (wordt bij de volgende start voortgezet)
+{0} neue und {1} geänderte Dateien	{0} nieuwe en {1} gewijzigde bestanden
+{0} Dateien nicht kopiert	{0} bestanden niet gekopieerd
+Zweites Sicherungsziel	Tweede back-updoel
+Zusätzliche Kopie z. B. auf einer externen Platte – Schutz, falls ein Synchronisationsfehler sich auf alle Rechner überträgt. Die Datenbank wird beim Beenden gesichert (30 datierte Stände), Bilder und Ablageordner etwa eine Minute nach dem Start im Hintergrund abgeglichen. Im Ziel wird nie etwas gelöscht; geänderte Dateien wandern vorher nach „_Ersetzt“. Das Ziel gilt nur für diesen Rechner.	Extra kopie, bijv. op een externe schijf – bescherming voor het geval een synchronisatiefout zich naar alle computers verspreidt. De database wordt bij het afsluiten geback-upt (30 gedateerde versies); afbeeldingen en opslagmappen worden ongeveer een minuut na de start op de achtergrond bijgewerkt. In het doel wordt nooit iets verwijderd; gewijzigde bestanden gaan eerst naar ‘_Ersetzt’. Het doel geldt alleen voor deze computer.
+Bilder und Ablageordner (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples) mitsichern	Ook afbeeldingen en opslagmappen back-uppen (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples)
+Ziel wählen …	Doel kiezen …
+Ziel öffnen	Doel openen
+Ausschalten	Uitschakelen
+Ziel auf diesem Rechner: {0}	Doel op deze computer: {0}
+Kein zweites Ziel eingestellt.	Geen tweede doel ingesteld.
+Sicherung läuft …	Back-up loopt …
+Zweites Sicherungsziel wählen (z. B. externe Platte)	Tweede back-updoel kiezen (bijv. externe schijf)
+Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.	Het doel mag niet in de projectmap liggen (of die bevatten) – kies een map op een andere schijf, bijv. een externe schijf.
+Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.	Nu de eerste back-up starten? De eerste keer worden alle bestanden gekopieerd – afhankelijk van de grootte van de opslagmappen kan dat even duren en het loopt op de achtergrond.

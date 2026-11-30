@@ -9,6 +9,19 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
 - **Deckblatt für das PDF-Handbuch:** Programmsymbol, Name, „Handbuch“ mit Untertitel, Version, Datum und Sprache;
   danach folgen Inhaltsverzeichnis und Kapitel. Die Vorschau öffnet sich über dem Hilfe-Fenster, wenn das Handbuch von
   dort erstellt wird.
+- **Datenqualität prüfen:** Bericht über Geräte ohne Seriennummer, ohne Kaufbeleg, ohne Kaufpreis oder Kaufdatum und ohne
+  Bild, über Verweise auf fehlende Dateien (Bilder, Dokumente, Firmware, Sounds, Installer) und mögliche doppelte Einträge
+  (gleiche Seriennummer oder gleicher Hersteller und Name).
+  - Eigenes Fenster mit Filter je Prüfung; „Öffnen“ zeigt das Gerät im Hauptfenster, die Liste aktualisiert sich beim
+    Zurückkehren. „Ausblenden“ blendet einzelne Hinweise dauerhaft aus (z. B. Kabel ohne Seriennummer, mehrere gleiche
+    Module); Bericht als PDF.
+  - Aufruf über den Datenstatus in der Übersicht (neue Zeile „Datenqualität“) und Einstellungen → Daten.
+- **Zweites Sicherungsziel** (Einstellungen, pro Rechner), z. B. eine externe Platte:
+  - Datenbank beim Beenden (aktueller Stand und 30 datierte Stände), Bilder und Ablageordner etwa eine Minute nach dem
+    Start im Hintergrund; „Jetzt sichern“ startet sofort.
+  - Im Ziel wird nie etwas gelöscht; geänderte Dateien wandern vorher nach `_Ersetzt\Datum`. Der Ordner
+    `FUStudioInventar-Sicherung` hat den Aufbau des Projektordners und lässt sich im Notfall direkt als Datenordner öffnen.
+  - Ist das Laufwerk nicht angeschlossen, wird übersprungen; nach 14 Tagen ohne Sicherung erscheint ein Hinweis in der Übersicht.
 
 ## 1.27.0 – 29.11.2026
 - **Installer je Plattform:** Eine Software kann jetzt beliebig viele Installer haben, z. B. Windows und macOS.

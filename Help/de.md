@@ -17,8 +17,8 @@ Die Startseite zeigt dein Studio auf einen Blick:
 
 - **Kennzahlen:** Geräte, Gerätebilder, Wishlist und Eurorack-Module. Ein Klick auf „Gerätebilder“ öffnet die Bildergalerie.
 - **Zuletzt bearbeitet:** die zuletzt geänderten Geräte.
-- **Wishlist-Highlights, Eurorack-Überblick und Datenstatus** (z. B. fehlende Bilder oder Links).
-- **Hinweisleisten** erscheinen bei neuen Rechnungen, neuen Dateien in den Ablageordnern, fälliger Wartung, Abo-Verlängerungen und verfügbaren Firmware-Updates.
+- **Wishlist-Highlights, Eurorack-Überblick und Datenstatus** (z. B. fehlende Bilder oder Links). Ein Klick auf den Datenstatus öffnet „Datenqualität prüfen“.
+- **Hinweisleisten** erscheinen bei neuen Rechnungen, neuen Dateien in den Ablageordnern, fälliger Wartung, Abo-Verlängerungen und verfügbaren Firmware-Updates – und wenn das zweite Sicherungsziel seit 14 Tagen nicht gesichert wurde.
 
 ## Geräte {#devices}
 
@@ -133,7 +133,8 @@ Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software
 - **KI-Recherche:** eigenen Claude-API-Key eintragen und testen; der Schlüssel wird verschlüsselt gespeichert.
 - **Ablageordner:** Speicherorte der sieben Ordner ändern.
 - **Shops:** eigene Shops mit Such-Adresse eintragen, Favoriten wählen und den Datenabruf testen.
-- **Daten & Sicherung:** Datenordner wählen, Sicherungen anzeigen und wiederherstellen, Anzahl der Sicherungen festlegen.
+- **Daten & Sicherung:** Datenordner wählen, Sicherungen anzeigen und wiederherstellen, Anzahl der Sicherungen festlegen, „Datenqualität prüfen …“.
+- **Zweites Sicherungsziel:** zusätzliche Kopie auf einer externen Platte (siehe „Daten, Synchronisation & Sicherung“).
 
 ## Daten, Synchronisation & Sicherung {#data}
 
@@ -141,6 +142,21 @@ Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software
 - Beim Beenden entsteht eine **Sicherung** in Data\Backups (nur nach Änderungen). Über die Einstellungen stellst du eine Sicherung wieder her.
 - Vor größeren Umstellungen legt das Programm zusätzlich eine eigene Sicherung an.
 - Erkennt das Programm Konfliktkopien der Synchronisation, warnt es beim Start.
+
+### Zweites Sicherungsziel
+
+- Unter Einstellungen → **Zweites Sicherungsziel** wählst du einen Ordner außerhalb des Projektordners, z. B. auf einer externen Platte. Das Ziel gilt nur für diesen Rechner.
+- Die Datenbank wird beim Beenden dorthin gesichert (aktueller Stand und 30 datierte Stände). Bilder und Ablageordner werden etwa eine Minute nach dem Start im Hintergrund abgeglichen; „Jetzt sichern“ startet den Abgleich sofort.
+- Im Ziel wird **nie etwas gelöscht**. Verschwindet im Projektordner eine Datei – z. B. durch einen Synchronisationsfehler –, bleibt die Kopie erhalten. Eine geänderte Datei ersetzt die alte erst, nachdem diese nach **_Ersetzt\Datum** verschoben wurde.
+- Der Ordner **FUStudioInventar-Sicherung** hat denselben Aufbau wie der Projektordner und lässt sich im Notfall direkt als Datenordner öffnen (Einstellungen → Datenordner ändern → Ordner Data darin).
+- Ist das Laufwerk nicht angeschlossen, wird die Sicherung übersprungen; nach 14 Tagen ohne Sicherung erscheint ein Hinweis in der Übersicht.
+
+### Datenqualität prüfen
+
+- Erreichbar über die Übersicht (Datenstatus) und die Einstellungen. Der Bericht zeigt: Geräte ohne Seriennummer, ohne Kaufbeleg, ohne Kaufpreis oder Kaufdatum, ohne Bild, Verweise auf fehlende Dateien und mögliche doppelte Einträge (gleiche Seriennummer oder gleicher Hersteller und Name).
+- Die Knöpfe oben filtern nach Prüfung. **Öffnen** zeigt das Gerät im Hauptfenster; das Fenster bleibt offen und aktualisiert sich, wenn du zurückkehrst.
+- **Ausblenden** blendet einen Hinweis dauerhaft aus – z. B. für Kabel ohne Seriennummer oder mehrere gleiche Eurorack-Module. „Ausgeblendete Hinweise zeigen“ holt sie zurück.
+- **Als PDF** erstellt den Bericht der offenen Hinweise.
 
 ## Sprache & Übersetzungen {#language}
 

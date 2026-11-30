@@ -59,6 +59,8 @@ public partial class App : Application
         BackupService.MigrateFolder();
         WarnAboutConflicts(Db.DataDir);
         InitFileLibrary();
+        // Zweites Sicherungsziel: Dateien im Hintergrund abgleichen, wenn das Programm in Ruhe gestartet ist
+        try { _ = SecondBackup.RunInBackground(TimeSpan.FromSeconds(45)); } catch { }
 
         base.OnStartup(e);
     }
@@ -66,7 +68,11 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         try { Loc.FlushMissing(); } catch { }
-        if (Db != null && !SkipAutoBackup) BackupService.AutoBackupOnExit();
+        if (Db != null && !SkipAutoBackup)
+        {
+            BackupService.AutoBackupOnExit();
+            try { SecondBackup.OnExit(); } catch { }
+        }
         InstanceLock.Release();
         SqliteConnection.ClearAllPools();
         base.OnExit(e);

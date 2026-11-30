@@ -44,6 +44,9 @@ public partial class SettingsView : UserControl
         KeepBox.ItemsSource = keeps;
         KeepBox.SelectedItem = keeps.Contains(BackupService.Keep) ? BackupService.Keep : 10;
         UpdateBackupInfo();
+        UpdateBackup2();
+        SecondBackup.StateChanged += UpdateBackup2;
+        Unloaded += (_, _) => SecondBackup.StateChanged -= UpdateBackup2;
         var intervals = new[] { 0, 3, 4, 6, 9, 12, 18, 24 }.Select(n => new IntervalOption(n)).ToList();
         StringsIntervalBox.ItemsSource = intervals;
         var cur = MaintenanceService.StringsDefaultMonths;
@@ -447,7 +450,74 @@ public partial class SettingsView : UserControl
         Shell.Open(BackupService.Folder);
     }
 
+    // ------------------------------------------------------------ Zweites Sicherungsziel
+
+    private void UpdateBackup2()
+    {
+        bool on = SecondBackup.Configured;
+        bool was = _ready;
+        _ready = false;
+        Backup2FilesBox.IsChecked = SecondBackup.IncludeFiles;
+        _ready = was;
+        Backup2Path.Text = on ? Loc.F("Ziel auf diesem Rechner: {0}", SecondBackup.RootFolder) : Loc.T("Kein zweites Ziel eingestellt.");
+        Backup2FilesBox.IsEnabled = on;
+        Backup2NowButton.IsEnabled = on && !SecondBackup.Running;
+        Backup2OpenButton.IsEnabled = on;
+        Backup2OffButton.IsEnabled = on;
+        if (!on) { Backup2Info.Text = ""; return; }
+        if (SecondBackup.Running) { Backup2Info.Text = Loc.T("Sicherung läuft …"); Backup2Info.Foreground = (System.Windows.Media.Brush)FindResource("TextMutedBrush"); return; }
+        var result = string.Join("  ·  ", (SecondBackup.LastResult ?? "").Split("  ·  ", StringSplitOptions.RemoveEmptyEntries).Select(Loc.T));
+        var last = SecondBackup.LastSuccess is DateTime d ? Loc.F("Letzte Sicherung: {0} Uhr", Fmt.DateAndTime(d)) : Loc.T("Noch keine Sicherung vorhanden.");
+        Backup2Info.Text = string.Join("  ·  ", new[] { last, result }.Where(x => !string.IsNullOrWhiteSpace(x)));
+        Backup2Info.Foreground = (System.Windows.Media.Brush)FindResource(SecondBackup.LastFailed || SecondBackup.Overdue ? "WarningBrush" : "TextMutedBrush");
+    }
+
+    private void Backup2Choose_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = Loc.T("Zweites Sicherungsziel wählen (z. B. externe Platte)") };
+        if (SecondBackup.Configured && Directory.Exists(SecondBackup.Target)) dlg.InitialDirectory = SecondBackup.Target;
+        if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
+        var dir = dlg.FolderName;
+        // nicht in den Projekt- bzw. Synchronisationsordner sichern – das wäre kein zweites Ziel
+        var full = Path.GetFullPath(dir).TrimEnd('\') + "\";
+        var project = Path.GetFullPath(FileLibrary.ProjectRoot).TrimEnd('\') + "\";
+        if (full.StartsWith(project, StringComparison.OrdinalIgnoreCase) || project.StartsWith(full, StringComparison.OrdinalIgnoreCase))
+        {
+            Dlg.Show(Window.GetWindow(this), "Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.",
+                "Zweites Sicherungsziel", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        SecondBackup.Target = dir;
+        UpdateBackup2();
+        var r = Dlg.Show(Window.GetWindow(this), "Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.",
+            "Zweites Sicherungsziel", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (r == MessageBoxResult.Yes) _ = SecondBackup.RunInBackground();
+    }
+
+    private void Backup2Now_Click(object sender, RoutedEventArgs e) => _ = SecondBackup.RunInBackground();
+
+    private void Backup2Open_Click(object sender, RoutedEventArgs e)
+    {
+        if (Directory.Exists(SecondBackup.RootFolder)) Shell.Open(SecondBackup.RootFolder);
+        else if (Directory.Exists(SecondBackup.Target)) Shell.Open(SecondBackup.Target);
+        else Dlg.Show(Window.GetWindow(this), "Ziel nicht erreichbar – ist das Laufwerk angeschlossen?", "Zweites Sicherungsziel", MessageBoxButton.OK, MessageBoxImage.Warning);
+    }
+
+    private void Backup2Off_Click(object sender, RoutedEventArgs e)
+    {
+        SecondBackup.Cancel();
+        SecondBackup.Target = "";
+        UpdateBackup2();
+    }
+
+    private void Backup2Files_Changed(object sender, RoutedEventArgs e)
+    {
+        if (!_ready) return;
+        SecondBackup.IncludeFiles = Backup2FilesBox.IsChecked == true;
+    }
+
     private void OpenFolder_Click(object sender, RoutedEventArgs e) => Shell.Open(App.Db.DataDir);
+    private void DataQuality_Click(object sender, RoutedEventArgs e) => DataQualityWindow.Open();
     private void Stats_Click(object sender, RoutedEventArgs e) => MainWindow.Instance.Navigate(MainWindow.Page.Statistics);
 
     // ------------------------------------------------------------ Sprache

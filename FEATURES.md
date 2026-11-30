@@ -60,6 +60,8 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | Funktion | Kurzbeschreibung |
 |---|---|
 | **Synchronisation** | Datenordner frei wählbar (Standard im Projekt: `Data`, z. B. in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
+| **Zweites Sicherungsziel** | Zusätzliche Kopie pro Rechner, z. B. auf einer externen Platte: Datenbank beim Beenden (30 Stände), Bilder und Ablageordner im Hintergrund; im Ziel wird nie gelöscht, geänderte Dateien wandern nach `_Ersetzt`; Hinweis nach 14 Tagen ohne Sicherung. |
+| **Datenqualität prüfen** | Bericht: Geräte ohne Seriennummer, Kaufbeleg, Kaufdaten oder Bild, fehlende Dateien, mögliche Doppelte; Filter, „Öffnen“, dauerhaft ausblenden, als PDF. |
 | **Automatische Sicherung** | Sicherung beim Beenden in `Data\Backups` (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
 | **Skins** | Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium – live umschaltbar, pro Rechner. |
 | **Hilfe & Handbuch** | Menüpunkt „Hilfe“ mit Inhaltsverzeichnis und Suche, F1 öffnet die Hilfe in einem eigenen Fenster beim Abschnitt zur aktuellen Seite; „Handbuch als PDF“ erzeugt das komplette Handbuch mit Deckblatt und Inhaltsverzeichnis in der gewählten Sprache. Eigene Hilfe: `Localization/help-xx.md`. |

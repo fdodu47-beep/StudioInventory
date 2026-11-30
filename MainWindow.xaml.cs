@@ -28,6 +28,7 @@ public partial class MainWindow : Window
             (ContentHost.Content as DeviceDetailView)?.SaveNotesIfDirty();
             SaveBounds();
             HelpWindow.CloseIfOpen();
+            DataQualityWindow.CloseIfOpen();
         };
         NavOverview.IsChecked = true;
         PreviewKeyDown += (_, e) =>

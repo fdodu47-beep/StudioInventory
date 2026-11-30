@@ -59,6 +59,23 @@
                 </Grid>
             </Border>
 
+            <!-- Zweites Sicherungsziel: lange nicht gesichert bzw. Fehler -->
+            <Border x:Name="Backup2Panel" Style="{StaticResource Card}" Padding="22,14,22,14" Margin="0,22,0,0" Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xEDA2;" FontSize="20" Foreground="{DynamicResource WarningBrush}" Margin="0,0,14,0" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="Backup2Title" Style="{StaticResource H2}" />
+                        <TextBlock x:Name="Backup2Text" Style="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Tag="&#xE74E;" Content="Jetzt sichern" VerticalAlignment="Center" Click="Backup2_Click" />
+                </Grid>
+            </Border>
+
             <!-- Dateiablage: neue Dateien in Manuals/Software, Hinweise vom Start -->
             <Border x:Name="FilesPanel" Style="{StaticResource Card}" Padding="20,8,14,8" Margin="0,22,0,0" Visibility="Collapsed">
                 <Grid MinHeight="40">
@@ -335,7 +352,8 @@
                             <TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;" FontSize="22" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                             <TextBlock Style="{StaticResource H2}" Text="Datenstatus" />
                         </StackPanel>
-                        <ItemsControl x:Name="StatusList">
+                        <ItemsControl x:Name="StatusList" Cursor="Hand" MouseLeftButtonUp="StatusList_Click"
+                                      ToolTip="Datenqualität prüfen …">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel>
@@ -359,6 +377,8 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                        <Border Height="1" Background="{DynamicResource DividerBrush}" />
+                        <Button Style="{StaticResource LinkButton}" Content="Datenqualität prüfen …" HorizontalAlignment="Left" Margin="8,12,0,4" Click="DataQuality_Click" />
                     </StackPanel>
                 </Border>
             </Grid>

@@ -23,11 +23,6 @@ Completed items are ticked off and marked with the version in which they were im
   enter it automatically; together with the update files this shows where an update is due.
 - [ ] **Dates in the calendar**
   Export subscription renewals with notice periods, warranty ends and maintenance due as a calendar file (.ics).
-- [ ] **Data quality check**
-  Report: devices without serial number, receipt or image, references to missing files, possible duplicate entries.
-- [ ] **Second backup target**
-  Additional backup of the database and storage folders to an external drive or a second folder – protection in case a
-  synchronisation error spreads to all computers.
 
 ## Priority 3 – overview & market
 
@@ -73,7 +68,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
-- [x] Help via F1 in a separate window, cover page for the PDF manual (1.28.0)
+- [x] Data quality check (report with hiding and PDF), second backup target e.g. on an external drive, help via F1 in a separate window, cover page for the PDF manual (1.28.0)
 - [x] Several installers per software with platform detection (Windows, macOS, Linux), matching installers in the reinstall checklist (1.27.0)
 - [x] Built-in help (F1) and PDF manual; French and Dutch languages (1.26.0)
 - [x] Own translations and new languages via the Localization folder, list of missing translations, "Reload translations" (1.25.0)

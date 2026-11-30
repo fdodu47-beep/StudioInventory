@@ -74,8 +74,38 @@ public partial class DashboardView : UserControl
             new() { Glyph = "", Label = "Fehlende Links", Value = stats.DevicesWithoutLinks.ToString(), Ok = stats.DevicesWithoutLinks == 0 },
             new() { Glyph = "", Label = "Dokumente", Value = stats.Documents.ToString(), Ok = true },
             new() { Glyph = "", Label = "Firmware-Einträge", Value = stats.Firmware.ToString(), Ok = stats.FirmwareUpdates == 0 },
+            QualityItem(),
         };
+        ShowBackup2();
     }
+
+    private static StatusItem QualityItem()
+    {
+        var n = DataQuality.OpenCount();
+        return new StatusItem { Glyph = "\uE9D9", Label = "Datenqualität", Value = n == 0 ? "OK" : n.ToString(), Ok = n == 0 };
+    }
+
+    private void ShowBackup2()
+    {
+        bool show = SecondBackup.Overdue || (SecondBackup.Configured && SecondBackup.LastFailed);
+        Backup2Panel.Visibility = show && !SecondBackup.Running ? Visibility.Visible : Visibility.Collapsed;
+        if (!show) return;
+        Backup2Title.Text = SecondBackup.LastSuccess is DateTime d
+            ? Loc.N((int)(DateTime.Now - d).TotalDays, "Zweite Sicherung seit {0} Tag nicht gelaufen", "Zweite Sicherung seit {0} Tagen nicht gelaufen")
+            : Loc.T("Zweite Sicherung noch nicht gelaufen");
+        Backup2Text.Text = string.Join("  ·  ", new[] { SecondBackup.RootFolder }
+            .Concat((SecondBackup.LastResult ?? "").Split("  ·  ", StringSplitOptions.RemoveEmptyEntries).Select(Loc.T)));
+    }
+
+    private void Backup2_Click(object sender, RoutedEventArgs e)
+    {
+        Backup2Panel.Visibility = Visibility.Collapsed;
+        var t = SecondBackup.RunInBackground();
+        t.ContinueWith(_ => Dispatcher.BeginInvoke(new Action(ShowBackup2)));
+    }
+
+    private void DataQuality_Click(object sender, RoutedEventArgs e) => DataQualityWindow.Open();
+    private void StatusList_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => DataQualityWindow.Open();
 
     private List<string> _newInvoices = new();
     private List<MaintenanceDue> _due = new();

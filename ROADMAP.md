@@ -22,11 +22,6 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
   den Stand automatisch eintragen; zusammen mit den Update-Dateien zeigt das, wo ein Update ansteht.
 - [ ] **Termine in den Kalender**
   Abo-Verlängerungen mit Kündigungsfrist, Garantie-Enden und fällige Wartung als Kalenderdatei (.ics) exportieren.
-- [ ] **Datenqualität prüfen**
-  Bericht: Geräte ohne Seriennummer, Beleg oder Bild, Verweise auf fehlende Dateien, mögliche doppelte Einträge.
-- [ ] **Zweites Sicherungsziel**
-  Zusätzliche Sicherung von Datenbank und Ablageordnern auf eine externe Platte oder in einen zweiten Ordner – Schutz,
-  falls ein Synchronisationsfehler sich auf alle Rechner überträgt.
 
 ## Priorität 3 – Überblick & Markt
 
@@ -74,7 +69,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
-- [x] Hilfe per F1 im eigenen Fenster, Deckblatt für das PDF-Handbuch (1.28.0)
+- [x] Datenqualität prüfen (Bericht mit Ausblenden und PDF), zweites Sicherungsziel z. B. auf externer Platte, Hilfe per F1 im eigenen Fenster, Deckblatt für das PDF-Handbuch (1.28.0)
 - [x] Mehrere Installer je Software mit Plattform-Erkennung (Windows, macOS, Linux), passende Installer in der Checkliste Neuinstallation (1.27.0)
 - [x] Eingebaute Hilfe (F1) und PDF-Handbuch; Sprachen Französisch und Niederländisch (1.26.0)
 - [x] Eigene Übersetzungen und neue Sprachen über den Ordner Localization, Liste fehlender Übersetzungen, „Übersetzungen neu laden“ (1.25.0)
