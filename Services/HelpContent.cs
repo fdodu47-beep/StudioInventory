@@ -45,6 +45,17 @@ public static class HelpContent
         return "# FU Studio Inventar\n";
     }
 
+    /// <summary>Eingebaute Hilfe einer Sprache (oder null).</summary>
+    public static string Embedded(string lang)
+    {
+        var asm = typeof(HelpContent).Assembly;
+        var name = asm.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith("Help." + lang + ".md", StringComparison.OrdinalIgnoreCase));
+        if (name == null) return null;
+        using var s = asm.GetManifestResourceStream(name)!;
+        using var r = new StreamReader(s);
+        return r.ReadToEnd();
+    }
+
     /// <summary>Titel und Abschnitte.</summary>
     public static (string Title, string Intro, List<HelpSection> Sections) Parse(string md)
     {

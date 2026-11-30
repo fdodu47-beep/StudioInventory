@@ -151,6 +151,7 @@ public partial class App : Application
     {
         // nach einem Sprach-/Regionswechsel ohne Neustart: neue Fenster mit der aktuellen Region
         if (sender is Window lw && lw.Language.IetfLanguageTag != Fmt.Region) lw.Language = XmlLanguage.GetLanguage(Fmt.Region);
+        if (sender is Window sw) Services.UiScale.ApplyTo(sw);
         if (sender is not Window w || w.WindowState != WindowState.Normal) return;
         var wa = SystemParameters.WorkArea;
         if (w.ActualHeight > wa.Height) { w.Height = wa.Height; }

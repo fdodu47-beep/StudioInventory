@@ -100,7 +100,7 @@ public partial class DashboardView : UserControl
     private void Backup2_Click(object sender, RoutedEventArgs e)
     {
         Backup2Panel.Visibility = Visibility.Collapsed;
-        var t = SecondBackup.RunInBackground();
+        var t = SecondBackup.RunInBackground(notify: true);
         t.ContinueWith(_ => Dispatcher.BeginInvoke(new Action(ShowBackup2)));
     }
 

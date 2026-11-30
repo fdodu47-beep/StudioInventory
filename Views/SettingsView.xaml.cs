@@ -44,6 +44,8 @@ public partial class SettingsView : UserControl
         KeepBox.ItemsSource = keeps;
         KeepBox.SelectedItem = keeps.Contains(BackupService.Keep) ? BackupService.Keep : 10;
         UpdateBackupInfo();
+        ScaleBox.ItemsSource = UiScale.All.Select(a => new LangChoice(a.Id, Loc.T(a.Label))).ToList();
+        ScaleBox.SelectedIndex = Array.FindIndex(UiScale.All, a => a.Id == UiScale.CurrentId);
         UpdateBackup2();
         SecondBackup.StateChanged += UpdateBackup2;
         Unloaded += (_, _) => SecondBackup.StateChanged -= UpdateBackup2;
@@ -450,6 +452,12 @@ public partial class SettingsView : UserControl
         Shell.Open(BackupService.Folder);
     }
 
+    private void Scale_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_ready || ScaleBox.SelectedItem is not LangChoice c) return;
+        UiScale.Set(c.Code);
+    }
+
     // ------------------------------------------------------------ Zweites Sicherungsziel
 
     private void UpdateBackup2()
@@ -466,7 +474,7 @@ public partial class SettingsView : UserControl
         Backup2OffButton.IsEnabled = on;
         if (!on) { Backup2Info.Text = ""; return; }
         if (SecondBackup.Running) { Backup2Info.Text = Loc.T("Sicherung läuft …"); Backup2Info.Foreground = (System.Windows.Media.Brush)FindResource("TextMutedBrush"); return; }
-        var result = string.Join("  ·  ", (SecondBackup.LastResult ?? "").Split("  ·  ", StringSplitOptions.RemoveEmptyEntries).Select(Loc.T));
+        var result = SecondBackup.LastResultText;
         var last = SecondBackup.LastSuccess is DateTime d ? Loc.F("Letzte Sicherung: {0} Uhr", Fmt.DateAndTime(d)) : Loc.T("Noch keine Sicherung vorhanden.");
         Backup2Info.Text = string.Join("  ·  ", new[] { last, result }.Where(x => !string.IsNullOrWhiteSpace(x)));
         Backup2Info.Foreground = (System.Windows.Media.Brush)FindResource(SecondBackup.LastFailed || SecondBackup.Overdue ? "WarningBrush" : "TextMutedBrush");
@@ -491,10 +499,10 @@ public partial class SettingsView : UserControl
         UpdateBackup2();
         var r = Dlg.Show(Window.GetWindow(this), "Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.",
             "Zweites Sicherungsziel", MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (r == MessageBoxResult.Yes) _ = SecondBackup.RunInBackground();
+        if (r == MessageBoxResult.Yes) _ = SecondBackup.RunInBackground(notify: true);
     }
 
-    private void Backup2Now_Click(object sender, RoutedEventArgs e) => _ = SecondBackup.RunInBackground();
+    private void Backup2Now_Click(object sender, RoutedEventArgs e) => _ = SecondBackup.RunInBackground(notify: true);
 
     private void Backup2Open_Click(object sender, RoutedEventArgs e)
     {

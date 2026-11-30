@@ -64,7 +64,11 @@ public static class SecondBackup
     private static CancellationTokenSource _cts;
 
     /// <summary>Im Hintergrund starten (beim Programmstart mit Verzögerung bzw. über „Jetzt sichern“).</summary>
-    public static Task RunInBackground(TimeSpan delay = default)
+    /// <summary>Letztes Ergebnis in der gewählten Sprache.</summary>
+    public static string LastResultText =>
+        string.Join("  ·  ", (LastResult ?? "").Split("  ·  ", StringSplitOptions.RemoveEmptyEntries).Select(Loc.T));
+
+    public static Task RunInBackground(TimeSpan delay = default, bool notify = false)
     {
         if (!Configured || Running) return Task.CompletedTask;
         _cts = new CancellationTokenSource();
@@ -72,7 +76,10 @@ public static class SecondBackup
         return Task.Run(async () =>
         {
             try { if (delay > TimeSpan.Zero) await Task.Delay(delay, token); } catch { return; }
-            Run(IncludeFiles, token);
+            var ok = Run(IncludeFiles, token);
+            if (notify)
+                Views.Toast.Show(LastResultText, Loc.T(ok ? "Zweite Sicherung fertig" : "Zweite Sicherung fehlgeschlagen"),
+                    ok ? Views.Toast.Kind.Success : Views.Toast.Kind.Warning, translate: false);
         });
     }
 

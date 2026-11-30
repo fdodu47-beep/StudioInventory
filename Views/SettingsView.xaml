@@ -25,6 +25,12 @@
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,14"
                                Text="Skin wählen – die Oberfläche färbt sich sofort um. Die Wahl gilt für diesen Rechner; PDF-Berichte bleiben hell und druckfreundlich." />
                     <WrapPanel x:Name="SkinPanel" />
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <TextBlock Text="Darstellungsgröße" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0" />
+                        <ComboBox x:Name="ScaleBox" Width="220" Height="40" SelectionChanged="Scale_Changed" />
+                        <TextBlock Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center" Margin="16,0,0,0" TextWrapping="Wrap" MaxWidth="560"
+                                   Text="Kompakt zeigt mehr auf einmal (z. B. auf dem Laptop), Groß und Sehr groß sind auf großen Monitoren angenehmer. Gilt für diesen Rechner." />
+                    </StackPanel>
 
                     <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,18,0,16" />
                     <Grid>
@@ -49,7 +55,7 @@
                         <TextBlock x:Name="MissingInfo" Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center" />
                     </WrapPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" FontSize="13"
-                               Text="Eigene oder korrigierte Übersetzungen: Datei „en.txt“ im Ordner Localization (Projektordner) – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei wie „fr.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-en.txt“. Anleitung: LIESMICH.txt im selben Ordner." />
+                               Text="Alle Sprach- und Hilfedateien liegen im Ordner Localization (Projektordner) und dürfen bearbeitet werden – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu. Eine neue Datei wie „es.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-xx.txt“. Anleitung: LIESMICH.txt im selben Ordner." />
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="13"
                                Text="Sprache der Oberfläche und Format für Datum, Zahlen und Preise. Die Wahl gilt für diesen Rechner und wirkt sofort. Gespeicherte Daten (Kategorien, Status …) sind sprachneutral und werden in der gewählten Sprache angezeigt." />
                 </StackPanel>

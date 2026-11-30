@@ -31,8 +31,15 @@ public partial class MainWindow : Window
             DataQualityWindow.CloseIfOpen();
         };
         NavOverview.IsChecked = true;
+        Loaded += (_, _) => { try { if (App.Db?.GetMeta(SidebarKey) == "1") SetSidebar(true); } catch { } };
         PreviewKeyDown += (_, e) =>
         {
+            if (e.Key == System.Windows.Input.Key.K && (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Control) != 0)
+            {
+                e.Handled = true;
+                SearchPalette.Open(this);
+                return;
+            }
             if (e.Key != System.Windows.Input.Key.F1) return;
             e.Handled = true;
             // F1: Hilfe im eigenen Fenster, beim Abschnitt zur aktuellen Seite
@@ -42,12 +49,54 @@ public partial class MainWindow : Window
 
     private string _helpSection;
 
+    private void Search_Click(object sender, RoutedEventArgs e) => SearchPalette.Open(this);
+
+    /// <summary>Ablage für Kurzmeldungen (<see cref="Toast"/>).</summary>
+    public System.Windows.Controls.Panel ToastHostPanel => ToastHost;
+
     /// <summary>Hilfe öffnen, optional bei einem bestimmten Abschnitt (F1: Abschnitt zur aktuellen Seite).</summary>
     public void OpenHelp(string section = null)
     {
         _helpSection = section;
         if (NavHelp.IsChecked == true) ShowPage(Page.Help); else NavHelp.IsChecked = true;
         _helpSection = null;
+    }
+
+    // ------------------------------------------------------------ Seitenleiste einklappen (ab 1.28.0)
+
+    private static string SidebarKey => "sidebar_collapsed@" + Environment.MachineName.ToUpperInvariant();
+    private readonly Dictionary<RadioButton, object> _navText = new();
+
+    private void Collapse_Click(object sender, RoutedEventArgs e)
+    {
+        bool collapse = SidebarColumn.Width.Value > 120;
+        SetSidebar(collapse);
+        try { App.Db.SetMeta(SidebarKey, collapse ? "1" : "0"); } catch { }
+    }
+
+    private void SetSidebar(bool collapsed)
+    {
+        SidebarColumn.Width = new GridLength(collapsed ? 92 : 272);
+        NavPanel.Margin = collapsed ? new Thickness(12, 22, 12, 12) : new Thickness(18, 22, 18, 12);
+        LogoText.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
+        CollapseButton.Content = collapsed ? "\uE76C" : "\uE76B";
+        CollapseButton.ToolTip = Loc.T(collapsed ? "Seitenleiste ausklappen" : "Seitenleiste einklappen");
+        CollapseButton.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Right;
+        CollapseButton.Margin = collapsed ? new Thickness(0, -8, 0, 4) : new Thickness(0, -14, 4, 4);
+        foreach (var child in NavPanel.Children)
+        {
+            if (child is TextBlock group && group.Style == FindResource("NavGroup"))
+            {
+                group.Visibility = collapsed ? Visibility.Hidden : Visibility.Visible;
+                group.Height = collapsed ? 10 : double.NaN;
+            }
+            else if (child is RadioButton rb)
+            {
+                if (!_navText.ContainsKey(rb)) _navText[rb] = rb.Content;
+                rb.Content = collapsed ? null : (_navText[rb] is string t ? Loc.T(t) : _navText[rb]);
+                rb.ToolTip = collapsed ? Loc.T(_navText[rb] as string ?? "") : (rb == NavHelp ? Loc.T("Hilfe und Handbuch (F1)") : null);
+            }
+        }
     }
 
     // ------------------------------------------------------------ Navigation

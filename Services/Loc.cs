@@ -87,7 +87,10 @@ public static class Loc
             var tf = Path.Combine(dir, "_vorlage-alle-texte.txt");
             if (template != null && (!File.Exists(tf) || File.ReadAllText(tf) != template)) File.WriteAllText(tf, template);
             var readme = Path.Combine(dir, "LIESMICH.txt");
-            if (!File.Exists(readme)) File.WriteAllText(readme, Readme);
+            // Anleitung ab 1.28.0 erneuern (vollständige Sprachdateien im Ordner)
+            if (!File.Exists(readme) || !File.ReadAllText(readme).Contains(LocFiles.OriginalDir)) File.WriteAllText(readme, Readme);
+            // eingebaute Sprach- und Hilfedateien ablegen bzw. abgleichen – eigene Änderungen bleiben erhalten
+            LocFiles.Sync(dir, BuiltIn.Select(b => b.Code), ReadEmbedded, HelpContent.Embedded);
         }
         catch (Exception ex) { Log("Sprachordner: " + ex.Message); }
         Reload();
@@ -97,25 +100,33 @@ public static class Loc
     public static void Reload() => Apply(Saved, SavedRegion);
 
     private const string Readme =
-@"FU Studio Inventar – eigene Übersetzungen
-==========================================
+@"FU Studio Inventar – Sprachen und Hilfe
+=======================================
 
-Dateien in diesem Ordner ergänzen oder ersetzen die eingebauten Übersetzungen. Der Ordner liegt im Projektordner
-und gilt damit auf allen Rechnern.
+Dieser Ordner liegt im Projektordner und gilt damit auf allen Rechnern. Hier liegen alle Sprach- und Hilfedateien
+des Programms – du kannst sie direkt bearbeiten.
 
-  en.txt               eigene bzw. korrigierte englische Texte (nur die Zeilen, die du ändern willst)
-  fr.txt, nl.txt …     neue Sprache – erscheint automatisch in Einstellungen → Sprache
-  fehlend-en.txt       vom Programm notierte Texte ohne Übersetzung (rechte Spalte ergänzen, Zeilen nach en.txt kopieren)
-  _vorlage-alle-texte.txt  alle Texte des Programms (Vorlage für eine neue Sprache; wird bei jedem Start erneuert)
+  de.txt, en.txt, fr.txt, nl.txt   alle Texte der Oberfläche je Sprache (de.txt = deutsche Texte, auch änderbar)
+  help-de.md, help-en.md …          Hilfe und PDF-Handbuch je Sprache
+  xx.txt (neu)                      eine neue Sprache – erscheint automatisch in Einstellungen → Sprache
+  fehlend-xx.txt                    vom Programm notierte Texte ohne Übersetzung (rechte Spalte ergänzen, Zeilen in xx.txt übernehmen)
+  _vorlage-alle-texte.txt           alle Texte (Vorlage für eine neue Sprache)
+  _original\                        der zuletzt ausgelieferte Stand – bitte nicht bearbeiten
 
-Format: eine Zeile pro Text – deutscher Text, ein Tabulator, Übersetzung:
+Eigene Änderungen bleiben erhalten:
+  Bei jedem Programmstart werden die Dateien mit dem Programmstand abgeglichen. Einträge, die du geändert hast, bleiben;
+  neue oder vom Programm geänderte Texte kommen hinzu. Eigene zusätzliche Einträge stehen am Ende unter
+  „eigene Einträge“. Hast du eine Hilfedatei bearbeitet, bleibt sie – der neue Programmstand liegt dann daneben als
+  help-xx.neu.md, damit du Neuerungen übernehmen kannst.
+  Zurück zum Programmstand: Zeile (bzw. Datei) löschen – sie wird beim nächsten Start neu angelegt.
+
+Format der Sprachdateien: eine Zeile pro Text – deutscher Text, ein Tabulator, Übersetzung:
 
   Verkauf	Sales
   vor {0} Tagen	{0} days ago
 
-{0}, {1} … sind Platzhalter (Zahlen, Namen), 
- ist ein Zeilenumbruch, Zeilen mit # sind Kommentare.
-Name einer neuen Sprache in der ersten Zeile, z. B.:  # Sprache: Français
+{0}, {1} … sind Platzhalter (Zahlen, Namen), \n ist ein Zeilenumbruch, Zeilen mit # sind Kommentare.
+Name einer neuen Sprache in der ersten Zeile, z. B.:  # Sprache: Español
 Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ – ein Neustart ist nicht nötig.
 ";
 
@@ -216,6 +227,8 @@ Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ 
     public static int Handled { get; private set; }
     public static string LastError { get; private set; } = "";
 
+    public static void LogPublic(string line) => Log(line);
+
     private static void Log(string line)
     {
         try
@@ -252,13 +265,14 @@ Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ 
         var own = ExternalDir == null ? null : Path.Combine(ExternalDir, lang + ".txt");
         if (own != null && File.Exists(own))
         {
-            try { OwnEntries = Parse(File.ReadAllText(own), true); }
+            // Die Datei im Ordner enthält ab 1.28.0 alle Texte – nur Abweichungen vom Programmstand zählen als eigene Einträge
+            try { OwnEntries = Parse(File.ReadAllText(own), true, builtIn == null ? null : LocFiles.Entries(builtIn)); }
             catch (Exception ex) { LastError = "Eigene Sprachdatei: " + ex.Message; }
         }
         else if (builtIn == null) LastError = "Keine Sprachdatei für „" + lang + "“";
     }
 
-    private static int Parse(string content, bool own)
+    private static int Parse(string content, bool own, Dictionary<string, string> same = null)
     {
         int n = 0;
         using var r = new StringReader(content);
@@ -268,6 +282,7 @@ Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ 
             if (line.Length == 0 || line.StartsWith('#')) continue;
             var tab = line.IndexOf('\t');
             if (tab <= 0) continue;
+            if (same != null && same.TryGetValue(line[..tab], out var sv) && sv == line[(tab + 1)..]) continue;   // wie eingebaut
             var de = line[..tab].Replace("\\n", "\n");
             var en = line[(tab + 1)..].Replace("\\n", "\n");
             if (en.Trim().Length == 0) continue;   // noch nicht übersetzt (z. B. aus fehlend-en.txt kopiert)
@@ -334,6 +349,8 @@ Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ 
                 }
             }
             catch { }
+            // bereits übersetzte Texte (z. B. erneut an Loc.T gegeben) sind keine fehlenden Übersetzungen
+            foreach (var v in Exact.Values) if (!string.IsNullOrWhiteSpace(v)) data.Add(v.Trim());
             var existing = new List<string>();
             if (File.Exists(file))
                 foreach (var line in File.ReadAllLines(file))
@@ -662,11 +679,13 @@ public static class Dlg
     public static MessageBoxResult Show(string text) => MessageBox.Show(Loc.T(text));
     public static MessageBoxResult Show(string text, string caption) => MessageBox.Show(Loc.T(text), Loc.T(caption));
     public static MessageBoxResult Show(string text, string caption, MessageBoxButton b) => MessageBox.Show(Loc.T(text), Loc.T(caption), b);
-    public static MessageBoxResult Show(string text, string caption, MessageBoxButton b, MessageBoxImage i) => MessageBox.Show(Loc.T(text), Loc.T(caption), b, i);
+    public static MessageBoxResult Show(string text, string caption, MessageBoxButton b, MessageBoxImage i) =>
+        Views.Toast.TryInstead(null, text, caption, b, i) ? MessageBoxResult.OK : MessageBox.Show(Loc.T(text), Loc.T(caption), b, i);
     public static MessageBoxResult Show(string text, string caption, MessageBoxButton b, MessageBoxImage i, MessageBoxResult d) => MessageBox.Show(Loc.T(text), Loc.T(caption), b, i, d);
     public static MessageBoxResult Show(Window owner, string text) => MessageBox.Show(owner, Loc.T(text));
     public static MessageBoxResult Show(Window owner, string text, string caption) => MessageBox.Show(owner, Loc.T(text), Loc.T(caption));
     public static MessageBoxResult Show(Window owner, string text, string caption, MessageBoxButton b) => MessageBox.Show(owner, Loc.T(text), Loc.T(caption), b);
-    public static MessageBoxResult Show(Window owner, string text, string caption, MessageBoxButton b, MessageBoxImage i) => MessageBox.Show(owner, Loc.T(text), Loc.T(caption), b, i);
+    public static MessageBoxResult Show(Window owner, string text, string caption, MessageBoxButton b, MessageBoxImage i) =>
+        Views.Toast.TryInstead(owner, text, caption, b, i) ? MessageBoxResult.OK : MessageBox.Show(owner, Loc.T(text), Loc.T(caption), b, i);
     public static MessageBoxResult Show(Window owner, string text, string caption, MessageBoxButton b, MessageBoxImage i, MessageBoxResult d) => MessageBox.Show(owner, Loc.T(text), Loc.T(caption), b, i, d);
 }
