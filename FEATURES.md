@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 29.11.2026 · Version 1.28.0 · English version: `FEATURES.en.md`
+Stand: 29.11.2026 · Version 1.28.1 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
