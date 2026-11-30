@@ -77,6 +77,40 @@ public partial class DashboardView : UserControl
             QualityItem(),
         };
         ShowBackup2();
+        UpdateNotices();
+    }
+
+    /// <summary>Hinweis-Karte: Anzahl, Kurzfassung im eingeklappten Zustand.</summary>
+    private void UpdateNotices()
+    {
+        var panels = new (FrameworkElement Panel, string Name)[]
+        {
+            (InvoicePanel, "Rechnungen"), (Backup2Panel, "Zweite Sicherung"), (FilesPanel, "Neue Dateien"),
+            (SwPanel, "Software"), (DuePanel, "Fällige Wartung")
+        };
+        var visible = panels.Where(p => p.Panel.Visibility == Visibility.Visible).ToList();
+        NoticesCard.Visibility = visible.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (visible.Count == 0) return;
+        // erste sichtbare Zeile ohne Trennlinie
+        foreach (var p in panels) ((Border)p.Panel).BorderThickness = new Thickness(0, p.Panel == visible[0].Panel ? 0 : 1, 0, 0);
+        NoticesTitle.Text = Loc.N(visible.Count, "{0} Hinweis", "{0} Hinweise");
+        NoticesSummary.Text = string.Join("  ·  ", visible.Select(p => Loc.T(p.Name)));
+        SetNoticesOpen(App.Db.GetMeta("dash_notices_open") != "0");
+    }
+
+    private void SetNoticesOpen(bool open)
+    {
+        NoticesBody.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        NoticesSummary.Visibility = open ? Visibility.Collapsed : Visibility.Visible;
+        NoticesToggle.Content = Loc.T(open ? "Ausblenden" : "Anzeigen");
+        NoticesToggle.Tag = open ? "\uE70E" : "\uE70D";
+    }
+
+    private void NoticesToggle_Click(object sender, RoutedEventArgs e)
+    {
+        bool open = NoticesBody.Visibility != Visibility.Visible;
+        SetNoticesOpen(open);
+        App.Db.SetMeta("dash_notices_open", open ? "1" : "0");
     }
 
     private static StatusItem QualityItem()
@@ -101,7 +135,8 @@ public partial class DashboardView : UserControl
     {
         Backup2Panel.Visibility = Visibility.Collapsed;
         var t = SecondBackup.RunInBackground(notify: true);
-        t.ContinueWith(_ => Dispatcher.BeginInvoke(new Action(ShowBackup2)));
+        UpdateNotices();
+        t.ContinueWith(_ => Dispatcher.BeginInvoke(new Action(() => { ShowBackup2(); UpdateNotices(); })));
     }
 
     private void DataQuality_Click(object sender, RoutedEventArgs e) => DataQualityWindow.Open();

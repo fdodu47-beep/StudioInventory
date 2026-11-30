@@ -22,7 +22,8 @@ public partial class CatalogView : UserControl
     private const string AllCategories = "Alle Kategorien";
     private const string AllStatus = "Alle Status";
     private static readonly string[] SortOptions =
-        { "Zuletzt bearbeitet", "Name (A–Z)", "Hersteller", "Inventar-ID", "Preis (absteigend)", "Preis (aufsteigend)", "Favoriten zuerst" };
+        { "Zuletzt bearbeitet", "Name (A–Z)", "Hersteller", "Inventar-ID", "Preis (absteigend)", "Preis (aufsteigend)", "Favoriten zuerst",
+          "Kategorie", "Status", "Name (Z–A)" };
 
     private List<Device> _all = new();
     private bool _ready;
@@ -93,6 +94,9 @@ public partial class CatalogView : UserControl
             4 => items.OrderByDescending(d => d.Price ?? 0),
             5 => items.OrderBy(d => d.Price ?? double.MaxValue),
             6 => items.OrderByDescending(d => d.IsFavorite).ThenByDescending(d => d.UpdatedAt),
+            7 => items.OrderBy(d => Loc.T(d.Category), StringComparer.CurrentCultureIgnoreCase).ThenBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase),
+            8 => items.OrderBy(d => Loc.T(d.DisplayStatus), StringComparer.CurrentCultureIgnoreCase).ThenBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase),
+            9 => items.OrderByDescending(d => d.Name, StringComparer.CurrentCultureIgnoreCase),
             _ => items.OrderByDescending(d => d.UpdatedAt)
         };
 
@@ -107,6 +111,8 @@ public partial class CatalogView : UserControl
         if (sel != null && _selectId != 0) DeviceList.ScrollIntoView(sel);
         _selectId = 0;
         ShowPanel(sel);
+        UpdateHeader();
+        UpdateBulk();
     }
 
     private void ShowPanel(Device d)
@@ -128,6 +134,172 @@ public partial class CatalogView : UserControl
         DeviceList.ItemContainerStyle = (Style)FindResource(list ? "RowItem" : "CardItem");
         DeviceList.ItemTemplate = (DataTemplate)FindResource(list ? "RowTemplate" : "CardTemplate");
         DeviceList.ItemsPanel = (ItemsPanelTemplate)FindResource(list ? "StackPanelTemplate" : "WrapPanelTemplate");
+        UpdateHeader();
+    }
+
+    // ------------------------------------------------------------ Spaltenköpfe, Mehrfachauswahl, Tastatur (ab 1.28.0)
+
+    private void UpdateHeader()
+    {
+        if (ListHeader == null) return;
+        ListHeader.Visibility = ListMode.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        var heads = new (Button B, int[] Sorts, string Label)[]
+        {
+            (HeadName, new[] { 1, 9 }, "Name"), (HeadCategory, new[] { 7 }, "Kategorie"), (HeadId, new[] { 3 }, "Inventar-ID"),
+            (HeadStatus, new[] { 8 }, "Status"), (HeadPrice, new[] { 4, 5 }, "Preis")
+        };
+        foreach (var (b, sorts, label) in heads)
+        {
+            int i = Array.IndexOf(sorts, _lastSort);
+            bool active = i >= 0;
+            var arrow = !active ? "" : (_lastSort is 9 or 4) ? "  ▼" : "  ▲";
+            b.Content = Loc.T(label) + arrow;
+            b.Foreground = (System.Windows.Media.Brush)FindResource(active ? "AccentSoftBrush" : "TextMutedBrush");
+            b.FontWeight = active ? FontWeights.SemiBold : FontWeights.Normal;
+        }
+    }
+
+    private void Header_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button b) return;
+        int sort = b == HeadName ? 1 : b == HeadCategory ? 7 : b == HeadId ? 3 : b == HeadStatus ? 8 : 4;
+        // erneuter Klick kehrt die Richtung um (Name A–Z/Z–A, Preis ab-/aufsteigend)
+        if (sort == 1 && _lastSort == 1) sort = 9;
+        else if (sort == 4 && _lastSort == 4) sort = 5;
+        SortBox.SelectedIndex = sort;
+    }
+
+    private List<Device> Selected => DeviceList.SelectedItems.OfType<Device>().ToList();
+
+    private void UpdateBulk()
+    {
+        var n = DeviceList.SelectedItems.Count;
+        BulkBar.Visibility = n > 1 ? Visibility.Visible : Visibility.Collapsed;
+        BulkText.Text = Loc.N(n, "{0} Gerät ausgewählt", "{0} Geräte ausgewählt");
+    }
+
+    private void BulkClear_Click(object sender, RoutedEventArgs e)
+    {
+        var keep = DeviceList.SelectedItem;
+        DeviceList.SelectedItems.Clear();
+        if (keep != null) DeviceList.SelectedItem = keep;
+    }
+
+    private void ReloadKeepingSelection(IEnumerable<long> ids)
+    {
+        var set = ids.ToHashSet();
+        Reload();
+        ApplyFilter();
+        foreach (var d in DeviceList.Items.OfType<Device>().Where(d => set.Contains(d.Id))) DeviceList.SelectedItems.Add(d);
+    }
+
+    private void PickFromMenu(FrameworkElement anchor, IEnumerable<string> values, Action<string> pick, string otherPrompt = null)
+    {
+        var cm = new ContextMenu { PlacementTarget = anchor, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        foreach (var v in values)
+        {
+            var mi = new MenuItem { Header = Loc.T(v) };
+            var val = v;
+            mi.Click += (_, _) => pick(val);
+            cm.Items.Add(mi);
+        }
+        if (otherPrompt != null)
+        {
+            cm.Items.Add(new Separator());
+            var other = new MenuItem { Header = Loc.T("Andere …") };
+            other.Click += (_, _) =>
+            {
+                var t = TextPrompt.Ask(Window.GetWindow(this), otherPrompt, otherPrompt, "");
+                if (!string.IsNullOrWhiteSpace(t)) pick(t.Trim());
+            };
+            cm.Items.Add(other);
+        }
+        cm.IsOpen = true;
+    }
+
+    private void BulkStatus_Click(object sender, RoutedEventArgs e)
+    {
+        var sel = Selected;
+        PickFromMenu((FrameworkElement)sender, Catalog.Statuses, st =>
+        {
+            App.Db.SetDevicesStatus(sel.Select(d => d.Id), st);
+            ReloadKeepingSelection(sel.Select(d => d.Id));
+            Toast.Show(Loc.N(sel.Count, "Status von {0} Gerät geändert", "Status von {0} Geräten geändert"), null, Toast.Kind.Success, translate: false);
+        });
+    }
+
+    private void BulkCategory_Click(object sender, RoutedEventArgs e)
+    {
+        var sel = Selected;
+        var cats = _all.Select(d => d.Category).Where(c => !string.IsNullOrWhiteSpace(c)).Distinct().OrderBy(c => Loc.T(c)).ToList();
+        PickFromMenu((FrameworkElement)sender, cats, cat =>
+        {
+            App.Db.SetDevicesCategory(sel.Select(d => d.Id), cat);
+            ReloadKeepingSelection(sel.Select(d => d.Id));
+            Toast.Show(Loc.N(sel.Count, "Kategorie von {0} Gerät geändert", "Kategorie von {0} Geräten geändert"), null, Toast.Kind.Success, translate: false);
+        }, "Neue Kategorie");
+    }
+
+    private void BulkFavorite_Click(object sender, RoutedEventArgs e)
+    {
+        var sel = Selected;
+        bool fav = !sel.All(d => d.IsFavorite);
+        App.Db.SetFavorites(sel.Select(d => d.Id), fav);
+        foreach (var d in sel) d.IsFavorite = fav;
+    }
+
+    private void BulkPdf_Click(object sender, RoutedEventArgs e)
+    {
+        var sel = Selected.OrderBy(d => d.InventoryId, StringComparer.OrdinalIgnoreCase).ToList();
+        PdfExporter.ExportInventory(sel, "Inventarliste");
+    }
+
+    private void BulkDelete_Click(object sender, RoutedEventArgs e) => DeleteSelected();
+
+    private void DeleteSelected()
+    {
+        var sel = Selected;
+        if (sel.Count == 0) return;
+        var text = sel.Count == 1
+            ? Loc.F("„{0}“ wirklich löschen? Bilder, Dokumente und Einträge des Geräts werden entfernt.", sel[0].Name)
+            : Loc.F("{0} Geräte wirklich löschen? Bilder, Dokumente und Einträge dieser Geräte werden entfernt.", sel.Count)
+              + "\n\n" + string.Join("\n", sel.Take(12).Select(d => "• " + d.Name)) + (sel.Count > 12 ? "\n…" : "");
+        if (Dlg.Show(Window.GetWindow(this), text, "Löschen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        try { BackupService.Create("vor-loeschen"); } catch { }
+        foreach (var d in sel) App.Db.DeleteDevice(d.Id);
+        Reload();
+        ApplyFilter();
+        Toast.Show(Loc.N(sel.Count, "{0} Gerät gelöscht", "{0} Geräte gelöscht") + "  ·  " + Loc.T("Sicherung „vor-loeschen“ angelegt"), null, Toast.Kind.Success, translate: false);
+    }
+
+    private void DeviceList_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && DeviceList.SelectedItem is Device d)
+        {
+            e.Handled = true;
+            MainWindow.Instance.OpenDevice(d.Id);
+        }
+        else if (e.Key == Key.Delete)
+        {
+            e.Handled = true;
+            DeleteSelected();
+        }
+        else if (e.Key == Key.F2 && DeviceList.SelectedItem is Device)
+        {
+            e.Handled = true;
+            Edit_Click(sender, e);
+        }
+    }
+
+    private void ResetFilter_Click(object sender, RoutedEventArgs e)
+    {
+        _ready = false;
+        SearchBox.Text = "";
+        CategoryBox.SelectedItem = AllCategories;
+        StatusBox.SelectedIndex = 0;
+        _ready = true;
+        ApplyFilter();
+        SearchBox.Focus();
     }
 
     private void DeviceList_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -140,7 +312,10 @@ public partial class CatalogView : UserControl
     }
 
     private void DeviceList_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        => ShowPanel(DeviceList.SelectedItem as Device);
+    {
+        ShowPanel(DeviceList.SelectedItem as Device);
+        UpdateBulk();
+    }
 
     private void DeviceList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {

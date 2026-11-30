@@ -26,8 +26,9 @@
         </Style>
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
-        <Grid Margin="34,42,30,28">
+    <Grid>
+    <ScrollViewer x:Name="MainScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" ScrollChanged="MainScroll_ScrollChanged">
+        <Grid x:Name="ScrollContent" Margin="34,42,30,28">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -75,7 +76,7 @@
 
                 <!-- Bild + Notizen -->
                 <StackPanel>
-                    <Border Style="{StaticResource Card}" Padding="14">
+                    <Border x:Name="JumpImages" Style="{StaticResource Card}" Padding="14">
                         <StackPanel>
                             <Border x:Name="ImageDrop" Style="{StaticResource ImageBox}" Height="300" AllowDrop="True" Drop="Image_Drop" DragOver="Image_DragOver">
                                 <Border.ContextMenu>
@@ -141,7 +142,7 @@
                     </Border>
 
                     <!-- Notizen -->
-                    <Border Style="{StaticResource Card}" Padding="18,14,18,14" Margin="0,18,0,0">
+                    <Border x:Name="JumpNotes" Style="{StaticResource Card}" Padding="18,14,18,14" Margin="0,18,0,0">
                         <StackPanel>
                             <Grid Margin="0,0,0,10">
                                 <StackPanel Orientation="Horizontal">
@@ -187,7 +188,7 @@
 
                 <!-- Übersicht + Technische Daten -->
                 <StackPanel Grid.Column="2">
-                    <Border Style="{StaticResource Card}" Padding="22,16,22,18">
+                    <Border x:Name="JumpOverview" Style="{StaticResource Card}" Padding="22,16,22,18">
                         <StackPanel>
                             <Grid Margin="0,0,0,10">
                                 <StackPanel Orientation="Horizontal">
@@ -250,7 +251,7 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Style="{StaticResource Card}" Padding="22,16,22,16" Margin="0,18,0,0">
+                    <Border x:Name="JumpSpecs" Style="{StaticResource Card}" Padding="22,16,22,16" Margin="0,18,0,0">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                                 <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE713;" />
@@ -280,7 +281,7 @@
                     </Border>
 
                     <!-- Kauf & Garantie -->
-                    <Border Style="{StaticResource Card}" Padding="22,16,22,16" Margin="0,18,0,0">
+                    <Border x:Name="JumpPurchase" Style="{StaticResource Card}" Padding="22,16,22,16" Margin="0,18,0,0">
                         <StackPanel>
                             <Grid Margin="0,0,0,10">
                                 <StackPanel Orientation="Horizontal">
@@ -343,7 +344,7 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Dokumente -->
-                <Border Style="{StaticResource Card}" Padding="18,14,14,10">
+                <Border x:Name="JumpDocs" Style="{StaticResource Card}" Padding="18,14,14,10">
                     <StackPanel>
                         <Grid Margin="0,0,0,8">
                             <StackPanel Orientation="Horizontal">
@@ -403,7 +404,7 @@
                 </Border>
 
                 <!-- Firmware -->
-                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,14,18,10">
+                <Border x:Name="JumpFirmware" Grid.Column="2" Style="{StaticResource Card}" Padding="18,14,18,10">
                     <StackPanel>
                         <Grid Margin="0,0,0,8">
                             <Grid.ColumnDefinitions>
@@ -426,7 +427,7 @@
                 </Border>
 
                 <!-- Links -->
-                <Border Grid.Column="4" Style="{StaticResource Card}" Padding="18,14,18,12">
+                <Border x:Name="JumpLinks" Grid.Column="4" Style="{StaticResource Card}" Padding="18,14,18,12">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                             <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE71B;" />
@@ -465,7 +466,7 @@
                     <ColumnDefinition Width="18" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Style="{StaticResource Card}" Padding="18,14,18,10">
+                <Border x:Name="JumpSoftware" Style="{StaticResource Card}" Padding="18,14,18,10">
                     <StackPanel>
                         <Grid Margin="0,0,0,8">
                             <StackPanel Orientation="Horizontal">
@@ -480,7 +481,7 @@
                         <StackPanel x:Name="SwList" />
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,14,14,10">
+                <Border x:Name="JumpSounds" Grid.Column="2" Style="{StaticResource Card}" Padding="18,14,14,10">
                     <StackPanel>
                         <Grid Margin="0,0,0,8">
                             <StackPanel Orientation="Horizontal">
@@ -499,7 +500,7 @@
             </StackPanel>
 
             <!-- ===== Wartung & Pflege ===== -->
-            <Border Grid.Row="3" Style="{StaticResource Card}" Padding="22,16,22,14" Margin="0,18,0,0">
+            <Border x:Name="JumpMaint" Grid.Row="3" Style="{StaticResource Card}" Padding="22,16,22,14" Margin="0,18,0,0">
                 <StackPanel>
                     <Grid Margin="0,0,0,10">
                         <StackPanel Orientation="Horizontal">
@@ -573,4 +574,17 @@
             </Border>
         </Grid>
     </ScrollViewer>
+
+    <!-- Sprungleiste (ab 1.28.0): erscheint beim Scrollen, führt direkt zu den Abschnitten -->
+    <Border x:Name="JumpBar" VerticalAlignment="Top" Margin="30,38,30,0" Padding="10,4,10,4" CornerRadius="10"
+            Background="{DynamicResource PopupBrush}" BorderBrush="{DynamicResource CardBorderHoverBrush}" BorderThickness="1"
+            Visibility="Collapsed" Opacity="0.97">
+        <DockPanel LastChildFill="True">
+            <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE74A;" ToolTip="Nach oben" Click="JumpTop_Click" />
+            <TextBlock x:Name="JumpTitle" DockPanel.Dock="Left" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0,16,0"
+                       MaxWidth="260" TextTrimming="CharacterEllipsis" />
+            <WrapPanel x:Name="JumpLinksPanel" VerticalAlignment="Center" />
+        </DockPanel>
+    </Border>
+    </Grid>
 </UserControl>

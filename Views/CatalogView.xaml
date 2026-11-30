@@ -181,16 +181,60 @@
         </Grid>
 
         <!-- Liste -->
-        <ListBox x:Name="DeviceList" Grid.Row="4" Style="{StaticResource PlainListBox}"
+        <Grid Grid.Row="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <!-- Sammelaktionen bei Mehrfachauswahl (Strg/Umschalt+Klick, Strg+A) -->
+        <Border x:Name="BulkBar" Style="{StaticResource Card}" Padding="16,8,12,8" Margin="0,0,8,10" Visibility="Collapsed">
+            <DockPanel>
+                <TextBlock x:Name="BulkText" DockPanel.Dock="Left" FontWeight="SemiBold" FontSize="14.5" VerticalAlignment="Center" Margin="0,0,18,0" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="Auswahl aufheben" VerticalAlignment="Center" Click="BulkClear_Click" />
+                <WrapPanel VerticalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8AB;" Content="Status …" Margin="0,0,8,0" Click="BulkStatus_Click" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8EC;" Content="Kategorie …" Margin="0,0,8,0" Click="BulkCategory_Click" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE734;" Content="Favorit" Margin="0,0,8,0" Click="BulkFavorite_Click" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE749;" Content="Als PDF" Margin="0,0,8,0" Click="BulkPdf_Click" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE74D;" Content="Löschen …" Margin="0,0,8,0" Click="BulkDelete_Click" />
+                </WrapPanel>
+            </DockPanel>
+        </Border>
+        <!-- Spaltenköpfe der Listenansicht: Klick sortiert -->
+        <Grid x:Name="ListHeader" Grid.Row="1" Margin="12,0,30,6" Height="26" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="2.4*" />
+                <ColumnDefinition Width="1.3*" />
+                <ColumnDefinition Width="1.2*" />
+                <ColumnDefinition Width="1.1*" />
+                <ColumnDefinition Width="Auto" MinWidth="90" />
+                <ColumnDefinition Width="40" />
+            </Grid.ColumnDefinitions>
+            <Button x:Name="HeadName" Grid.Column="1" Style="{StaticResource LinkButton}" Content="Name" Margin="16,0,0,0" FontSize="12.5" Click="Header_Click" HorizontalAlignment="Left" />
+            <Button x:Name="HeadCategory" Grid.Column="2" Style="{StaticResource LinkButton}" Content="Kategorie" FontSize="12.5" Click="Header_Click" HorizontalAlignment="Left" />
+            <Button x:Name="HeadId" Grid.Column="3" Style="{StaticResource LinkButton}" Content="Inventar-ID" FontSize="12.5" Click="Header_Click" HorizontalAlignment="Left" />
+            <Button x:Name="HeadStatus" Grid.Column="4" Style="{StaticResource LinkButton}" Content="Status" FontSize="12.5" Click="Header_Click" HorizontalAlignment="Left" />
+            <Button x:Name="HeadPrice" Grid.Column="5" Style="{StaticResource LinkButton}" Content="Preis" FontSize="12.5" Click="Header_Click" HorizontalAlignment="Center" />
+        </Grid>
+        <ListBox x:Name="DeviceList" Grid.Row="2" Style="{StaticResource PlainListBox}"
                  ItemContainerStyle="{StaticResource CardItem}"
                  ItemTemplate="{StaticResource CardTemplate}"
                  ItemsPanel="{StaticResource WrapPanelTemplate}"
-                 SelectionMode="Single"
+                 SelectionMode="Extended"
                  SelectionChanged="DeviceList_SelectionChanged"
                  MouseDoubleClick="DeviceList_MouseDoubleClick"
+                 PreviewKeyDown="DeviceList_PreviewKeyDown"
                  SizeChanged="DeviceList_SizeChanged" />
-        <TextBlock x:Name="NoResults" Grid.Row="4" Text="Keine Geräte gefunden." Style="{StaticResource Muted}" FontSize="15"
-                   HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0" Visibility="Collapsed" />
+        <StackPanel x:Name="NoResults" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0" Visibility="Collapsed">
+            <TextBlock Text="Keine Geräte gefunden." Style="{StaticResource Muted}" FontSize="15" HorizontalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
+                <Button x:Name="ResetFilterButton" Style="{StaticResource SecondaryButton}" Tag="&#xE894;" Content="Filter zurücksetzen" Margin="0,0,10,0" Click="ResetFilter_Click" />
+                <Button Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Neues Gerät" Click="NewDevice_Click" />
+            </StackPanel>
+        </StackPanel>
+        </Grid>
 
         <!-- Detailpanel rechts -->
         <Border Grid.Column="2" Grid.Row="1" Grid.RowSpan="4" Style="{StaticResource Card}" Padding="18">

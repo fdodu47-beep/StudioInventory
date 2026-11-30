@@ -736,4 +736,49 @@ public partial class DeviceDetailView : UserControl
         cm.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
         cm.IsOpen = true;
     }
+
+    // ------------------------------------------------------------ Sprungleiste (ab 1.28.0)
+
+    private bool _jumpBuilt;
+
+    private void BuildJumpBar()
+    {
+        _jumpBuilt = true;
+        Loc.SetSkip(JumpTitle, true);
+        JumpLinksPanel.Children.Clear();
+        var targets = new (string Label, FrameworkElement El)[]
+        {
+            ("Bilder", JumpImages), ("Notizen", JumpNotes), ("Übersicht", JumpOverview), ("Technische Daten", JumpSpecs),
+            ("Kauf & Garantie", JumpPurchase), ("Dokumente", JumpDocs), ("Firmware", JumpFirmware), ("Links", JumpLinks),
+            ("Software & Treiber", JumpSoftware), ("Sounds & Presets", JumpSounds), ("Wartung", JumpMaint),
+        };
+        foreach (var (label, el) in targets)
+        {
+            if (el == null || el.Visibility != Visibility.Visible) continue;
+            var target = el;
+            var b = new Button { Style = (Style)FindResource("LinkButton"), Content = Loc.T(label), Margin = new Thickness(0, 4, 16, 4), FontSize = 13 };
+            b.Click += (_, _) => ScrollTo(target);
+            JumpLinksPanel.Children.Add(b);
+        }
+    }
+
+    private void ScrollTo(FrameworkElement el)
+    {
+        try
+        {
+            var y = el.TransformToAncestor(ScrollContent).Transform(new Point(0, 0)).Y;
+            MainScroll.ScrollToVerticalOffset(Math.Max(0, y + ScrollContent.Margin.Top - 96));
+        }
+        catch { el.BringIntoView(); }
+    }
+
+    private void MainScroll_ScrollChanged(object sender, System.Windows.Controls.ScrollChangedEventArgs e)
+    {
+        bool show = MainScroll.VerticalOffset > 160;
+        if (show && !_jumpBuilt) BuildJumpBar();
+        if (show) JumpTitle.Text = _det?.Device?.Name ?? "";
+        JumpBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void JumpTop_Click(object sender, RoutedEventArgs e) => MainScroll.ScrollToTop();
 }
