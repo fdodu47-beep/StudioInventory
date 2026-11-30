@@ -27,6 +27,8 @@ public partial class App : Application
         DispatcherUnhandledException += OnUnhandled;
         // Kein Fenster höher als der freie Bildschirm (sonst verschwindet die Fußleiste mit „Speichern“ hinter der Taskleiste)
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(FitToWorkArea));
+        // einheitlich in allen Dialogen (ab 1.28.0): Esc bzw. Strg+W schließt (nach offenen Auswahllisten, die Esc selbst verarbeiten)
+        EventManager.RegisterClassHandler(typeof(Window), UIElement.KeyDownEvent, new System.Windows.Input.KeyEventHandler(DialogKeys));
         Services.SkinManager.ApplySaved();
 
         var dataDir = ResolveDataDir();
@@ -145,6 +147,27 @@ public partial class App : Application
         Dlg.Show("Es ist ein Fehler aufgetreten:\n\n" + e.Exception.Message,
             "FU Studio Inventar", MessageBoxButton.OK, MessageBoxImage.Warning);
         e.Handled = true;
+    }
+
+    private static void DialogKeys(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Handled || sender is not Window w || w is MainWindow) return;
+        bool esc = e.Key == System.Windows.Input.Key.Escape;
+        bool ctrlW = e.Key == System.Windows.Input.Key.W && (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Control) != 0;
+        if (!esc && !ctrlW) return;
+        // Dialoge mit eigenem Abbrechen-Knopf: Esc löst diesen aus (WPF), damit seine Aufräumarbeiten laufen
+        if (esc && HasCancelButton(w)) return;
+        e.Handled = true;
+        try { w.Close(); } catch (InvalidOperationException) { /* schließt bereits */ }
+    }
+
+    private static bool HasCancelButton(DependencyObject root)
+    {
+        if (root is System.Windows.Controls.Button { IsCancel: true, IsVisible: true }) return true;
+        int n = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
+        for (int i = 0; i < n; i++)
+            if (HasCancelButton(System.Windows.Media.VisualTreeHelper.GetChild(root, i))) return true;
+        return false;
     }
 
     private static void FitToWorkArea(object sender, RoutedEventArgs e)

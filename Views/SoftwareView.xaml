@@ -80,8 +80,14 @@
                 <TextBlock x:Name="ListTitle" Style="{StaticResource H2}" Text="Software (0)" FontSize="22" />
             </StackPanel>
             <Border x:Name="EmptyHint" Style="{StaticResource Card}" Padding="28" Visibility="Collapsed">
-                <TextBlock x:Name="EmptyText" Style="{StaticResource Muted}" TextWrapping="Wrap" FontSize="14.5" LineHeight="22"
+                <StackPanel>
+                    <TextBlock x:Name="EmptyText" Style="{StaticResource Muted}" TextWrapping="Wrap" FontSize="14.5" LineHeight="22"
                            Text="Noch keine Software erfasst. Mit „Neue Software“ legst du DAW, Plugins, Libraries oder Editoren an." />
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Neue Software" Margin="0,0,10,0" Click="New_Click" />
+                        <Button x:Name="EmptyReset" Style="{StaticResource SecondaryButton}" Tag="&#xE894;" Content="Filter zurücksetzen" Click="EmptyReset_Click" />
+                    </StackPanel>
+                </StackPanel>
             </Border>
             <StackPanel x:Name="ListPanel" />
         </StackPanel>

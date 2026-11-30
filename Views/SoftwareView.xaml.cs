@@ -100,6 +100,17 @@ public partial class SoftwareView : UserControl
 
     // ------------------------------------------------------------ Liste
 
+    private void EmptyReset_Click(object sender, RoutedEventArgs e)
+    {
+        _ready = false;
+        SearchBox.Text = "";
+        TypeFilter.SelectedIndex = 0;
+        StatusFilter.SelectedIndex = 0;
+        PcFilter.SelectedIndex = 0;
+        _ready = true;
+        ApplyFilter();
+    }
+
     private void Filter_Changed(object sender, RoutedEventArgs e)
     {
         if (_ready && IsLoaded) ApplyFilter();
@@ -127,6 +138,7 @@ public partial class SoftwareView : UserControl
         EmptyText.Text = _all.Count == 0
             ? "Noch keine Software erfasst. Mit „Neue Software“ legst du DAW, Plugins, Libraries oder Editoren an."
             : "Keine Software passt zu den Filtern.";
+        EmptyReset.Visibility = _all.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
 
         ListPanel.Children.Clear();
         // nach Typ gruppiert, in Katalog-Reihenfolge

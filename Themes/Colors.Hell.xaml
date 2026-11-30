@@ -21,7 +21,7 @@
     <SolidColorBrush x:Key="TextBrush" Color="#14262C" />
     <SolidColorBrush x:Key="TextMutedBrush" Color="#566C73" />
     <SolidColorBrush x:Key="TextFaintBrush" Color="#76898F" />
-    <SolidColorBrush x:Key="SuccessBrush" Color="#1C8C4C" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#16733E" />
     <SolidColorBrush x:Key="WarningBrush" Color="#9A5C00" />
     <SolidColorBrush x:Key="DangerBrush" Color="#C0352D" />
     <SolidColorBrush x:Key="PillBgBrush" Color="#DCF3EF" />
