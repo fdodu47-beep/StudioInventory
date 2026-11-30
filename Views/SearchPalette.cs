@@ -75,6 +75,30 @@ public class SearchPalette : Window
             HorizontalContentAlignment = HorizontalAlignment.Stretch, Focusable = false
         };
         ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
+        // Zeilen in den Farben des Skins (sonst Windows-Standard: dunkle Schrift, graue Auswahl)
+        _list.ItemContainerStyle = (Style)System.Windows.Markup.XamlReader.Parse(@"
+<Style xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' TargetType='ListBoxItem'>
+  <Setter Property='Foreground' Value='{DynamicResource TextBrush}' />
+  <Setter Property='FocusVisualStyle' Value='{x:Null}' />
+  <Setter Property='Template'>
+    <Setter.Value>
+      <ControlTemplate TargetType='ListBoxItem'>
+        <Border x:Name='Bd' Background='Transparent' CornerRadius='8' BorderThickness='1' BorderBrush='Transparent'>
+          <ContentPresenter />
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property='IsMouseOver' Value='True'>
+            <Setter TargetName='Bd' Property='Background' Value='{DynamicResource ItemHoverBrush}' />
+          </Trigger>
+          <Trigger Property='IsSelected' Value='True'>
+            <Setter TargetName='Bd' Property='Background' Value='{DynamicResource SelectedCardBrush}' />
+            <Setter TargetName='Bd' Property='BorderBrush' Value='{DynamicResource AccentBorderBrush}' />
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+    </Setter.Value>
+  </Setter>
+</Style>");
         Loc.SetSkip(_list, true);
         _list.MouseUp += (_, e) => { if (e.ChangedButton == MouseButton.Left) Execute(false); };
         root.Children.Add(_list);
@@ -251,7 +275,7 @@ public class SearchPalette : Window
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         g.Children.Add(new TextBlock { Text = h.Glyph, FontFamily = (FontFamily)Application.Current.FindResource("IconFont"), FontSize = 16, Foreground = R("AccentSoftBrush"), VerticalAlignment = VerticalAlignment.Center });
         var sp = new StackPanel();
-        sp.Children.Add(new TextBlock { Text = h.Title, FontSize = 14.5, TextTrimming = TextTrimming.CharacterEllipsis });
+        sp.Children.Add(new TextBlock { Text = h.Title, FontSize = 14.5, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = R("TextBrush") });
         var sub = h.Sub ?? "";
         if (h.Kind == "Notiz" && q.Length > 0)
         {

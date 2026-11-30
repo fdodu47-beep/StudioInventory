@@ -2,6 +2,9 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.28.1 – 30.11.2026
+- Globale Suche: Treffer in den Farben des Skins (Titel waren in dunklen Skins kaum lesbar).
+
 ## 1.28.0 – 30.11.2026
 - **Oberfläche überarbeitet:**
   - **Seitenleiste** in Gruppen (Inventar, Studio, Software & Dateien, System) und **einklappbar** auf Symbole (pro Rechner).
