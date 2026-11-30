@@ -163,12 +163,33 @@ Les fichiers se trouvent dans des dossiers à côté du dossier de données : **
 - **Langue :** allemand, anglais, français ou néerlandais – à changer dans les paramètres, effet immédiat.
 - **Date et nombres :** format des dates, nombres et prix (p. ex. France 15/04/2025 · 1 299,00 €) ou automatiquement selon la langue.
 - Les valeurs enregistrées comme les catégories et les statuts sont neutres et affichées dans la langue choisie.
-- **Traductions personnelles :** dans le dossier **Localization** (dossier de projet), un fichier comme **fr.txt** complète ou corrige les textes intégrés – une ligne par texte : texte allemand, tabulation, traduction. Un nouveau fichier (p. ex. **it.txt**) est une nouvelle langue. Les textes sans traduction sont notés dans **fehlend-xx.txt**. « Recharger les traductions » dans les paramètres applique les modifications sans redémarrage. Les détails figurent dans LIESMICH.txt dans le même dossier.
-- Ce manuel peut aussi être adapté : un fichier **help-xx.md** dans le dossier Localization remplace l'aide intégrée de la langue xx.
+- **Traductions personnelles :** le dossier **Localization** (dossier du projet) contient tous les fichiers de langue (**de.txt, en.txt, fr.txt, nl.txt**) et l'aide (**help-xx.md**) en entier – tu peux les modifier directement. Une ligne par texte : texte allemand, tabulation, traduction. Un nouveau fichier (p. ex. **it.txt**) est une nouvelle langue. Les textes sans traduction sont notés dans **fehlend-xx.txt**. « Recharger les traductions » dans les paramètres applique les modifications sans redémarrage.
+- **Tes modifications sont conservées :** à chaque démarrage, le programme compare les fichiers avec sa propre version (sous-dossier **_original**). Les entrées que tu as modifiées restent, les nouveaux textes du programme sont ajoutés, tes entrées supplémentaires figurent à la fin. Un fichier d'aide modifié reste lui aussi ; la nouvelle version du programme est alors placée à côté sous le nom **help-xx.neu.md**. Retour à la version du programme : supprimer la ligne ou le fichier. Détails dans LIESMICH.txt dans le même dossier.
+
+## Interface et thèmes {#appearance}
+
+- **Barre latérale :** organisée en Inventaire, Studio, Logiciels et fichiers et Système. La flèche en haut la replie en icônes (valable pour cet ordinateur).
+- **Rechercher (Ctrl+K) :** le champ de recherche de la barre de titre trouve appareils, logiciels, fichiers (manuels, firmware, sons, installeurs), notes et commandes comme « Nouvel appareil » ou « Sauvegarder maintenant ». Les flèches choisissent, Entrée ouvre, Maj+Entrée affiche un fichier dans l'Explorateur.
+- **Catalogue :** en vue liste, les en-têtes de colonne trient (nouveau clic = ordre inverse). Avec Ctrl/Maj+clic ou Ctrl+A, tu sélectionnes plusieurs appareils pour changer le statut ou la catégorie, définir des favoris, créer un PDF ou les supprimer (une sauvegarde est faite avant). Clavier : Entrée ouvre, F2 modifie, Suppr supprime.
+- **Détails de l'appareil :** en faisant défiler, une barre de navigation apparaît en haut vers les images, notes, données, documents, firmware, logiciels, sons et l'entretien.
+- **Vue d'ensemble :** toutes les remarques (factures, nouveaux fichiers, entretien, abonnements, sauvegarde) sont réunies dans une carte repliable.
+- **Messages courts** en bas à droite confirmant des actions comme « Sauvegarde créée » ; ils disparaissent seuls, un clic les ferme.
+- **Taille d'affichage :** Compact, Normal, Grand ou Très grand (Paramètres → Apparence, par ordinateur).
+- **Les boîtes de dialogue** se ferment avec Échap ou Ctrl+W ; les boutons signalés avec Tab s'utilisent au clavier.
+
+### Thèmes
+
+- **Thèmes :** Studio Teal, Clair, Vintage Amp, Synthwave, Aluminium et **Contraste élevé** (noir, blanc, jaune) – un clic choisit, l'interface change aussitôt de couleur.
+- **Couleur d'accent :** comme le thème, la couleur d'accent de Windows ou une couleur personnelle – boutons, sélection, logo et mises en évidence en dérivent.
+- **Changer automatiquement :** comme Windows (clair/sombre) ou selon l'heure ; choisir un thème clair et un thème sombre.
+- **Décor :** le motif en haut à droite – assorti au thème (potentiomètres, lampes, grille et soleil, faders) ou désactivé. **Police :** par défaut ou une autre police.
+- **Thèmes personnels :** « Créer un thème personnel … » ouvre l'éditeur avec aperçu en direct ; un clic droit sur un thème le prend comme modèle. Les thèmes personnels sont des fichiers texte dans le dossier **Skins** du dossier du projet (valables sur tous les ordinateurs, mode d'emploi dans LIESMICH.txt) et peuvent aussi y être modifiés.
+- **Studio et logo :** nom du studio, sous-titre, sigle et logo personnel pour la barre latérale, la couverture du manuel et les rapports PDF. **Couleurs PDF :** par défaut (sarcelle) ou la couleur d'accent du thème.
 
 ## Astuces et raccourcis {#tips}
 
 - **F1 :** aide pour la page actuelle dans une fenêtre séparée (reste ouverte à côté du programme ; Échap la ferme).
+- **Ctrl+K :** recherche globale d'appareils, logiciels, fichiers, notes et commandes.
 - **Ctrl+V** dans les détails d'un appareil : coller une image du presse-papiers.
 - Glisse des **images depuis le navigateur** directement sur la zone d'images d'un appareil.
 - Les champs de date acceptent aussi des formes courtes comme « 04/2025 » ou « 2025 » ; l'icône calendrier ouvre le sélecteur de date.

@@ -163,12 +163,33 @@ Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals
 - **Taal:** Duits, Engels, Frans of Nederlands – wisselen in de instellingen, direct actief.
 - **Datum en getallen:** notatie voor datums, getallen en prijzen (bijv. Nederland 15-04-2025 · € 1.299,00) of automatisch passend bij de taal.
 - Opgeslagen waarden zoals categorieën en statussen zijn taalneutraal en worden in de gekozen taal getoond.
-- **Eigen vertalingen:** in de map **Localization** (projectmap) vult een bestand zoals **nl.txt** de ingebouwde teksten aan of verbetert ze – één regel per tekst: Duitse tekst, tab, vertaling. Een nieuw bestand (bijv. **it.txt**) is een nieuwe taal. Teksten zonder vertaling noteert het programma in **fehlend-xx.txt**. „Vertalingen opnieuw laden” in de instellingen past wijzigingen toe zonder herstart. Details staan in LIESMICH.txt in dezelfde map.
-- Ook deze handleiding is aan te passen: een bestand **help-xx.md** in de map Localization vervangt de ingebouwde hulp voor taal xx.
+- **Eigen vertalingen:** de map **Localization** (projectmap) bevat alle taalbestanden (**de.txt, en.txt, fr.txt, nl.txt**) en de help (**help-xx.md**) volledig – je kunt ze direct bewerken. Eén regel per tekst: Duitse tekst, tab, vertaling. Een nieuw bestand (bijv. **it.txt**) is een nieuwe taal. Teksten zonder vertaling noteert het programma in **fehlend-xx.txt**. ‘Vertalingen opnieuw laden’ in de instellingen past wijzigingen toe zonder herstart.
+- **Je wijzigingen blijven behouden:** bij elke start vergelijkt het programma de bestanden met zijn eigen versie (submap **_original**). Items die je hebt gewijzigd blijven, nieuwe programmateksten komen erbij, eigen extra items staan aan het einde. Een bewerkt helpbestand blijft ook; de nieuwe programmaversie staat dan ernaast als **help-xx.neu.md**. Terug naar de programmaversie: regel of bestand verwijderen. Details staan in LIESMICH.txt in dezelfde map.
+
+## Interface en skins {#appearance}
+
+- **Zijbalk:** ingedeeld in Inventaris, Studio, Software en bestanden en Systeem. De pijl bovenaan klapt hem in tot pictogrammen (geldt voor deze computer).
+- **Zoeken (Ctrl+K):** het zoekveld in de titelbalk vindt apparaten, software, bestanden (handleidingen, firmware, sounds, installatiebestanden), notities en opdrachten zoals ‘Nieuw apparaat’ of ‘Nu back-uppen’. Pijltoetsen kiezen, Enter opent, Shift+Enter toont een bestand in Verkenner.
+- **Apparatencatalogus:** in de lijstweergave sorteren de kolomkoppen (nogmaals klikken keert de volgorde om). Met Ctrl/Shift+klik of Ctrl+A selecteer je meerdere apparaten en wijzig je status of categorie, stel je favorieten in, maak je een pdf of verwijder je ze (eerst wordt een back-up gemaakt). Toetsenbord: Enter opent, F2 bewerkt, Del verwijdert.
+- **Apparaatdetails:** bij het scrollen verschijnt bovenaan een sprongbalk naar afbeeldingen, notities, gegevens, documenten, firmware, software, sounds en onderhoud.
+- **Overzicht:** alle meldingen (facturen, nieuwe bestanden, onderhoud, abonnementen, back-up) staan in één kaart die je kunt inklappen.
+- **Korte meldingen** rechtsonder bevestigen acties zoals ‘Back-up gemaakt’ en verdwijnen vanzelf; een klik sluit ze.
+- **Weergavegrootte:** Compact, Normaal, Groot of Zeer groot (Instellingen → Weergave, per computer).
+- **Dialoogvensters** sluiten met Esc of Ctrl+W; met Tab gemarkeerde knoppen zijn met het toetsenbord te bedienen.
+
+### Skins
+
+- **Skins:** Studio Teal, Licht, Vintage Amp, Synthwave, Aluminium en **Hoog contrast** (zwart, wit, geel) – een klik kiest, de interface verandert direct van kleur.
+- **Accentkleur:** zoals de skin, de Windows-accentkleur of een eigen kleur – knoppen, selectie, logo en markeringen worden ervan afgeleid.
+- **Automatisch wisselen:** zoals Windows (licht/donker) of op tijd; kies daarvoor een lichte en een donkere skin.
+- **Decoratie:** het motief rechtsboven – passend bij de skin (knoppen, buizen, raster met zon, faders) of uit. **Lettertype:** standaard of een ander lettertype.
+- **Eigen skins:** ‘Eigen skin maken …’ opent de skin-editor met live voorbeeld; rechtsklikken op een skin gebruikt hem als sjabloon. Eigen skins staan als tekstbestand in de map **Skins** in de projectmap (geldt op alle computers, handleiding in LIESMICH.txt) en kunnen daar ook worden bewerkt.
+- **Studio en logo:** studionaam, ondertitel, afkorting en een eigen logo voor de zijbalk, het voorblad van de handleiding en pdf-rapporten. **Pdf-kleuren:** standaard (teal) of de accentkleur van de skin.
 
 ## Tips en sneltoetsen {#tips}
 
 - **F1:** hulp bij de huidige pagina in een apart venster (blijft naast het programma open; Esc sluit het).
+- **Ctrl+K:** globaal zoeken naar apparaten, software, bestanden, notities en opdrachten.
 - **Ctrl+V** in de apparaatdetails: afbeelding uit het klembord plakken.
 - Sleep **afbeeldingen uit de browser** direct op het afbeeldingsvlak van een apparaat.
 - Datumvelden accepteren ook korte vormen zoals „04-2025” of „2025”; het kalendersymbool opent de datumkiezer.

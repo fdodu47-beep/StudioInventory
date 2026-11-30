@@ -1400,3 +1400,105 @@ Sicherung läuft …	Back-up loopt …
 Zweites Sicherungsziel wählen (z. B. externe Platte)	Tweede back-updoel kiezen (bijv. externe schijf)
 Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.	Het doel mag niet in de projectmap liggen (of die bevatten) – kies een map op een andere schijf, bijv. een externe schijf.
 Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.	Nu de eerste back-up starten? De eerste keer worden alle bestanden gekopieerd – afhankelijk van de grootte van de opslagmappen kan dat even duren en het loopt op de achtergrond.
+# --- 1.28.0 Oberfläche, Suche, Skins, Studio
+Akzentfarbe	Accentkleur
+Akzentfarbe des Skins	Accentkleur van de skin
+Alle Sprach- und Hilfedateien liegen im Ordner Localization (Projektordner) und dürfen bearbeitet werden – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu. Eine neue Datei wie „es.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-xx.txt“. Anleitung: LIESMICH.txt im selben Ordner.	Alle taal- en helpbestanden staan in de map Localization (projectmap) en mogen worden bewerkt – één regel per tekst: Duitse tekst, tab, vertaling. Eigen wijzigingen blijven bij nieuwe versies behouden, nieuwe teksten komen er automatisch bij. Een nieuw bestand zoals ‘es.txt’ is een nieuwe taal. Teksten zonder vertaling worden genoteerd in ‘fehlend-xx.txt’. Handleiding: LIESMICH.txt in dezelfde map.
+Als Vorlage für eigenen Skin …	Als sjabloon voor eigen skin …
+Andere …	Andere …
+Aus	Uit
+Auswahl aufheben	Selectie opheffen
+Automatisch wechseln	Automatisch wisselen
+Befehl	Opdracht
+Bild auswählen …	Afbeelding kiezen …
+Bilder|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Alle Dateien|*.*	Afbeeldingen|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Alle bestanden|*.*
+Darstellungsgröße	Weergavegrootte
+Datei	Bestand
+Dekor	Decoratie
+Eigene Farbe	Eigen kleur
+Eigenen Skin erstellen …	Eigen skin maken …
+Eigener Skin	Eigen skin
+Einfügen (Strg+V)	Plakken (Ctrl+V)
+Filter zurücksetzen	Filters wissen
+Geräte, Software, Dateien, Notizen oder Befehle suchen …	Apparaten, software, bestanden, notities of opdrachten zoeken …
+Geräte, Software, Dateien, Notizen und Befehle suchen (Strg+K)	Apparaten, software, bestanden, notities en opdrachten zoeken (Ctrl+K)
+Im Skin-Editor bearbeiten …	Bewerken in de skin-editor …
+Inventar	Inventaris
+Kategorie von {0} Gerät geändert	Categorie van {0} apparaat gewijzigd
+Kategorie von {0} Geräten geändert	Categorie van {0} apparaten gewijzigd
+Kategorie …	Categorie …
+Kompakt zeigt mehr auf einmal (z. B. auf dem Laptop), Groß und Sehr groß sind auf großen Monitoren angenehmer. Gilt für diesen Rechner.	Compact toont meer tegelijk (bijv. op een laptop), Groot en Zeer groot zijn prettiger op grote monitoren. Geldt voor deze computer.
+Kürzel	Afkorting
+Logo	Logo
+Logo entfernen	Logo verwijderen
+Logo wählen	Logo kiezen
+Logo wählen …	Logo kiezen …
+Löschen …	Verwijderen …
+Nach Uhrzeit (hell {0}–{1} Uhr)	Op tijd (licht {0}–{1} uur)
+Nach oben	Naar boven
+Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.	Naam en logo van je studio in de zijbalk, op het voorblad van de handleiding en in de pdf-rapporten. Geldt op alle computers.
+Neues Gerät …	Nieuw apparaat …
+Ohne Logo zeigt die Seitenleiste das Kürzel.	Zonder logo toont de zijbalk de afkorting.
+Ordner Skins öffnen	Map Skins openen
+PDF-Farben	Pdf-kleuren
+Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.	Rechtsklik op een skin: als sjabloon gebruiken of bewerken.
+Schrift	Lettertype
+Seite	Pagina
+Seitenleiste ausklappen	Zijbalk uitklappen
+Seitenleiste einklappen	Zijbalk inklappen
+Sicherung „vor-loeschen“ angelegt	Back-up ‘vor-loeschen’ gemaakt
+Skin „{0}“ gespeichert	Skin ‘{0}’ opgeslagen
+Skin-Datei öffnen	Skinbestand openen
+Skin-Editor	Skin-editor
+Software & Dateien	Software en bestanden
+Standard (Segoe UI Variable)	Standaard (Segoe UI Variable)
+Standard (Teal)	Standaard (teal)
+Statistik	Statistiek
+Status von {0} Gerät geändert	Status van {0} apparaat gewijzigd
+Status von {0} Geräten geändert	Status van {0} apparaten gewijzigd
+Status …	Status …
+Strg+K	Ctrl+K
+Studio	Studio
+Studio & Logo	Studio en logo
+Studioname	Studionaam
+Suchen …	Zoeken …
+System	Systeem
+Untertitel	Ondertitel
+Wartung	Onderhoud
+Wie Windows (hell/dunkel)	Zoals Windows (licht/donker)
+Wie der Skin	Zoals de skin
+Windows-Akzentfarbe	Windows-accentkleur
+Zweite Sicherung fehlgeschlagen	Tweede back-up mislukt
+Zweite Sicherung fertig	Tweede back-up klaar
+Zweite Sicherung	Tweede back-up
+dunkel:	donker:
+hell:	licht:
+{0} (eigener)	{0} (eigen)
+{0} Gerät ausgewählt	{0} apparaat geselecteerd
+{0} Geräte ausgewählt	{0} apparaten geselecteerd
+{0} Gerät gelöscht	{0} apparaat verwijderd
+{0} Geräte gelöscht	{0} apparaten verwijderd
+{0} Geräte wirklich löschen? Bilder, Dokumente und Einträge dieser Geräte werden entfernt.	{0} apparaten echt verwijderen? Afbeeldingen, documenten en items van deze apparaten worden verwijderd.
+„{0}“ wirklich löschen? Bilder, Dokumente und Einträge des Geräts werden entfernt.	‘{0}’ echt verwijderen? Afbeeldingen, documenten en items van het apparaat worden verwijderd.
+{0} Hinweis	{0} melding
+{0} Hinweise	{0} meldingen
+Änderungen sind sofort im ganzen Programm zu sehen. „Speichern“ legt den Skin im Ordner Skins ab (gilt auf allen Rechnern), „Abbrechen“ stellt den vorherigen Skin wieder her.	Wijzigingen zijn direct in het hele programma zichtbaar. ‘Opslaan’ bewaart de skin in de map Skins (geldt op alle computers), ‘Annuleren’ herstelt de vorige skin.
+Überschriften, Linien und Tabellenköpfe der Berichte; helle Farben werden für den Druck abgedunkelt.	Koppen, lijnen en tabelkoppen van de rapporten; lichte kleuren worden voor het afdrukken donkerder gemaakt.
+↑ ↓ auswählen  ·  Enter öffnen  ·  Umschalt+Enter im Explorer zeigen  ·  Esc schließen	↑ ↓ kiezen  ·  Enter openen  ·  Shift+Enter in Verkenner tonen  ·  Esc sluiten
+Kompakt (90 %)	Compact (90 %)
+Normal (100 %)	Normaal (100 %)
+Groß (110 %)	Groot (110 %)
+Sehr groß (125 %)	Zeer groot (125 %)
+Passend zum Skin	Passend bij de skin
+Regler und LEDs	Knoppen en leds
+Röhren	Buizen
+Raster mit Sonne	Raster met zon
+Fader	Faders
+Kein Dekor	Geen decoratie
+Hoher Kontrast	Hoog contrast
+Schwarz, Weiß und Gelb – kräftige Ränder, gut lesbar	Zwart, wit en geel – krachtige randen, goed leesbaar
+Basis-Skin	Basisskin
+Der Skin konnte nicht gespeichert werden:\n{0}	De skin kon niet worden opgeslagen:\n{0}
+Das Logo konnte nicht übernommen werden:\n{0}	Het logo kon niet worden overgenomen:\n{0}
+Datei nicht gefunden: {0}	Bestand niet gevonden: {0}
+Inventarliste	Inventarislijst

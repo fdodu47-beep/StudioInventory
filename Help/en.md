@@ -163,12 +163,33 @@ Files are kept in folders next to the data folder: **Rechnungen (invoices), Manu
 - **Language:** German, English, French or Dutch – switch in the settings, effective immediately.
 - **Date & numbers:** format for dates, numbers and prices (e.g. United Kingdom 15/04/2025 · €1,299.00) or automatically matching the language.
 - Stored values such as categories and statuses are language-neutral and shown in the selected language.
-- **Own translations:** in the **Localization** folder (project folder), a file such as **en.txt** extends or corrects the built-in texts – one line per text: German text, tab, translation. A new file (e.g. **it.txt**) is a new language. Texts without a translation are noted in **fehlend-xx.txt**. "Reload translations" in the settings applies changes without a restart. Details are in LIESMICH.txt in the same folder.
-- This manual can be adapted too: a file **help-xx.md** in the Localization folder replaces the built-in help for language xx.
+- **Own translations:** the **Localization** folder (project folder) contains all language files (**de.txt, en.txt, fr.txt, nl.txt**) and the help (**help-xx.md**) in full – you can edit them directly. One line per text: German text, tab, translation. A new file (e.g. **it.txt**) is a new language. Texts without a translation are noted in **fehlend-xx.txt**. "Reload translations" in the settings applies changes without a restart.
+- **Your changes are kept:** at every start the program compares the files with its own version (subfolder **_original**). Entries you changed stay, new program texts are added, your additional entries are listed at the end. A help file you edited stays as well; the new program version is then placed next to it as **help-xx.neu.md**. Back to the program version: delete the line or file. Details are in LIESMICH.txt in the same folder.
+
+## Interface & skins {#appearance}
+
+- **Sidebar:** grouped into Inventory, Studio, Software & files and System. The arrow at the top collapses it to icons (applies to this computer).
+- **Search (Ctrl+K):** the search field in the title bar finds devices, software, files (manuals, firmware, sounds, installers), notes and commands such as "New device" or "Back up now". Arrow keys select, Enter opens, Shift+Enter shows a file in Explorer.
+- **Device catalog:** in the list view the column headers sort (click again to reverse). With Ctrl/Shift+click or Ctrl+A you select several devices and change status or category, set favourites, create a PDF or delete them (a backup is made first). Keyboard: Enter opens, F2 edits, Del deletes.
+- **Device details:** when you scroll, a jump bar appears at the top for images, notes, data, documents, firmware, software, sounds and maintenance.
+- **Overview:** all notices (invoices, new files, maintenance, subscriptions, backup) are in one card that can be collapsed.
+- **Short messages** at the bottom right confirm actions such as "Backup created" and disappear on their own; a click closes them.
+- **Display size:** Compact, Normal, Large or Very large (Settings → Appearance, per computer).
+- **Dialogs** close with Esc or Ctrl+W; buttons highlighted with Tab can be operated with the keyboard.
+
+### Skins
+
+- **Skins:** Studio Teal, Light, Vintage Amp, Synthwave, Aluminium and **High contrast** (black, white, yellow) – a click selects, the interface changes colour immediately.
+- **Accent colour:** as the skin, the Windows accent colour or your own colour – buttons, selection, logo and highlights are derived from it.
+- **Switch automatically:** like Windows (light/dark) or by time of day; choose a light and a dark skin for it.
+- **Decoration:** the motif at the top right – matching the skin (knobs, tubes, grid with sun, faders) or switched off. **Font:** default or another font.
+- **Own skins:** "Create own skin …" opens the skin editor with live preview; right-clicking a skin uses it as a template. Own skins are stored as text files in the **Skins** folder of the project folder (applies to all computers, instructions in LIESMICH.txt) and can be edited there too.
+- **Studio & logo:** studio name, subtitle, initials and your own logo for the sidebar, the manual cover and PDF reports. **PDF colours:** default (teal) or the skin's accent colour.
 
 ## Tips & shortcuts {#tips}
 
 - **F1:** help for the current page in a separate window (stays open next to the program; Esc closes it).
+- **Ctrl+K:** global search for devices, software, files, notes and commands.
 - **Ctrl+V** in the device details: paste an image from the clipboard.
 - Drag **images from the browser** straight onto a device's image area.
 - Date fields also accept short forms such as "04/2025" or "2025"; the calendar icon opens the date picker.

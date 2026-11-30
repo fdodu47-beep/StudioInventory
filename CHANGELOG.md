@@ -3,6 +3,30 @@
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
 ## 1.28.0 – 30.11.2026
+- **Oberfläche überarbeitet:**
+  - **Seitenleiste** in Gruppen (Inventar, Studio, Software & Dateien, System) und **einklappbar** auf Symbole (pro Rechner).
+  - **Globale Suche (Strg+K)** über der Seite: Geräte, Software, Dateien (Handbücher, Firmware, Sounds, Installer), Notizen und
+    Befehle (Seiten, Neues Gerät, Datenqualität, Handbuch, Jetzt sichern); Pfeiltasten, Enter, Umschalt+Enter = Explorer.
+  - **Gerätekatalog:** sortierbare Spaltenköpfe in der Listenansicht, **Mehrfachauswahl** (Strg/Umschalt+Klick, Strg+A) mit
+    Sammelaktionen Status, Kategorie, Favorit, PDF und Löschen (mit Sicherung vorher); Tastatur: Enter öffnet, F2 bearbeitet, Entf löscht.
+  - **Gerätedetails:** Sprungleiste zu den Abschnitten, sobald gescrollt wird.
+  - **Übersicht:** alle Hinweise in einer einklappbaren Karte „x Hinweise“.
+  - **Kurzmeldungen** unten rechts statt Info-Fenstern mit „OK“.
+  - **Darstellungsgröße** Kompakt/Normal/Groß/Sehr groß (pro Rechner).
+  - Dialoge schließen einheitlich mit Esc bzw. Strg+W; sichtbarer Tastaturfokus; leere Listen mit passenden Knöpfen
+    (z. B. „Filter zurücksetzen“, „Bild auswählen“); Kontrast der hellen Skins verbessert.
+- **Skins:**
+  - Neuer Skin **Hoher Kontrast** (Schwarz, Weiß, Gelb).
+  - **Eigene Skins** als Textdatei im Ordner `Skins` (Projektordner, gilt auf allen Rechnern) und **Skin-Editor** mit Live-Vorschau
+    („Eigenen Skin erstellen …“, Rechtsklick auf einen Skin = als Vorlage).
+  - **Akzentfarbe:** wie Skin, Windows-Akzentfarbe oder eigene Farbe – Knöpfe, Auswahl, Logo usw. werden daraus abgeleitet.
+  - **Automatisch wechseln** hell/dunkel wie Windows oder nach Uhrzeit.
+  - **Dekor** je Skin (Regler, Röhren, Raster mit Sonne, Fader oder aus) und wählbare **Schrift**.
+  - **Studio & Logo:** Studioname, Untertitel, Kürzel und eigenes Logo für Seitenleiste, Handbuch-Deckblatt und PDF-Berichte;
+    **PDF-Farben** Standard oder Akzentfarbe des Skins.
+- **Sprach- und Hilfedateien im Ordner Localization:** de/en/fr/nl.txt und help-xx.md liegen vollständig im Ordner und dürfen
+  bearbeitet werden. Bei jedem Start werden sie mit dem Programmstand abgeglichen (Unterordner `_original`): **eigene Änderungen
+  bleiben erhalten**, neue Texte kommen hinzu; eine selbst bearbeitete Hilfe bleibt, der neue Stand liegt daneben als help-xx.neu.md.
 - **Hilfe im eigenen Fenster:** **F1** öffnet die Hilfe jetzt in einem eigenen, frei verschieb- und vergrößerbaren
   Fenster beim Abschnitt zur aktuellen Seite. Es bleibt neben dem Programm offen; ein weiteres F1 springt im selben Fenster
   zum passenden Abschnitt, **Esc** schließt es. Der Menüpunkt „Hilfe“ zeigt die Hilfe weiterhin im Hauptfenster.

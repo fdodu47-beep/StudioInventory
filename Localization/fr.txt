@@ -1400,3 +1400,105 @@ Sicherung läuft …	Sauvegarde en cours …
 Zweites Sicherungsziel wählen (z. B. externe Platte)	Choisir la deuxième destination de sauvegarde (p. ex. disque externe)
 Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.	La destination ne doit pas se trouver dans le dossier du projet (ni le contenir) – choisis un dossier sur un autre disque, p. ex. un disque externe.
 Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.	Lancer la première sauvegarde maintenant ? La première fois, tous les fichiers sont copiés – selon la taille des dossiers de rangement, cela peut prendre du temps et se fait en arrière-plan.
+# --- 1.28.0 Oberfläche, Suche, Skins, Studio
+Akzentfarbe	Couleur d'accent
+Akzentfarbe des Skins	Couleur d'accent du thème
+Alle Sprach- und Hilfedateien liegen im Ordner Localization (Projektordner) und dürfen bearbeitet werden – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu. Eine neue Datei wie „es.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-xx.txt“. Anleitung: LIESMICH.txt im selben Ordner.	Tous les fichiers de langue et d'aide se trouvent dans le dossier Localization (dossier du projet) et peuvent être modifiés – une ligne par texte : texte allemand, tabulation, traduction. Tes modifications sont conservées lors des nouvelles versions, les nouveaux textes sont ajoutés automatiquement. Un nouveau fichier comme « es.txt » est une nouvelle langue. Les textes sans traduction sont notés dans « fehlend-xx.txt ». Mode d'emploi : LIESMICH.txt dans le même dossier.
+Als Vorlage für eigenen Skin …	Utiliser comme modèle pour un thème personnel …
+Andere …	Autre …
+Aus	Désactivé
+Auswahl aufheben	Annuler la sélection
+Automatisch wechseln	Changer automatiquement
+Befehl	Commande
+Bild auswählen …	Choisir une image …
+Bilder|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Alle Dateien|*.*	Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Tous les fichiers|*.*
+Darstellungsgröße	Taille d'affichage
+Datei	Fichier
+Dekor	Décor
+Eigene Farbe	Couleur personnelle
+Eigenen Skin erstellen …	Créer un thème personnel …
+Eigener Skin	Thème personnel
+Einfügen (Strg+V)	Coller (Ctrl+V)
+Filter zurücksetzen	Réinitialiser les filtres
+Geräte, Software, Dateien, Notizen oder Befehle suchen …	Rechercher appareils, logiciels, fichiers, notes ou commandes …
+Geräte, Software, Dateien, Notizen und Befehle suchen (Strg+K)	Rechercher appareils, logiciels, fichiers, notes et commandes (Ctrl+K)
+Im Skin-Editor bearbeiten …	Modifier dans l'éditeur de thèmes …
+Inventar	Inventaire
+Kategorie von {0} Gerät geändert	Catégorie de {0} appareil modifiée
+Kategorie von {0} Geräten geändert	Catégorie de {0} appareils modifiée
+Kategorie …	Catégorie …
+Kompakt zeigt mehr auf einmal (z. B. auf dem Laptop), Groß und Sehr groß sind auf großen Monitoren angenehmer. Gilt für diesen Rechner.	Compact affiche davantage à la fois (p. ex. sur un portable), Grand et Très grand sont plus agréables sur les grands écrans. Valable pour cet ordinateur.
+Kürzel	Sigle
+Logo	Logo
+Logo entfernen	Supprimer le logo
+Logo wählen	Choisir le logo
+Logo wählen …	Choisir le logo …
+Löschen …	Supprimer …
+Nach Uhrzeit (hell {0}–{1} Uhr)	Selon l'heure (clair de {0} à {1} h)
+Nach oben	Haut de page
+Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.	Nom et logo de ton studio dans la barre latérale, sur la couverture du manuel et dans les rapports PDF. Valable sur tous les ordinateurs.
+Neues Gerät …	Nouvel appareil …
+Ohne Logo zeigt die Seitenleiste das Kürzel.	Sans logo, la barre latérale affiche le sigle.
+Ordner Skins öffnen	Ouvrir le dossier Skins
+PDF-Farben	Couleurs PDF
+Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.	Clic droit sur un thème : l'utiliser comme modèle ou le modifier.
+Schrift	Police
+Seite	Page
+Seitenleiste ausklappen	Déplier la barre latérale
+Seitenleiste einklappen	Replier la barre latérale
+Sicherung „vor-loeschen“ angelegt	Sauvegarde « vor-loeschen » créée
+Skin „{0}“ gespeichert	Thème « {0} » enregistré
+Skin-Datei öffnen	Ouvrir le fichier du thème
+Skin-Editor	Éditeur de thèmes
+Software & Dateien	Logiciels et fichiers
+Standard (Segoe UI Variable)	Par défaut (Segoe UI Variable)
+Standard (Teal)	Par défaut (sarcelle)
+Statistik	Statistiques
+Status von {0} Gerät geändert	Statut de {0} appareil modifié
+Status von {0} Geräten geändert	Statut de {0} appareils modifié
+Status …	Statut …
+Strg+K	Ctrl+K
+Studio	Studio
+Studio & Logo	Studio et logo
+Studioname	Nom du studio
+Suchen …	Rechercher …
+System	Système
+Untertitel	Sous-titre
+Wartung	Entretien
+Wie Windows (hell/dunkel)	Comme Windows (clair/sombre)
+Wie der Skin	Comme le thème
+Windows-Akzentfarbe	Couleur d'accent de Windows
+Zweite Sicherung fehlgeschlagen	Échec de la deuxième sauvegarde
+Zweite Sicherung fertig	Deuxième sauvegarde terminée
+Zweite Sicherung	Deuxième sauvegarde
+dunkel:	sombre :
+hell:	clair :
+{0} (eigener)	{0} (personnel)
+{0} Gerät ausgewählt	{0} appareil sélectionné
+{0} Geräte ausgewählt	{0} appareils sélectionnés
+{0} Gerät gelöscht	{0} appareil supprimé
+{0} Geräte gelöscht	{0} appareils supprimés
+{0} Geräte wirklich löschen? Bilder, Dokumente und Einträge dieser Geräte werden entfernt.	Vraiment supprimer {0} appareils ? Les images, documents et entrées de ces appareils seront supprimés.
+„{0}“ wirklich löschen? Bilder, Dokumente und Einträge des Geräts werden entfernt.	Vraiment supprimer « {0} » ? Les images, documents et entrées de l'appareil seront supprimés.
+{0} Hinweis	{0} remarque
+{0} Hinweise	{0} remarques
+Änderungen sind sofort im ganzen Programm zu sehen. „Speichern“ legt den Skin im Ordner Skins ab (gilt auf allen Rechnern), „Abbrechen“ stellt den vorherigen Skin wieder her.	Les modifications sont visibles immédiatement dans tout le programme. « Enregistrer » range le thème dans le dossier Skins (valable sur tous les ordinateurs), « Annuler » rétablit le thème précédent.
+Überschriften, Linien und Tabellenköpfe der Berichte; helle Farben werden für den Druck abgedunkelt.	Titres, lignes et en-têtes de tableau des rapports ; les couleurs claires sont assombries pour l'impression.
+↑ ↓ auswählen  ·  Enter öffnen  ·  Umschalt+Enter im Explorer zeigen  ·  Esc schließen	↑ ↓ choisir  ·  Entrée ouvrir  ·  Maj+Entrée afficher dans l'Explorateur  ·  Échap fermer
+Kompakt (90 %)	Compact (90 %)
+Normal (100 %)	Normal (100 %)
+Groß (110 %)	Grand (110 %)
+Sehr groß (125 %)	Très grand (125 %)
+Passend zum Skin	Assorti au thème
+Regler und LEDs	Potentiomètres et LED
+Röhren	Lampes
+Raster mit Sonne	Grille et soleil
+Fader	Faders
+Kein Dekor	Sans décor
+Hoher Kontrast	Contraste élevé
+Schwarz, Weiß und Gelb – kräftige Ränder, gut lesbar	Noir, blanc et jaune – bordures marquées, très lisible
+Basis-Skin	Thème de base
+Der Skin konnte nicht gespeichert werden:\n{0}	Le thème n'a pas pu être enregistré :\n{0}
+Das Logo konnte nicht übernommen werden:\n{0}	Le logo n'a pas pu être repris :\n{0}
+Datei nicht gefunden: {0}	Fichier introuvable : {0}
+Inventarliste	Liste d'inventaire

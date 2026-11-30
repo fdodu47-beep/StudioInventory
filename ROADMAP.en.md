@@ -39,8 +39,6 @@ Completed items are ticked off and marked with the version in which they were im
   the insurance.
 - [ ] **Songs & projects**
   Record for a song which devices, presets, patchbay setups and MIDI channels were used.
-- [ ] **Global search (Ctrl+K)**
-  One search field for devices, software, files and notes at once, jumping straight to the result.
 
 ## Priority 4 – later
 
@@ -68,6 +66,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
+- [x] Interface reworked: grouped, collapsible sidebar, global search (Ctrl+K), catalog with column sorting and multi-select, jump bar, bundled notices, short messages, display size; skins: own skins with editor, accent colour, automatic light/dark, decoration, font, high contrast, studio name/logo, PDF colours; language and help files in the Localization folder with own changes kept (1.28.0)
 - [x] Data quality check (report with hiding and PDF), second backup target e.g. on an external drive, help via F1 in a separate window, cover page for the PDF manual (1.28.0)
 - [x] Several installers per software with platform detection (Windows, macOS, Linux), matching installers in the reinstall checklist (1.27.0)
 - [x] Built-in help (F1) and PDF manual; French and Dutch languages (1.26.0)

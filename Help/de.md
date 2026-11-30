@@ -163,12 +163,33 @@ Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software
 - **Sprache:** Deutsch, Englisch, Französisch oder Niederländisch – Umschaltung in den Einstellungen, sofort wirksam.
 - **Datum & Zahlen:** Format für Datum, Zahlen und Preise (z. B. Deutschland 15.04.2025 · 1.299,00 €) oder automatisch passend zur Sprache.
 - Gespeicherte Werte wie Kategorien und Status sind sprachneutral und werden in der gewählten Sprache angezeigt.
-- **Eigene Übersetzungen:** Im Ordner **Localization** (Projektordner) ergänzt bzw. korrigiert eine Datei wie **en.txt** die eingebauten Texte – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei (z. B. **it.txt**) ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in **fehlend-xx.txt**. „Übersetzungen neu laden“ in den Einstellungen übernimmt Änderungen ohne Neustart. Details stehen in LIESMICH.txt im selben Ordner.
-- Auch dieses Handbuch lässt sich anpassen: Eine Datei **help-xx.md** im Ordner Localization ersetzt die eingebaute Hilfe der Sprache xx.
+- **Eigene Übersetzungen:** Im Ordner **Localization** (Projektordner) liegen alle Sprachdateien (**de.txt, en.txt, fr.txt, nl.txt**) und die Hilfe (**help-xx.md**) vollständig – du kannst sie direkt bearbeiten. Eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eine neue Datei (z. B. **it.txt**) ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in **fehlend-xx.txt**. „Übersetzungen neu laden“ in den Einstellungen übernimmt Änderungen ohne Neustart.
+- **Deine Änderungen bleiben erhalten:** Bei jedem Start gleicht das Programm die Dateien mit seinem Stand ab (Unterordner **_original**). Selbst geänderte Einträge bleiben, neue Programmtexte kommen hinzu, eigene zusätzliche Einträge stehen am Ende. Eine selbst bearbeitete Hilfedatei bleibt ebenfalls; der neue Programmstand liegt dann daneben als **help-xx.neu.md**. Zurück zum Programmstand: Zeile bzw. Datei löschen. Details stehen in LIESMICH.txt im selben Ordner.
+
+## Oberfläche & Skins {#appearance}
+
+- **Seitenleiste:** gegliedert in Inventar, Studio, Software & Dateien und System. Der Pfeil oben klappt sie auf Symbole ein (gilt für diesen Rechner).
+- **Suchen (Strg+K):** das Suchfeld oben in der Titelleiste findet Geräte, Software, Dateien (Handbücher, Firmware, Sounds, Installer), Notizen und Befehle wie „Neues Gerät“ oder „Jetzt sichern“. Pfeiltasten wählen, Enter öffnet, Umschalt+Enter zeigt eine Datei im Explorer.
+- **Gerätekatalog:** In der Listenansicht sortieren die Spaltenköpfe (erneuter Klick kehrt die Richtung um). Mit Strg- bzw. Umschalt-Klick oder Strg+A wählst du mehrere Geräte und änderst Status oder Kategorie, setzt Favoriten, erstellst ein PDF oder löschst sie (vorher wird gesichert). Tastatur: Enter öffnet, F2 bearbeitet, Entf löscht.
+- **Gerätedetails:** Beim Scrollen erscheint oben eine Sprungleiste zu Bildern, Notizen, Daten, Dokumenten, Firmware, Software, Sounds und Wartung.
+- **Übersicht:** Alle Hinweise (Rechnungen, neue Dateien, Wartung, Abos, Sicherung) stehen in einer Karte, die sich einklappen lässt.
+- **Kurzmeldungen** unten rechts bestätigen Aktionen wie „Sicherung erstellt“ und verschwinden von selbst; ein Klick schließt sie.
+- **Darstellungsgröße:** Kompakt, Normal, Groß oder Sehr groß (Einstellungen → Erscheinungsbild, pro Rechner).
+- **Dialoge** schließen mit Esc oder Strg+W; mit Tab sichtbar markierte Knöpfe lassen sich per Tastatur bedienen.
+
+### Skins
+
+- **Skins:** Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium und **Hoher Kontrast** (Schwarz, Weiß, Gelb) – Klick wählt, die Oberfläche färbt sich sofort um.
+- **Akzentfarbe:** wie der Skin, die Windows-Akzentfarbe oder eine eigene Farbe – daraus werden Knöpfe, Auswahl, Logo und Hervorhebungen abgeleitet.
+- **Automatisch wechseln:** wie Windows (hell/dunkel) oder nach Uhrzeit; dazu je einen hellen und einen dunklen Skin wählen.
+- **Dekor:** das Motiv oben rechts – passend zum Skin (Regler, Röhren, Raster mit Sonne, Fader) oder ausgeschaltet. **Schrift:** Standard oder eine andere Schriftart.
+- **Eigene Skins:** „Eigenen Skin erstellen …“ öffnet den Skin-Editor mit Live-Vorschau; Rechtsklick auf einen Skin nimmt ihn als Vorlage. Eigene Skins liegen als Textdatei im Ordner **Skins** im Projektordner (gilt auf allen Rechnern, Anleitung in LIESMICH.txt) und lassen sich auch dort bearbeiten.
+- **Studio & Logo:** Studioname, Untertitel, Kürzel und ein eigenes Logo für Seitenleiste, Handbuch-Deckblatt und PDF-Berichte. **PDF-Farben:** Standard (Teal) oder die Akzentfarbe des Skins.
 
 ## Tipps & Tastenkürzel {#tips}
 
 - **F1:** Hilfe zur aktuellen Seite in einem eigenen Fenster (bleibt neben dem Programm offen; Esc schließt es).
+- **Strg+K:** globale Suche nach Geräten, Software, Dateien, Notizen und Befehlen.
 - **Strg+V** in den Gerätedetails: Bild aus der Zwischenablage einfügen.
 - **Bilder aus dem Browser** direkt auf die Bildfläche eines Geräts ziehen.
 - Datumsfelder akzeptieren auch Kurzformen wie „04.2025“ oder „2025“; das Kalendersymbol öffnet die Datumsauswahl.

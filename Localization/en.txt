@@ -1455,3 +1455,105 @@ Sicherung läuft …	Backup running …
 Zweites Sicherungsziel wählen (z. B. externe Platte)	Choose second backup target (e.g. external drive)
 Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.	The target must not be inside the project folder (or contain it) – please choose a folder on another drive, e.g. an external drive.
 Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.	Start the first backup now? The first time all files are copied – depending on the size of the storage folders this can take a while and runs in the background.
+# --- 1.28.0 Oberfläche, Suche, Skins, Studio
+Akzentfarbe	Accent colour
+Akzentfarbe des Skins	Skin accent colour
+Alle Sprach- und Hilfedateien liegen im Ordner Localization (Projektordner) und dürfen bearbeitet werden – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu. Eine neue Datei wie „es.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-xx.txt“. Anleitung: LIESMICH.txt im selben Ordner.	All language and help files are in the Localization folder (project folder) and may be edited – one line per text: German text, tab, translation. Your own changes are kept with new versions, new texts are added automatically. A new file such as "es.txt" is a new language. Texts without a translation are noted in "fehlend-xx.txt". Instructions: LIESMICH.txt in the same folder.
+Als Vorlage für eigenen Skin …	Use as template for own skin …
+Andere …	Other …
+Aus	Off
+Auswahl aufheben	Clear selection
+Automatisch wechseln	Switch automatically
+Befehl	Command
+Bild auswählen …	Choose image …
+Bilder|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Alle Dateien|*.*	Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif|All files|*.*
+Darstellungsgröße	Display size
+Datei	File
+Dekor	Decoration
+Eigene Farbe	Own colour
+Eigenen Skin erstellen …	Create own skin …
+Eigener Skin	Own skin
+Einfügen (Strg+V)	Paste (Ctrl+V)
+Filter zurücksetzen	Reset filters
+Geräte, Software, Dateien, Notizen oder Befehle suchen …	Search devices, software, files, notes or commands …
+Geräte, Software, Dateien, Notizen und Befehle suchen (Strg+K)	Search devices, software, files, notes and commands (Ctrl+K)
+Im Skin-Editor bearbeiten …	Edit in skin editor …
+Inventar	Inventory
+Kategorie von {0} Gerät geändert	Category of {0} device changed
+Kategorie von {0} Geräten geändert	Category of {0} devices changed
+Kategorie …	Category …
+Kompakt zeigt mehr auf einmal (z. B. auf dem Laptop), Groß und Sehr groß sind auf großen Monitoren angenehmer. Gilt für diesen Rechner.	Compact shows more at once (e.g. on a laptop), Large and Very large are more comfortable on big monitors. Applies to this computer.
+Kürzel	Initials
+Logo	Logo
+Logo entfernen	Remove logo
+Logo wählen	Choose logo
+Logo wählen …	Choose logo …
+Löschen …	Delete …
+Nach Uhrzeit (hell {0}–{1} Uhr)	By time of day (light {0}–{1} h)
+Nach oben	Back to top
+Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.	Name and logo of your studio in the sidebar, on the manual cover and in the PDF reports. Applies to all computers.
+Neues Gerät …	New device …
+Ohne Logo zeigt die Seitenleiste das Kürzel.	Without a logo the sidebar shows the initials.
+Ordner Skins öffnen	Open Skins folder
+PDF-Farben	PDF colours
+Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.	Right-click a skin: use as template or edit.
+Schrift	Font
+Seite	Page
+Seitenleiste ausklappen	Expand sidebar
+Seitenleiste einklappen	Collapse sidebar
+Sicherung „vor-loeschen“ angelegt	Backup "vor-loeschen" created
+Skin „{0}“ gespeichert	Skin "{0}" saved
+Skin-Datei öffnen	Open skin file
+Skin-Editor	Skin editor
+Software & Dateien	Software & files
+Standard (Segoe UI Variable)	Default (Segoe UI Variable)
+Standard (Teal)	Default (teal)
+Statistik	Statistics
+Status von {0} Gerät geändert	Status of {0} device changed
+Status von {0} Geräten geändert	Status of {0} devices changed
+Status …	Status …
+Strg+K	Ctrl+K
+Studio	Studio
+Studio & Logo	Studio & logo
+Studioname	Studio name
+Suchen …	Search …
+System	System
+Untertitel	Subtitle
+Wartung	Maintenance
+Wie Windows (hell/dunkel)	Like Windows (light/dark)
+Wie der Skin	As the skin
+Windows-Akzentfarbe	Windows accent colour
+Zweite Sicherung fehlgeschlagen	Second backup failed
+Zweite Sicherung fertig	Second backup finished
+Zweite Sicherung	Second backup
+dunkel:	dark:
+hell:	light:
+{0} (eigener)	{0} (own)
+{0} Gerät ausgewählt	{0} device selected
+{0} Geräte ausgewählt	{0} devices selected
+{0} Gerät gelöscht	{0} device deleted
+{0} Geräte gelöscht	{0} devices deleted
+{0} Geräte wirklich löschen? Bilder, Dokumente und Einträge dieser Geräte werden entfernt.	Really delete {0} devices? Images, documents and entries of these devices will be removed.
+„{0}“ wirklich löschen? Bilder, Dokumente und Einträge des Geräts werden entfernt.	Really delete "{0}"? Images, documents and entries of the device will be removed.
+{0} Hinweis	{0} notice
+{0} Hinweise	{0} notices
+Änderungen sind sofort im ganzen Programm zu sehen. „Speichern“ legt den Skin im Ordner Skins ab (gilt auf allen Rechnern), „Abbrechen“ stellt den vorherigen Skin wieder her.	Changes are visible immediately throughout the program. "Save" stores the skin in the Skins folder (applies to all computers), "Cancel" restores the previous skin.
+Überschriften, Linien und Tabellenköpfe der Berichte; helle Farben werden für den Druck abgedunkelt.	Headings, lines and table headers of the reports; light colours are darkened for printing.
+↑ ↓ auswählen  ·  Enter öffnen  ·  Umschalt+Enter im Explorer zeigen  ·  Esc schließen	↑ ↓ select  ·  Enter open  ·  Shift+Enter show in Explorer  ·  Esc close
+Kompakt (90 %)	Compact (90 %)
+Normal (100 %)	Normal (100 %)
+Groß (110 %)	Large (110 %)
+Sehr groß (125 %)	Very large (125 %)
+Passend zum Skin	Matching the skin
+Regler und LEDs	Knobs and LEDs
+Röhren	Tubes
+Raster mit Sonne	Grid with sun
+Fader	Faders
+Kein Dekor	No decoration
+Hoher Kontrast	High contrast
+Schwarz, Weiß und Gelb – kräftige Ränder, gut lesbar	Black, white and yellow – strong borders, easy to read
+Basis-Skin	Base skin
+Der Skin konnte nicht gespeichert werden:\n{0}	The skin could not be saved:\n{0}
+Das Logo konnte nicht übernommen werden:\n{0}	The logo could not be applied:\n{0}
+Datei nicht gefunden: {0}	File not found: {0}
+Inventarliste	Inventory list

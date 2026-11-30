@@ -1438,3 +1438,105 @@ Sicherung läuft …	Sicherung läuft …
 Zweites Sicherungsziel wählen (z. B. externe Platte)	Zweites Sicherungsziel wählen (z. B. externe Platte)
 Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.	Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.
 Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.	Jetzt die erste Sicherung starten? Beim ersten Mal werden alle Dateien kopiert – das kann je nach Größe der Ablageordner dauern und läuft im Hintergrund.
+# --- 1.28.0 Oberfläche, Suche, Skins, Studio
+Akzentfarbe	Akzentfarbe
+Akzentfarbe des Skins	Akzentfarbe des Skins
+Alle Sprach- und Hilfedateien liegen im Ordner Localization (Projektordner) und dürfen bearbeitet werden – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu. Eine neue Datei wie „es.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-xx.txt“. Anleitung: LIESMICH.txt im selben Ordner.	Alle Sprach- und Hilfedateien liegen im Ordner Localization (Projektordner) und dürfen bearbeitet werden – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu. Eine neue Datei wie „es.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-xx.txt“. Anleitung: LIESMICH.txt im selben Ordner.
+Als Vorlage für eigenen Skin …	Als Vorlage für eigenen Skin …
+Andere …	Andere …
+Aus	Aus
+Auswahl aufheben	Auswahl aufheben
+Automatisch wechseln	Automatisch wechseln
+Befehl	Befehl
+Bild auswählen …	Bild auswählen …
+Bilder|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Alle Dateien|*.*	Bilder|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Alle Dateien|*.*
+Darstellungsgröße	Darstellungsgröße
+Datei	Datei
+Dekor	Dekor
+Eigene Farbe	Eigene Farbe
+Eigenen Skin erstellen …	Eigenen Skin erstellen …
+Eigener Skin	Eigener Skin
+Einfügen (Strg+V)	Einfügen (Strg+V)
+Filter zurücksetzen	Filter zurücksetzen
+Geräte, Software, Dateien, Notizen oder Befehle suchen …	Geräte, Software, Dateien, Notizen oder Befehle suchen …
+Geräte, Software, Dateien, Notizen und Befehle suchen (Strg+K)	Geräte, Software, Dateien, Notizen und Befehle suchen (Strg+K)
+Im Skin-Editor bearbeiten …	Im Skin-Editor bearbeiten …
+Inventar	Inventar
+Kategorie von {0} Gerät geändert	Kategorie von {0} Gerät geändert
+Kategorie von {0} Geräten geändert	Kategorie von {0} Geräten geändert
+Kategorie …	Kategorie …
+Kompakt zeigt mehr auf einmal (z. B. auf dem Laptop), Groß und Sehr groß sind auf großen Monitoren angenehmer. Gilt für diesen Rechner.	Kompakt zeigt mehr auf einmal (z. B. auf dem Laptop), Groß und Sehr groß sind auf großen Monitoren angenehmer. Gilt für diesen Rechner.
+Kürzel	Kürzel
+Logo	Logo
+Logo entfernen	Logo entfernen
+Logo wählen	Logo wählen
+Logo wählen …	Logo wählen …
+Löschen …	Löschen …
+Nach Uhrzeit (hell {0}–{1} Uhr)	Nach Uhrzeit (hell {0}–{1} Uhr)
+Nach oben	Nach oben
+Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.	Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.
+Neues Gerät …	Neues Gerät …
+Ohne Logo zeigt die Seitenleiste das Kürzel.	Ohne Logo zeigt die Seitenleiste das Kürzel.
+Ordner Skins öffnen	Ordner Skins öffnen
+PDF-Farben	PDF-Farben
+Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.	Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.
+Schrift	Schrift
+Seite	Seite
+Seitenleiste ausklappen	Seitenleiste ausklappen
+Seitenleiste einklappen	Seitenleiste einklappen
+Sicherung „vor-loeschen“ angelegt	Sicherung „vor-loeschen“ angelegt
+Skin „{0}“ gespeichert	Skin „{0}“ gespeichert
+Skin-Datei öffnen	Skin-Datei öffnen
+Skin-Editor	Skin-Editor
+Software & Dateien	Software & Dateien
+Standard (Segoe UI Variable)	Standard (Segoe UI Variable)
+Standard (Teal)	Standard (Teal)
+Statistik	Statistik
+Status von {0} Gerät geändert	Status von {0} Gerät geändert
+Status von {0} Geräten geändert	Status von {0} Geräten geändert
+Status …	Status …
+Strg+K	Strg+K
+Studio	Studio
+Studio & Logo	Studio & Logo
+Studioname	Studioname
+Suchen …	Suchen …
+System	System
+Untertitel	Untertitel
+Wartung	Wartung
+Wie Windows (hell/dunkel)	Wie Windows (hell/dunkel)
+Wie der Skin	Wie der Skin
+Windows-Akzentfarbe	Windows-Akzentfarbe
+Zweite Sicherung fehlgeschlagen	Zweite Sicherung fehlgeschlagen
+Zweite Sicherung fertig	Zweite Sicherung fertig
+Zweite Sicherung	Zweite Sicherung
+dunkel:	dunkel:
+hell:	hell:
+{0} (eigener)	{0} (eigener)
+{0} Gerät ausgewählt	{0} Gerät ausgewählt
+{0} Geräte ausgewählt	{0} Geräte ausgewählt
+{0} Gerät gelöscht	{0} Gerät gelöscht
+{0} Geräte gelöscht	{0} Geräte gelöscht
+{0} Geräte wirklich löschen? Bilder, Dokumente und Einträge dieser Geräte werden entfernt.	{0} Geräte wirklich löschen? Bilder, Dokumente und Einträge dieser Geräte werden entfernt.
+„{0}“ wirklich löschen? Bilder, Dokumente und Einträge des Geräts werden entfernt.	„{0}“ wirklich löschen? Bilder, Dokumente und Einträge des Geräts werden entfernt.
+{0} Hinweis	{0} Hinweis
+{0} Hinweise	{0} Hinweise
+Änderungen sind sofort im ganzen Programm zu sehen. „Speichern“ legt den Skin im Ordner Skins ab (gilt auf allen Rechnern), „Abbrechen“ stellt den vorherigen Skin wieder her.	Änderungen sind sofort im ganzen Programm zu sehen. „Speichern“ legt den Skin im Ordner Skins ab (gilt auf allen Rechnern), „Abbrechen“ stellt den vorherigen Skin wieder her.
+Überschriften, Linien und Tabellenköpfe der Berichte; helle Farben werden für den Druck abgedunkelt.	Überschriften, Linien und Tabellenköpfe der Berichte; helle Farben werden für den Druck abgedunkelt.
+↑ ↓ auswählen  ·  Enter öffnen  ·  Umschalt+Enter im Explorer zeigen  ·  Esc schließen	↑ ↓ auswählen  ·  Enter öffnen  ·  Umschalt+Enter im Explorer zeigen  ·  Esc schließen
+Kompakt (90 %)	Kompakt (90 %)
+Normal (100 %)	Normal (100 %)
+Groß (110 %)	Groß (110 %)
+Sehr groß (125 %)	Sehr groß (125 %)
+Passend zum Skin	Passend zum Skin
+Regler und LEDs	Regler und LEDs
+Röhren	Röhren
+Raster mit Sonne	Raster mit Sonne
+Fader	Fader
+Kein Dekor	Kein Dekor
+Hoher Kontrast	Hoher Kontrast
+Schwarz, Weiß und Gelb – kräftige Ränder, gut lesbar	Schwarz, Weiß und Gelb – kräftige Ränder, gut lesbar
+Basis-Skin	Basis-Skin
+Der Skin konnte nicht gespeichert werden:\n{0}	Der Skin konnte nicht gespeichert werden:\n{0}
+Das Logo konnte nicht übernommen werden:\n{0}	Das Logo konnte nicht übernommen werden:\n{0}
+Datei nicht gefunden: {0}	Datei nicht gefunden: {0}
+Inventarliste	Inventarliste
