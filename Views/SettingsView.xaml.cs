@@ -479,8 +479,8 @@ public partial class SettingsView : UserControl
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
         var dir = dlg.FolderName;
         // nicht in den Projekt- bzw. Synchronisationsordner sichern – das wäre kein zweites Ziel
-        var full = Path.GetFullPath(dir).TrimEnd('\') + "\";
-        var project = Path.GetFullPath(FileLibrary.ProjectRoot).TrimEnd('\') + "\";
+        var full = Path.GetFullPath(dir).TrimEnd('\\') + "\\";
+        var project = Path.GetFullPath(FileLibrary.ProjectRoot).TrimEnd('\\') + "\\";
         if (full.StartsWith(project, StringComparison.OrdinalIgnoreCase) || project.StartsWith(full, StringComparison.OrdinalIgnoreCase))
         {
             Dlg.Show(Window.GetWindow(this), "Das Ziel darf nicht im Projektordner liegen (und ihn nicht enthalten) – bitte einen Ordner auf einem anderen Laufwerk wählen, z. B. einer externen Platte.",
