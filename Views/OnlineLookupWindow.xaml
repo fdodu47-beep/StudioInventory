@@ -4,7 +4,7 @@
         Title="Online-Recherche" Width="1060" Height="880" MinWidth="760" MinHeight="520"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
         Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
+        FontFamily="{DynamicResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
     <WindowChrome.WindowChrome>

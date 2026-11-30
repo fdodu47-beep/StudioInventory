@@ -4,7 +4,7 @@
         Title="PDF-Vorschau" Width="1000" Height="900" MinWidth="640" MinHeight="480"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
         Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" ShowInTaskbar="True" UseLayoutRounding="True"
+        FontFamily="{DynamicResource UiFont}" ShowInTaskbar="True" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
     <WindowChrome.WindowChrome>

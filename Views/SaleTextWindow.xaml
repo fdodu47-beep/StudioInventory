@@ -4,7 +4,7 @@
         Title="Anzeigentext" Width="1080" Height="860" MinWidth="820" MinHeight="560"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
         Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
+        FontFamily="{DynamicResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="56" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />

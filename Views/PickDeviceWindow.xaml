@@ -4,7 +4,7 @@
         Title="Gerät wählen" Width="620"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize" SizeToContent="Height"
         Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
+        FontFamily="{DynamicResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="56" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />

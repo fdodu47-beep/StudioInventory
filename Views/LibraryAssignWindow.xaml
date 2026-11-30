@@ -4,7 +4,7 @@
         Title="Neue Dateien zuordnen" Width="1040" Height="760" MinWidth="760" MinHeight="420"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
         Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
+        FontFamily="{DynamicResource UiFont}" ShowInTaskbar="False" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
     <WindowChrome.WindowChrome>

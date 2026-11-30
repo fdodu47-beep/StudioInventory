@@ -25,6 +25,7 @@
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,14"
                                Text="Skin wählen – die Oberfläche färbt sich sofort um. Die Wahl gilt für diesen Rechner; PDF-Berichte bleiben hell und druckfreundlich." />
                     <WrapPanel x:Name="SkinPanel" />
+                    <StackPanel x:Name="SkinOptions" Margin="0,6,0,0" />
                     <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
                         <TextBlock Text="Darstellungsgröße" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0" />
                         <ComboBox x:Name="ScaleBox" Width="220" Height="40" SelectionChanged="Scale_Changed" />
@@ -269,6 +270,19 @@
                         <Button x:Name="Backup2OpenButton" Style="{StaticResource SecondaryButton}" Tag="&#xE838;" Content="Ziel öffnen" Margin="0,0,12,0" Click="Backup2Open_Click" />
                         <Button x:Name="Backup2OffButton" Style="{StaticResource SecondaryButton}" Tag="&#xE711;" Content="Ausschalten" Click="Backup2Off_Click" />
                     </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Studio & Logo -->
+            <Border Style="{StaticResource Card}" Padding="24,18,24,20" Margin="0,18,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE8D4;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
+                        <TextBlock Style="{StaticResource H2}" Text="Studio &amp; Logo" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20"
+                               Text="Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern." />
+                    <StackPanel x:Name="BrandPanel" />
                 </StackPanel>
             </Border>
 

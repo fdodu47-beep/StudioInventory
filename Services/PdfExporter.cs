@@ -14,9 +14,9 @@ public static class PdfExporter
 {
     private static readonly Brush Ink = Brushes2.Make("#1B2A30");
     private static readonly Brush Muted = Brushes2.Make("#6A7C82");
-    private static readonly Brush Accent = Brushes2.Make("#13887A");
+    private static Brush Accent => SkinManager.PdfAccent;
     private static readonly Brush Line = Brushes2.Make("#D6E0E2");
-    private static readonly Brush HeadBg = Brushes2.Make("#EAF6F4");
+    private static Brush HeadBg => SkinManager.PdfHeadBg;
 
     public static void ExportDevice(DeviceDetails det)
     {
@@ -551,7 +551,7 @@ public static class PdfExporter
         {
             var bmp = new System.Windows.Media.Imaging.BitmapImage();
             bmp.BeginInit();
-            bmp.UriSource = new Uri("pack://application:,,,/Assets/app.png");
+            bmp.UriSource = SkinManager.BrandLogo is string logo ? new Uri(logo) : new Uri("pack://application:,,,/Assets/app.png");
             bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
             bmp.EndInit();
             bmp.Freeze();
@@ -574,6 +574,11 @@ public static class PdfExporter
         {
             TextAlignment = TextAlignment.Center, FontSize = 13.5, Foreground = Muted, Margin = new Thickness(0, 10, 0, 0)
         });
+        if (SkinManager.HasOwnBrand)
+            doc.Blocks.Add(new Paragraph(new Run(SkinManager.BrandName + (string.IsNullOrWhiteSpace(App.Db.GetMeta("brand_sub")) ? "" : "  ·  " + SkinManager.BrandSub)))
+            {
+                TextAlignment = TextAlignment.Center, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Ink, Margin = new Thickness(0, 18, 0, 0)
+            });
         doc.Blocks.Add(new Paragraph(new Run(Loc.T("Geräte · Software · Dateien · Studio-Plan · Werte")))
         {
             TextAlignment = TextAlignment.Center, FontSize = 11.5, Foreground = Muted, Margin = new Thickness(0, 4, 0, 0)
@@ -613,7 +618,7 @@ public static class PdfExporter
     private static Block Text(string text) => new Paragraph(new Run(text)) { Margin = new Thickness(0, 6, 0, 0), LineHeight = 17 };
 
     private static Block Footer()
-        => new Paragraph(new Run($"FU Studio Inventar  ·  erstellt am {Fmt.DateAndTime(DateTime.Now)}"))
+        => new Paragraph(new Run((SkinManager.HasOwnBrand ? SkinManager.BrandName + "  ·  " : "") + $"FU Studio Inventar  ·  erstellt am {Fmt.DateAndTime(DateTime.Now)}"))
         { FontSize = 9, Foreground = Muted, Margin = new Thickness(0, 24, 0, 0) };
 
     private static Table KeyValueTable(List<(string Key, string Value)> rows)

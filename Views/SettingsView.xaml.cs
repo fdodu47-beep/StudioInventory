@@ -44,6 +44,8 @@ public partial class SettingsView : UserControl
         KeepBox.ItemsSource = keeps;
         KeepBox.SelectedItem = keeps.Contains(BackupService.Keep) ? BackupService.Keep : 10;
         UpdateBackupInfo();
+        BuildSkinOptions();
+        BuildBrand();
         ScaleBox.ItemsSource = UiScale.All.Select(a => new LangChoice(a.Id, Loc.T(a.Label))).ToList();
         ScaleBox.SelectedIndex = Array.FindIndex(UiScale.All, a => a.Id == UiScale.CurrentId);
         UpdateBackup2();
@@ -218,7 +220,7 @@ public partial class SettingsView : UserControl
     private void BuildSkins()
     {
         SkinPanel.Children.Clear();
-        foreach (var skin in SkinManager.All)
+        foreach (var skin in SkinManager.Available)
         {
             bool active = skin.Id == SkinManager.Current;
             var preview = new Border { Width = 176, Height = 96, CornerRadius = new CornerRadius(8), Background = B(skin.Bg), ClipToBounds = true };
@@ -262,8 +264,184 @@ public partial class SettingsView : UserControl
                 SkinManager.Apply(id);
                 MainWindow.Instance?.ReloadPage();
             };
+            // Menü: als Vorlage für einen eigenen Skin, Datei-Skins bearbeiten bzw. Datei öffnen
+            var cm = new ContextMenu();
+            var sk = skin;
+            var miEdit = new MenuItem { Header = Loc.T(sk.IsFile ? "Im Skin-Editor bearbeiten …" : "Als Vorlage für eigenen Skin …") };
+            miEdit.Click += (_, _) => OpenSkinEditor(sk);
+            cm.Items.Add(miEdit);
+            if (sk.IsFile)
+            {
+                var miFile = new MenuItem { Header = Loc.T("Skin-Datei öffnen") };
+                miFile.Click += (_, _) => Shell.Open(sk.File);
+                cm.Items.Add(miFile);
+            }
+            frame.ContextMenu = cm;
             SkinPanel.Children.Add(frame);
         }
+    }
+
+    // ------------------------------------------------------------ Skin-Optionen (ab 1.28.0)
+
+    private sealed record Choice(string Id, string Label) { public override string ToString() => Label; }
+
+    private static ComboBox Combo(IEnumerable<Choice> items, string current, Action<string> changed, double width = 230)
+    {
+        var list = items.ToList();
+        var cb = new ComboBox { Width = width, Height = 38, ItemsSource = list, VerticalAlignment = VerticalAlignment.Center };
+        cb.SelectedItem = list.FirstOrDefault(c => c.Id == current) ?? list.First();
+        cb.SelectionChanged += (_, _) => { if (cb.SelectedItem is Choice c) changed(c.Id); };
+        return cb;
+    }
+
+    private static TextBlock Label(string text) => new()
+    {
+        Text = Loc.T(text), FontSize = 14.5, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0), MinWidth = 150
+    };
+
+    private void BuildSkinOptions()
+    {
+        SkinOptions.Children.Clear();
+        var skins = SkinManager.Available.Select(k => new Choice(k.Id, Loc.T(k.Name))).ToList();
+
+        // Akzentfarbe
+        var row1 = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
+        row1.Children.Add(Label("Akzentfarbe"));
+        var acc = SkinManager.AccentOption;
+        var mode = acc == "windows" ? "windows" : acc.StartsWith('#') ? "own" : "";
+        var hex = new TextBox { Width = 110, Height = 38, Text = acc.StartsWith('#') ? acc : SkinManager.Hex(SkinManager.WindowsAccent()), Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Visibility = mode == "own" ? Visibility.Visible : Visibility.Collapsed };
+        var swatches = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0), Visibility = hex.Visibility };
+        foreach (var c in new[] { "#34D3BA", "#2A9DF4", "#7C5CFF", "#FF4FB3", "#E5534B", "#E8913A", "#F5C518", "#4CAF50", "#9E9E9E" })
+        {
+            var sw = new Border { Width = 22, Height = 22, CornerRadius = new CornerRadius(11), Margin = new Thickness(0, 0, 6, 0), Cursor = System.Windows.Input.Cursors.Hand,
+                Background = (System.Windows.Media.Brush)new System.Windows.Media.BrushConverter().ConvertFromString(c), ToolTip = c };
+            var col = c;
+            sw.MouseLeftButtonUp += (_, _) => { hex.Text = col; SkinManager.AccentOption = col; MainWindow.Instance?.ReloadPage(); };
+            swatches.Children.Add(sw);
+        }
+        hex.LostFocus += (_, _) => { if (SkinManager.TryColor(hex.Text, out var cc)) { SkinManager.AccentOption = SkinManager.Hex(cc); MainWindow.Instance?.ReloadPage(); } };
+        row1.Children.Add(Combo(new[] { new Choice("", Loc.T("Wie der Skin")), new Choice("windows", Loc.T("Windows-Akzentfarbe")), new Choice("own", Loc.T("Eigene Farbe")) }, mode, id =>
+        {
+            hex.Visibility = swatches.Visibility = id == "own" ? Visibility.Visible : Visibility.Collapsed;
+            SkinManager.AccentOption = id == "own" ? (SkinManager.TryColor(hex.Text, out var cc) ? SkinManager.Hex(cc) : "#34D3BA") : id;
+            MainWindow.Instance?.ReloadPage();
+        }));
+        row1.Children.Add(hex);
+        row1.Children.Add(swatches);
+        SkinOptions.Children.Add(row1);
+
+        // automatisch hell/dunkel
+        var row2 = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
+        row2.Children.Add(Label("Automatisch wechseln"));
+        var lightBox = Combo(skins, SkinManager.AutoLight, id => SkinManager.AutoLight = id, 190);
+        var darkBox = Combo(skins, SkinManager.AutoDark, id => SkinManager.AutoDark = id, 190);
+        var pair = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(10, 0, 0, 0), Visibility = SkinManager.AutoMode.Length > 0 ? Visibility.Visible : Visibility.Collapsed };
+        pair.Children.Add(new TextBlock { Text = Loc.T("hell:"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) });
+        pair.Children.Add(lightBox);
+        pair.Children.Add(new TextBlock { Text = Loc.T("dunkel:"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 6, 0) });
+        pair.Children.Add(darkBox);
+        row2.Children.Add(Combo(new[]
+        {
+            new Choice("", Loc.T("Aus")), new Choice("windows", Loc.T("Wie Windows (hell/dunkel)")),
+            new Choice("time", Loc.F("Nach Uhrzeit (hell {0}–{1} Uhr)", SkinManager.LightFrom, SkinManager.LightTo))
+        }, SkinManager.AutoMode, id => { pair.Visibility = id.Length > 0 ? Visibility.Visible : Visibility.Collapsed; SkinManager.AutoMode = id; BuildSkins(); }));
+        row2.Children.Add(pair);
+        SkinOptions.Children.Add(row2);
+
+        // Dekor und Schrift
+        var row3 = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
+        row3.Children.Add(Label("Dekor"));
+        row3.Children.Add(Combo(SkinManager.Decors.Select(d => new Choice(d.Id, Loc.T(d.Label))), SkinManager.DecorOption, id => SkinManager.DecorOption = id));
+        var fl = Label("Schrift");
+        fl.Margin = new Thickness(28, 0, 14, 0);
+        fl.MinWidth = 0;
+        row3.Children.Add(fl);
+        row3.Children.Add(Combo(SkinManager.Fonts.Select(f => new Choice(f, f.Length == 0 ? Loc.T("Standard (Segoe UI Variable)") : f)), SkinManager.FontOption, id => SkinManager.FontOption = id));
+        SkinOptions.Children.Add(row3);
+
+        var row4 = new WrapPanel { Margin = new Thickness(0, 14, 0, 0) };
+        var create = new Button { Style = (Style)FindResource("SecondaryButton"), Tag = "\uE790", Content = Loc.T("Eigenen Skin erstellen …"), Margin = new Thickness(0, 0, 10, 0) };
+        create.Click += (_, _) => OpenSkinEditor(SkinManager.Find(SkinManager.Current));
+        row4.Children.Add(create);
+        var folder = new Button { Style = (Style)FindResource("SecondaryButton"), Tag = "\uE8B7", Content = Loc.T("Ordner Skins öffnen") };
+        folder.Click += (_, _) =>
+        {
+            var dir = SkinManager.SkinDir;
+            if (dir == null) return;
+            System.IO.Directory.CreateDirectory(dir);
+            SkinManager.SaveFile("_Beispiel", "Vorlage – Datei kopieren, umbenennen und Farben ändern", "StudioTeal",
+                new Dictionary<string, string> { ["Akzent"] = "#FF8A3D", ["Hintergrund"] = "#0B1220", ["Seitenleiste"] = "#0D1526", ["Karten"] = "#121C30" });
+            Shell.Open(dir);
+        };
+        row4.Children.Add(folder);
+        row4.Children.Add(new TextBlock { Text = Loc.T("Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten."), Style = (Style)FindResource("Muted"), FontSize = 13, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) });
+        SkinOptions.Children.Add(row4);
+    }
+
+    private void OpenSkinEditor(Skin from)
+    {
+        var w = new SkinEditorWindow(from) { Owner = Window.GetWindow(this) };
+        w.ShowDialog();
+        MainWindow.Instance?.ReloadPage();
+    }
+
+    private void BuildBrand()
+    {
+        BrandPanel.Children.Clear();
+        TextBox Box(string val, double w) => new() { Text = val, Width = w, Height = 38, VerticalAlignment = VerticalAlignment.Center };
+        var name = Box(SkinManager.HasOwnBrand ? SkinManager.BrandName : "", 260);
+        name.Tag = "Fred Urb";
+        var sub = Box(App.Db.GetMeta("brand_sub") ?? "", 260);
+        sub.Tag = "Studio Inventar";
+        var shortBox = Box(App.Db.GetMeta("brand_short") ?? "", 70);
+        shortBox.Tag = "FU";
+        shortBox.MaxLength = 3;
+        var r1 = new WrapPanel();
+        r1.Children.Add(Label("Studioname"));
+        r1.Children.Add(name);
+        var l2 = Label("Untertitel"); l2.Margin = new Thickness(24, 0, 14, 0); l2.MinWidth = 0;
+        r1.Children.Add(l2);
+        r1.Children.Add(sub);
+        var l3 = Label("Kürzel"); l3.Margin = new Thickness(24, 0, 14, 0); l3.MinWidth = 0;
+        r1.Children.Add(l3);
+        r1.Children.Add(shortBox);
+        BrandPanel.Children.Add(r1);
+        void Save()
+        {
+            SkinManager.BrandName = name.Text;
+            SkinManager.BrandSub = sub.Text;
+            SkinManager.BrandShort = shortBox.Text;
+            SkinManager.NotifyChanged();
+        }
+        foreach (var tb in new[] { name, sub, shortBox }) tb.LostFocus += (_, _) => Save();
+
+        var r2 = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
+        r2.Children.Add(Label("Logo"));
+        var pick = new Button { Style = (Style)FindResource("SecondaryButton"), Tag = "\uE8B9", Content = Loc.T("Logo wählen …"), Margin = new Thickness(0, 0, 10, 0) };
+        pick.Click += (_, _) =>
+        {
+            var dlg = new Microsoft.Win32.OpenFileDialog { Title = Loc.T("Logo wählen"), Filter = Loc.T("Bilder|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Alle Dateien|*.*") };
+            if (dlg.ShowDialog() != true) return;
+            try { SkinManager.SetBrandLogo(dlg.FileName); BuildBrand(); }
+            catch (Exception ex) { Dlg.Show(Window.GetWindow(this), "Das Logo konnte nicht übernommen werden:\n" + ex.Message, "Logo", MessageBoxButton.OK, MessageBoxImage.Warning); }
+        };
+        r2.Children.Add(pick);
+        if (SkinManager.BrandLogo != null)
+        {
+            var rm = new Button { Style = (Style)FindResource("SecondaryButton"), Tag = "\uE74D", Content = Loc.T("Logo entfernen"), Margin = new Thickness(0, 0, 10, 0) };
+            rm.Click += (_, _) => { SkinManager.SetBrandLogo(null); BuildBrand(); };
+            r2.Children.Add(rm);
+            r2.Children.Add(new TextBlock { Text = System.IO.Path.GetFileName(SkinManager.BrandLogo), Style = (Style)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center });
+        }
+        else r2.Children.Add(new TextBlock { Text = Loc.T("Ohne Logo zeigt die Seitenleiste das Kürzel."), Style = (Style)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center });
+        BrandPanel.Children.Add(r2);
+
+        var r3 = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
+        r3.Children.Add(Label("PDF-Farben"));
+        r3.Children.Add(Combo(new[] { new Choice("", Loc.T("Standard (Teal)")), new Choice("skin", Loc.T("Akzentfarbe des Skins")) },
+            App.Db.GetMeta("pdf_accent") ?? "", id => App.Db.SetMeta("pdf_accent", id), 260));
+        r3.Children.Add(new TextBlock { Text = Loc.T("Überschriften, Linien und Tabellenköpfe der Berichte; helle Farben werden für den Druck abgedunkelt."), Style = (Style)FindResource("Muted"), FontSize = 13, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0), TextWrapping = TextWrapping.Wrap, MaxWidth = 520 });
+        BrandPanel.Children.Add(r3);
     }
 
     // ------------------------------------------------------------ Rechnungen

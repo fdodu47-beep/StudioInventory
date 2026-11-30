@@ -7,7 +7,7 @@
         WindowStyle="None" ResizeMode="CanResize"
         Background="{DynamicResource BgBrush}"
         Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}"
+        FontFamily="{DynamicResource UiFont}"
         Icon="Assets/app.ico"
         UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
@@ -27,7 +27,7 @@
             <!-- ===== Hintergrund-Dekor (Kopfbereich mit Reglern) ===== -->
             <Grid Grid.Column="1" Height="300" VerticalAlignment="Top" IsHitTestVisible="False" ClipToBounds="True">
                 <Rectangle Fill="{DynamicResource HeaderGlowBrush}" />
-                <Canvas Width="760" Height="240" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.75">
+                <Canvas x:Name="DecorCanvas" Width="760" Height="240" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.75">
                     <Canvas.OpacityMask>
                         <RadialGradientBrush Center="0.75,0.2" GradientOrigin="0.75,0.2" RadiusX="0.75" RadiusY="0.95">
                             <GradientStop Color="#FF000000" Offset="0.2" />
@@ -94,13 +94,16 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Border Width="46" Height="46" CornerRadius="10" Background="{DynamicResource LogoBrush}">
-                                <TextBlock Text="FU" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource OnAccentBrush}"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Border x:Name="LogoBox" Width="46" Height="46" CornerRadius="10" Background="{DynamicResource LogoBrush}" ClipToBounds="True">
+                                <Grid>
+                                    <TextBlock x:Name="LogoShort" Text="FU" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource OnAccentBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image x:Name="LogoImage" Stretch="UniformToFill" Visibility="Collapsed" />
+                                </Grid>
                             </Border>
                             <StackPanel x:Name="LogoText" Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="F R E D   U R B" FontSize="17" FontWeight="SemiBold" />
-                                <TextBlock Text="S T U D I O   I N V E N T A R" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,3,0,0" />
+                                <TextBlock x:Name="BrandNameText" Text="F R E D   U R B" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock x:Name="BrandSubText" Text="S T U D I O   I N V E N T A R" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                         </Grid>
                         <Button x:Name="CollapseButton" Style="{StaticResource IconButton}" Content="&#xE76B;" HorizontalAlignment="Right" Margin="0,-14,4,4"

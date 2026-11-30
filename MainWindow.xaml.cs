@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using FUStudioInventar.Services;
 using FUStudioInventar.Views;
 
@@ -32,6 +33,11 @@ public partial class MainWindow : Window
         };
         NavOverview.IsChecked = true;
         Loaded += (_, _) => { try { if (App.Db?.GetMeta(SidebarKey) == "1") SetSidebar(true); } catch { } };
+        // Dekor und Studio-Branding je Skin (ab 1.28.0)
+        _knobs = DecorCanvas.Children.Cast<UIElement>().ToList();
+        SkinManager.Changed += OnSkinChanged;
+        Closed += (_, _) => SkinManager.Changed -= OnSkinChanged;
+        Loaded += (_, _) => OnSkinChanged();
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == System.Windows.Input.Key.K && (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Control) != 0)
@@ -60,6 +66,138 @@ public partial class MainWindow : Window
         _helpSection = section;
         if (NavHelp.IsChecked == true) ShowPage(Page.Help); else NavHelp.IsChecked = true;
         _helpSection = null;
+    }
+
+    // ------------------------------------------------------------ Dekor und Branding (ab 1.28.0)
+
+    private List<UIElement> _knobs;
+    private string _decorShown;
+
+    private void OnSkinChanged()
+    {
+        if (!Dispatcher.CheckAccess()) { Dispatcher.BeginInvoke(new Action(OnSkinChanged)); return; }
+        ApplyBranding();
+        var d = SkinManager.Decor;
+        if (d == _decorShown) return;
+        _decorShown = d;
+        BuildDecor(d);
+    }
+
+    private void ApplyBranding()
+    {
+        Loc.SetSkip(LogoText, true);
+        Loc.SetSkip(LogoShort, true);
+        BrandNameText.Text = SkinManager.Spaced(SkinManager.BrandName);
+        BrandSubText.Text = SkinManager.Spaced(SkinManager.BrandSub);
+        LogoShort.Text = SkinManager.BrandShort.Length > 3 ? SkinManager.BrandShort[..3] : SkinManager.BrandShort;
+        var logo = SkinManager.BrandLogo;
+        if (logo != null)
+        {
+            try
+            {
+                var bmp = new System.Windows.Media.Imaging.BitmapImage();
+                bmp.BeginInit();
+                bmp.UriSource = new Uri(logo);
+                bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                bmp.DecodePixelWidth = 128;
+                bmp.EndInit();
+                LogoImage.Source = bmp;
+                LogoImage.Visibility = Visibility.Visible;
+                LogoShort.Visibility = Visibility.Collapsed;
+                return;
+            }
+            catch { }
+        }
+        LogoImage.Source = null;
+        LogoImage.Visibility = Visibility.Collapsed;
+        LogoShort.Visibility = Visibility.Visible;
+    }
+
+    private static T Res<T>(T el, DependencyProperty dp, string key) where T : FrameworkElement { el.SetResourceReference(dp, key); return el; }
+
+    private void Place(UIElement el, double left, double top)
+    {
+        System.Windows.Controls.Canvas.SetLeft(el, left);
+        System.Windows.Controls.Canvas.SetTop(el, top);
+        DecorCanvas.Children.Add(el);
+    }
+
+    /// <summary>Hintergrund-Motiv oben rechts: Regler, Röhren, Raster mit Sonne, Fader oder nichts.</summary>
+    private void BuildDecor(string kind)
+    {
+        DecorCanvas.Children.Clear();
+        DecorCanvas.Visibility = kind == "off" ? Visibility.Collapsed : Visibility.Visible;
+        switch (kind)
+        {
+            case "off": return;
+            case "tubes":
+                double[] xs = { 300, 390, 480, 570, 660 };
+                for (int i = 0; i < xs.Length; i++)
+                {
+                    double h = 120 - (i % 2) * 18;
+                    var glass = Res(new System.Windows.Shapes.Rectangle { Width = 54, Height = h, RadiusX = 27, RadiusY = 27, StrokeThickness = 1.5, Opacity = 0.9 },
+                        System.Windows.Shapes.Shape.StrokeProperty, "KnobStrokeBrush");
+                    glass.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "KnobBrush");
+                    Place(glass, xs[i], 40 + (i % 2) * 18);
+                    var glow = Res(new System.Windows.Shapes.Ellipse { Width = 30, Height = 40, StrokeThickness = 0, Effect = new System.Windows.Media.Effects.BlurEffect { Radius = 12 } },
+                        System.Windows.Shapes.Shape.FillProperty, "LedBrush");
+                    Place(glow, xs[i] + 12, 40 + (i % 2) * 18 + h - 62);
+                    var filament = new System.Windows.Shapes.Rectangle { Width = 3, Height = 26, RadiusX = 1.5, RadiusY = 1.5, Fill = new SolidColorBrush(Color.FromRgb(0xF0, 0x7A, 0x3A)), Opacity = 0.85 };
+                    Place(filament, xs[i] + 25.5, 40 + (i % 2) * 18 + h - 56);
+                    var socket = Res(new System.Windows.Shapes.Rectangle { Width = 66, Height = 16, RadiusX = 3, RadiusY = 3 }, System.Windows.Shapes.Shape.FillProperty, "KnobStrokeBrush");
+                    Place(socket, xs[i] - 6, 40 + (i % 2) * 18 + h - 4);
+                }
+                return;
+            case "grid":
+                var sun = new System.Windows.Shapes.Ellipse { Width = 170, Height = 170, Opacity = 0.8, StrokeThickness = 0 };
+                var sunFill = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+                sunFill.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xD1, 0x66), 0));
+                sunFill.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0x4F, 0xB3), 1));
+                sun.Fill = sunFill;
+                Place(sun, 470, 10);
+                for (int i = 0; i < 5; i++)
+                {
+                    var stripe = Res(new System.Windows.Shapes.Rectangle { Width = 180, Height = 4 + i * 1.6 }, System.Windows.Shapes.Shape.FillProperty, "BgBrush");
+                    Place(stripe, 465, 110 + i * 14);
+                }
+                for (int i = 0; i <= 16; i++)
+                {
+                    var line = Res(new System.Windows.Shapes.Line { X1 = 555, Y1 = 150, X2 = 555 + (i - 8) * 70, Y2 = 240, StrokeThickness = 1, Opacity = 0.45 },
+                        System.Windows.Shapes.Shape.StrokeProperty, "WaveBrush");
+                    DecorCanvas.Children.Add(line);
+                }
+                for (int i = 0; i < 6; i++)
+                {
+                    double y = 150 + Math.Pow(i / 5.0, 1.8) * 90;
+                    var line = Res(new System.Windows.Shapes.Line { X1 = 120, Y1 = y, X2 = 760, Y2 = y, StrokeThickness = 1, Opacity = 0.4 },
+                        System.Windows.Shapes.Shape.StrokeProperty, "WaveBrush");
+                    DecorCanvas.Children.Add(line);
+                }
+                return;
+            case "faders":
+                double[] pos = { 0.3, 0.55, 0.2, 0.7, 0.45, 0.6, 0.35, 0.5 };
+                for (int i = 0; i < pos.Length; i++)
+                {
+                    double x = 280 + i * 58;
+                    var track = Res(new System.Windows.Shapes.Rectangle { Width = 6, Height = 180, RadiusX = 3, RadiusY = 3 }, System.Windows.Shapes.Shape.FillProperty, "KnobStrokeBrush");
+                    Place(track, x, 30);
+                    var cap = Res(new System.Windows.Shapes.Rectangle { Width = 34, Height = 20, RadiusX = 3, RadiusY = 3, StrokeThickness = 1 }, System.Windows.Shapes.Shape.FillProperty, "KnobBrush");
+                    cap.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "KnobStrokeBrush");
+                    Place(cap, x - 14, 30 + pos[i] * 160);
+                    var mark = Res(new System.Windows.Shapes.Rectangle { Width = 26, Height = 2 }, System.Windows.Shapes.Shape.FillProperty, "KnobMarkBrush");
+                    Place(mark, x - 10, 30 + pos[i] * 160 + 9);
+                    if (i % 3 == 1)
+                    {
+                        var led = Res(new System.Windows.Shapes.Ellipse { Width = 8, Height = 8, StrokeThickness = 0, Effect = new System.Windows.Media.Effects.BlurEffect { Radius = 3 } },
+                            System.Windows.Shapes.Shape.FillProperty, "AccentBrush");
+                        Place(led, x - 1, 14);
+                    }
+                }
+                return;
+            default:
+                foreach (var el in _knobs) DecorCanvas.Children.Add(el);
+                return;
+        }
     }
 
     // ------------------------------------------------------------ Seitenleiste einklappen (ab 1.28.0)

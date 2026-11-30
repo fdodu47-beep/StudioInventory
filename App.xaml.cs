@@ -53,6 +53,8 @@ public partial class App : Application
         {
             Loc.DataTexts = Db.GetDataTexts;
             Loc.UseFolder(System.IO.Path.Combine(FileLibrary.ProjectRoot, "Localization"));
+            // eigene Skins (Projektordner\Skins), automatischer Wechsel hell/dunkel
+            try { Services.SkinManager.Init(); } catch { }
             var flush = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(2) };
             flush.Tick += (_, _) => Loc.FlushMissing();
             flush.Start();

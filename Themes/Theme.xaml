@@ -422,7 +422,7 @@
 
     <!-- Reiter (Text), z. B. Seite „Dateien“ -->
     <Style x:Key="TabSegment" TargetType="RadioButton" BasedOn="{StaticResource SegmentButton}">
-        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
         <Setter Property="FontSize" Value="14.5" />
         <Setter Property="Width" Value="Auto" />
         <Setter Property="Height" Value="44" />
@@ -726,7 +726,7 @@
     <Style TargetType="ContextMenu">
         <Setter Property="OverridesDefaultStyle" Value="True" />
         <!-- eigene Schrift: sonst erbt das Menü die Symbolschrift seines Buttons (z. B. „…“) und zeigt nur Kästchen -->
-        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
         <Setter Property="FontStyle" Value="Normal" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
