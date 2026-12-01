@@ -18,6 +18,14 @@ public partial class SoftwareView : UserControl
     private const string AllPcs = "Alle Rechner";
 
     private List<Software> _all = new();
+    private List<Software> _shown = new();
+
+    /// <summary>Die angezeigte Software-Liste (mit Filter) als PDF – ohne Lizenzschlüssel.</summary>
+    private void Pdf_Click(object sender, RoutedEventArgs e)
+    {
+        if (_shown.Count == 0) { Toast.Show("Keine Software in der Liste."); return; }
+        PdfExporter.ExportSoftwareList(_shown);
+    }
     private bool _ready;
 
     public SoftwareView()
@@ -132,6 +140,7 @@ public partial class SoftwareView : UserControl
         if (pc != null && pc != AllPcs) list = list.Where(s => InstalledList(s).Contains(pc, StringComparer.OrdinalIgnoreCase));
 
         var items = list.ToList();
+        _shown = items;
         bool filtered = items.Count != _all.Count;
         ListTitle.Text = $"Software ({items.Count}{(filtered ? $" von {_all.Count}" : "")})";
         EmptyHint.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;

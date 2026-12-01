@@ -124,7 +124,7 @@
                         <RadioButton x:Name="NavDocuments" Style="{StaticResource NavButton}" Tag="&#xE8A5;" Content="Dateien" Checked="Nav_Checked" Click="Nav_Click" />
 
                         <TextBlock Style="{StaticResource NavGroup}" Text="System" />
-                        <RadioButton x:Name="NavStats" Style="{StaticResource NavButton}" Tag="&#xE9D2;" Content="Statistik  ·  PDF" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavStats" Style="{StaticResource NavButton}" Tag="&#xE9D2;" Content="Statistik" Checked="Nav_Checked" Click="Nav_Click" />
                         <RadioButton x:Name="NavSettings" Style="{StaticResource NavButton}" Tag="&#xE713;" Content="Einstellungen" Checked="Nav_Checked" Click="Nav_Click" />
                         <RadioButton x:Name="NavHelp" Style="{StaticResource NavButton}" Tag="&#xE897;" Content="Hilfe" Checked="Nav_Checked" Click="Nav_Click" ToolTip="Hilfe und Handbuch (F1)" />
                     </StackPanel>

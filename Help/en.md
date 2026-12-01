@@ -126,11 +126,11 @@ Every row has a menu (⋯) with Open, Show in Explorer and Remove; "Open folder"
 
 Files are kept in folders next to the data folder: **Rechnungen (invoices), Manuals, Software, Firmware, Treiber (drivers), Presets, Samples** (subfolders allowed); the database only stores references. At start-up, the program detects new files and assigns them automatically to the matching device or software – depending on the folder as a document, firmware file, driver or sound. Unclear cases appear in the dialog "Assign new files". New PDF invoices (Thomann, Amazon, Gear4music and others) are read; purchase date, dealer, price and warranty are taken over.
 
-## Statistics & PDF {#statistics}
+## Statistics {#statistics}
 
-- **Statistics:** total value, estimated market value, value by category, devices by manufacturer.
-- **PDF reports:** inventory list, wishlist, insurance list (with photos, serial numbers, current values and subtotals) – with preview, save directly as PDF or print.
-- **CSV export** of the inventory for Excel.
+- **Statistics:** total value, estimated market value, value by category, devices by manufacturer and status – with **PDF / Print** as a report.
+- **PDF / Print on every overview page:** devices (the list shown, with filter and sorting; plus the **insurance list** with photos, serial numbers, current values and subtotals), wishlist, sales (for sale and sold with revenue), Eurorack (rows, HP position and usage per case), studio plan, software (list shown, by type, without license keys), files (list of the current tab) and statistics. Every report opens a preview with "Save as PDF" and "Print".
+- **CSV export** of the inventory for Excel, back up the database and open the data folder under "Export & backup".
 
 ## Settings {#settings}
 

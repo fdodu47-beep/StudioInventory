@@ -15,7 +15,7 @@
                     <TextBlock Style="{StaticResource Subtitle}" Text="Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router – und welche MIDI-Kanäle belegt sind." />
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
-                    <Button x:Name="PdfButton" Style="{StaticResource SecondaryButton}" Tag="&#xEA90;" Content="Als PDF" Margin="0,0,12,0" Click="Pdf_Click" />
+                    <Button x:Name="PdfButton" Style="{StaticResource SecondaryButton}" Tag="&#xEA90;" Content="PDF / Drucken" Margin="0,0,12,0" Click="Pdf_Click" />
                     <Button Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Gerät hinzufügen" Click="Add_Click" />
                 </StackPanel>
             </Grid>

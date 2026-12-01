@@ -15,8 +15,10 @@
                     <TextBlock Style="{StaticResource Subtitle}" TextWrapping="Wrap"
                                Text="Geräte, die du verkaufen möchtest – mit Preisvorschlag aus Reverb und fertigem Anzeigentext." />
                 </StackPanel>
-                <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Gerät hinzufügen …"
-                        VerticalAlignment="Bottom" Click="Add_Click" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE749;" Content="PDF / Drucken" Margin="0,0,12,0" Click="Pdf_Click" ToolTip="Diese Übersicht als PDF speichern oder drucken" />
+                    <Button Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Gerät hinzufügen …" Click="Add_Click" />
+                </StackPanel>
             </Grid>
 
             <!-- Kennzahlen -->

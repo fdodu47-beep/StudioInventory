@@ -372,6 +372,21 @@ public partial class CatalogView : UserControl
 
     private void NewDevice_Click(object sender, RoutedEventArgs e) => NewDevice(null);
 
+    /// <summary>Die angezeigten Geräte (Filter und Sortierung wie in der Liste) als PDF.</summary>
+    private void Pdf_Click(object sender, RoutedEventArgs e)
+    {
+        var list = (DeviceList.ItemsSource as IEnumerable<Device>)?.ToList() ?? new List<Device>();
+        if (list.Count == 0) { Toast.Show("Keine Geräte in der Liste."); return; }
+        PdfExporter.ExportInventory(list, list.Count == _all.Count ? "Inventarliste" : "Gerätekatalog (Auswahl)");
+    }
+
+    private void Insurance_Click(object sender, RoutedEventArgs e)
+    {
+        var w = new InsuranceExportWindow { Owner = Window.GetWindow(this) };
+        if (w.ShowDialog() == true && w.Result?.Count > 0)
+            PdfExporter.ExportInsurance(w.Result, w.Options);
+    }
+
     private void NewDevice(string thomannUrl)
     {
         var w = new EditDeviceWindow(null, thomannUrl: thomannUrl) { Owner = Window.GetWindow(this) };

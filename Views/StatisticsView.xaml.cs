@@ -70,6 +70,25 @@ public partial class StatisticsView : UserControl
         DataPath.Text = "Datenordner: " + App.Db.DataDir;
     }
 
+    /// <summary>Kennzahlen und Verteilungen als PDF.</summary>
+    private void Pdf_Click(object sender, RoutedEventArgs e)
+    {
+        var kpis = new List<(string, string)>
+        {
+            (Loc.T("Gesamtwert Inventar"), TotalValue.Text),
+            (Loc.T("Geräte im Inventar"), DeviceCount.Text),
+            (AvgLabel.Text, AvgValue.Text),
+            (Loc.T("Wishlist-Summe"), WishValue.Text),
+        };
+        IList<(string, string)> Rows(ItemsControl c) => (c.ItemsSource as IEnumerable<BarItem>)?.Select(b => (b.Label, b.ValueText)).ToList() ?? new List<(string, string)>();
+        PdfExporter.ExportStatistics(kpis, new List<(string, IList<(string, string)>)>
+        {
+            ("Wert nach Kategorie", Rows(CategoryBars)),
+            ("Geräte nach Hersteller", Rows(ManufacturerBars)),
+            ("Status", Rows(StatusBars)),
+        });
+    }
+
     private void PdfInventory_Click(object sender, RoutedEventArgs e)
     {
         var list = Inventory.OrderBy(d => d.InventoryId, StringComparer.OrdinalIgnoreCase).ToList();

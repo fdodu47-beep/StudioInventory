@@ -27,8 +27,11 @@
                     <RadioButton x:Name="TabSoftware" Style="{StaticResource TabSegment}" GroupName="FilesTab" Content="Software &amp; Treiber" Checked="Tab_Checked" />
                     <RadioButton x:Name="TabSounds" Style="{StaticResource TabSegment}" GroupName="FilesTab" Content="Sounds &amp; Presets" Checked="Tab_Checked" />
                 </WrapPanel>
-                <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Tag="&#xE8B7;" Content="Ordner öffnen" VerticalAlignment="Center"
-                        Click="OpenFolder_Click" ToolTip="Ablageordner dieses Bereichs im Explorer öffnen" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE749;" Content="PDF / Drucken" Margin="0,0,12,0" Click="Pdf_Click" ToolTip="Die Liste dieses Reiters als PDF speichern oder drucken" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B7;" Content="Ordner öffnen"
+                            Click="OpenFolder_Click" ToolTip="Ablageordner dieses Bereichs im Explorer öffnen" />
+                </StackPanel>
             </Grid>
 
             <Grid>

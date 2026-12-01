@@ -29,7 +29,8 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 | **Dokumente · Firmware** | Alle Handbücher/Belege und Firmware-Stände geräteübergreifend, durchsuchbar |
 | **Online-Recherche** | Kostenlos: Reverb (Gebrauchtpreis-Median & Spanne, Neu-Angebote, Fotos), ModularGrid (Eurorack: Frontplatte, HP, Stromaufnahme), Produktfotos von Herstellerseiten; Wikipedia nur als Rückfall. Optional KI-Recherche per Claude-API mit Websuche (Herstellerseite, Synthmania, Sequencer.de, Händler): technische Daten, Neupreis, Links, Firmware-Stand – alles mit Vorschau und Auswahl |
 | **Einstellungen** | Reverb-Token und Claude-API-Key (verschlüsselt), Modell, Websuche, Verbindungstests |
-| **Statistik · PDF** | Gesamtwert, Verteilung nach Kategorie/Hersteller/Status, PDF-Inventarliste, CSV-Export (Excel), Datenbank-Sicherung |
+| **Statistik** | Gesamtwert, Verteilung nach Kategorie/Hersteller/Status (auch als PDF), CSV-Export (Excel), Datenbank-Sicherung |
+| **PDF / Drucken** | Auf jeder Übersichtsseite: Geräte (mit Versicherungsliste), Wishlist, Verkauf, Eurorack, Studio-Plan, Software, Dateien, Statistik |
 
 Inventar-IDs werden automatisch nach Kategorie vorgeschlagen (`ST-` Synths/Drums, `EU-` Eurorack,
 `AU-` Audio, `FX-` Effekte, `CT-` Controller, `WL-` Wishlist …) und sind frei änderbar.

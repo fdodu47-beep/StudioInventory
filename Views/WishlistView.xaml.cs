@@ -95,6 +95,13 @@ public partial class WishlistView : UserControl
 
     private void New_Click(object sender, RoutedEventArgs e) => New(null);
 
+    private void Pdf_Click(object sender, RoutedEventArgs e)
+    {
+        var list = (WishItems.ItemsSource as IEnumerable<Device>)?.ToList() ?? new List<Device>();
+        if (list.Count == 0) { Toast.Show("Die Wishlist ist leer."); return; }
+        PdfExporter.ExportInventory(list, "Wishlist");
+    }
+
     private void New(string thomannUrl)
     {
         var w = new EditDeviceWindow(null, Catalog.StatusWishlist, thomannUrl: thomannUrl) { Owner = Window.GetWindow(this) };

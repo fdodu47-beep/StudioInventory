@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 01.12.2026 · version 1.30.1 · German version: `FEATURES.md`
+As of 01.12.2026 · version 1.31.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -53,7 +53,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Manufacturer research** | Finds product page, manual PDFs, software/firmware downloads and YouTube videos; links are checked, manuals go straight into Manuals. |
 | **Kleinanzeigen search** | Germany-wide search on kleinanzeigen.de for wishlist, device details and sales. |
 | **Statistics** | Total value, estimated market value, value by category, devices by manufacturer. |
-| **PDF reports** | Device data sheet, inventory list, wishlist, studio plan, racks & power, MIDI channels, insurance list (with photos, current values, subtotals), software checklist – with preview, save directly as PDF or print. |
+| **PDF / print** | At the top of every overview page: devices (list shown) and insurance list (with photos, current values, subtotals), wishlist, sales list (for sale and sold with revenue), Eurorack (per case with rows, HP position and usage), studio plan, racks & power, MIDI channels, software list (without license keys) and reinstall checklist, files (current tab), statistics; plus the device data sheet – with preview, save directly as PDF or print. |
 | **CSV export** | Inventory as CSV for Excel. |
 
 ## Data, safety & interface

@@ -102,6 +102,50 @@ public partial class DocumentsView : UserControl
 
     // ------------------------------------------------------------ Dokumente
 
+    /// <summary>Liste des aktuellen Reiters (mit Suche) als PDF.</summary>
+    private void Pdf_Click(object sender, RoutedEventArgs e)
+    {
+        string title;
+        string[] heads;
+        double[] widths;
+        List<string[]> rows;
+        switch (_tab)
+        {
+            case Tab.Firmware:
+                title = "Firmware";
+                heads = new[] { "Gerät", "Komponente", "Version", "Stand", "Dateien" };
+                widths = new[] { 2.2, 1.3, 1.4, 1.3, 2.0 };
+                rows = _fw.Where(f => Match(f.DeviceName, f.Component, f.Version, f.DisplayState) || f.Files.Any(x => Match(x.Title, x.Role)))
+                    .OrderBy(f => f.DeviceName, StringComparer.CurrentCultureIgnoreCase)
+                    .Select(f => new[] { f.DeviceName, f.Component, f.VersionText, f.DisplayState, string.Join(", ", f.Files.Select(x => x.Title)) }).ToList();
+                break;
+            case Tab.Software:
+                title = "Software & Treiber";
+                heads = new[] { "Software", "Typ", "Version", "Installer", "Geräte" };
+                widths = new[] { 2.0, 1.2, 0.8, 2.4, 1.6 };
+                rows = _sw.Where(s => Match(s.Name, s.Manufacturer, s.Type, s.DeviceName, s.Version))
+                    .OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase)
+                    .Select(s => new[] { s.Name, s.Type, s.Version, string.Join(", ", s.Installers.Select(i => i.FileName)), string.Join(", ", s.DeviceNames) }).ToList();
+                break;
+            case Tab.Sounds:
+                title = "Sounds & Presets";
+                heads = new[] { "Datei", "Art", "Gerät / Software", "Notiz" };
+                widths = new[] { 2.4, 1.0, 1.8, 2.2 };
+                rows = _sounds.Where(s => Match(s.Title, s.Kind, s.Notes, s.OwnerName))
+                    .Select(s => new[] { s.Title, s.Kind, s.OwnerName, s.Notes }).ToList();
+                break;
+            default:
+                title = "Dokumente";
+                heads = new[] { "Dokument", "Art", "Gerät", "Größe", "Hinzugefügt" };
+                widths = new[] { 2.6, 1.2, 1.8, 0.8, 1.0 };
+                rows = _docs.Where(d => Match(d.Title, d.DeviceName, d.DocType, d.Language))
+                    .Select(d => new[] { d.Title, d.Meta, d.DeviceName, d.SizeText, d.DateText }).ToList();
+                break;
+        }
+        if (rows.Count == 0) { Toast.Show("Keine Einträge in der Liste."); return; }
+        PdfExporter.ExportTables(title, Loc.N(rows.Count, "{0} Eintrag", "{0} Einträge"), new[] { ("", heads, widths, (IEnumerable<string[]>)rows) });
+    }
+
     private void RenderDocs()
     {
         var list = _docs.Where(d => Match(d.Title, d.DeviceName, d.DocType, d.Language)).ToList();

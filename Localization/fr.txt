@@ -1672,3 +1672,35 @@ HE {0} frei – klicken, um ein Gerät oder eine Steckdosenleiste einzusetzen	U 
 „{0}“ aus der HE nehmen? Die Leiste bleibt im Rack (hinten bzw. seitlich montiert).	Retirer « {0} » de son U ? La multiprise reste dans le rack (montée à l'arrière ou sur le côté).
 Steckdosenleiste – klicken: bearbeiten  ·  Rechtsklick: aus der HE nehmen	Multiprise – clic : modifier  ·  clic droit : retirer de son U
 HE {0} ist schon belegt: {1}	U {0} est déjà occupée : {1}
+# --- 1.31.0 PDF / Drucken auf allen Übersichtsseiten
+PDF / Drucken	PDF / Imprimer
+Diese Übersicht als PDF speichern oder drucken	Enregistrer ou imprimer cet aperçu en PDF
+Die angezeigten Geräte (mit Filter und Sortierung) als PDF speichern oder drucken	Enregistrer ou imprimer les appareils affichés (avec filtre et tri) en PDF
+Die angezeigte Software-Liste (mit Filter) als PDF speichern oder drucken	Enregistrer ou imprimer la liste de logiciels affichée (avec filtre) en PDF
+Die Liste dieses Reiters als PDF speichern oder drucken	Enregistrer ou imprimer la liste de cet onglet en PDF
+Versicherungsliste mit Fotos, Seriennummern und Zeitwerten als PDF	Liste pour l'assurance avec photos, numéros de série et valeurs actuelles en PDF
+Werte und Verteilung deines Inventars.	Valeurs et répartition de ton inventaire.
+PDF und Drucken gibt es oben auf jeder Übersichtsseite (Geräte, Wishlist, Verkauf, Eurorack, Studio-Plan, Software, Dateien, Statistik); die Versicherungsliste im Gerätekatalog. Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ablageordnern.	Le PDF et l'impression se trouvent en haut de chaque page d'aperçu (appareils, liste d'envies, ventes, Eurorack, plan du studio, logiciels, fichiers, statistiques) ; la liste pour l'assurance est dans le catalogue d'appareils. La sauvegarde contient toute la base de données ; les images sont dans le dossier de données, les documents dans les dossiers de stockage.
+Keine Geräte in der Liste.	Aucun appareil dans la liste.
+Die Wishlist ist leer.	La liste d'envies est vide.
+Noch keine Eurorack-Module erfasst.	Aucun module Eurorack saisi.
+Keine Software in der Liste.	Aucun logiciel dans la liste.
+Die Verkaufsliste ist leer.	La liste des ventes est vide.
+Keine Einträge in der Liste.	Aucune entrée dans la liste.
+Gerätekatalog (Auswahl)	Catalogue d'appareils (sélection)
+Verkaufsliste	Liste des ventes
+Reihe	Rangée
+HP-Position	Position HP
+Modul	Module
+Stand	Version
+Gerät / Software	Appareil / logiciel
+Hinzugefügt	Ajouté
+Marktwert	Valeur de marché
+Seit	Depuis
+Verkauft am	Vendu le
+Differenz	Différence
+Kennzahlen	Indicateurs
+Kennzahl	Indicateur
+Wert	Valeur
+{0} Eintrag	{0} entrée
+{0} Einträge	{0} entrées

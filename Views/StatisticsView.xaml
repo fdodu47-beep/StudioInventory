@@ -42,11 +42,15 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <Border Width="4" CornerRadius="2" Background="{DynamicResource AccentBarBrush}" Margin="0,6,26,6" />
                 <StackPanel Grid.Column="1">
-                    <TextBlock Style="{StaticResource H1}" Text="Statistik &amp; Export" />
-                    <TextBlock Style="{StaticResource Subtitle}" Text="Werte, Verteilung und Inventarliste als PDF oder CSV." />
+                    <TextBlock Style="{StaticResource H1}" Text="Statistik" />
+                    <TextBlock Style="{StaticResource Subtitle}" Text="Werte und Verteilung deines Inventars." />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE749;" Content="PDF / Drucken" Click="Pdf_Click" ToolTip="Diese Übersicht als PDF speichern oder drucken" />
                 </StackPanel>
             </Grid>
 
@@ -133,11 +137,8 @@
                         <TextBlock Style="{StaticResource H2}" Text="Export &amp; Sicherung" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,16"
-                               Text="PDF-Export nutzt den Windows-Drucker „Microsoft Print to PDF“ (wird automatisch vorausgewählt). Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ordnern Rechnungen, Manuals und Software." />
+                               Text="PDF und Drucken gibt es oben auf jeder Übersichtsseite (Geräte, Wishlist, Verkauf, Eurorack, Studio-Plan, Software, Dateien, Statistik); die Versicherungsliste im Gerätekatalog. Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ablageordnern." />
                     <WrapPanel>
-                        <Button Style="{StaticResource PrimaryButton}" Tag="&#xEA90;" Content="Inventarliste als PDF" Margin="0,0,12,10" Click="PdfInventory_Click" />
-                        <Button Style="{StaticResource PrimaryButton}" Tag="&#xE83D;" Content="Versicherungsliste (PDF)" Margin="0,0,12,10" Click="PdfInsurance_Click" />
-                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xEB51;" Content="Wishlist als PDF" Margin="0,0,12,10" Click="PdfWishlist_Click" />
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE9F9;" Content="CSV exportieren (Excel)" Margin="0,0,12,10" Click="Csv_Click" />
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8F1;" Content="Datenbank sichern" Margin="0,0,12,10" Click="Backup_Click" />
                         <Button Style="{StaticResource SecondaryButton}" Tag="&#xE838;" Content="Datenordner öffnen" Margin="0,0,12,10" Click="OpenFolder_Click" />

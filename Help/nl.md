@@ -126,11 +126,11 @@ Elke regel heeft een menu (⋯) met Openen, Weergeven in Verkenner en Verwijdere
 
 Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals, Software, Firmware, Treiber (drivers), Presets, Samples** (submappen toegestaan); de database bewaart alleen verwijzingen. Bij het starten herkent het programma nieuwe bestanden en wijst ze automatisch toe aan het juiste apparaat of de juiste software – afhankelijk van de map als document, firmwarebestand, driver of sound. Onduidelijke gevallen verschijnen in het venster „Nieuwe bestanden toewijzen”. Nieuwe pdf-facturen (Thomann, Amazon, Gear4music e.a.) worden gelezen; aankoopdatum, verkoper, prijs en garantie worden overgenomen.
 
-## Statistiek en pdf {#statistics}
+## Statistiek {#statistics}
 
-- **Statistiek:** totale waarde, geschatte marktwaarde, waarde per categorie, apparaten per fabrikant.
-- **Pdf-rapporten:** inventarislijst, verlanglijst, verzekeringslijst (met foto's, serienummers, dagwaarden en subtotalen) – met voorbeeld, direct als pdf opslaan of afdrukken.
-- **CSV-export** van de inventaris voor Excel.
+- **Statistiek:** totale waarde, geschatte marktwaarde, waarde per categorie, apparaten per fabrikant en status – met **Pdf / Afdrukken** als rapport.
+- **Pdf / Afdrukken op elke overzichtspagina:** apparaten (de getoonde lijst met filter en sortering; plus de **verzekeringslijst** met foto's, serienummers, dagwaarden en subtotalen), verlanglijst, verkoop (te koop en verkocht met opbrengst), Eurorack (rijen, HP-positie en bezetting per behuizing), studioplan, software (getoonde lijst per type, zonder licentiesleutels), bestanden (lijst van het huidige tabblad) en statistiek. Elk rapport opent een voorbeeld met ‘Als pdf opslaan’ en ‘Afdrukken’.
+- **CSV-export** van de inventaris voor Excel, database back-uppen en de gegevensmap openen onder ‘Export en back-up’.
 
 ## Instellingen {#settings}
 

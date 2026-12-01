@@ -143,6 +143,110 @@ public static class PdfExporter
         Print(doc, title);
     }
 
+    // ------------------------------------------------------------------ Übersichtsseiten (ab 1.31.0)
+
+    /// <summary>Allgemeine Liste: Titel, Unterzeile und eine oder mehrere Tabellen (Abschnittstitel leer = ohne Überschrift).</summary>
+    public static void ExportTables(string title, string subtitle, IEnumerable<(string Section, string[] Headers, double[] Widths, IEnumerable<string[]> Rows)> tables, string summary = null)
+    {
+        var doc = NewDocument();
+        doc.Blocks.Add(Header(title, $"{subtitle}{(string.IsNullOrEmpty(subtitle) ? "" : "  ·  ")}Stand {Fmt.Date(DateTime.Now)}"));
+        foreach (var (section, headers, widths, rows) in tables)
+        {
+            if (!string.IsNullOrWhiteSpace(section)) doc.Blocks.Add(SectionTitle(section));
+            doc.Blocks.Add(GridTable(headers, widths, rows));
+        }
+        if (!string.IsNullOrWhiteSpace(summary))
+            doc.Blocks.Add(new Paragraph(new Run(summary)) { FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(0, 12, 0, 0), TextAlignment = TextAlignment.Right });
+        doc.Blocks.Add(Footer());
+        Print(doc, title);
+    }
+
+    /// <summary>Eurorack: je Gehäuse die Reihen mit Modulen, HP und Belegung.</summary>
+    public static void ExportEurorack(IList<(string Name, bool Virtual, int HpPerRow, List<List<Device>> Rows)> cases)
+    {
+        static int Hp(Device m) => m.Hp is > 0 ? m.Hp.Value : 8;
+        var tables = new List<(string, string[], double[], IEnumerable<string[]>)>();
+        int modules = 0;
+        foreach (var c in cases)
+        {
+            var all = c.Rows.SelectMany(r => r).ToList();
+            if (c.Virtual && all.Count == 0) continue;
+            modules += all.Count;
+            var rows = new List<string[]>();
+            for (int i = 0; i < c.Rows.Count; i++)
+            {
+                int pos = 1;
+                foreach (var m in c.Rows[i])
+                {
+                    int hp = Hp(m);
+                    rows.Add(new[] { c.Virtual ? "" : (i + 1).ToString(), c.Virtual ? "" : $"{pos}–{pos + hp - 1}", m.Name, m.Manufacturer, hp.ToString(), m.Status });
+                    pos += hp;
+                }
+            }
+            string head;
+            if (c.Virtual) head = $"{c.Name}  ·  {all.Count} Module";
+            else
+            {
+                int used = all.Sum(Hp), cap = Math.Max(1, c.Rows.Count) * c.HpPerRow;
+                head = $"{c.Name}  ·  {c.Rows.Count} × {c.HpPerRow} HP  ·  belegt {used} von {cap} HP  ·  {all.Count} Module";
+            }
+            tables.Add((head, new[] { "Reihe", "HP-Position", "Modul", "Hersteller", "HP", "Status" }, new double[] { 0.6, 1.0, 2.6, 1.6, 0.5, 1.1 }, rows));
+        }
+        ExportTables("Eurorack", $"{cases.Count(c => !c.Virtual)} Gehäuse  ·  {modules} Module", tables);
+    }
+
+    /// <summary>Software-Liste nach Typ (ohne Lizenzschlüssel).</summary>
+    public static void ExportSoftwareList(IList<Software> list)
+    {
+        var tables = list.GroupBy(s => s.Type)
+            .OrderBy(g => Array.IndexOf(SoftwareCatalog.Types, g.Key) is var i && i < 0 ? 99 : i)
+            .Select(g => ($"{g.Key}  ({g.Count()})",
+                new[] { "Software", "Hersteller", "Version", "Lizenz", "Installiert auf", "Status" },
+                new[] { 2.4, 1.5, 0.8, 1.6, 1.4, 0.9 },
+                (IEnumerable<string[]>)g.OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).Select(s => new[]
+                {
+                    s.Name, s.Manufacturer, s.Version,
+                    string.Join(" · ", new[] { s.LicenseType, s.LicenseManager }.Where(x => !string.IsNullOrWhiteSpace(x))),
+                    s.InstalledOn, s.Status
+                })));
+        var cost = list.Where(s => s.SubscriptionCostYear.HasValue).Sum(s => s.SubscriptionCostYear.Value);
+        ExportTables("Software", $"{list.Count} Einträge", tables, cost > 0 ? "Abo-Kosten pro Jahr: " + Fmt.Price(cost) : null);
+    }
+
+    /// <summary>Verkaufsliste: Geräte zum Verkauf und verkaufte Geräte mit Erlös.</summary>
+    public static void ExportSales(IList<Device> forSale, IList<Device> sold)
+    {
+        var tables = new List<(string, string[], double[], IEnumerable<string[]>)>
+        {
+            ($"Zum Verkauf ({forSale.Count})", new[] { "Gerät", "Kategorie", "Zustand", "Kaufpreis", "Marktwert", "Dein Preis", "Seit" },
+                new[] { 2.4, 1.3, 1.1, 0.9, 0.9, 0.9, 0.9 },
+                forSale.Select(d => new[] { d.Name, d.Category, d.SaleCondition, d.PriceText, d.MarketValue.HasValue ? Fmt.Price(d.MarketValue) : "",
+                    d.AskingPrice.HasValue ? Fmt.Price(d.AskingPrice) : "", Fmt.FlexDate(d.SaleListedAt) }))
+        };
+        if (sold.Count > 0)
+            tables.Add(($"Verkauft ({sold.Count})", new[] { "Gerät", "Kategorie", "Verkauft am", "Kaufpreis", "Erlös", "Differenz" },
+                new[] { 2.6, 1.4, 1.0, 1.0, 1.0, 1.0 },
+                sold.Select(d => new[] { d.Name, d.Category, Fmt.FlexDate(d.SoldDate), d.PriceText, d.SoldPrice.HasValue ? Fmt.Price(d.SoldPrice) : "",
+                    d.SoldPrice.HasValue && d.Price.HasValue ? (d.SoldPrice >= d.Price ? "+" : "−") + Fmt.Price(Math.Abs(d.SoldPrice.Value - d.Price.Value)) : "" })));
+        var ask = forSale.Sum(d => d.AskingPrice ?? 0);
+        var got = sold.Sum(d => d.SoldPrice ?? 0);
+        ExportTables("Verkaufsliste", $"{forSale.Count} zum Verkauf  ·  {sold.Count} verkauft", tables,
+            $"Summe deiner Preise: {Fmt.Price(ask)}    ·    Erlös: {Fmt.Price(got)}");
+    }
+
+    /// <summary>Statistik: Kennzahlen und Verteilungen.</summary>
+    public static void ExportStatistics(IList<(string Label, string Value)> kpis, IList<(string Title, IList<(string Label, string Value)> Rows)> sections)
+    {
+        var tables = new List<(string, string[], double[], IEnumerable<string[]>)>
+        {
+            ("Kennzahlen", new[] { "Kennzahl", "Wert" }, new[] { 3.0, 1.4 }, kpis.Select(k => new[] { k.Label, k.Value }))
+        };
+        foreach (var (title, rows) in sections)
+            tables.Add((title, new[] { title.Contains("Hersteller") ? "Hersteller" : title.Contains("Status") ? "Status" : "Kategorie", "Wert" },
+                new[] { 3.0, 1.4 }, rows.Select(r => new[] { r.Label, r.Value })));
+        ExportTables("Statistik", "", tables);
+    }
+
     // ------------------------------------------------------------------ Studio-Plan
 
     public static void ExportRouting(Device dev, StudioGraph g)

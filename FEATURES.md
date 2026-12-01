@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 01.12.2026 · Version 1.30.1 · English version: `FEATURES.en.md`
+Stand: 01.12.2026 · Version 1.31.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -53,7 +53,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Hersteller-Recherche** | Findet Produktseite, Handbuch-PDFs, Software-/Firmware-Downloads und YouTube-Videos; Links werden geprüft, Handbücher landen direkt in Manuals. |
 | **Kleinanzeigen-Suche** | Deutschlandweite Suche auf kleinanzeigen.de für Wishlist, Gerätedetails und Verkauf. |
 | **Statistik** | Gesamtwert, geschätzter Marktwert, Wert nach Kategorie, Geräte nach Hersteller. |
-| **PDF-Berichte** | Gerätedatenblatt, Inventarliste, Wishlist, Studio-Plan, Racks & Strom, MIDI-Kanäle, Versicherungsliste (mit Fotos, Zeitwerten, Zwischensummen), Software-Checkliste – mit Vorschau, direkt als PDF speichern oder drucken. |
+| **PDF / Drucken** | Auf jeder Übersichtsseite oben: Geräte (angezeigte Liste) und Versicherungsliste (mit Fotos, Zeitwerten, Zwischensummen), Wishlist, Verkaufsliste (zum Verkauf und verkauft mit Erlös), Eurorack (je Gehäuse mit Reihen, HP-Position und Belegung), Studio-Plan, Racks & Strom, MIDI-Kanäle, Software-Liste (ohne Lizenzschlüssel) und Checkliste Neuinstallation, Dateien (aktueller Reiter), Statistik; dazu Gerätedatenblatt – mit Vorschau, direkt als PDF speichern oder drucken. |
 | **CSV-Export** | Inventar als CSV für Excel. |
 
 ## Daten, Sicherheit & Oberfläche

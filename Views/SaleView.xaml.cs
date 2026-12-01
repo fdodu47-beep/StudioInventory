@@ -18,6 +18,17 @@ public partial class SaleView : UserControl
         Loaded += (_, _) => Load();
     }
 
+    /// <summary>Verkaufsliste (zum Verkauf und verkauft) als PDF.</summary>
+    private void Pdf_Click(object sender, RoutedEventArgs e)
+    {
+        var all = App.Db.GetDevices();
+        var forSale = all.Where(d => d.ForSale && d.Status != Catalog.StatusSold && !d.IsWishlist)
+                         .OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        var sold = all.Where(d => d.Status == Catalog.StatusSold).OrderByDescending(d => d.SoldDate).ThenBy(d => d.Name).ToList();
+        if (forSale.Count == 0 && sold.Count == 0) { Toast.Show("Die Verkaufsliste ist leer."); return; }
+        PdfExporter.ExportSales(forSale, sold);
+    }
+
     private void Load()
     {
         var all = App.Db.GetDevices();

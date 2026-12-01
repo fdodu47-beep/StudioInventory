@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 01.12.2026 · aktuelle Version: 1.30.1 · English version: `ROADMAP.en.md`
+Stand: 01.12.2026 · aktuelle Version: 1.31.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -67,6 +67,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] PDF / Drucken auf allen Übersichtsseiten: neu Eurorack, Software-Liste, Verkaufsliste, Dateien und Statistik; Menüpunkt „Statistik“ (1.31.0)
 - [x] Anschlüsse je Gerät (Audio, MIDI, USB) mit Verbindungen von Anschluss zu Anschluss, „Im Studio-Plan anzeigen“, Funktion USB-Hub, neue Patchbay-Darstellung (oben Eingänge, unten Ausgänge) mit Anschlussnummern in Ansicht und PDF; Racks & Strom: 19"-Racks, Steckdosenleisten, Rack-Übersicht (1.30.0); Leisten frei platzierbar (1.30.1)
 - [x] Durchgehender Signalweg über die Patchbay im Geräte-Editor und bei „Wo hängt …?“ (1.29.1)
 - [x] Anschlüsse im Geräte-Editor: Audio-Ein-/Ausgänge, MIDI-In/-Out und MIDI-Kanal mit den Geräten des Studio-Plans verbinden (1.29.0)

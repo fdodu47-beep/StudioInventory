@@ -126,11 +126,11 @@ Chaque ligne a un menu (⋯) avec Ouvrir, Afficher dans l'Explorateur et Supprim
 
 Les fichiers se trouvent dans des dossiers à côté du dossier de données : **Rechnungen (factures), Manuals, Software, Firmware, Treiber (pilotes), Presets, Samples** (sous-dossiers autorisés) ; la base de données ne stocke que des références. Au démarrage, le programme détecte les nouveaux fichiers et les attribue automatiquement à l'appareil ou au logiciel correspondant – selon le dossier comme document, fichier de firmware, pilote ou son. Les cas incertains apparaissent dans la boîte de dialogue « Attribuer les nouveaux fichiers ». Les nouvelles factures PDF (Thomann, Amazon, Gear4music, etc.) sont lues ; date d'achat, revendeur, prix et garantie sont repris.
 
-## Statistiques et PDF {#statistics}
+## Statistiques {#statistics}
 
-- **Statistiques :** valeur totale, valeur de marché estimée, valeur par catégorie, appareils par fabricant.
-- **Rapports PDF :** liste d'inventaire, liste d'envies, liste pour l'assurance (avec photos, numéros de série, valeurs actuelles et sous-totaux) – avec aperçu, enregistrement direct en PDF ou impression.
-- **Export CSV** de l'inventaire pour Excel.
+- **Statistiques :** valeur totale, valeur de marché estimée, valeur par catégorie, appareils par fabricant et par statut – avec **PDF / Imprimer** comme rapport.
+- **PDF / Imprimer sur chaque page d'aperçu :** appareils (la liste affichée, avec filtre et tri ; plus la **liste pour l'assurance** avec photos, numéros de série, valeurs actuelles et sous-totaux), liste d'envies, ventes (à vendre et vendus avec recette), Eurorack (rangées, position HP et occupation par boîtier), plan du studio, logiciels (liste affichée, par type, sans clés de licence), fichiers (liste de l'onglet actuel) et statistiques. Chaque rapport ouvre un aperçu avec « Enregistrer en PDF » et « Imprimer ».
+- **Export CSV** de l'inventaire pour Excel, sauvegarde de la base de données et ouverture du dossier de données sous « Export et sauvegarde ».
 
 ## Paramètres {#settings}
 

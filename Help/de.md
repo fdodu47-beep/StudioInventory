@@ -126,11 +126,11 @@ Jede Zeile hat ein Menü (⋯) mit Öffnen, Im Explorer anzeigen und Entfernen; 
 
 Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software, Firmware, Treiber, Presets, Samples** (Unterordner erlaubt); die Datenbank speichert nur Verweise. Beim Start erkennt das Programm neue Dateien und ordnet sie automatisch dem passenden Gerät bzw. der Software zu – je nach Ordner als Dokument, Firmware-Datei, Treiber oder Sound. Unklare Fälle erscheinen im Dialog „Neue Dateien zuordnen“. Neue PDF-Rechnungen (Thomann, Amazon, Gear4music u. a.) werden gelesen; Kaufdatum, Händler, Preis und Garantie werden übernommen.
 
-## Statistik & PDF {#statistics}
+## Statistik {#statistics}
 
-- **Statistik:** Gesamtwert, geschätzter Marktwert, Wert nach Kategorie, Geräte nach Hersteller.
-- **PDF-Berichte:** Inventarliste, Wishlist, Versicherungsliste (mit Fotos, Seriennummern, Zeitwerten und Zwischensummen) – mit Vorschau, direkt als PDF speichern oder drucken.
-- **CSV-Export** des Inventars für Excel.
+- **Statistik:** Gesamtwert, geschätzter Marktwert, Wert nach Kategorie, Geräte nach Hersteller und Status – mit **PDF / Drucken** als Bericht.
+- **PDF / Drucken auf jeder Übersichtsseite:** Geräte (die angezeigte Liste mit Filter und Sortierung; dazu die **Versicherungsliste** mit Fotos, Seriennummern, Zeitwerten und Zwischensummen), Wishlist, Verkauf (zum Verkauf und verkauft mit Erlös), Eurorack (je Gehäuse Reihen, HP-Position und Belegung), Studio-Plan, Software (angezeigte Liste nach Typ, ohne Lizenzschlüssel), Dateien (Liste des aktuellen Reiters) und Statistik. Jeder Bericht öffnet eine Vorschau mit „Als PDF speichern“ und „Drucken“.
+- **CSV-Export** des Inventars für Excel, Datenbank sichern und Datenordner öffnen unter „Export & Sicherung“.
 
 ## Einstellungen {#settings}
 

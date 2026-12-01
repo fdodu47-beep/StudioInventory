@@ -1727,3 +1727,35 @@ HE {0} frei – klicken, um ein Gerät oder eine Steckdosenleiste einzusetzen	U 
 „{0}“ aus der HE nehmen? Die Leiste bleibt im Rack (hinten bzw. seitlich montiert).	Take "{0}" out of its U? The strip stays in the rack (mounted at the back or side).
 Steckdosenleiste – klicken: bearbeiten  ·  Rechtsklick: aus der HE nehmen	Power strip – click: edit  ·  right-click: take out of its U
 HE {0} ist schon belegt: {1}	U {0} is already in use: {1}
+# --- 1.31.0 PDF / Drucken auf allen Übersichtsseiten
+PDF / Drucken	PDF / Print
+Diese Übersicht als PDF speichern oder drucken	Save or print this overview as PDF
+Die angezeigten Geräte (mit Filter und Sortierung) als PDF speichern oder drucken	Save or print the devices shown (with filter and sorting) as PDF
+Die angezeigte Software-Liste (mit Filter) als PDF speichern oder drucken	Save or print the software list shown (with filter) as PDF
+Die Liste dieses Reiters als PDF speichern oder drucken	Save or print the list of this tab as PDF
+Versicherungsliste mit Fotos, Seriennummern und Zeitwerten als PDF	Insurance list with photos, serial numbers and current values as PDF
+Werte und Verteilung deines Inventars.	Values and distribution of your inventory.
+PDF und Drucken gibt es oben auf jeder Übersichtsseite (Geräte, Wishlist, Verkauf, Eurorack, Studio-Plan, Software, Dateien, Statistik); die Versicherungsliste im Gerätekatalog. Die Sicherung enthält die komplette Datenbank; Bilder liegen im Datenordner, Dokumente in den Ablageordnern.	PDF and printing are at the top of every overview page (devices, wishlist, sales, Eurorack, studio plan, software, files, statistics); the insurance list is in the device catalog. The backup contains the complete database; images are in the data folder, documents in the storage folders.
+Keine Geräte in der Liste.	No devices in the list.
+Die Wishlist ist leer.	The wishlist is empty.
+Noch keine Eurorack-Module erfasst.	No Eurorack modules entered yet.
+Keine Software in der Liste.	No software in the list.
+Die Verkaufsliste ist leer.	The sales list is empty.
+Keine Einträge in der Liste.	No entries in the list.
+Gerätekatalog (Auswahl)	Device catalog (selection)
+Verkaufsliste	Sales list
+Reihe	Row
+HP-Position	HP position
+Modul	Module
+Stand	Version
+Gerät / Software	Device / software
+Hinzugefügt	Added
+Marktwert	Market value
+Seit	Since
+Verkauft am	Sold on
+Differenz	Difference
+Kennzahlen	Key figures
+Kennzahl	Key figure
+Wert	Value
+{0} Eintrag	{0} entry
+{0} Einträge	{0} entries

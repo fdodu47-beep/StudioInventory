@@ -316,6 +316,12 @@ public partial class EurorackView : UserControl
         Load();
     }
 
+    private void Pdf_Click(object sender, RoutedEventArgs e)
+    {
+        if (_cases.All(c => !c.Modules.Any())) { Toast.Show("Noch keine Eurorack-Module erfasst."); return; }
+        PdfExporter.ExportEurorack(_cases.Select(c => (c.Name, c.IsVirtual, c.Capacity, c.Rows)).ToList());
+    }
+
     private void New_Click(object sender, RoutedEventArgs e)
     {
         var w = new EditDeviceWindow(null, Catalog.StatusInventory, Catalog.EurorackCategory) { Owner = Window.GetWindow(this) };

@@ -2,6 +2,20 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.31.0 – 01.12.2026
+- **PDF / Drucken auf jeder Übersichtsseite** (oben rechts, mit Vorschau, „Als PDF speichern“ und „Drucken“):
+  - **Geräte:** die angezeigte Liste mit Filter und Sortierung; die **Versicherungsliste** ist jetzt hier.
+  - **Wishlist.**
+  - **Verkauf (neu):** Geräte zum Verkauf (Zustand, Kaufpreis, Marktwert, dein Preis, seit) und verkaufte Geräte mit Erlös
+    und Differenz zum Kaufpreis.
+  - **Eurorack (neu):** je Gehäuse Reihen, HP-Position, Modul, Hersteller, HP und Belegung; „Nicht eingebaut“ extra.
+  - **Software (neu):** die angezeigte Liste nach Typ mit Version, Lizenz, Installation und Status – ohne Lizenzschlüssel;
+    Abo-Kosten pro Jahr als Summe. Die Checkliste Neuinstallation bleibt daneben.
+  - **Dateien (neu):** Liste des aktuellen Reiters (Dokumente, Firmware, Software & Treiber, Sounds & Presets) mit Suche.
+  - **Studio-Plan** wie bisher, **Statistik (neu)** mit Kennzahlen und Verteilungen.
+- Der Menüpunkt heißt jetzt **Statistik** (statt „Statistik · PDF“); dort bleiben CSV-Export, Datenbank sichern und
+  Datenordner öffnen.
+
 ## 1.30.1 – 01.12.2026
 - **Steckdosenleisten frei platzieren:** Beim Anlegen und Bearbeiten wählst du Rack und Position aus Listen; jede HE zeigt,
   ob sie frei oder womit sie belegt ist, belegte HE lassen sich nicht wählen („keine HE“ = hinten oder seitlich montiert).
