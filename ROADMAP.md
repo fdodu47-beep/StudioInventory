@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 01.12.2026 · aktuelle Version: 1.31.1 · English version: `ROADMAP.en.md`
+Stand: 01.12.2026 · aktuelle Version: 1.32.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -14,9 +14,6 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 - [ ] **Firmware-Updates online prüfen**
   Neueste Firmware-Version beim Hersteller abfragen und mit dem Stand bzw. der Update-Datei im Ordner Firmware vergleichen.
-- [ ] **Windows-Installer**
-  Setup mit Startmenü-Eintrag, Desktop-Verknüpfung, Deinstallation und Update über eine neue Version; der Datenordner
-  (z. B. in Synology Drive) bleibt davon unberührt.
 - [ ] **Firmware-Stand direkt vom Gerät lesen**
   Angeschlossene USB-MIDI-Geräte per Standard-Anfrage (SysEx „Identity Request“) nach ihrer Firmware-Version fragen und
   den Stand automatisch eintragen; zusammen mit den Update-Dateien zeigt das, wo ein Update ansteht.
@@ -67,6 +64,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Windows-Installer (alle Benutzer oder nur der angemeldete Benutzer) mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation; Daten je Benutzer im AppData-Ordner (1.32.0)
 - [x] PDF / Drucken auf allen Übersichtsseiten: neu Eurorack, Software-Liste, Verkaufsliste, Dateien und Statistik; Menüpunkt „Statistik“ (1.31.0)
 - [x] Anschlüsse je Gerät (Audio, MIDI, USB) mit Verbindungen von Anschluss zu Anschluss, „Im Studio-Plan anzeigen“, Funktion USB-Hub, neue Patchbay-Darstellung (oben Eingänge, unten Ausgänge) mit Anschlussnummern in Ansicht und PDF; Racks & Strom: 19"-Racks, Steckdosenleisten, Rack-Übersicht (1.30.0); Leisten frei platzierbar (1.30.1)
 - [x] Durchgehender Signalweg über die Patchbay im Geräte-Editor und bei „Wo hängt …?“ (1.29.1)

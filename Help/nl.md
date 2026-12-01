@@ -4,7 +4,12 @@ FU Studio Inventar beheert je thuisstudio: apparaten, software, bestanden, bekab
 
 ## Aan de slag {#start}
 
-Het programma is één bestand (FUStudioInventar.exe) en hoeft niet geïnstalleerd te worden. Alle gegevens staan in de map **Data** naast de opslagmappen (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization). Staat deze projectmap in een gesynchroniseerde map zoals Synology Drive, dan werk je op meerdere computers met dezelfde gegevens.
+Er zijn twee manieren:
+
+- **Installatieprogramma** (FUStudioInventar_Setup_vX.exe): de setup vraagt of het programma voor **alle gebruikers** (onder ‘Program Files’, met beheerdersrechten) of **alleen voor jou** (zonder beheerdersrechten) wordt geïnstalleerd en maakt een item in het Startmenu en desgewenst een snelkoppeling op het bureaublad. Een nieuwere setup werkt de bestaande installatie bij; via ‘Apps en onderdelen’ verwijder je haar – de gegevens blijven behouden.
+- **Eén bestand** (FUStudioInventar.exe): zonder installatie, bijv. direct starten vanuit een Synology Drive-map.
+
+Het programma slaat de gegevens per gebruiker op in diens AppData-map: **%APPDATA%\FUStudioInventar** met de map **Data** (database, afbeeldingen, back-ups) en daarnaast de opslagmappen (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In de instellingen kun je in plaats daarvan een andere gegevensmap kiezen – staat die in een gesynchroniseerde map zoals Synology Drive, dan werk je op meerdere computers met dezelfde gegevens.
 
 - Links staat de navigatie, rechts de inhoud van de gekozen pagina.
 - Bijna elke lijst kun je doorzoeken en filteren; een klik op een item opent de details.

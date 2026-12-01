@@ -2,6 +2,18 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.32.0 – 02.12.2026
+- **Windows-Installer** (FUStudioInventar_Setup_vX.exe, wird bei jedem Release mitgebaut): fragt beim Start, ob für
+  **alle Benutzer** (Programme, Administratorrechte) oder **nur für den angemeldeten Benutzer** (ohne Administratorrechte)
+  installiert wird; Eintrag im Startmenü, Desktop-Verknüpfung auf Wunsch, Programmstart am Ende; ein neueres Setup
+  aktualisiert die Installation, die Deinstallation lässt die Daten unangetastet. Sprachen: Deutsch, Englisch, Französisch,
+  Niederländisch.
+- **Daten im AppData-Ordner des Benutzers:** Der Standard-Datenordner ist jetzt `%APPDATA%\FUStudioInventar\Data`, die
+  Ablageordner, Localization und Skins liegen daneben in `%APPDATA%\FUStudioInventar` – so funktioniert das Programm auch
+  unter „Programme“. Bisherige Daten im alten Standardordner (`%LOCALAPPDATA%\FUStudioInventar`) werden beim ersten Start
+  verschoben. Ein in den Einstellungen gewählter Datenordner (z. B. Synology Drive) bleibt unverändert.
+- Die einzelne EXE ohne Installation gibt es weiterhin.
+
 ## 1.31.1 – 02.12.2026
 - **Gerätekatalog (Listenansicht):** Die Spalten stehen jetzt in allen Zeilen bündig. Bisher richtete sich die Breite der
   Preisspalte nach dem Preis der jeweiligen Zeile; bei Geräten ohne Preis („–“, z. B. Eurorack-Module) war sie schmaler und

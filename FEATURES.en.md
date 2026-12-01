@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 01.12.2026 · version 1.31.1 · German version: `FEATURES.md`
+As of 01.12.2026 · version 1.32.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -60,7 +60,8 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 
 | Feature | Short description |
 |---|---|
-| **Synchronisation** | Data folder freely selectable (project default: `Data`, e.g. in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
+| **Installation** | Windows installer for all users or only the signed-in user (with Start menu entry, desktop shortcut, update and uninstall) or a single EXE without installation; data per user in `%APPDATA%\FUStudioInventar`. |
+| **Synchronisation** | Data folder freely selectable (default: `%APPDATA%\FUStudioInventar\Data`, e.g. also in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
 | **Second backup target** | Additional copy per computer, e.g. on an external drive: database on exit (30 versions), images and storage folders in the background; nothing is ever deleted in the target, changed files go to `_Ersetzt`; notice after 14 days without a backup. |
 | **Check data quality** | Report: devices without serial number, receipt, purchase data or image, missing files, possible duplicates; filter, "Open", hide permanently, as PDF. |
 | **Automatic backup** | Backup on exit into `Data\Backups` (only after changes), number to keep adjustable, restore via the settings. |

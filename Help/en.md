@@ -4,7 +4,12 @@ FU Studio Inventar manages your home studio: devices, software, files, wiring an
 
 ## Getting started {#start}
 
-The program is a single file (FUStudioInventar.exe) and needs no installation. All data is stored in the **Data** folder next to the storage folders (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization). If this project folder is inside a synchronised folder such as Synology Drive, you work with the same data on several computers.
+There are two ways:
+
+- **Installer** (FUStudioInventar_Setup_vX.exe): the setup asks whether to install for **all users** (under "Program Files", with administrator rights) or **only for you** (without administrator rights) and creates a Start menu entry and, if you like, a desktop shortcut. A newer setup updates the existing installation; "Apps & features" uninstalls it – the data is kept.
+- **Single file** (FUStudioInventar.exe): no installation, e.g. start it directly from a Synology Drive folder.
+
+The program stores the data for each user in that user's AppData folder: **%APPDATA%\FUStudioInventar** with the **Data** folder (database, images, backups) and next to it the storage folders (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In the settings you can choose a different data folder instead – if it is inside a synchronised folder such as Synology Drive, you work with the same data on several computers.
 
 - The navigation is on the left, the content of the selected page on the right.
 - Almost every list can be searched and filtered; clicking an entry opens its details.

@@ -9,13 +9,51 @@ namespace FUStudioInventar.Services;
 /// Ort des Datenordners. Die Einstellung liegt lokal auf jedem Rechner
 /// (%LOCALAPPDATA%\FUStudioInventar\datenordner.txt), damit z. B. ein Synology-Drive-Ordner
 /// auf jedem PC unter einem anderen Pfad liegen darf.
+/// Ab 1.32.0 liegt der Standard-Datenordner im AppData-Ordner des Benutzers
+/// (%APPDATA%\FUStudioInventar\Data); daneben die Ablageordner (Rechnungen, Manuals …), Localization und Skins.
+/// So funktioniert das Programm auch, wenn es (per Installer) unter „Programme“ liegt.
 /// </summary>
 public static class DataLocation
 {
-    public static string DefaultDir =>
+    /// <summary>Lokale Einstellungen dieses Rechners (Datenordner-Verweis, Sprache, Skin …).</summary>
+    public static string SettingsDir =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FUStudioInventar");
 
-    private static string ConfigFile => Path.Combine(DefaultDir, "datenordner.txt");
+    /// <summary>Projektordner im AppData-Ordner des Benutzers (Roaming).</summary>
+    public static string UserProjectDir =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FUStudioInventar");
+
+    /// <summary>Standard-Datenordner: %APPDATA%\FUStudioInventar\Data.</summary>
+    public static string DefaultDir => Path.Combine(UserProjectDir, DataFolderName);
+
+    /// <summary>Standard-Datenordner bis 1.31: %LOCALAPPDATA%\FUStudioInventar.</summary>
+    private static string OldDefaultDir => SettingsDir;
+
+    private static string ConfigFile => Path.Combine(SettingsDir, "datenordner.txt");
+
+    /// <summary>
+    /// Einmalig: Daten aus dem alten Standardordner (%LOCALAPPDATA%\FUStudioInventar) in den neuen
+    /// (%APPDATA%\FUStudioInventar\Data) verschieben – nur wenn kein eigener Datenordner gewählt ist.
+    /// </summary>
+    public static void MigrateOldDefault()
+    {
+        try
+        {
+            if (Configured != null) return;
+            var oldDb = Path.Combine(OldDefaultDir, "inventar.db");
+            if (!File.Exists(oldDb) || File.Exists(Path.Combine(DefaultDir, "inventar.db"))) return;
+            Directory.CreateDirectory(DefaultDir);
+            foreach (var f in Directory.GetFiles(OldDefaultDir, "inventar*"))
+                File.Move(f, Path.Combine(DefaultDir, Path.GetFileName(f)));
+            foreach (var d in new[] { "images", "files", "Backups" })
+            {
+                var src = Path.Combine(OldDefaultDir, d);
+                var dst = Path.Combine(DefaultDir, d);
+                if (Directory.Exists(src) && !Directory.Exists(dst)) Directory.Move(src, dst);
+            }
+        }
+        catch (Exception ex) { Debug.WriteLine("Datenordner-Umzug: " + ex.Message); }
+    }
 
     /// <summary>Vom Benutzer gewählter Ordner oder null (= Standardordner).</summary>
     public static string Configured
@@ -66,7 +104,7 @@ public static class DataLocation
 
     public static void Set(string dir)
     {
-        Directory.CreateDirectory(DefaultDir);
+        Directory.CreateDirectory(SettingsDir);
         if (string.IsNullOrWhiteSpace(dir) || IsDefault(dir))
         {
             if (File.Exists(ConfigFile)) File.Delete(ConfigFile);

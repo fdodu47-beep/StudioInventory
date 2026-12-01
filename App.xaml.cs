@@ -85,6 +85,7 @@ public partial class App : Application
     /// <summary>Datenordner ermitteln; ist ein gewählter Ordner (z. B. Synology Drive) nicht erreichbar, nachfragen.</summary>
     private static string ResolveDataDir()
     {
+        DataLocation.MigrateOldDefault();
         var dir = DataLocation.Current;
         if (DataLocation.Configured != null && DataLocation.FindRenamed(dir) is string renamed)
         {

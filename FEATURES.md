@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 01.12.2026 · Version 1.31.1 · English version: `FEATURES.en.md`
+Stand: 01.12.2026 · Version 1.32.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -60,7 +60,8 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 
 | Funktion | Kurzbeschreibung |
 |---|---|
-| **Synchronisation** | Datenordner frei wählbar (Standard im Projekt: `Data`, z. B. in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
+| **Installation** | Windows-Installer für alle Benutzer oder nur den angemeldeten Benutzer (mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation) oder einzelne EXE ohne Installation; Daten je Benutzer in `%APPDATA%\FUStudioInventar`. |
+| **Synchronisation** | Datenordner frei wählbar (Standard: `%APPDATA%\FUStudioInventar\Data`, z. B. auch in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
 | **Zweites Sicherungsziel** | Zusätzliche Kopie pro Rechner, z. B. auf einer externen Platte: Datenbank beim Beenden (30 Stände), Bilder und Ablageordner im Hintergrund; im Ziel wird nie gelöscht, geänderte Dateien wandern nach `_Ersetzt`; Hinweis nach 14 Tagen ohne Sicherung. |
 | **Datenqualität prüfen** | Bericht: Geräte ohne Seriennummer, Kaufbeleg, Kaufdaten oder Bild, fehlende Dateien, mögliche Doppelte; Filter, „Öffnen“, dauerhaft ausblenden, als PDF. |
 | **Automatische Sicherung** | Sicherung beim Beenden in `Data\Backups` (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |

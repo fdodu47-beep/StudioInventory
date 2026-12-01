@@ -4,7 +4,12 @@ FU Studio Inventar gère ton home studio : appareils, logiciels, fichiers, câbl
 
 ## Premiers pas {#start}
 
-Le programme est un fichier unique (FUStudioInventar.exe) et ne nécessite aucune installation. Toutes les données se trouvent dans le dossier **Data**, à côté des dossiers de rangement (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization). Si ce dossier de projet se trouve dans un dossier synchronisé comme Synology Drive, tu travailles avec les mêmes données sur plusieurs ordinateurs.
+Il y a deux possibilités :
+
+- **Installateur** (FUStudioInventar_Setup_vX.exe) : l'installation demande si le programme doit être installé pour **tous les utilisateurs** (dans « Programmes », avec droits d'administrateur) ou **seulement pour toi** (sans droits d'administrateur) et crée une entrée dans le menu Démarrer et, si tu le souhaites, un raccourci sur le bureau. Une nouvelle version de l'installateur met à jour l'installation existante ; « Applications et fonctionnalités » la désinstalle – les données sont conservées.
+- **Fichier unique** (FUStudioInventar.exe) : sans installation, p. ex. à lancer directement depuis un dossier Synology Drive.
+
+Le programme enregistre les données de chaque utilisateur dans son dossier AppData : **%APPDATA%\FUStudioInventar** avec le dossier **Data** (base de données, images, sauvegardes) et, à côté, les dossiers de rangement (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). Dans les paramètres, tu peux choisir un autre dossier de données – s'il se trouve dans un dossier synchronisé comme Synology Drive, tu travailles avec les mêmes données sur plusieurs ordinateurs.
 
 - La navigation se trouve à gauche, le contenu de la page choisie à droite.
 - Presque toutes les listes peuvent être recherchées et filtrées ; un clic sur une entrée ouvre ses détails.
