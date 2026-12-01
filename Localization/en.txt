@@ -1711,3 +1711,19 @@ Frontansicht (oben Quelle · unten Ziel)	Front view (top source · bottom destin
 Punkt	Point
 Line mono	Line mono
 CV / Gate	CV / Gate
+# --- 1.30.1 Steckdosenleisten frei platzieren
+– ohne Rack –	– no rack –
+keine HE – hinten oder seitlich montiert	no U – mounted at the back or side
+HE {0}  ·  frei	U {0}  ·  free
+HE {0}  ·  belegt: {1}	U {0}  ·  in use: {1}
+Position im Rack	Position in the rack
+Bitte einen Namen angeben.	Please enter a name.
+{0} ist schon belegt – bitte eine freie HE wählen.	{0} is already in use – please choose a free U.
+Gerät einsetzen …	Insert device …
+Neue Steckdosenleiste hier …	New power strip here …
+Steckdosenleiste hierher setzen	Move power strip here
+ohne Rack	no rack
+HE {0} frei – klicken, um ein Gerät oder eine Steckdosenleiste einzusetzen	U {0} free – click to insert a device or a power strip
+„{0}“ aus der HE nehmen? Die Leiste bleibt im Rack (hinten bzw. seitlich montiert).	Take "{0}" out of its U? The strip stays in the rack (mounted at the back or side).
+Steckdosenleiste – klicken: bearbeiten  ·  Rechtsklick: aus der HE nehmen	Power strip – click: edit  ·  right-click: take out of its U
+HE {0} ist schon belegt: {1}	U {0} is already in use: {1}

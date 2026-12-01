@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 01.12.2026 · current version: 1.30.0 · German version: `ROADMAP.md`
+As of 01.12.2026 · current version: 1.30.1 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -66,7 +66,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
-- [x] Connections per device (audio, MIDI, USB) wired from connection to connection, "Show in studio plan", USB hub function, new patchbay view (inputs at the top, outputs at the bottom) with connection numbers in the view and PDF; racks & power: 19" racks, power strips, rack overview (1.30.0)
+- [x] Connections per device (audio, MIDI, USB) wired from connection to connection, "Show in studio plan", USB hub function, new patchbay view (inputs at the top, outputs at the bottom) with connection numbers in the view and PDF; racks & power: 19" racks, power strips, rack overview (1.30.0); strips freely placeable (1.30.1)
 - [x] Complete signal path through the patchbay in the device editor and in "Where is …?" (1.29.1)
 - [x] Connections in the device editor: connect audio inputs/outputs, MIDI In/Out and MIDI channel to the studio plan devices (1.29.0)
 - [x] Interface reworked: grouped, collapsible sidebar, global search (Ctrl+K), catalog with column sorting and multi-select, jump bar, bundled notices, short messages, display size; skins: own skins with editor, accent colour, automatic light/dark, decoration, font, high contrast, studio name/logo, PDF colours; language and help files in the Localization folder with own changes kept (1.28.0)

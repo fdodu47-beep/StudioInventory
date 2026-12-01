@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 01.12.2026 · version 1.30.0 · German version: `FEATURES.md`
+As of 01.12.2026 · version 1.30.1 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -19,7 +19,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Wishlist** | Wanted devices with target price and dealer link; move to the inventory as bought with one click. |
 | **Eurorack** | Cases at their real width (e.g. 2 × 140 HP); move modules by drag & drop – also between cases and into the virtual rack "Not installed". |
 | **Studio plan** | Wiring from connection to connection: every device has its own audio inputs/outputs, MIDI Out/Thru/In and USB, created and connected in the device editor; can be shown or hidden per device (Eurorack modules hidden by default). Patchbay (points with input at the top, output at the bottom, front view in two rows), mixer, audio interface, MIDI router and USB hub with numbered connections; complete signal path (e.g. Out 1 → PX3000 point 1 → RX1202FX K1), "Where is …?", MIDI channels; everything as PDF. |
-| **Racks & power** | 19" racks with rack units and power strips; insert devices into a U and plug them into sockets with a click, or assign them in the device editor; rack overview, open items and PDF. |
+| **Racks & power** | 19" racks with rack units and power strips (position freely selectable, used units blocked); insert devices and strips into a U and plug them into sockets with a click, or assign them in the device editor; rack overview, open items and PDF. |
 | **Maintenance & care** | Entries such as string change, setup or cleaning with costs; reminders in months per device, general string change reminder; "Maintenance due" overview. |
 | **Sales list** | Devices for sale with price suggestion (Reverb median), ad text for Kleinanzeigen (optionally rephrased by AI), sale with revenue and date, history. |
 

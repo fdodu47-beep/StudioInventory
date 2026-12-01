@@ -1656,3 +1656,19 @@ Frontansicht (oben Quelle · unten Ziel)	Face avant (haut source · bas destinat
 Punkt	Point
 Line mono	Line mono
 CV / Gate	CV / Gate
+# --- 1.30.1 Steckdosenleisten frei platzieren
+– ohne Rack –	– sans rack –
+keine HE – hinten oder seitlich montiert	pas d'U – montée à l'arrière ou sur le côté
+HE {0}  ·  frei	U {0}  ·  libre
+HE {0}  ·  belegt: {1}	U {0}  ·  occupée : {1}
+Position im Rack	Position dans le rack
+Bitte einen Namen angeben.	Indique un nom.
+{0} ist schon belegt – bitte eine freie HE wählen.	{0} est déjà occupée – choisis une U libre.
+Gerät einsetzen …	Installer un appareil …
+Neue Steckdosenleiste hier …	Nouvelle multiprise ici …
+Steckdosenleiste hierher setzen	Placer une multiprise ici
+ohne Rack	sans rack
+HE {0} frei – klicken, um ein Gerät oder eine Steckdosenleiste einzusetzen	U {0} libre – clique pour installer un appareil ou une multiprise
+„{0}“ aus der HE nehmen? Die Leiste bleibt im Rack (hinten bzw. seitlich montiert).	Retirer « {0} » de son U ? La multiprise reste dans le rack (montée à l'arrière ou sur le côté).
+Steckdosenleiste – klicken: bearbeiten  ·  Rechtsklick: aus der HE nehmen	Multiprise – clic : modifier  ·  clic droit : retirer de son U
+HE {0} ist schon belegt: {1}	U {0} est déjà occupée : {1}

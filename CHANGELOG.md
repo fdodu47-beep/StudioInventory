@@ -2,6 +2,13 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.30.1 – 01.12.2026
+- **Steckdosenleisten frei platzieren:** Beim Anlegen und Bearbeiten wählst du Rack und Position aus Listen; jede HE zeigt,
+  ob sie frei oder womit sie belegt ist, belegte HE lassen sich nicht wählen („keine HE“ = hinten oder seitlich montiert).
+  Neue Leisten im Rack werden auf die erste freie HE vorgeschlagen statt auf HE 1.
+- Klick auf eine freie HE im Rack: Gerät einsetzen, neue Leiste anlegen oder eine vorhandene Leiste hierher setzen;
+  Rechtsklick auf eine Leiste nimmt sie aus der HE. Beim Einsetzen eines Geräts werden belegte HE abgelehnt.
+
 ## 1.30.0 – 01.12.2026
 - **Anschlüsse je Gerät:** Jedes Gerät bekommt eigene Buchsen – Audio-Ausgänge und -Eingänge (mit Art), MIDI Out/Thru und In,
   USB. Angelegt werden sie im Geräte-Editor im neuen Abschnitt **Anschlüsse & Studio-Plan** (auch als Stereo-Paar oder

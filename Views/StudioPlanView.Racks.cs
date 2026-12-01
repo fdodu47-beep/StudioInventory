@@ -156,10 +156,10 @@ public partial class StudioPlanView
             {
                 Margin = new Thickness(0, 1, 0, 1), CornerRadius = new CornerRadius(3), BorderThickness = new Thickness(1),
                 BorderBrush = (Brush)FindResource("DividerBrush"), Background = Brushes.Transparent, Cursor = Cursors.Hand,
-                ToolTip = Loc.F("HE {0} frei – klicken, um ein Gerät einzusetzen", unit),
+                ToolTip = Loc.F("HE {0} frei – klicken, um ein Gerät oder eine Steckdosenleiste einzusetzen", unit),
                 Child = new TextBlock { Text = "+", FontSize = 12, Foreground = (Brush)FindResource("TextMutedBrush"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
             };
-            free.MouseLeftButtonUp += (_, _) => PlaceDevice(rack, unit);
+            free.MouseLeftButtonUp += (_, _) => FreeUnitMenu(free, rack, unit);
             Grid.SetRow(free, u - 1);
             Grid.SetColumn(free, 1);
             grid.Children.Add(free);
@@ -225,9 +225,17 @@ public partial class StudioPlanView
         {
             Margin = new Thickness(0, 1, 0, 1), Padding = new Thickness(10, 2, 10, 2), CornerRadius = new CornerRadius(3), BorderThickness = new Thickness(1),
             BorderBrush = overlap ? Brushes2.Danger : Brushes2.Warning, Background = (Brush)FindResource("InputBrush"), Cursor = Cursors.Hand,
-            ToolTip = Loc.T("Steckdosenleiste – klicken zum Bearbeiten"), Child = t
+            ToolTip = Loc.T("Steckdosenleiste – klicken: bearbeiten  ·  Rechtsklick: aus der HE nehmen"), Child = t
         };
         b.MouseLeftButtonUp += (_, _) => EditStrip(s, s.RackId);
+        b.MouseRightButtonUp += (_, _) =>
+        {
+            if (Dlg.Show(Loc.F("„{0}“ aus der HE nehmen? Die Leiste bleibt im Rack (hinten bzw. seitlich montiert).", s.Name), "Rack & Strom",
+                    MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            s.RackUnit = null;
+            App.Db.SavePowerStrip(s);
+            Rerender();
+        };
         return b;
     }
 
@@ -303,8 +311,21 @@ public partial class StudioPlanView
             Dlg.Show(Loc.F("Ab HE {0} ist nicht genug Platz für {1} HE.", unit, h), "Rack & Strom", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
+        var blocked = Enumerable.Range(unit, h).Select(u => (u, Occ: UnitOccupantExcept(rack.Id, u, d.Id))).FirstOrDefault(x => x.Occ != null);
+        if (blocked.Occ != null)
+        {
+            Dlg.Show(Loc.F("HE {0} ist schon belegt: {1}", blocked.u, blocked.Occ), "Rack & Strom", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         App.Db.SetRackPlace(d.Id, rack.Id, unit, h);
         Rerender();
+    }
+
+    private string UnitOccupantExcept(long rackId, int u, long deviceId)
+    {
+        var d = _deviceList.FirstOrDefault(x => x.Id != deviceId && x.Rack19Id == rackId && x.Rack19Unit is int a && u >= a && u <= a + Math.Max(1, x.Rack19Height) - 1);
+        if (d != null) return d.Name;
+        return _stripList.FirstOrDefault(s => s.RackId == rackId && s.RackUnit == u)?.Name;
     }
 
     private void PlugPower(PowerStrip s, int socket)
@@ -346,52 +367,114 @@ public partial class StudioPlanView
         Rerender();
     }
 
-    private void EditStrip(PowerStrip strip, long? rackId)
+    private sealed record Pick(long? Id, string Text, bool Free = true)
     {
-        var rackNames = string.Join(", ", _rackList.Select(r => r.Name));
-        var currentRack = _rackList.FirstOrDefault(r => r.Id == (strip?.RackId ?? rackId));
-        var r = TextPrompt.AskMany(Window.GetWindow(this), strip == null ? "Steckdosenleiste anlegen" : "Steckdosenleiste bearbeiten", new[]
+        public override string ToString() => Text;
+    }
+
+    /// <summary>Was HE <paramref name="u"/> im Rack belegt (außer der Leiste <paramref name="exceptStrip"/>), sonst null.</summary>
+    private string UnitOccupant(long rackId, int u, long exceptStrip = 0)
+    {
+        var d = _deviceList.FirstOrDefault(x => x.Rack19Id == rackId && x.Rack19Unit is int a && u >= a && u <= a + Math.Max(1, x.Rack19Height) - 1);
+        if (d != null) return d.Name;
+        return _stripList.FirstOrDefault(s => s.Id != exceptStrip && s.RackId == rackId && s.RackUnit == u)?.Name;
+    }
+
+    /// <summary>Steckdosenleiste anlegen oder bearbeiten: Name, Anzahl Steckdosen, Rack und Position (frei wählbar).</summary>
+    private void EditStrip(PowerStrip strip, long? rackId, int? presetUnit = null)
+    {
+        var body = new StackPanel();
+        TextBlock Label(string text, bool first = false) => new() { Text = Loc.T(text), FontSize = 14, Margin = new Thickness(0, first ? 0 : 14, 0, 8) };
+        var nameBox = new TextBox { Text = strip?.Name ?? Loc.F("Leiste {0}", _stripList.Count + 1), Height = 42, FontSize = 15 };
+        var socketBox = new TextBox { Text = (strip?.Sockets ?? 8).ToString(), Height = 42, FontSize = 15, Width = 120, HorizontalAlignment = HorizontalAlignment.Left };
+        var racks = new List<Pick> { new(null, Loc.T("– ohne Rack –")) };
+        racks.AddRange(_rackList.Select(r => new Pick(r.Id, $"{r.Name}  ·  {r.Units} HE")));
+        var rackBox = new ComboBox { Height = 40, ItemsSource = racks };
+        var posBox = new ComboBox { Height = 40 };
+        Loc.SetSkip(rackBox, true);
+        Loc.SetSkip(posBox, true);
+        var notesBox = new TextBox { Text = strip?.Notes ?? "", Height = 42, FontSize = 15 };
+        var error = new TextBlock { Foreground = Brushes2.Warning, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) };
+
+        void FillPositions(int? want)
         {
-            (Loc.T("Name"), strip?.Name ?? Loc.F("Leiste {0}", _stripList.Count + 1)),
-            (Loc.T("Anzahl Steckdosen"), (strip?.Sockets ?? 8).ToString()),
-            (_rackList.Count == 0 ? Loc.T("Rack (noch keins angelegt – leer lassen)") : Loc.F("Rack (leer = ohne; vorhanden: {0})", rackNames), currentRack?.Name ?? ""),
-            (Loc.T("Höheneinheit im Rack (leer = hinten oder seitlich montiert)"), strip?.RackUnit?.ToString() ?? ""),
-            (Loc.T("Notiz"), strip?.Notes ?? "")
-        });
-        if (r == null || r[0].Trim().Length == 0) return;
-        if (!int.TryParse(r[1].Trim(), out var sockets) || sockets < 1 || sockets > 48)
-        {
-            Dlg.Show("Bitte eine Anzahl Steckdosen von 1 bis 48 angeben.", "Rack & Strom", MessageBoxButton.OK, MessageBoxImage.Warning);
-            return;
+            var list = new List<Pick> { new(null, Loc.T("keine HE – hinten oder seitlich montiert")) };
+            if ((rackBox.SelectedItem as Pick)?.Id is long rid && _rackList.FirstOrDefault(r => r.Id == rid) is { } rack)
+                for (int u = 1; u <= rack.Units; u++)
+                {
+                    var occ = UnitOccupant(rid, u, strip?.Id ?? 0);
+                    list.Add(new Pick(u, occ == null ? Loc.F("HE {0}  ·  frei", u) : Loc.F("HE {0}  ·  belegt: {1}", u, occ), occ == null));
+                }
+            posBox.ItemsSource = list;
+            posBox.SelectedItem = list.FirstOrDefault(p => p.Id == want) ?? list[0];
         }
-        Rack rack = null;
-        if (r[2].Trim().Length > 0)
+        rackBox.SelectedItem = racks.FirstOrDefault(r => r.Id == (strip?.RackId ?? rackId)) ?? racks[0];
+        FillPositions(presetUnit ?? strip?.RackUnit);
+        rackBox.SelectionChanged += (_, _) => FillPositions(null);
+
+        body.Children.Add(Label("Name", true));
+        body.Children.Add(nameBox);
+        body.Children.Add(Label("Anzahl Steckdosen"));
+        body.Children.Add(socketBox);
+        body.Children.Add(Label("Rack"));
+        body.Children.Add(rackBox);
+        body.Children.Add(Label("Position im Rack"));
+        body.Children.Add(posBox);
+        body.Children.Add(Label("Notiz"));
+        body.Children.Add(notesBox);
+        body.Children.Add(error);
+
+        int sockets = 0;
+        bool Validate()
         {
-            rack = _rackList.FirstOrDefault(k => string.Equals(k.Name, r[2].Trim(), StringComparison.CurrentCultureIgnoreCase));
-            if (rack == null)
-            {
-                Dlg.Show(Loc.F("Kein Rack mit dem Namen „{0}“ gefunden.", r[2].Trim()), "Rack & Strom", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
+            error.Text = "";
+            if (nameBox.Text.Trim().Length == 0) { error.Text = Loc.T("Bitte einen Namen angeben."); return false; }
+            if (!int.TryParse(socketBox.Text.Trim(), out sockets) || sockets < 1 || sockets > 48)
+            { error.Text = Loc.T("Bitte eine Anzahl Steckdosen von 1 bis 48 angeben."); return false; }
+            if (posBox.SelectedItem is Pick { Id: not null, Free: false } p)
+            { error.Text = Loc.F("{0} ist schon belegt – bitte eine freie HE wählen.", p.Text.Split("  ·  ")[0]); return false; }
+            return true;
         }
-        int? unit = null;
-        if (rack != null && r[3].Trim().Length > 0)
-        {
-            if (!int.TryParse(r[3].Trim(), out var u) || u < 1 || u > rack.Units)
-            {
-                Dlg.Show(Loc.F("Rack „{0}“ hat {1} HE.", rack.Name, rack.Units), "Rack & Strom", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            unit = u;
-        }
+        if (!TextPrompt.ShowForm(Window.GetWindow(this), strip == null ? "Steckdosenleiste anlegen" : "Steckdosenleiste bearbeiten", body, Validate, nameBox)) return;
+
         var s = strip ?? new PowerStrip();
-        s.Name = r[0].Trim();
+        s.Name = nameBox.Text.Trim();
         s.Sockets = sockets;
-        s.RackId = rack?.Id;
-        s.RackUnit = unit;
-        s.Notes = r[4].Trim();
+        s.RackId = (rackBox.SelectedItem as Pick)?.Id;
+        s.RackUnit = s.RackId == null ? null : (int?)(posBox.SelectedItem as Pick)?.Id;
+        s.Notes = notesBox.Text.Trim();
         App.Db.SavePowerStrip(s);
         Rerender();
+    }
+
+    /// <summary>Klick auf eine freie HE: Gerät einsetzen, neue Leiste anlegen oder eine vorhandene Leiste hierher setzen.</summary>
+    private void FreeUnitMenu(FrameworkElement anchor, Rack rack, int unit)
+    {
+        var menu = new ContextMenu { PlacementTarget = anchor };
+        MenuItem Item(string text, Action a)
+        {
+            var mi = new MenuItem { Header = text };
+            mi.Click += (_, _) => a();
+            return mi;
+        }
+        menu.Items.Add(Item(Loc.T("Gerät einsetzen …"), () => PlaceDevice(rack, unit)));
+        menu.Items.Add(Item(Loc.T("Neue Steckdosenleiste hier …"), () => EditStrip(null, rack.Id, unit)));
+        var others = _stripList.Where(s => !(s.RackId == rack.Id && s.RackUnit == unit)).ToList();
+        if (others.Count > 0)
+        {
+            var move = new MenuItem { Header = Loc.T("Steckdosenleiste hierher setzen") };
+            foreach (var s in others)
+            {
+                var where = s.RackId is long rid && _rackList.FirstOrDefault(r => r.Id == rid) is { } r
+                    ? $"{r.Name}{(s.RackUnit is int u ? ", " + Loc.F("HE {0}", u) : "")}" : Loc.T("ohne Rack");
+                var mi = new MenuItem { Header = $"{s.Name}  ({where})" };
+                Loc.SetSkip(mi, true);
+                mi.Click += (_, _) => { s.RackId = rack.Id; s.RackUnit = unit; App.Db.SavePowerStrip(s); Rerender(); };
+                move.Items.Add(mi);
+            }
+            menu.Items.Add(move);
+        }
+        menu.IsOpen = true;
     }
 
     private void DeleteStrip(PowerStrip s)

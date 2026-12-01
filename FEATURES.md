@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 01.12.2026 · Version 1.30.0 · English version: `FEATURES.en.md`
+Stand: 01.12.2026 · Version 1.30.1 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -19,7 +19,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Wishlist** | Wunschgeräte mit Zielpreis und Händler-Link; mit einem Klick als gekauft ins Inventar übernehmen. |
 | **Eurorack** | Gehäuse in echter Breite (z. B. 2 × 140 HP), Module per Drag & Drop verschieben – auch zwischen Gehäusen und in das virtuelle Rack „Nicht eingebaut“. |
 | **Studio-Plan** | Verkabelung von Anschluss zu Anschluss: jedes Gerät hat eigene Audio-Ein-/Ausgänge, MIDI Out/Thru/In und USB, im Geräte-Editor angelegt und verbunden; pro Gerät ein-/ausblendbar (Eurorack-Module standardmäßig aus). Patchbay (Punkte mit oben Eingang, unten Ausgang, Frontansicht in zwei Reihen), Mischpult, Audio-Interface, MIDI-Router und USB-Hub mit nummerierten Anschlüssen; durchgehender Signalweg (z. B. Out 1 → PX3000 Punkt 1 → RX1202FX K1), „Wo hängt …?“, MIDI-Kanäle; alles als PDF. |
-| **Racks & Strom** | 19"-Racks mit Höheneinheiten und Steckdosenleisten; Geräte per Klick in HE einsetzen und an Steckdosen hängen oder im Geräte-Editor zuordnen; Rack-Übersicht, offene Punkte und PDF. |
+| **Racks & Strom** | 19"-Racks mit Höheneinheiten und Steckdosenleisten (Position frei wählbar, belegte HE gesperrt); Geräte und Leisten per Klick in HE einsetzen und an Steckdosen hängen oder im Geräte-Editor zuordnen; Rack-Übersicht, offene Punkte und PDF. |
 | **Wartung & Pflege** | Einträge wie Saitenwechsel, Setup oder Reinigung mit Kosten; Erinnerungen in Monaten pro Gerät, allgemeine Saitenwechsel-Erinnerung; Übersicht „Fällige Wartung“. |
 | **Verkaufsliste** | Geräte zum Verkauf mit Preisvorschlag (Reverb-Median), Anzeigentext für Kleinanzeigen (optional per KI formuliert), Verkauf mit Erlös und Datum, Historie. |
 

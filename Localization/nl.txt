@@ -1656,3 +1656,19 @@ Frontansicht (oben Quelle · unten Ziel)	Frontaanzicht (boven bron · onder best
 Punkt	Punt
 Line mono	Line mono
 CV / Gate	CV / Gate
+# --- 1.30.1 Steckdosenleisten frei platzieren
+– ohne Rack –	– zonder rack –
+keine HE – hinten oder seitlich montiert	geen HE – achter of aan de zijkant gemonteerd
+HE {0}  ·  frei	HE {0}  ·  vrij
+HE {0}  ·  belegt: {1}	HE {0}  ·  bezet: {1}
+Position im Rack	Positie in het rack
+Bitte einen Namen angeben.	Geef een naam op.
+{0} ist schon belegt – bitte eine freie HE wählen.	{0} is al bezet – kies een vrije HE.
+Gerät einsetzen …	Apparaat plaatsen …
+Neue Steckdosenleiste hier …	Nieuwe stekkerdoos hier …
+Steckdosenleiste hierher setzen	Stekkerdoos hierheen zetten
+ohne Rack	zonder rack
+HE {0} frei – klicken, um ein Gerät oder eine Steckdosenleiste einzusetzen	HE {0} vrij – klik om een apparaat of een stekkerdoos te plaatsen
+„{0}“ aus der HE nehmen? Die Leiste bleibt im Rack (hinten bzw. seitlich montiert).	‘{0}’ uit de HE halen? De stekkerdoos blijft in het rack (achter of aan de zijkant gemonteerd).
+Steckdosenleiste – klicken: bearbeiten  ·  Rechtsklick: aus der HE nehmen	Stekkerdoos – klik: bewerken  ·  rechtsklik: uit de HE halen
+HE {0} ist schon belegt: {1}	HE {0} is al bezet: {1}
