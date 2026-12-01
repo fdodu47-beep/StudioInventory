@@ -330,6 +330,19 @@ public class Device : Observable
     public int RoutingColumns { get; set; }
     /// <summary>MIDI-Empfangskanal/-kanäle, z. B. „1“, „10“, „1-4“, „1, 3“.</summary>
     public string MidiChannel { get; set; } = "";
+    /// <summary>Im Studio-Plan anzeigen (ab 1.30.0): -1 = automatisch (Eurorack-Module, Software und Zubehör nein), 0 = nein, 1 = ja.</summary>
+    public int PlanSetting { get; set; } = -1;
+    public bool PlanVisible => PlanSetting switch { 0 => false, 1 => true, _ => PlanDefault(Category) } || !string.IsNullOrEmpty(RoutingRole);
+    // 19"-Rack und Strom (ab 1.30.0)
+    public long? Rack19Id { get; set; }
+    /// <summary>Oberste belegte Höheneinheit (von oben, 1-basiert).</summary>
+    public int? Rack19Unit { get; set; }
+    public int Rack19Height { get; set; } = 1;
+    public long? PowerStripId { get; set; }
+    public int? PowerSocket { get; set; }
+
+    public static bool PlanDefault(string category) =>
+        category != Catalog.EurorackCategory && category != "Software" && !(category ?? "").Contains("Zubehör", StringComparison.OrdinalIgnoreCase);
 
     // Platz im Eurorack-Gehäuse (ab 1.16.0): Reihe (0-basiert) und Position in der Reihe; null = automatisch
     public int? RackRow { get; set; }
@@ -791,7 +804,8 @@ public static class RoutingRoles
     public const string Mixer = "Mischpult";
     public const string Interface = "Audio-Interface";
     public const string MidiRouter = "MIDI-Router";
-    public static readonly string[] All = { Patchbay, Mixer, Interface, MidiRouter };
+    public const string UsbHub = "USB-Hub";
+    public static readonly string[] All = { Patchbay, Mixer, Interface, MidiRouter, UsbHub };
 
     public static string Glyph(string role) => role switch
     {
@@ -799,6 +813,7 @@ public static class RoutingRoles
         Mixer => "\uE9E9",
         Interface => "\uE7F6",
         MidiRouter => "\uE8AB",
+        UsbHub => "\uE88E",
         _ => "\uE8F1"
     };
 

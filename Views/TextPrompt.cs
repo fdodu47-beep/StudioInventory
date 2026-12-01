@@ -10,7 +10,12 @@ namespace FUStudioInventar.Views;
 public static class TextPrompt
 {
     /// <returns>Eingegebener Text oder null bei Abbruch.</returns>
-    public static string Ask(Window owner, string title, string label, string value)
+    public static string Ask(Window owner, string title, string label, string value) =>
+        AskMany(owner, title, new[] { (label, value) })?[0];
+
+    /// <summary>Mehrere Eingabezeilen untereinander (Bezeichnung, Vorgabewert).</summary>
+    /// <returns>Eingegebene Texte in derselben Reihenfolge oder null bei Abbruch.</returns>
+    public static string[] AskMany(Window owner, string title, (string Label, string Value)[] fields)
     {
         var app = Application.Current;
         Brush R(string key) => (Brush)app.FindResource(key);
@@ -34,9 +39,15 @@ public static class TextPrompt
         root.Children.Add(head);
 
         var body = new StackPanel { Margin = new Thickness(30, 20, 30, 16) };
-        body.Children.Add(new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10), FontSize = 14 });
-        var box = new TextBox { Text = value ?? "", Height = 42, FontSize = 15 };
-        body.Children.Add(box);
+        var boxes = new List<TextBox>();
+        foreach (var (label, value) in fields)
+        {
+            body.Children.Add(new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, boxes.Count == 0 ? 0 : 14, 0, 10), FontSize = 14 });
+            var b = new TextBox { Text = value ?? "", Height = 42, FontSize = 15 };
+            body.Children.Add(b);
+            boxes.Add(b);
+        }
+        var box = boxes[0];
         root.Children.Add(body);
 
         var foot = new Border { Background = R("SidebarBrush"), BorderBrush = R("DividerBrush"), BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(30, 14, 30, 14) };
@@ -51,6 +62,6 @@ public static class TextPrompt
 
         w.Content = new Border { BorderBrush = R("CardBorderHoverBrush"), BorderThickness = new Thickness(1), Child = root };
         w.Loaded += (_, _) => { box.Focus(); box.SelectAll(); };
-        return w.ShowDialog() == true ? box.Text : null;
+        return w.ShowDialog() == true ? boxes.Select(b => b.Text).ToArray() : null;
     }
 }

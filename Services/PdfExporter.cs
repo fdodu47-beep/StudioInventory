@@ -145,13 +145,16 @@ public static class PdfExporter
 
     // ------------------------------------------------------------------ Studio-Plan
 
-    public static void ExportRouting(Device dev, List<RoutingSlot> slots, Dictionary<long, string> names)
+    public static void ExportRouting(Device dev, StudioGraph g)
     {
-        string N(long? id, string port)
+        string Peer(DevicePort p) => g.Peer(p) is { } x ? g.FullLabel(x) : "";
+        string Chain(DevicePort p)
         {
-            var n = id.HasValue && names.TryGetValue(id.Value, out var x) ? x : "";
-            if (n.Length == 0) return port ?? "";
-            return string.IsNullOrWhiteSpace(port) ? n : $"{n} · {port}";
+            bool isOut = PortKinds.IsOut(p.Kind);
+            var chain = isOut ? g.Downstream(p) : g.Upstream(p);
+            if (chain.Count == 0) return "";
+            var first = Peer(p);
+            return chain.Count == 1 ? first : first + "\n" + StudioGraph.Arrow(chain.Skip(1).ToList(), isOut);
         }
 
         var doc = NewDocument();
@@ -160,33 +163,42 @@ public static class PdfExporter
 
         if (dev.RoutingRole == RoutingRoles.Patchbay)
         {
-            var rows = slots.Where(s => s.SlotType == SlotTypes.Patch).OrderBy(s => s.Number)
-                .Select(s => new[] { s.Number.ToString(), s.Label, N(s.SourceDeviceId, s.SourcePort), N(s.TargetDeviceId, s.TargetPort), s.Mode, s.Notes });
-            doc.Blocks.Add(GridTable(new[] { "Nr.", "Bezeichnung", "Oben: Quelle", "Unten: Ziel", "Modus", "Notiz" },
-                new double[] { 0.5, 1.4, 2.0, 2.0, 1.4, 1.5 }, rows));
-
-            // Beschriftungsstreifen (Bezeichnungen je Reihe)
-            int cols = dev.RoutingColumns > 0 ? dev.RoutingColumns : 24;
-            var points = slots.Where(s => s.SlotType == SlotTypes.Patch).OrderBy(s => s.Number).ToList();
-            doc.Blocks.Add(SectionTitle("Beschriftung (je Reihe)"));
-            for (int start = 0; start < points.Count; start += cols)
+            var tops = g.PortsOf(dev.Id, PortKinds.AudioIn).ToList();
+            var bottoms = g.PortsOf(dev.Id, PortKinds.AudioOut).ToDictionary(p => p.Number, p => p);
+            var rows = tops.Select(t => new[]
             {
-                var chunk = points.Skip(start).Take(cols).ToList();
-                var t = new Table { CellSpacing = 0, FontSize = 7.5, Margin = new Thickness(0, 0, 0, 8) };
+                t.Number.ToString(), t.Name, Peer(t), bottoms.TryGetValue(t.Number, out var b) ? Peer(b) : "", t.Mode, t.Notes
+            });
+            doc.Blocks.Add(GridTable(new[] { "Punkt", "Bezeichnung", "Oben: Quelle (Gerät · Ausgang)", "Unten: Ziel (Gerät · Eingang)", "Modus", "Notiz" },
+                new double[] { 0.55, 1.2, 2.2, 2.2, 1.3, 1.3 }, rows));
+
+            // Frontansicht: je Reihe oben die Quelle, unten das Ziel (Kurznamen)
+            doc.Blocks.Add(SectionTitle("Frontansicht (oben Quelle · unten Ziel)"));
+            int per = Math.Min(24, Math.Max(1, tops.Count));
+            for (int start = 0; start < tops.Count; start += per)
+            {
+                var chunk = tops.Skip(start).Take(per).ToList();
+                var t = new Table { CellSpacing = 0, FontSize = 6.5, Margin = new Thickness(0, 0, 0, 8) };
                 foreach (var _ in chunk) t.Columns.Add(new TableColumn { Width = new GridLength(1, GridUnitType.Star) });
-                var g = new TableRowGroup();
+                var grp = new TableRowGroup();
                 var r1 = new TableRow();
                 var r2 = new TableRow();
+                var r3 = new TableRow();
+                string Short(DevicePort p) => p != null && g.Peer(p) is { } x ? g.DeviceName(x.DeviceId, true) + "\n" + g.PortLabel(x, false) : "";
                 foreach (var p in chunk)
                 {
+                    bottoms.TryGetValue(p.Number, out var b);
                     r1.Cells.Add(new TableCell(new Paragraph(new Run(p.Number.ToString())) { TextAlignment = TextAlignment.Center, Margin = new Thickness(0) })
-                        { BorderBrush = Line, BorderThickness = new Thickness(0.5), Padding = new Thickness(1), Background = HeadBg });
-                    r2.Cells.Add(new TableCell(new Paragraph(new Run(p.Label)) { TextAlignment = TextAlignment.Center, Margin = new Thickness(0) })
+                        { BorderBrush = Line, BorderThickness = new Thickness(0.5), Padding = new Thickness(1), Background = HeadBg, FontWeight = FontWeights.SemiBold });
+                    r2.Cells.Add(new TableCell(new Paragraph(new Run(Short(p))) { TextAlignment = TextAlignment.Center, Margin = new Thickness(0) })
+                        { BorderBrush = Line, BorderThickness = new Thickness(0.5), Padding = new Thickness(1, 3, 1, 3) });
+                    r3.Cells.Add(new TableCell(new Paragraph(new Run(Short(b))) { TextAlignment = TextAlignment.Center, Margin = new Thickness(0) })
                         { BorderBrush = Line, BorderThickness = new Thickness(0.5), Padding = new Thickness(1, 3, 1, 3) });
                 }
-                g.Rows.Add(r1);
-                g.Rows.Add(r2);
-                t.RowGroups.Add(g);
+                grp.Rows.Add(r1);
+                grp.Rows.Add(r2);
+                grp.Rows.Add(r3);
+                t.RowGroups.Add(grp);
                 doc.Blocks.Add(t);
             }
         }
@@ -194,28 +206,64 @@ public static class PdfExporter
         {
             var sections = dev.RoutingRole switch
             {
-                RoutingRoles.Mixer => new[] { (SlotTypes.Channel, "Eingangskanäle", "Quelle"), (SlotTypes.Output, "Ausgänge", "Ziel") },
-                RoutingRoles.MidiRouter => new[] { (SlotTypes.MidiIn, "MIDI-Eingänge", "Quelle"), (SlotTypes.MidiOut, "MIDI-Ausgänge", "Ziel") },
-                _ => new[] { (SlotTypes.Input, "Eingänge", "Quelle"), (SlotTypes.Output, "Ausgänge", "Ziel") }
-            };
-            foreach (var (type, title, what) in sections)
+                RoutingRoles.Mixer => new[] { (PortKinds.AudioIn, "Eingangskanäle", "Quelle (Gerät · Anschluss)"), (PortKinds.AudioOut, "Ausgänge", "Ziel (Gerät · Anschluss)") },
+                RoutingRoles.MidiRouter => new[] { (PortKinds.MidiIn, "MIDI-Eingänge", "Quelle (Gerät · Anschluss)"), (PortKinds.MidiOut, "MIDI-Ausgänge", "Ziel (Gerät · Anschluss)") },
+                RoutingRoles.UsbHub => new[] { (PortKinds.UsbHost, "USB-Ports", "Angeschlossenes Gerät (USB)"), (PortKinds.UsbDevice, "Upstream (zum Rechner)", "Verbunden mit") },
+                _ => new[] { (PortKinds.AudioIn, "Eingänge", "Quelle (Gerät · Anschluss)"), (PortKinds.AudioOut, "Ausgänge", "Ziel (Gerät · Anschluss)") }
+            }.ToList();
+            foreach (var k in PortKinds.All.Where(k => sections.All(s => s.Item1 != k)))
+                sections.Add((k, PortKinds.Title(k), PortKinds.IsOut(k) ? "Ziel (Gerät · Anschluss)" : "Quelle (Gerät · Anschluss)"));
+            foreach (var (kind, title, what) in sections)
             {
-                var list = slots.Where(s => s.SlotType == type).OrderBy(s => s.Number).ToList();
+                var list = g.PortsOf(dev.Id, kind).ToList();
                 if (list.Count == 0) continue;
                 doc.Blocks.Add(SectionTitle(title));
-                var rows = list.Select(s => new[]
-                {
-                    s.NumberText, s.Label,
-                    SlotTypes.IsOut(type) ? N(s.TargetDeviceId, s.TargetPort) : N(s.SourceDeviceId, s.SourcePort),
-                    s.Mode, s.Notes
-                });
-                doc.Blocks.Add(GridTable(new[] { "Nr.", "Bezeichnung", what, SlotTypes.IsMidi(type) ? "Anschluss" : "Signal", "Notiz" },
-                    new double[] { 0.7, 1.6, 2.6, 1.3, 2.2 }, rows));
+                var rows = list.Select(p => new[] { g.PortLabel(p, false), p.Name, Chain(p), p.Signal, p.Notes });
+                doc.Blocks.Add(GridTable(new[] { "Nr.", "Bezeichnung", what, PortKinds.IsMidi(kind) || PortKinds.IsUsb(kind) ? "Buchse" : "Signal", "Notiz" },
+                    new double[] { 0.6, 1.3, 3.2, 1.2, 1.7 }, rows));
             }
         }
 
         doc.Blocks.Add(Footer());
         Print(doc, $"Studio-Plan {dev.Name}");
+    }
+
+    /// <summary>Racks &amp; Strom: Belegung der Höheneinheiten je Rack und der Steckdosen je Leiste.</summary>
+    public static void ExportRacks(List<Rack> racks, List<PowerStrip> strips, List<Device> devices)
+    {
+        string Power(Device d) => d.PowerStripId is long sid && strips.FirstOrDefault(s => s.Id == sid) is { } s ? $"{s.Name} · {d.PowerSocket}" : "";
+        var doc = NewDocument();
+        doc.Blocks.Add(Header("Racks & Strom", $"Belegung  ·  Stand {Fmt.Date(DateTime.Now)}"));
+        foreach (var rack in racks)
+        {
+            doc.Blocks.Add(SectionTitle($"{rack.Name}  ·  {rack.Units} HE"));
+            var rows = new List<string[]>();
+            for (int u = 1; u <= rack.Units; u++)
+            {
+                var d = devices.FirstOrDefault(x => x.Rack19Id == rack.Id && x.Rack19Unit is int a && u >= a && u <= a + Math.Max(1, x.Rack19Height) - 1);
+                var s = strips.FirstOrDefault(x => x.RackId == rack.Id && x.RackUnit == u);
+                if (d != null && d.Rack19Unit != u) continue;   // mehrere HE: nur in der obersten Zeile
+                rows.Add(d != null
+                    ? new[] { d.Rack19Height > 1 ? $"{u}–{u + d.Rack19Height - 1}" : u.ToString(), d.Name, d.Category, Power(d) }
+                    : s != null ? new[] { u.ToString(), "⚡ " + s.Name, "Steckdosenleiste", "" }
+                    : new[] { u.ToString(), "", "", "" });
+            }
+            doc.Blocks.Add(GridTable(new[] { "HE", "Gerät", "Kategorie", "Strom (Leiste · Dose)" }, new double[] { 0.6, 3.0, 1.6, 1.8 }, rows));
+            if (!string.IsNullOrWhiteSpace(rack.Notes)) doc.Blocks.Add(new Paragraph(new Run(rack.Notes)) { FontSize = 9, Margin = new Thickness(0, 4, 0, 0) });
+        }
+        foreach (var s in strips)
+        {
+            var rack = racks.FirstOrDefault(r => r.Id == s.RackId);
+            doc.Blocks.Add(SectionTitle("⚡ " + s.Name + (rack != null ? $"  ·  {rack.Name}" + (s.RackUnit is int u ? $", HE {u}" : "") : "")));
+            var rows = Enumerable.Range(1, s.Sockets).Select(i =>
+            {
+                var d = devices.FirstOrDefault(x => x.PowerStripId == s.Id && x.PowerSocket == i);
+                return new[] { i.ToString(), d?.Name ?? "frei", d == null ? "" : racks.FirstOrDefault(r => r.Id == d.Rack19Id)?.Name ?? "" };
+            });
+            doc.Blocks.Add(GridTable(new[] { "Dose", "Gerät", "Rack" }, new double[] { 0.6, 3.6, 1.8 }, rows));
+        }
+        doc.Blocks.Add(Footer());
+        Print(doc, "Racks & Strom");
     }
 
     public static void ExportMidiChannels(List<Device> devices, Func<string, HashSet<int>> parse)

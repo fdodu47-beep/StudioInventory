@@ -6,310 +6,489 @@ using FUStudioInventar.Services;
 namespace FUStudioInventar.Views;
 
 /// <summary>
-/// Anschlüsse im Studio-Plan direkt im Geräte-Editor (ab 1.29.0): Audio-Ausgänge und -Eingänge des Geräts mit
-/// Patchbay, Mischpult oder Audio-Interface verbinden, MIDI-In/-Out mit dem MIDI-Router und den MIDI-Kanal setzen.
-/// Gespeichert wird in der Belegung der Studio-Plan-Geräte – der Studio-Plan zeigt dieselben Verbindungen.
+/// Anschlüsse &amp; Studio-Plan im Geräte-Editor (ab 1.30.0): ob das Gerät im Studio-Plan erscheint, seine Funktion
+/// (normales Gerät, Patchbay, Mischpult, Audio-Interface, MIDI-Router), die eigenen Audio-Ein-/Ausgänge und MIDI-Anschlüsse
+/// und mit welchem Anschluss welches Geräts sie verbunden sind. Alles wird erst mit „Speichern“ übernommen.
 /// </summary>
 public partial class EditDeviceWindow
 {
-    /// <summary>Eine Verbindung im Editor: eigener Anschluss ↔ Anschluss eines Studio-Plan-Geräts.</summary>
-    private sealed class ConnRow
+    private const string NormalRole = "Normales Gerät";
+
+    /// <summary>Ein eigener Anschluss im Editor.</summary>
+    private sealed class PortEdit
     {
-        public bool Outgoing;            // true: Gerät sendet (Audio-Out bzw. MIDI-Out) – false: Gerät empfängt
-        public bool Midi;
-        public string OwnPort = "";
-        public long? HubId;
-        public string SlotType = "";
-        public int Number;
-        // Steuerelemente
-        public TextBox PortBox;
-        public ComboBox HubBox, SlotBox;
+        public DevicePort Port;
+        public long? PeerDevice;
+        public long? PeerPort;            // &lt; 0: im Editor neu angelegter Anschluss am anderen Gerät
+        public TextBox NameBox;
+        public ComboBox SignalBox, DeviceBox, PortBox;
+        public TextBlock Path;
+        public FrameworkElement Row;
     }
 
-    private sealed record SlotChoice(string Type, int Number, string Text, bool Free)
-    {
-        public override string ToString() => Text;
-    }
+    /// <summary>Im Editor angelegter Anschluss an einem anderen Gerät (wird beim Speichern erzeugt).</summary>
+    private sealed record PendingPeer(long TempId, long DeviceId, string Kind, string Name);
 
-    private readonly List<ConnRow> _conn = new();
-    private List<Device> _hubs = new();
-    private Dictionary<long, List<RoutingSlot>> _hubSlots = new();
-    private Dictionary<long, string> _deviceNames = new();
-    private TextBox _midiChannelBox;
-    private StackPanel _audioOutPanel, _audioInPanel, _midiPanel;
-
-    // Welche Anschlüsse eines Studio-Plan-Geräts passen
-    private static readonly string[] AudioReceives = { SlotTypes.Patch, SlotTypes.Channel, SlotTypes.Input };  // Gerät sendet Audio dorthin
-    private static readonly string[] AudioFeeds = { SlotTypes.Patch, SlotTypes.Output };                      // Gerät empfängt Audio von dort
-    private static string[] SlotTypesFor(bool outgoing, bool midi) =>
-        midi ? new[] { outgoing ? SlotTypes.MidiIn : SlotTypes.MidiOut } : outgoing ? AudioReceives : AudioFeeds;
+    private StudioGraph _graph;
+    private readonly List<PortEdit> _ports = new();
+    private readonly List<PendingPeer> _pending = new();
+    private long _tempId;
+    private List<DeviceChoice> _peerChoices = new();
+    private CheckBox _planBox;
+    private bool _planTouched;
+    private ComboBox _roleBox;
+    private TextBox _midiChannelBox, _hubCount1, _hubCount2;
+    private StackPanel _portsHost, _hubPanel;
+    private readonly Dictionary<string, StackPanel> _groups = new();
+    private bool _connLoading;
 
     private long OwnId => _existing?.Device.Id ?? 0;
+    private string OriginalRole => _existing?.Device.RoutingRole ?? "";
 
     private void BuildConnections()
     {
-        try
-        {
-            var all = App.Db.GetDevices();
-            _deviceNames = all.ToDictionary(d => d.Id, d => d.Name);
-            _hubs = all.Where(d => !string.IsNullOrEmpty(d.RoutingRole) && d.Id != OwnId)
-                       .OrderBy(d => Array.IndexOf(RoutingRoles.All, d.RoutingRole)).ThenBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
-            _hubSlots = App.Db.GetSlots().GroupBy(s => s.DeviceId).ToDictionary(g => g.Key, g => g.ToList());
-        }
-        catch { _hubs = new(); }
+        try { _graph = StudioGraph.Load(); }
+        catch { _graph = new StudioGraph(new List<Device>(), new List<DevicePort>(), new List<Cable>()); }
+        _peerChoices = new List<DeviceChoice> { new() { Id = null, Name = "–" } };
+        _peerChoices.AddRange(_graph.PlanDevices().Where(d => d.Id != OwnId)
+            .Select(d => new DeviceChoice { Id = d.Id, Name = string.IsNullOrEmpty(d.RoutingRole) ? d.Name : $"{d.Name}  ·  {Loc.T(d.RoutingRole)}" }));
 
         ConnectionsPanel.Children.Clear();
-        if (_hubs.Count == 0)
-        {
-            ConnectionsPanel.Children.Add(new TextBlock
-            {
-                Text = Loc.T("Noch keine Patchbay, kein Mischpult, Interface oder MIDI-Router im Studio-Plan. Lege sie dort an (Studio-Plan → „Gerät einrichten“), dann lassen sich die Anschlüsse hier auswählen."),
-                Style = (Style)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, FontSize = 13
-            });
-            return;
-        }
 
-        bool anyAudio = _hubs.Any(h => h.RoutingRole != RoutingRoles.MidiRouter);
-        bool anyMidi = _hubs.Any(h => h.RoutingRole == RoutingRoles.MidiRouter);
-
-        // vorhandene Verbindungen dieses Geräts aus der Belegung lesen
-        if (OwnId > 0)
-            foreach (var (hubId, slots) in _hubSlots)
-            {
-                if (!_hubs.Any(h => h.Id == hubId)) continue;
-                foreach (var s in slots)
-                {
-                    bool midi = SlotTypes.IsMidi(s.SlotType);
-                    if (s.SourceDeviceId == OwnId && SlotTypesFor(true, midi).Contains(s.SlotType))
-                        _conn.Add(new ConnRow { Outgoing = true, Midi = midi, OwnPort = s.SourcePort, HubId = hubId, SlotType = s.SlotType, Number = s.Number });
-                    if (s.TargetDeviceId == OwnId && SlotTypesFor(false, midi).Contains(s.SlotType))
-                        _conn.Add(new ConnRow { Outgoing = false, Midi = midi, OwnPort = s.TargetPort, HubId = hubId, SlotType = s.SlotType, Number = s.Number });
-                }
-            }
-
-        ConnectionsPanel.Children.Add(new TextBlock
-        {
-            Text = Loc.T("Mit welchem Anschluss von Patchbay, Mischpult, Interface oder MIDI-Router ist das Gerät verbunden? Die Angaben erscheinen auch im Studio-Plan."),
-            Style = (Style)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(0, 0, 0, 10)
-        });
-
-        if (anyAudio)
-        {
-            _audioOutPanel = Group("Audio-Ausgänge des Geräts", "Ausgang verbinden", true, false, "z. B. Out L/R");
-            _audioInPanel = Group("Audio-Eingänge des Geräts", "Eingang verbinden", false, false, "z. B. Audio In");
-        }
-        if (anyMidi)
-        {
-            _midiPanel = Group("MIDI", null, false, true, null);
-            var addRow = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
-            var addIn = new Button { Style = (Style)FindResource("LinkButton"), Tag = "", Content = Loc.T("MIDI-In verbinden"), Margin = new Thickness(0, 0, 18, 0) };
-            addIn.Click += (_, _) => AddRow(new ConnRow { Outgoing = false, Midi = true, OwnPort = "MIDI In" }, _midiPanel);
-            var addOut = new Button { Style = (Style)FindResource("LinkButton"), Tag = "", Content = Loc.T("MIDI-Out verbinden") };
-            addOut.Click += (_, _) => AddRow(new ConnRow { Outgoing = true, Midi = true, OwnPort = "MIDI Out" }, _midiPanel);
-            addRow.Children.Add(addIn);
-            addRow.Children.Add(addOut);
-            ConnectionsPanel.Children.Add(addRow);
-        }
-        // MIDI-Kanal (auch ohne MIDI-Router sinnvoll)
-        var ch = new Grid { Margin = new Thickness(0, 6, 0, 4) };
-        ch.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
-        ch.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(160) });
-        ch.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        ch.Children.Add(new TextBlock { Text = Loc.T("MIDI-Kanal"), VerticalAlignment = VerticalAlignment.Center, FontSize = 14 });
+        // Zeile 1: im Studio-Plan anzeigen · Funktion · MIDI-Kanal
+        var top = new Grid { Margin = new Thickness(0, 0, 0, 8) };
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(24) });
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(200) });
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(24) });
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
+        _planBox = new CheckBox { Content = Loc.T("Im Studio-Plan anzeigen"), VerticalAlignment = VerticalAlignment.Center,
+            IsChecked = _existing?.Device.PlanVisible ?? Device.PlanDefault(CategoryBox.SelectedItem as string) };
+        _planBox.Click += (_, _) => { _planTouched = true; UpdateConnVisibility(); };
+        top.Children.Add(_planBox);
+        var roleLabel = new TextBlock { Text = Loc.T("Funktion"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
+        Grid.SetColumn(roleLabel, 2);
+        top.Children.Add(roleLabel);
+        _roleBox = new ComboBox { Height = 36, ItemsSource = new[] { NormalRole }.Concat(RoutingRoles.All).ToList(),
+            SelectedItem = string.IsNullOrEmpty(OriginalRole) ? NormalRole : OriginalRole };
+        Grid.SetColumn(_roleBox, 3);
+        top.Children.Add(_roleBox);
+        var chLabel = new TextBlock { Text = Loc.T("MIDI-Kanal"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
+        Grid.SetColumn(chLabel, 5);
+        top.Children.Add(chLabel);
         _midiChannelBox = new TextBox { Text = _existing?.Device.MidiChannel ?? "", Tag = Loc.T("z. B. 1, 1–4 oder Omni"), Height = 36 };
-        Grid.SetColumn(_midiChannelBox, 1);
-        ch.Children.Add(_midiChannelBox);
-        var hint = new TextBlock { Text = Loc.T("Mehrere Kanäle mit Komma oder Bereich; die Übersicht „MIDI-Kanäle“ im Studio-Plan zeigt Überschneidungen."),
-            Style = (Style)FindResource("Muted"), FontSize = 12.5, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
-        Grid.SetColumn(hint, 2);
-        ch.Children.Add(hint);
-        ConnectionsPanel.Children.Add(ch);
+        Grid.SetColumn(_midiChannelBox, 6);
+        top.Children.Add(_midiChannelBox);
+        ConnectionsPanel.Children.Add(top);
 
-        foreach (var r in _conn.ToList())
+        // Studio-Plan-Gerät: Anzahl der nummerierten Anschlüsse
+        _hubPanel = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
+        var hubRow = new WrapPanel();
+        _hubCount1 = new TextBox { Width = 80, Height = 36, Margin = new Thickness(10, 0, 24, 0) };
+        _hubCount2 = new TextBox { Width = 80, Height = 36, Margin = new Thickness(10, 0, 0, 0) };
+        var l1 = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
+        var l2 = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
+        hubRow.Children.Add(l1); hubRow.Children.Add(_hubCount1); hubRow.Children.Add(l2); hubRow.Children.Add(_hubCount2);
+        _hubPanel.Children.Add(hubRow);
+        _hubPanel.Children.Add(new TextBlock { Text = Loc.T("Die Belegung der nummerierten Anschlüsse bearbeitest du im Studio-Plan. Weitere Anschlüsse (z. B. MIDI am Mischpult) lassen sich unten ergänzen."),
+            Style = (Style)FindResource("Muted"), FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+        ConnectionsPanel.Children.Add(_hubPanel);
+        void FillHub(bool reset)
         {
-            _conn.Remove(r);
-            AddRow(r, r.Midi ? _midiPanel : r.Outgoing ? _audioOutPanel : _audioInPanel);
+            var role = Role;
+            var (k1, k2) = HubPorts.Kinds(role);
+            var own = OwnId > 0 && role == OriginalRole ? _graph.PortsOf(OwnId).ToList() : new List<DevicePort>();
+            (string a, string b, int d1, int d2) = role switch
+            {
+                RoutingRoles.Patchbay => ("Punkte (je oben Eingang, unten Ausgang)", "", 24, 0),
+                RoutingRoles.Mixer => ("Eingangskanäle", "Ausgänge (Main, Aux …)", 16, 4),
+                RoutingRoles.MidiRouter => ("MIDI-Eingänge", "MIDI-Ausgänge", 4, 8),
+                RoutingRoles.UsbHub => ("Upstream-Anschlüsse (zum Rechner)", "USB-Ports", 1, 7),
+                _ => ("Eingänge", "Ausgänge", 2, 4)
+            };
+            l1.Text = Loc.T(a);
+            l2.Text = Loc.T(b);
+            l2.Visibility = _hubCount2.Visibility = role == RoutingRoles.Patchbay ? Visibility.Collapsed : Visibility.Visible;
+            if (reset || _hubCount1.Text.Length == 0)
+            {
+                int c1 = own.Count(p => p.Kind == k1), c2 = own.Count(p => p.Kind == k2);
+                _hubCount1.Text = (c1 > 0 ? c1 : d1).ToString();
+                _hubCount2.Text = (c2 > 0 ? c2 : d2).ToString();
+            }
         }
-    }
-
-    private StackPanel Group(string title, string addText, bool outgoing, bool midi, string portHint)
-    {
-        var head = new Grid { Margin = new Thickness(0, 6, 0, 6) };
-        head.Children.Add(new TextBlock { Text = Loc.T(title), FontWeight = FontWeights.SemiBold, FontSize = 14, VerticalAlignment = VerticalAlignment.Center });
-        if (addText != null)
+        _roleBox.SelectionChanged += (_, _) =>
         {
-            var add = new Button { Style = (Style)FindResource("LinkButton"), Tag = "", Content = Loc.T(addText), HorizontalAlignment = HorizontalAlignment.Right };
-            var panelRef = new StackPanel();
-            add.Click += (_, _) => AddRow(new ConnRow { Outgoing = outgoing, Midi = midi, OwnPort = "" }, panelRef);
-            head.Children.Add(add);
-            ConnectionsPanel.Children.Add(head);
-            ConnectionsPanel.Children.Add(panelRef);
-            return panelRef;
-        }
-        ConnectionsPanel.Children.Add(head);
-        var p = new StackPanel();
-        ConnectionsPanel.Children.Add(p);
-        return p;
-    }
-
-    private string HubName(Device h) => $"{h.Name}  ·  {Loc.T(h.RoutingRole)}";
-
-    private string SlotText(RoutingSlot s, bool outgoing)
-    {
-        string kind = s.SlotType switch
-        {
-            SlotTypes.Patch => Loc.F(outgoing ? "Punkt {0} oben (Eingang)" : "Punkt {0} unten (Ausgang)", s.Number),
-            SlotTypes.Channel => Loc.F("Kanal {0}", s.Number),
-            SlotTypes.Input => Loc.F("Eingang {0}", s.Number),
-            SlotTypes.Output => Loc.F("Ausgang {0}", s.Number),
-            SlotTypes.MidiIn => Loc.F("MIDI In {0}", s.Number),
-            SlotTypes.MidiOut => Loc.F("MIDI Out {0}", s.Number),
-            _ => s.Number.ToString()
+            if (Role.Length > 0) { _planBox.IsChecked = true; FillHub(true); }
+            UpdateConnVisibility();
         };
-        if (!string.IsNullOrWhiteSpace(s.Label)) kind += "  ·  " + s.Label;
-        var occ = outgoing ? s.SourceDeviceId : s.TargetDeviceId;
-        if (occ is long o && o != OwnId && _deviceNames.TryGetValue(o, out var n)) kind += "  ·  " + Loc.F("belegt: {0}", n);
-        else if (occ is long o2 && o2 != OwnId) kind += "  ·  " + Loc.T("belegt");
-        return kind;
+        if (Role.Length > 0) FillHub(true);
+
+        // eigene Anschlüsse
+        _portsHost = new StackPanel();
+        ConnectionsPanel.Children.Add(_portsHost);
+        _portsHost.Children.Add(new TextBlock
+        {
+            Text = Loc.T("Lege die Buchsen des Geräts an und wähle, womit sie verbunden sind. Dasselbe Kabel erscheint beim anderen Gerät und im Studio-Plan."),
+            Style = (Style)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(0, 4, 0, 6)
+        });
+        foreach (var kind in PortKinds.All) _groups[kind] = Group(kind);
+
+        if (OwnId > 0)
+            foreach (var p in _graph.PortsOf(OwnId).OrderBy(p => Array.IndexOf(PortKinds.All, p.Kind)).ThenBy(p => p.Number))
+            {
+                if (HubPorts.IsNumbered(OriginalRole, p.Kind)) continue;   // verwaltet der Studio-Plan
+                var peer = _graph.Peer(p);
+                AddPortRow(new PortEdit { Port = p.Clone(), PeerDevice = peer?.DeviceId, PeerPort = peer?.Id });
+            }
+        UpdateConnVisibility();
     }
 
-    private void AddRow(ConnRow r, StackPanel panel)
-    {
-        if (panel == null) return;
-        _conn.Add(r);
-        var g = new Grid { Margin = new Thickness(0, 0, 0, 8) };
-        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.7, GridUnitType.Star) });
-        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
-        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(10) });
-        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.2, GridUnitType.Star) });
-        g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+    private string Role => _roleBox?.SelectedItem as string is { } r && r != NormalRole ? r : "";
 
-        r.PortBox = new TextBox { Text = r.OwnPort, Height = 36, Tag = r.Midi ? (r.Outgoing ? "MIDI Out" : "MIDI In") : Loc.T(r.Outgoing ? "Eigener Ausgang, z. B. Out L/R" : "Eigener Eingang, z. B. Audio In") };
-        g.Children.Add(r.PortBox);
-        var arrow = new TextBlock { Text = r.Outgoing ? "→" : "←", FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+    /// <summary>Kategorie geändert: Vorgabe für „Im Studio-Plan anzeigen“ anpassen (Eurorack-Module standardmäßig nicht).</summary>
+    private void UpdatePlanDefault()
+    {
+        if (_planBox == null || _planTouched || (_existing != null && _existing.Device.PlanSetting != -1)) return;
+        _planBox.IsChecked = Device.PlanDefault(CategoryBox.SelectedItem as string) || Role.Length > 0 || _ports.Count > 0;
+        UpdateConnVisibility();
+    }
+
+    private void UpdateConnVisibility()
+    {
+        if (_portsHost == null) return;
+        bool on = _planBox.IsChecked == true;
+        _hubPanel.Visibility = on && Role.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        _portsHost.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private StackPanel Group(string kind)
+    {
+        var head = new Grid { Margin = new Thickness(0, 10, 0, 6) };
+        head.Children.Add(new TextBlock { Text = Loc.T(PortKinds.Title(kind)), FontWeight = FontWeights.SemiBold, FontSize = 14, VerticalAlignment = VerticalAlignment.Center });
+        var adds = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+        var panel = new StackPanel();
+        void Btn(string text, Action click)
+        {
+            var b = new Button { Style = (Style)FindResource("LinkButton"), Tag = "", Content = Loc.T(text), Margin = new Thickness(16, 0, 0, 0) };
+            b.Click += (_, _) => click();
+            adds.Children.Add(b);
+        }
+        switch (kind)
+        {
+            case PortKinds.AudioOut:
+            case PortKinds.AudioIn:
+                const string mono = "Line mono";
+                Btn(kind == PortKinds.AudioOut ? "Ausgang" : "Eingang", () => NewPorts(kind, null, mono));
+                Btn("Stereo-Paar L/R", () =>
+                {
+                    var pre = kind == PortKinds.AudioOut ? "Out" : "In";
+                    NewPorts(kind, new[] { pre + " L", pre + " R" }, mono);
+                });
+                Btn("mehrere …", () =>
+                {
+                    var n = TextPrompt.Ask(this, "Mehrere Anschlüsse", Loc.T("Wie viele? Sie werden fortlaufend nummeriert."), "8");
+                    if (int.TryParse(n?.Trim(), out var count) && count is > 0 and <= 64)
+                    {
+                        int start = NextNumber(kind);
+                        NewPorts(kind, Enumerable.Range(start, count).Select(i => PortKinds.DefaultName(kind, i)).ToArray(), mono);
+                    }
+                });
+                break;
+            case PortKinds.MidiOut:
+                Btn("MIDI Out", () => NewPorts(kind, new[] { "MIDI Out" }, PortKinds.MidiConnectors[0]));
+                Btn("MIDI Thru", () => NewPorts(kind, new[] { "MIDI Thru" }, PortKinds.MidiConnectors[0]));
+                Btn("USB-MIDI", () => NewPorts(kind, new[] { "USB-MIDI Out" }, PortKinds.MidiConnectors[4]));
+                break;
+            case PortKinds.UsbDevice:
+                Btn("USB-B", () => NewPorts(kind, null, "USB-B"));
+                Btn("USB-C", () => NewPorts(kind, null, "USB-C"));
+                break;
+            case PortKinds.UsbHost:
+                Btn("USB-Port", () => NewPorts(kind, null, "USB-A"));
+                Btn("mehrere …", () =>
+                {
+                    var n = TextPrompt.Ask(this, "Mehrere Anschlüsse", Loc.T("Wie viele? Sie werden fortlaufend nummeriert."), "4");
+                    if (int.TryParse(n?.Trim(), out var count) && count is > 0 and <= 64)
+                    {
+                        int start = NextNumber(kind);
+                        NewPorts(kind, Enumerable.Range(start, count).Select(i => PortKinds.DefaultName(kind, i)).ToArray(), "USB-A");
+                    }
+                });
+                break;
+            default:
+                Btn("MIDI In", () => NewPorts(kind, new[] { "MIDI In" }, PortKinds.MidiConnectors[0]));
+                Btn("USB-MIDI", () => NewPorts(kind, new[] { "USB-MIDI In" }, PortKinds.MidiConnectors[4]));
+                break;
+        }
+        head.Children.Add(adds);
+        _portsHost.Children.Add(head);
+        _portsHost.Children.Add(panel);
+        return panel;
+    }
+
+    private int NextNumber(string kind) =>
+        _ports.Where(p => p.Port.Kind == kind).Select(p => p.Port.Number).DefaultIfEmpty(0).Max() + 1;
+
+    private void NewPorts(string kind, string[] names, string signal)
+    {
+        names ??= new[] { PortKinds.DefaultName(kind, NextNumber(kind)) };
+        foreach (var n in names)
+            AddPortRow(new PortEdit { Port = new DevicePort { Id = --_tempId, DeviceId = OwnId, Kind = kind, Number = NextNumber(kind), Name = n, Signal = signal } });
+    }
+
+    private void AddPortRow(PortEdit e)
+    {
+        var panel = _groups[e.Port.Kind];
+        _ports.Add(e);
+        bool isOut = PortKinds.IsOut(e.Port.Kind);
+        var wanted = PortKinds.Counterpart(e.Port.Kind);
+
+        var g = new Grid { Margin = new Thickness(0, 0, 0, 8) };
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.8, GridUnitType.Star) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(8) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.7, GridUnitType.Star) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(34) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.2, GridUnitType.Star) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(8) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.1, GridUnitType.Star) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+        e.NameBox = new TextBox { Text = e.Port.Name, Height = 36, Tag = Loc.T("Bezeichnung, z. B. Out L") };
+        g.Children.Add(e.NameBox);
+        var signals = PortKinds.Signals(e.Port.Kind).ToList();
+        if (!string.IsNullOrWhiteSpace(e.Port.Signal) && !signals.Contains(e.Port.Signal)) signals.Insert(0, e.Port.Signal);
+        e.SignalBox = new ComboBox { Height = 36, ItemsSource = signals, SelectedItem = string.IsNullOrWhiteSpace(e.Port.Signal) ? null : e.Port.Signal };
+        Grid.SetColumn(e.SignalBox, 2);
+        g.Children.Add(e.SignalBox);
+        var arrow = new TextBlock { Text = isOut ? "→" : "←", FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         arrow.SetResourceReference(TextBlock.ForegroundProperty, "AccentSoftBrush");
-        Grid.SetColumn(arrow, 1);
+        Grid.SetColumn(arrow, 3);
         g.Children.Add(arrow);
 
-        var types = SlotTypesFor(r.Outgoing, r.Midi);
-        var hubs = _hubs.Where(h => _hubSlots.TryGetValue(h.Id, out var sl) && sl.Any(s => types.Contains(s.SlotType))).ToList();
-        r.HubBox = new ComboBox { Height = 36, ItemsSource = hubs.Select(h => new DeviceChoice { Id = h.Id, Name = HubName(h) }).ToList() };
-        Loc.SetSkip(r.HubBox, true);
-        Grid.SetColumn(r.HubBox, 2);
-        g.Children.Add(r.HubBox);
-        r.SlotBox = new ComboBox { Height = 36 };
-        Loc.SetSkip(r.SlotBox, true);
-        Grid.SetColumn(r.SlotBox, 4);
-        g.Children.Add(r.SlotBox);
+        var devs = _peerChoices.ToList();
+        if (e.PeerDevice is long pd && devs.All(c => c.Id != pd)) devs.Add(new DeviceChoice { Id = pd, Name = _graph.DeviceName(pd) });
+        e.DeviceBox = new ComboBox { Height = 36, ItemsSource = devs };
+        Loc.SetSkip(e.DeviceBox, true);
+        Grid.SetColumn(e.DeviceBox, 4);
+        g.Children.Add(e.DeviceBox);
+        e.PortBox = new ComboBox { Height = 36 };
+        Loc.SetSkip(e.PortBox, true);
+        Grid.SetColumn(e.PortBox, 6);
+        g.Children.Add(e.PortBox);
 
-        void FillSlots()
+        var rm = new Button { Style = (Style)FindResource("RowRemove"), ToolTip = Loc.T("Anschluss entfernen") };
+        Grid.SetColumn(rm, 7);
+        g.Children.Add(rm);
+
+        e.Path = new TextBlock { FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0), Visibility = Visibility.Collapsed };
+        e.Path.SetResourceReference(TextBlock.ForegroundProperty, "AccentSoftBrush");
+        Loc.SetSkip(e.Path, true);
+        Grid.SetRow(e.Path, 1);
+        Grid.SetColumn(e.Path, 4);
+        Grid.SetColumnSpan(e.Path, 3);
+        g.Children.Add(e.Path);
+
+        void FillPorts()
         {
-            var hubId = (r.HubBox.SelectedItem as DeviceChoice)?.Id;
-            r.HubId = hubId;
-            var list = hubId is long id && _hubSlots.TryGetValue(id, out var sl)
-                ? sl.Where(s => types.Contains(s.SlotType)).Select(s => new SlotChoice(s.SlotType, s.Number, SlotText(s, r.Outgoing),
-                    (r.Outgoing ? s.SourceDeviceId : s.TargetDeviceId) is not long occ || occ == OwnId)).ToList()
-                : new List<SlotChoice>();
-            r.SlotBox.ItemsSource = list;
-            r.SlotBox.SelectedItem = list.FirstOrDefault(c => c.Type == r.SlotType && c.Number == r.Number)
-                                     ?? list.FirstOrDefault(c => c.Free) ?? list.FirstOrDefault();   // erster freier Anschluss
+            var list = e.PeerDevice is long id ? _graph.ChoicesFor(id, wanted, e.Port.Id) : new List<PortChoice>();
+            // im Editor schon gewählte/angelegte Anschlüsse markieren
+            var mine = _ports.Where(x => x != e && x.PeerDevice == e.PeerDevice).Select(x => x.PeerPort).ToHashSet();
+            list = list.Select(c => c.Id is long cid && mine.Contains(cid) ? new PortChoice { Id = c.Id, Text = c.Text.Split("  ·  ")[0] + "  ·  " + Loc.T("hier schon gewählt"), Free = false } : c).ToList();
+            foreach (var pp in _pending.Where(p => p.DeviceId == e.PeerDevice && p.Kind == wanted))
+                list.Insert(Math.Max(0, list.Count - 1), new PortChoice { Id = pp.TempId, Text = pp.Name + "  ·  " + Loc.T("neu"), Free = !mine.Contains(pp.TempId) });
+            e.PortBox.ItemsSource = list;
+            e.PortBox.SelectedItem = list.FirstOrDefault(c => c.Id == e.PeerPort);
         }
-        // durchgehender Signalweg unter der Zeile, z. B. „→ Mischpult · K5“
-        var path = new TextBlock { FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0), Visibility = Visibility.Collapsed };
-        path.SetResourceReference(TextBlock.ForegroundProperty, "AccentSoftBrush");
-        Loc.SetSkip(path, true);
-        Grid.SetRow(path, 1);
-        Grid.SetColumn(path, 2);
-        Grid.SetColumnSpan(path, 3);
-        g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        g.Children.Add(path);
         void UpdatePath()
         {
-            var all = _hubSlots.Values.SelectMany(x => x).ToList();
-            var slot = r.HubId is long h && _hubSlots.TryGetValue(h, out var sl) ? sl.FirstOrDefault(x => x.SlotType == r.SlotType && x.Number == r.Number) : null;
-            string Name(long id) => _deviceNames.TryGetValue(id, out var n) ? n : "?";
-            var text = slot == null || r.Midi ? "" :
-                r.Outgoing ? SignalPath.Arrow(SignalPath.Downstream(slot, all, Name), true)
-                           : SignalPath.Arrow(SignalPath.Upstream(slot, all, Name), false);
-            if (slot != null && slot.SlotType == SlotTypes.Patch && slot.Mode == "Getrennt") text = Loc.T("Patchbay-Punkt getrennt – oben und unten sind nicht verbunden");
-            path.Text = text.Length == 0 ? "" : Loc.T(r.Outgoing ? "Weiter:" : "Kommt von:") + "  " + text;
-            path.Visibility = text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+            DevicePort peer = e.PeerPort is long pid && _graph.PortById.TryGetValue(pid, out var pp) ? pp : null;
+            string text = "";
+            if (peer != null)
+            {
+                // Weg ab dem gewählten Anschluss weiterverfolgen (auch wenn das Kabel noch nicht gespeichert ist)
+                var chain = isOut ? NextStations(peer, true) : NextStations(peer, false);
+                text = chain.Count == 0 ? "" : Loc.T(isOut ? "Weiter:" : "Kommt von:") + "  " + StudioGraph.Arrow(chain, isOut);
+                if (_graph.IsSeparated(peer)) text = Loc.T("Patchbay-Punkt getrennt – oben und unten sind nicht verbunden");
+            }
+            e.Path.Text = text;
+            e.Path.Visibility = text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         }
-        r.HubBox.SelectionChanged += (_, _) => { FillSlots(); UpdatePath(); };
-        r.SlotBox.SelectionChanged += (_, _) =>
-        {
-            if (r.SlotBox.SelectedItem is SlotChoice c) { r.SlotType = c.Type; r.Number = c.Number; }
-            UpdatePath();
-        };
-        r.HubBox.SelectedItem = ((List<DeviceChoice>)r.HubBox.ItemsSource).FirstOrDefault(c => c.Id == r.HubId)
-                                ?? ((List<DeviceChoice>)r.HubBox.ItemsSource).FirstOrDefault();
 
-        var rm = new Button { Style = (Style)FindResource("RowRemove"), ToolTip = Loc.T("Verbindung entfernen") };
-        rm.Click += (_, _) => { _conn.Remove(r); panel.Children.Remove(g); };
-        Grid.SetColumn(rm, 5);
-        g.Children.Add(rm);
+        _connLoading = true;
+        e.DeviceBox.SelectedItem = devs.FirstOrDefault(c => c.Id == e.PeerDevice) ?? devs[0];
+        FillPorts();
+        UpdatePath();
+        _connLoading = false;
+
+        e.DeviceBox.SelectionChanged += (_, _) =>
+        {
+            if (_connLoading) return;
+            _connLoading = true;
+            try
+            {
+                e.PeerDevice = (e.DeviceBox.SelectedItem as DeviceChoice)?.Id;
+                e.PeerPort = null;
+                FillPorts();
+                var list = (List<PortChoice>)e.PortBox.ItemsSource;
+                var pick = list.FirstOrDefault(c => c.Id != null && c.Free);
+                if (pick == null && e.PeerDevice is long id && list.All(c => c.CreatesNew))
+                {
+                    // Gerät hat noch keinen passenden Anschluss: beim Speichern einen anlegen
+                    var pp = new PendingPeer(--_tempId, id, wanted, PortKinds.DefaultName(wanted, 1));
+                    _pending.Add(pp);
+                    FillPorts();
+                    pick = ((List<PortChoice>)e.PortBox.ItemsSource).FirstOrDefault(c => c.Id == pp.TempId);
+                }
+                e.PeerPort = pick?.Id;
+                e.PortBox.SelectedItem = pick;
+                UpdatePath();
+            }
+            finally { _connLoading = false; }
+        };
+        e.PortBox.DropDownOpened += (_, _) =>
+        {
+            _connLoading = true;
+            try { FillPorts(); } finally { _connLoading = false; }
+        };
+        e.PortBox.SelectionChanged += (_, _) =>
+        {
+            if (_connLoading || e.PortBox.SelectedItem is not PortChoice c) return;
+            _connLoading = true;
+            try
+            {
+                if (c.CreatesNew && e.PeerDevice is long id)
+                {
+                    int next = _graph.PortsOf(id, wanted).Select(x => x.Number).DefaultIfEmpty(0).Max() + 1 + _pending.Count(p => p.DeviceId == id && p.Kind == wanted);
+                    var name = TextPrompt.Ask(this, "Neuer Anschluss", Loc.F("Bezeichnung des neuen Anschlusses an „{0}“:", _graph.DeviceName(id)), PortKinds.DefaultName(wanted, next));
+                    if (!string.IsNullOrWhiteSpace(name))
+                    {
+                        var pp = new PendingPeer(--_tempId, id, wanted, name.Trim());
+                        _pending.Add(pp);
+                        e.PeerPort = pp.TempId;
+                    }
+                    FillPorts();
+                }
+                else e.PeerPort = c.Id;
+                UpdatePath();
+            }
+            finally { _connLoading = false; }
+        };
+        rm.Click += (_, _) => { _ports.Remove(e); panel.Children.Remove(g); };
+        e.Row = g;
         panel.Children.Add(g);
+        if (_planBox != null && _planBox.IsChecked != true && !_planTouched) { _planBox.IsChecked = true; UpdateConnVisibility(); }
     }
 
-    /// <summary>Vor dem Speichern: Anschlüsse, die schon ein anderes Gerät nutzt, nur nach Rückfrage überschreiben.</summary>
+    /// <summary>Stationen jenseits des gewählten Anschlusses (über Patchbays).</summary>
+    private List<string> NextStations(DevicePort peer, bool forward)
+    {
+        if (_graph.Role(peer.DeviceId) != RoutingRoles.Patchbay || _graph.IsSeparated(peer)) return new List<string>();
+        var twinKind = peer.Kind == PortKinds.AudioIn ? PortKinds.AudioOut : PortKinds.AudioIn;
+        var twin = _graph.PortsOf(peer.DeviceId, twinKind).FirstOrDefault(x => x.Number == peer.Number);
+        if (twin == null) return new List<string>();
+        var list = new List<string> { _graph.Station(peer) };
+        list.AddRange(forward ? _graph.Downstream(twin) : _graph.Upstream(twin));
+        return list.Count > 1 ? list : new List<string>();
+    }
+
+    /// <summary>Vor dem Speichern: doppelt gewählte Anschlüsse verhindern, Umstecken bestätigen lassen.</summary>
     private bool ConfirmConnections()
     {
-        var taken = new List<string>();
-        foreach (var r in _conn)
-        {
-            if (r.HubId is not long hub || !_hubSlots.TryGetValue(hub, out var sl)) continue;
-            var s = sl.FirstOrDefault(x => x.SlotType == r.SlotType && x.Number == r.Number);
-            var occ = r.Outgoing ? s?.SourceDeviceId : s?.TargetDeviceId;
-            if (occ is long o && o != OwnId && o > 0)
-                taken.Add($"• {SlotText(s, r.Outgoing).Split("  ·  ")[0]} ({_hubs.FirstOrDefault(h => h.Id == hub)?.Name}): {(_deviceNames.TryGetValue(o, out var n) ? n : "?")}");
-        }
-        var dup = _conn.Where(r => r.HubId != null).GroupBy(r => (r.HubId, r.SlotType, r.Number, r.Outgoing)).Any(g => g.Count() > 1);
-        if (dup)
+        if (_portsHost == null) return true;
+        foreach (var e in _ports) { e.Port.Name = e.NameBox.Text.Trim(); }
+        if (_ports.Where(e => e.PeerPort != null).GroupBy(e => e.PeerPort).Any(g => g.Count() > 1))
         {
             ErrorText.Text = Loc.T("Ein Anschluss ist doppelt ausgewählt.");
             return false;
         }
+        if (Role.Length > 0 && (!int.TryParse(_hubCount1.Text.Trim(), out var n1) || n1 < 1 || n1 > 256
+                                || (Role != RoutingRoles.Patchbay && (!int.TryParse(_hubCount2.Text.Trim(), out var n2) || n2 < 0 || n2 > 256))))
+        {
+            ErrorText.Text = Loc.T("Anzahl der Anschlüsse: bitte eine Zahl von 1 bis 256.");
+            return false;
+        }
+        var taken = new List<string>();
+        foreach (var e in _ports.Where(e => e.PeerPort is > 0))
+        {
+            var peer = _graph.PortById.GetValueOrDefault(e.PeerPort.Value);
+            var occ = peer == null ? null : _graph.Peer(peer);
+            if (occ != null && occ.DeviceId != OwnId) taken.Add($"• {_graph.FullLabel(peer)}: {_graph.FullLabel(occ)}");
+        }
+        if (OwnId > 0 && OriginalRole.Length > 0 && Role != OriginalRole)
+        {
+            var q = Role.Length == 0
+                ? Loc.F("„{0}“ aus dem Studio-Plan nehmen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht.", _existing.Device.Name)
+                : Loc.F("Funktion von „{0}“ ändern? Nicht mehr passende Anschlüsse und ihre Kabel werden gelöscht.", _existing.Device.Name);
+            if (Dlg.Show(this, q, "Studio-Plan", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK) return false;
+        }
         if (taken.Count == 0) return true;
         return Dlg.Show(this, Loc.T("Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:") + "\n\n" + string.Join("\n", taken),
-                   "Anschlüsse im Studio-Plan", MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK;
+                   "Anschlüsse & Studio-Plan", MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK;
     }
 
-    /// <summary>Verbindungen in die Belegung der Studio-Plan-Geräte schreiben und den MIDI-Kanal speichern.</summary>
+    /// <summary>Studio-Plan-Einstellungen, Anschlüsse und Kabel des Geräts speichern.</summary>
     private void SaveConnections(long id)
     {
-        if (ConnectionsPanel.Children.Count == 0) return;
+        if (_portsHost == null) return;
         try
         {
-            if (_midiChannelBox != null && (_midiChannelBox.Text ?? "").Trim() != (_existing?.Device.MidiChannel ?? ""))
+            if ((_midiChannelBox.Text ?? "").Trim() != (_existing?.Device.MidiChannel ?? ""))
                 App.Db.SetMidiChannel(id, _midiChannelBox.Text.Trim());
 
-            var changedHubs = new HashSet<long>();
-            // alte Verbindungen dieses Geräts lösen
-            foreach (var (hub, slots) in _hubSlots)
-                foreach (var s in slots)
-                {
-                    bool midi = SlotTypes.IsMidi(s.SlotType);
-                    if (s.SourceDeviceId == id && id > 0 && SlotTypesFor(true, midi).Contains(s.SlotType)) { s.SourceDeviceId = null; s.SourcePort = ""; changedHubs.Add(hub); }
-                    if (s.TargetDeviceId == id && id > 0 && SlotTypesFor(false, midi).Contains(s.SlotType)) { s.TargetDeviceId = null; s.TargetPort = ""; changedHubs.Add(hub); }
-                }
-            // neue setzen
-            foreach (var r in _conn)
+            // im Studio-Plan anzeigen: bleibt „automatisch“, solange es der Vorgabe entspricht
+            bool on = _planBox.IsChecked == true;
+            int old = _existing?.Device.PlanSetting ?? -1;
+            int setting = old == -1 && on == Device.PlanDefault(CategoryBox.SelectedItem as string) ? -1 : on ? 1 : 0;
+            if (setting != old) App.Db.SetPlanVisible(id, setting);
+
+            // Funktion
+            var role = Role;
+            if (role.Length == 0 && OriginalRole.Length > 0) App.Db.RemoveHub(id);
+            else if (role.Length > 0)
             {
-                if (r.HubId is not long hub || !_hubSlots.TryGetValue(hub, out var sl)) continue;
-                var s = sl.FirstOrDefault(x => x.SlotType == r.SlotType && x.Number == r.Number);
-                if (s == null) continue;
-                var port = (r.PortBox?.Text ?? r.OwnPort).Trim();
-                if (r.Outgoing) { s.SourceDeviceId = id; s.SourcePort = port; }
-                else { s.TargetDeviceId = id; s.TargetPort = port; }
-                changedHubs.Add(hub);
+                int.TryParse(_hubCount1.Text.Trim(), out var n1);
+                int.TryParse(_hubCount2.Text.Trim(), out var n2);
+                if (role != OriginalRole && OriginalRole.Length > 0) App.Db.RemoveHub(id);
+                App.Db.SetupHub(id, role, n1, n2);
             }
-            foreach (var hub in changedHubs) App.Db.SaveSlots(hub, _hubSlots[hub]);
+
+            // eigene Anschlüsse (nummerierte des Studio-Plans bleiben unberührt)
+            var keep = App.Db.GetPorts(id).Where(p => HubPorts.IsNumbered(role, p.Kind)).ToList();
+            var mine = _ports.Where(e => !HubPorts.IsNumbered(role, e.Port.Kind)).ToList();
+            foreach (var e in mine)
+            {
+                e.Port.Name = e.NameBox.Text.Trim();
+                e.Port.Signal = e.SignalBox.SelectedItem as string ?? "";
+                if (e.Port.Name.Length == 0) e.Port.Name = PortKinds.DefaultName(e.Port.Kind, e.Port.Number);
+            }
+            App.Db.SavePorts(id, keep.Concat(mine.Select(e => e.Port)).ToList());
+
+            // neu angelegte Anschlüsse an anderen Geräten
+            var peerMap = new Dictionary<long, long>();
+            foreach (var pp in _pending.Where(p => mine.Any(e => e.PeerPort == p.TempId)))
+            {
+                int next = App.Db.GetPorts(pp.DeviceId).Where(x => x.Kind == pp.Kind).Select(x => x.Number).DefaultIfEmpty(0).Max() + 1;
+                peerMap[pp.TempId] = App.Db.AddPort(new DevicePort { DeviceId = pp.DeviceId, Kind = pp.Kind, Number = next, Name = pp.Name,
+                    Signal = PortKinds.IsMidi(pp.Kind) ? PortKinds.MidiConnectors[0] : "" });
+            }
+
+            // Kabel: erst alle eigenen lösen, dann neu stecken
+            foreach (var e in mine) App.Db.Disconnect(e.Port.Id);
+            foreach (var e in mine)
+            {
+                if (e.PeerPort is not long pid) continue;
+                if (pid < 0 && !peerMap.TryGetValue(pid, out pid)) continue;
+                if (PortKinds.IsOut(e.Port.Kind)) App.Db.Connect(e.Port.Id, pid);
+                else App.Db.Connect(pid, e.Port.Id);
+            }
         }
         catch (Exception ex)
         {
-            Dlg.Show(this, "Die Anschlüsse konnten nicht gespeichert werden:\n" + ex.Message, "Anschlüsse im Studio-Plan", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dlg.Show(this, Loc.F("Die Anschlüsse konnten nicht gespeichert werden:\n{0}", ex.Message), "Anschlüsse & Studio-Plan", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

@@ -379,6 +379,8 @@ ALTER TABLE devices ADD COLUMN sold_date TEXT NOT NULL DEFAULT '';");
 
         NormalizePaths(c);
         EnsureFilesSchema(c);
+        EnsurePortsSchema(c);
+        EnsureRackSchema(c);
     }
 
     private static readonly Regex BoughtLine = new(@"^\s*Gekauft:\s*(\S+)\s*$", RegexOptions.IgnoreCase | RegexOptions.Multiline);
@@ -475,6 +477,12 @@ FROM devices d";
             RoutingRole = S(r, "routing_role"),
             RoutingColumns = (int)L(r, "routing_cols"),
             MidiChannel = S(r, "midi_channel"),
+            PlanSetting = PlanCol(r),
+            Rack19Id = NInt(r, "rack19_id"),
+            Rack19Unit = NInt(r, "rack19_u"),
+            Rack19Height = NInt(r, "rack19_h") ?? 1,
+            PowerStripId = NInt(r, "power_strip_id"),
+            PowerSocket = NInt(r, "power_socket"),
             RackRow = NInt(r, "rack_row"),
             RackPos = NInt(r, "rack_pos"),
             ForSale = L(r, "for_sale") != 0,

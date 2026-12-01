@@ -233,9 +233,13 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <!-- Anschlüsse im Studio-Plan (ab 1.29.0) -->
-                    <TextBlock Style="{StaticResource SectionHeader}" Text="Anschlüsse im Studio-Plan" />
+                    <!-- Anschlüsse & Studio-Plan (ab 1.30.0) -->
+                    <TextBlock Style="{StaticResource SectionHeader}" Text="Anschlüsse &amp; Studio-Plan" />
                     <StackPanel x:Name="ConnectionsPanel" Margin="0,0,0,10" />
+
+                    <!-- 19"-Rack & Strom (ab 1.30.0) -->
+                    <TextBlock Style="{StaticResource SectionHeader}" Text="Rack &amp; Strom" />
+                    <StackPanel x:Name="RackPanel" Margin="0,0,0,10" />
 
                     <!-- Links -->
                     <Grid>
