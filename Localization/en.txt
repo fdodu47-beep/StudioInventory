@@ -1759,3 +1759,36 @@ Kennzahl	Key figure
 Wert	Value
 {0} Eintrag	{0} entry
 {0} Einträge	{0} entries
+# --- 1.32.0 Installer und Updates
+Updates	Updates
+Version {0} ist verfügbar – installiert ist {1}.	Version {0} is available – {1} is installed.
+Der Installer wird heruntergeladen und aktualisiert das Programm. Danach startet es neu; deine Daten bleiben unverändert.	The installer is downloaded and updates the program. It then restarts; your data stays unchanged.
+Die neue Programmdatei wird neben die alte geladen und nach dem Beenden ausgetauscht. Danach startet das Programm neu; deine Daten bleiben unverändert.	The new program file is downloaded next to the old one and replaced after closing. The program then restarts; your data stays unchanged.
+Änderungen	Changes
+Keine Angaben.	No details.
+Diese Version überspringen	Skip this version
+Jetzt installieren	Install now
+Lade herunter …	Downloading …
+Lade herunter … {0} %	Downloading … {0} %
+Update wird installiert – das Programm wird beendet und startet danach neu.	Installing the update – the program closes and then restarts.
+Das Update ist fehlgeschlagen: {0}	The update failed: {0}
+Du hast die neueste Version ({0}).	You have the latest version ({0}).
+Das Repository ist nicht öffentlich erreichbar. Trage unter Einstellungen → Updates ein GitHub-Zugriffstoken ein.	The repository is not publicly reachable. Enter a GitHub access token under Settings → Updates.
+GitHub hat die Anfrage abgelehnt ({0}). Bitte das Zugriffstoken prüfen.	GitHub rejected the request ({0}). Please check the access token.
+GitHub antwortet mit Fehler {0}.	GitHub answers with error {0}.
+Unbekannte Versionsangabe „{0}“.	Unknown version "{0}".
+Zeitüberschreitung bei der Update-Prüfung.	Timeout during the update check.
+Keine Verbindung zu GitHub: {0}	No connection to GitHub: {0}
+Das Release enthält keinen Installer.	The release contains no installer.
+Das Release enthält keine Programmdatei.	The release contains no program file.
+Keine Schreibrechte im Programmordner:\n{0}	No write permission in the program folder:\n{0}
+Installiert: Version {0}  ·  {1}	Installed: version {0}  ·  {1}
+per Installer für alle Benutzer	via installer for all users
+per Installer für diesen Benutzer	via installer for this user
+einzelne Programmdatei ohne Installation	single program file without installation
+Beim Start nach Updates suchen (auf diesem Rechner)	Check for updates at start-up (on this computer)
+GitHub-Zugriffstoken (nur nötig, solange das Repository privat ist)	GitHub access token (only needed while the repository is private)
+Kein Token gespeichert. Ein „fine-grained“ Token mit Lesezugriff auf „Contents“ für dieses Repository genügt.	No token saved. A "fine-grained" token with read access to "Contents" for this repository is enough.
+Token gespeichert (verschlüsselt, nur für diesen Windows-Benutzer auf diesem Rechner).	Token saved (encrypted, only for this Windows user on this computer).
+Token gespeichert.	Token saved.
+Jetzt nach Updates suchen	Check for updates now

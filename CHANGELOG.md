@@ -13,6 +13,11 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
   unter „Programme“. Bisherige Daten im alten Standardordner (`%LOCALAPPDATA%\FUStudioInventar`) werden beim ersten Start
   verschoben. Ein in den Einstellungen gewählter Datenordner (z. B. Synology Drive) bleibt unverändert.
 - Die einzelne EXE ohne Installation gibt es weiterhin.
+- **Update-Prüfung beim Start** gegen die Releases im GitHub-Repository: Hinweis mit den Änderungen der neuen Version und
+  **Jetzt installieren** – bei einer Installation wird das neue Setup geladen und still ausgeführt (gleicher Modus), bei der
+  einzelnen EXE wird die Programmdatei nach dem Beenden ausgetauscht; danach startet das Programm neu. „Später“ oder
+  „Diese Version überspringen“. Neuer Bereich Einstellungen → **Updates**: Prüfung pro Rechner abschaltbar, „Jetzt nach
+  Updates suchen“, GitHub-Zugriffstoken (verschlüsselt; nötig, solange das Repository privat ist).
 
 ## 1.31.1 – 02.12.2026
 - **Gerätekatalog (Listenansicht):** Die Spalten stehen jetzt in allen Zeilen bündig. Bisher richtete sich die Breite der

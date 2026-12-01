@@ -63,7 +63,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
-- [x] Windows installer (all users or only the signed-in user) with Start menu entry, desktop shortcut, update and uninstall; data per user in the AppData folder (1.32.0)
+- [x] Windows installer (all users or only the signed-in user) with Start menu entry, desktop shortcut, update and uninstall; data per user in the AppData folder; update check at start-up with direct installation (1.32.0)
 - [x] PDF / print on all overview pages: new for Eurorack, software list, sales list, files and statistics; menu item "Statistics" (1.31.0)
 - [x] Connections per device (audio, MIDI, USB) wired from connection to connection, "Show in studio plan", USB hub function, new patchbay view (inputs at the top, outputs at the bottom) with connection numbers in the view and PDF; racks & power: 19" racks, power strips, rack overview (1.30.0); strips freely placeable (1.30.1)
 - [x] Complete signal path through the patchbay in the device editor and in "Where is …?" (1.29.1)

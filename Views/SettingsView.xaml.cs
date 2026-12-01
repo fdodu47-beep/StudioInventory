@@ -62,6 +62,7 @@ public partial class SettingsView : UserControl
 
         UpdateKeyState();
         UpdateReverbState();
+        BuildUpdatePanel();
         _ready = true;
     }
 

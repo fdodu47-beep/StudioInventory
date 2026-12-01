@@ -1704,3 +1704,36 @@ Kennzahl	Indicateur
 Wert	Valeur
 {0} Eintrag	{0} entrée
 {0} Einträge	{0} entrées
+# --- 1.32.0 Installer und Updates
+Updates	Mises à jour
+Version {0} ist verfügbar – installiert ist {1}.	La version {0} est disponible – {1} est installée.
+Der Installer wird heruntergeladen und aktualisiert das Programm. Danach startet es neu; deine Daten bleiben unverändert.	L'installateur est téléchargé et met à jour le programme. Ensuite il redémarre ; tes données restent inchangées.
+Die neue Programmdatei wird neben die alte geladen und nach dem Beenden ausgetauscht. Danach startet das Programm neu; deine Daten bleiben unverändert.	Le nouveau fichier programme est téléchargé à côté de l'ancien et remplacé après la fermeture. Ensuite le programme redémarre ; tes données restent inchangées.
+Änderungen	Changements
+Keine Angaben.	Aucune indication.
+Diese Version überspringen	Ignorer cette version
+Jetzt installieren	Installer maintenant
+Lade herunter …	Téléchargement …
+Lade herunter … {0} %	Téléchargement … {0} %
+Update wird installiert – das Programm wird beendet und startet danach neu.	Installation de la mise à jour – le programme se ferme puis redémarre.
+Das Update ist fehlgeschlagen: {0}	La mise à jour a échoué : {0}
+Du hast die neueste Version ({0}).	Tu as la dernière version ({0}).
+Das Repository ist nicht öffentlich erreichbar. Trage unter Einstellungen → Updates ein GitHub-Zugriffstoken ein.	Le dépôt n'est pas accessible publiquement. Saisis un jeton d'accès GitHub sous Paramètres → Mises à jour.
+GitHub hat die Anfrage abgelehnt ({0}). Bitte das Zugriffstoken prüfen.	GitHub a refusé la requête ({0}). Vérifie le jeton d'accès.
+GitHub antwortet mit Fehler {0}.	GitHub répond avec l'erreur {0}.
+Unbekannte Versionsangabe „{0}“.	Version inconnue « {0} ».
+Zeitüberschreitung bei der Update-Prüfung.	Délai dépassé lors de la vérification des mises à jour.
+Keine Verbindung zu GitHub: {0}	Pas de connexion à GitHub : {0}
+Das Release enthält keinen Installer.	La version ne contient pas d'installateur.
+Das Release enthält keine Programmdatei.	La version ne contient pas de fichier programme.
+Keine Schreibrechte im Programmordner:\n{0}	Pas de droits d'écriture dans le dossier du programme :\n{0}
+Installiert: Version {0}  ·  {1}	Installé : version {0}  ·  {1}
+per Installer für alle Benutzer	par l'installateur pour tous les utilisateurs
+per Installer für diesen Benutzer	par l'installateur pour cet utilisateur
+einzelne Programmdatei ohne Installation	fichier programme unique sans installation
+Beim Start nach Updates suchen (auf diesem Rechner)	Rechercher des mises à jour au démarrage (sur cet ordinateur)
+GitHub-Zugriffstoken (nur nötig, solange das Repository privat ist)	Jeton d'accès GitHub (nécessaire tant que le dépôt est privé)
+Kein Token gespeichert. Ein „fine-grained“ Token mit Lesezugriff auf „Contents“ für dieses Repository genügt.	Aucun jeton enregistré. Un jeton « fine-grained » avec accès en lecture à « Contents » pour ce dépôt suffit.
+Token gespeichert (verschlüsselt, nur für diesen Windows-Benutzer auf diesem Rechner).	Jeton enregistré (chiffré, uniquement pour cet utilisateur Windows sur cet ordinateur).
+Token gespeichert.	Jeton enregistré.
+Jetzt nach Updates suchen	Rechercher des mises à jour maintenant

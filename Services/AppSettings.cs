@@ -68,6 +68,27 @@ public static class AppSettings
 
     public static bool HasReverbToken => !string.IsNullOrWhiteSpace(ReverbToken);
 
+    /// <summary>GitHub-Zugriffstoken für die Update-Prüfung (nur nötig, solange das Repository privat ist; verschlüsselt).</summary>
+    public static string GitHubToken
+    {
+        get => ReadSecret("github_token");
+        set => WriteSecret("github_token", value);
+    }
+
+    /// <summary>Beim Start nach Updates suchen (pro Rechner, Standard: ja).</summary>
+    public static bool UpdateCheck
+    {
+        get => App.Db.GetMeta(MachineKey("update_check")) != "0";
+        set => App.Db.SetMeta(MachineKey("update_check"), value ? "1" : "0");
+    }
+
+    /// <summary>Übersprungene Version (kein Hinweis beim Start, bis eine neuere erscheint).</summary>
+    public static string SkippedVersion
+    {
+        get => App.Db.GetMeta(MachineKey("update_skip")) ?? "";
+        set => App.Db.SetMeta(MachineKey("update_skip"), value ?? "");
+    }
+
     public static bool HasApiKey => !string.IsNullOrWhiteSpace(ApiKey);
 
     public static string Model

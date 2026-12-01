@@ -64,7 +64,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
-- [x] Windows-Installer (alle Benutzer oder nur der angemeldete Benutzer) mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation; Daten je Benutzer im AppData-Ordner (1.32.0)
+- [x] Windows-Installer (alle Benutzer oder nur der angemeldete Benutzer) mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation; Daten je Benutzer im AppData-Ordner; Update-Prüfung beim Start mit direkter Installation (1.32.0)
 - [x] PDF / Drucken auf allen Übersichtsseiten: neu Eurorack, Software-Liste, Verkaufsliste, Dateien und Statistik; Menüpunkt „Statistik“ (1.31.0)
 - [x] Anschlüsse je Gerät (Audio, MIDI, USB) mit Verbindungen von Anschluss zu Anschluss, „Im Studio-Plan anzeigen“, Funktion USB-Hub, neue Patchbay-Darstellung (oben Eingänge, unten Ausgänge) mit Anschlussnummern in Ansicht und PDF; Racks & Strom: 19"-Racks, Steckdosenleisten, Rack-Übersicht (1.30.0); Leisten frei platzierbar (1.30.1)
 - [x] Durchgehender Signalweg über die Patchbay im Geräte-Editor und bei „Wo hängt …?“ (1.29.1)

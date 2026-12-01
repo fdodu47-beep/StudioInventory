@@ -1704,3 +1704,36 @@ Kennzahl	Kerncijfer
 Wert	Waarde
 {0} Eintrag	{0} item
 {0} Einträge	{0} items
+# --- 1.32.0 Installer und Updates
+Updates	Updates
+Version {0} ist verfügbar – installiert ist {1}.	Versie {0} is beschikbaar – {1} is geïnstalleerd.
+Der Installer wird heruntergeladen und aktualisiert das Programm. Danach startet es neu; deine Daten bleiben unverändert.	Het installatieprogramma wordt gedownload en werkt het programma bij. Daarna start het opnieuw; je gegevens blijven ongewijzigd.
+Die neue Programmdatei wird neben die alte geladen und nach dem Beenden ausgetauscht. Danach startet das Programm neu; deine Daten bleiben unverändert.	Het nieuwe programmabestand wordt naast het oude gedownload en na het afsluiten vervangen. Daarna start het programma opnieuw; je gegevens blijven ongewijzigd.
+Änderungen	Wijzigingen
+Keine Angaben.	Geen gegevens.
+Diese Version überspringen	Deze versie overslaan
+Jetzt installieren	Nu installeren
+Lade herunter …	Downloaden …
+Lade herunter … {0} %	Downloaden … {0} %
+Update wird installiert – das Programm wird beendet und startet danach neu.	Update wordt geïnstalleerd – het programma wordt afgesloten en start daarna opnieuw.
+Das Update ist fehlgeschlagen: {0}	De update is mislukt: {0}
+Du hast die neueste Version ({0}).	Je hebt de nieuwste versie ({0}).
+Das Repository ist nicht öffentlich erreichbar. Trage unter Einstellungen → Updates ein GitHub-Zugriffstoken ein.	De repository is niet openbaar bereikbaar. Voer onder Instellingen → Updates een GitHub-toegangstoken in.
+GitHub hat die Anfrage abgelehnt ({0}). Bitte das Zugriffstoken prüfen.	GitHub heeft het verzoek geweigerd ({0}). Controleer het toegangstoken.
+GitHub antwortet mit Fehler {0}.	GitHub antwoordt met fout {0}.
+Unbekannte Versionsangabe „{0}“.	Onbekende versie ‘{0}’.
+Zeitüberschreitung bei der Update-Prüfung.	Time-out bij de updatecontrole.
+Keine Verbindung zu GitHub: {0}	Geen verbinding met GitHub: {0}
+Das Release enthält keinen Installer.	De release bevat geen installatieprogramma.
+Das Release enthält keine Programmdatei.	De release bevat geen programmabestand.
+Keine Schreibrechte im Programmordner:\n{0}	Geen schrijfrechten in de programmamap:\n{0}
+Installiert: Version {0}  ·  {1}	Geïnstalleerd: versie {0}  ·  {1}
+per Installer für alle Benutzer	via installatieprogramma voor alle gebruikers
+per Installer für diesen Benutzer	via installatieprogramma voor deze gebruiker
+einzelne Programmdatei ohne Installation	los programmabestand zonder installatie
+Beim Start nach Updates suchen (auf diesem Rechner)	Bij het starten naar updates zoeken (op deze computer)
+GitHub-Zugriffstoken (nur nötig, solange das Repository privat ist)	GitHub-toegangstoken (alleen nodig zolang de repository privé is)
+Kein Token gespeichert. Ein „fine-grained“ Token mit Lesezugriff auf „Contents“ für dieses Repository genügt.	Geen token opgeslagen. Een ‘fine-grained’ token met leestoegang tot ‘Contents’ voor deze repository volstaat.
+Token gespeichert (verschlüsselt, nur für diesen Windows-Benutzer auf diesem Rechner).	Token opgeslagen (versleuteld, alleen voor deze Windows-gebruiker op deze computer).
+Token gespeichert.	Token opgeslagen.
+Jetzt nach Updates suchen	Nu naar updates zoeken

@@ -38,6 +38,8 @@ public partial class MainWindow : Window
         SkinManager.Changed += OnSkinChanged;
         Closed += (_, _) => SkinManager.Changed -= OnSkinChanged;
         Loaded += (_, _) => OnSkinChanged();
+        // Update-Prüfung gegen die GitHub-Releases (ab 1.32.0)
+        Loaded += (_, _) => UpdateWindow.CheckOnStartup(this);
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == System.Windows.Input.Key.K && (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Control) != 0)
