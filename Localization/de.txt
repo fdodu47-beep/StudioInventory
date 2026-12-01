@@ -1572,3 +1572,125 @@ Die Anschlüsse konnten nicht gespeichert werden:\n{0}	Die Anschlüsse konnten n
 Patchbay-Punkt getrennt – oben und unten sind nicht verbunden	Patchbay-Punkt getrennt – oben und unten sind nicht verbunden
 Weiter:	Weiter:
 Kommt von:	Kommt von:
+# --- 1.30.0 Anschlüsse je Gerät, USB-Hub, Racks & Strom
+Anschlüsse & Studio-Plan	Anschlüsse & Studio-Plan
+Rack & Strom	Rack & Strom
+Racks & Strom	Racks & Strom
+Im Studio-Plan anzeigen	Im Studio-Plan anzeigen
+Funktion	Funktion
+Normales Gerät	Normales Gerät
+USB-Hub	USB-Hub
+Audio-Ausgänge	Audio-Ausgänge
+Audio-Eingänge	Audio-Eingänge
+MIDI-Ausgänge (Out / Thru)	MIDI-Ausgänge (Out / Thru)
+USB-Anschluss des Geräts	USB-Anschluss des Geräts
+USB-Ports (Hub / Rechner)	USB-Ports (Hub / Rechner)
+USB-Ports	USB-Ports
+Upstream (zum Rechner)	Upstream (zum Rechner)
+Upstream-Anschlüsse (zum Rechner)	Upstream-Anschlüsse (zum Rechner)
+Angeschlossenes Gerät (USB)	Angeschlossenes Gerät (USB)
+Rechner / übergeordneter Hub	Rechner / übergeordneter Hub
+Verbunden mit	Verbunden mit
+Verbunden mit (Gerät · USB)	Verbunden mit (Gerät · USB)
+Lege die Buchsen des Geräts an und wähle, womit sie verbunden sind. Dasselbe Kabel erscheint beim anderen Gerät und im Studio-Plan.	Lege die Buchsen des Geräts an und wähle, womit sie verbunden sind. Dasselbe Kabel erscheint beim anderen Gerät und im Studio-Plan.
+Die Belegung der nummerierten Anschlüsse bearbeitest du im Studio-Plan. Weitere Anschlüsse (z. B. MIDI am Mischpult) lassen sich unten ergänzen.	Die Belegung der nummerierten Anschlüsse bearbeitest du im Studio-Plan. Weitere Anschlüsse (z. B. MIDI am Mischpult) lassen sich unten ergänzen.
+Punkte (je oben Eingang, unten Ausgang)	Punkte (je oben Eingang, unten Ausgang)
+Ausgänge (Main, Aux …)	Ausgänge (Main, Aux …)
+Stereo-Paar L/R	Stereo-Paar L/R
+mehrere …	mehrere …
+Mehrere Anschlüsse	Mehrere Anschlüsse
+Wie viele? Sie werden fortlaufend nummeriert.	Wie viele? Sie werden fortlaufend nummeriert.
+USB-Port	USB-Port
+Bezeichnung, z. B. Out L	Bezeichnung, z. B. Out L
+Anschluss entfernen	Anschluss entfernen
+hier schon gewählt	hier schon gewählt
+neu	neu
+➕  Neuen Anschluss anlegen …	➕  Neuen Anschluss anlegen …
+Neuer Anschluss	Neuer Anschluss
+Bezeichnung des neuen Anschlusses an „{0}“:	Bezeichnung des neuen Anschlusses an „{0}“:
+Anzahl der Anschlüsse: bitte eine Zahl von 1 bis 256.	Anzahl der Anschlüsse: bitte eine Zahl von 1 bis 256.
+„{0}“ aus dem Studio-Plan nehmen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht.	„{0}“ aus dem Studio-Plan nehmen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht.
+Funktion von „{0}“ ändern? Nicht mehr passende Anschlüsse und ihre Kabel werden gelöscht.	Funktion von „{0}“ ändern? Nicht mehr passende Anschlüsse und ihre Kabel werden gelöscht.
+Punkt {0} oben	Punkt {0} oben
+Punkt {0} unten	Punkt {0} unten
+{0} Punkte (je oben Eingang, unten Ausgang), davon {1} belegt	{0} Punkte (je oben Eingang, unten Ausgang), davon {1} belegt
+{0} Anschlüsse, davon {1} verbunden	{0} Anschlüsse, davon {1} verbunden
+(Wishlist – Planung)	(Wishlist – Planung)
+Oben steckt die Quelle (ein Ausgang), unten das Ziel (ein Eingang). Änderungen werden sofort gespeichert.	Oben steckt die Quelle (ein Ausgang), unten das Ziel (ein Eingang). Änderungen werden sofort gespeichert.
+Quelle (Gerät · Anschluss)	Quelle (Gerät · Anschluss)
+Ziel (Gerät · Anschluss)	Ziel (Gerät · Anschluss)
+Buchse	Buchse
+Route / Kanäle / Filter	Route / Kanäle / Filter
+Änderungen werden sofort gespeichert.	Änderungen werden sofort gespeichert.
+Oben	Oben
+Unten	Unten
+Eingänge ←	Eingänge ←
+Ausgänge →	Ausgänge →
+nicht verbunden	nicht verbunden
+USB-Port →	USB-Port →
+USB ←	USB ←
+Für dieses Gerät sind noch keine Anschlüsse eingetragen. Im Geräte-Editor unter „Anschlüsse & Studio-Plan“ anlegen.	Für dieses Gerät sind noch keine Anschlüsse eingetragen. Im Geräte-Editor unter „Anschlüsse & Studio-Plan“ anlegen.
+Ausgeblendete Geräte (z. B. Eurorack-Module) fehlen hier; im Geräte-Editor lässt sich „Im Studio-Plan anzeigen“ einschalten.	Ausgeblendete Geräte (z. B. Eurorack-Module) fehlen hier; im Geräte-Editor lässt sich „Im Studio-Plan anzeigen“ einschalten.
+MIDI-Kanäle gespeichert.	MIDI-Kanäle gespeichert.
+Jeder Punkt hat oben einen Eingang (Quelle) und unten einen Ausgang (Ziel). Eine Patchbay mit 48 Buchsen je Seite hat 24 Punkte.	Jeder Punkt hat oben einen Eingang (Quelle) und unten einen Ausgang (Ziel). Eine Patchbay mit 48 Buchsen je Seite hat 24 Punkte.
+Pro USB-Port das angeschlossene Gerät; der Upstream-Anschluss führt zum Rechner oder zu einem übergeordneten Hub.	Pro USB-Port das angeschlossene Gerät; der Upstream-Anschluss führt zum Rechner oder zu einem übergeordneten Hub.
+{0} belegte oder beschriftete Anschlüsse fallen durch die kleinere Anzahl weg. Trotzdem übernehmen?	{0} belegte oder beschriftete Anschlüsse fallen durch die kleinere Anzahl weg. Trotzdem übernehmen?
+„{0}“ aus dem Studio-Plan entfernen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht – das Gerät selbst bleibt erhalten.	„{0}“ aus dem Studio-Plan entfernen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht – das Gerät selbst bleibt erhalten.
+19"-Rack	19"-Rack
+ab HE (oben = 1)	ab HE (oben = 1)
+Höhe (HE)	Höhe (HE)
+Steckdosenleiste	Steckdosenleiste
+Steckdose	Steckdose
+Noch keine Racks oder Steckdosenleisten angelegt. Das geht im Studio-Plan unter „Racks & Strom“.	Noch keine Racks oder Steckdosenleisten angelegt. Das geht im Studio-Plan unter „Racks & Strom“.
+Auch Tischgeräte auf einem Fachboden lassen sich einem Rack zuordnen (Höhe = belegte HE).	Auch Tischgeräte auf einem Fachboden lassen sich einem Rack zuordnen (Höhe = belegte HE).
+Rack „{0}“ hat {1} HE – Position und Höhe passen nicht hinein.	Rack „{0}“ hat {1} HE – Position und Höhe passen nicht hinein.
+An dieser Stelle im Rack sitzt schon „{0}“. Trotzdem so eintragen?	An dieser Stelle im Rack sitzt schon „{0}“. Trotzdem so eintragen?
+Rack und Strom konnten nicht gespeichert werden:\n{0}	Rack und Strom konnten nicht gespeichert werden:\n{0}
+Rack anlegen	Rack anlegen
+Rack bearbeiten	Rack bearbeiten
+Steckdosenleiste anlegen	Steckdosenleiste anlegen
+Steckdosenleiste bearbeiten	Steckdosenleiste bearbeiten
+Lege deine 19"-Racks (mit Anzahl der Höheneinheiten) und Steckdosenleisten an. Danach ordnest du Geräte per Klick auf eine freie HE bzw. Steckdose zu – oder im Geräte-Editor unter „Rack & Strom“.	Lege deine 19"-Racks (mit Anzahl der Höheneinheiten) und Steckdosenleisten an. Danach ordnest du Geräte per Klick auf eine freie HE bzw. Steckdose zu – oder im Geräte-Editor unter „Rack & Strom“.
+Leiste hinzufügen	Leiste hinzufügen
+Noch keine Steckdosenleiste in diesem Rack.	Noch keine Steckdosenleiste in diesem Rack.
+Steckdosenleisten ohne Rack	Steckdosenleisten ohne Rack
+Noch offen	Noch offen
+19"-Rackgeräte ohne Platz im Rack	19"-Rackgeräte ohne Platz im Rack
+Geräte im Rack ohne eingetragene Steckdose	Geräte im Rack ohne eingetragene Steckdose
+HE {0} frei – klicken, um ein Gerät einzusetzen	HE {0} frei – klicken, um ein Gerät einzusetzen
+HE {0}	HE {0}
+Überschneidet sich mit einem anderen Eintrag	Überschneidet sich mit einem anderen Eintrag
+Klicken: Gerät öffnen  ·  Rechtsklick: aus dem Rack nehmen	Klicken: Gerät öffnen  ·  Rechtsklick: aus dem Rack nehmen
+„{0}“ aus dem Rack nehmen?	„{0}“ aus dem Rack nehmen?
+Steckdosenleiste – klicken zum Bearbeiten	Steckdosenleiste – klicken zum Bearbeiten
+{0} von {1} belegt	{0} von {1} belegt
+Klicken: Gerät einstecken	Klicken: Gerät einstecken
+Klicken: anderes Gerät einstecken  ·  Rechtsklick: Stecker ziehen	Klicken: anderes Gerät einstecken  ·  Rechtsklick: Stecker ziehen
+Stecker von „{0}“ ziehen?	Stecker von „{0}“ ziehen?
+Gerät in {0}, HE {1} einsetzen	Gerät in {0}, HE {1} einsetzen
+Höhe im Rack	Höhe im Rack
+Wie viele Höheneinheiten belegt „{0}“?	Wie viele Höheneinheiten belegt „{0}“?
+Ab HE {0} ist nicht genug Platz für {1} HE.	Ab HE {0} ist nicht genug Platz für {1} HE.
+Gerät an {0}, Steckdose {1}	Gerät an {0}, Steckdose {1}
+Höheneinheiten (HE)	Höheneinheiten (HE)
+Rack {0}	Rack {0}
+Leiste {0}	Leiste {0}
+Bitte eine Anzahl Höheneinheiten von 1 bis 60 angeben.	Bitte eine Anzahl Höheneinheiten von 1 bis 60 angeben.
+Rack „{0}“ löschen? Die Geräte und Steckdosenleisten bleiben erhalten, nur ohne Rack.	Rack „{0}“ löschen? Die Geräte und Steckdosenleisten bleiben erhalten, nur ohne Rack.
+Anzahl Steckdosen	Anzahl Steckdosen
+Rack (noch keins angelegt – leer lassen)	Rack (noch keins angelegt – leer lassen)
+Rack (leer = ohne; vorhanden: {0})	Rack (leer = ohne; vorhanden: {0})
+Höheneinheit im Rack (leer = hinten oder seitlich montiert)	Höheneinheit im Rack (leer = hinten oder seitlich montiert)
+Bitte eine Anzahl Steckdosen von 1 bis 48 angeben.	Bitte eine Anzahl Steckdosen von 1 bis 48 angeben.
+Kein Rack mit dem Namen „{0}“ gefunden.	Kein Rack mit dem Namen „{0}“ gefunden.
+Rack „{0}“ hat {1} HE.	Rack „{0}“ hat {1} HE.
+Steckdosenleiste „{0}“ löschen? Die Zuordnung der Geräte zu ihren Steckdosen entfällt.	Steckdosenleiste „{0}“ löschen? Die Zuordnung der Geräte zu ihren Steckdosen entfällt.
+Belegung	Belegung
+HE	HE
+Strom (Leiste · Dose)	Strom (Leiste · Dose)
+Dose	Dose
+Rack	Rack
+Frontansicht (oben Quelle · unten Ziel)	Frontansicht (oben Quelle · unten Ziel)
+Punkt	Punkt
+Line mono	Line mono
+CV / Gate	CV / Gate

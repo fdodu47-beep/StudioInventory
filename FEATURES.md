@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 29.11.2026 · Version 1.29.1 · English version: `FEATURES.en.md`
+Stand: 01.12.2026 · Version 1.30.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -18,7 +18,8 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Seriennummer, Kauf & Garantie** | Seriennummer, Kaufdatum, Händler, Preis, Garantie (aus Kaufdatum berechenbar) und Kaufbelege je Gerät. |
 | **Wishlist** | Wunschgeräte mit Zielpreis und Händler-Link; mit einem Klick als gekauft ins Inventar übernehmen. |
 | **Eurorack** | Gehäuse in echter Breite (z. B. 2 × 140 HP), Module per Drag & Drop verschieben – auch zwischen Gehäusen und in das virtuelle Rack „Nicht eingebaut“. |
-| **Studio-Plan** | Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router, Verbindungssuche („Wo hängt …?“) und Belegung der MIDI-Kanäle; als PDF. Anschlüsse (Audio-Ein-/Ausgänge, MIDI-In/-Out, MIDI-Kanal) lassen sich auch direkt im Geräte-Editor auswählen; der durchgehende Signalweg über die Patchbay wird angezeigt (z. B. Out L → Patchbay 5 → Mischpult K5). |
+| **Studio-Plan** | Verkabelung von Anschluss zu Anschluss: jedes Gerät hat eigene Audio-Ein-/Ausgänge, MIDI Out/Thru/In und USB, im Geräte-Editor angelegt und verbunden; pro Gerät ein-/ausblendbar (Eurorack-Module standardmäßig aus). Patchbay (Punkte mit oben Eingang, unten Ausgang, Frontansicht in zwei Reihen), Mischpult, Audio-Interface, MIDI-Router und USB-Hub mit nummerierten Anschlüssen; durchgehender Signalweg (z. B. Out 1 → PX3000 Punkt 1 → RX1202FX K1), „Wo hängt …?“, MIDI-Kanäle; alles als PDF. |
+| **Racks & Strom** | 19"-Racks mit Höheneinheiten und Steckdosenleisten; Geräte per Klick in HE einsetzen und an Steckdosen hängen oder im Geräte-Editor zuordnen; Rack-Übersicht, offene Punkte und PDF. |
 | **Wartung & Pflege** | Einträge wie Saitenwechsel, Setup oder Reinigung mit Kosten; Erinnerungen in Monaten pro Gerät, allgemeine Saitenwechsel-Erinnerung; Übersicht „Fällige Wartung“. |
 | **Verkaufsliste** | Geräte zum Verkauf mit Preisvorschlag (Reverb-Median), Anzeigentext für Kleinanzeigen (optional per KI formuliert), Verkauf mit Erlös und Datum, Historie. |
 
@@ -52,7 +53,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Hersteller-Recherche** | Findet Produktseite, Handbuch-PDFs, Software-/Firmware-Downloads und YouTube-Videos; Links werden geprüft, Handbücher landen direkt in Manuals. |
 | **Kleinanzeigen-Suche** | Deutschlandweite Suche auf kleinanzeigen.de für Wishlist, Gerätedetails und Verkauf. |
 | **Statistik** | Gesamtwert, geschätzter Marktwert, Wert nach Kategorie, Geräte nach Hersteller. |
-| **PDF-Berichte** | Gerätedatenblatt, Inventarliste, Wishlist, Studio-Plan, MIDI-Kanäle, Versicherungsliste (mit Fotos, Zeitwerten, Zwischensummen), Software-Checkliste – mit Vorschau, direkt als PDF speichern oder drucken. |
+| **PDF-Berichte** | Gerätedatenblatt, Inventarliste, Wishlist, Studio-Plan, Racks & Strom, MIDI-Kanäle, Versicherungsliste (mit Fotos, Zeitwerten, Zwischensummen), Software-Checkliste – mit Vorschau, direkt als PDF speichern oder drucken. |
 | **CSV-Export** | Inventar als CSV für Excel. |
 
 ## Daten, Sicherheit & Oberfläche

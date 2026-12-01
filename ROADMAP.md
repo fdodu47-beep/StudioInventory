@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 29.11.2026 · aktuelle Version: 1.29.1 · English version: `ROADMAP.en.md`
+Stand: 01.12.2026 · aktuelle Version: 1.30.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -59,7 +59,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 - [ ] **Garantie-Ablauf-Hinweis:** Übersicht zeigt Geräte, deren Garantie in den nächsten 2–3 Monaten endet.
 - [ ] **Volltextsuche in Handbüchern:** z. B. „Clock Divider“ oder „SysEx Dump“ über alle Manuals suchen.
-- [ ] **Netzteile & Strom:** welches Netzteil gehört zu welchem Gerät (Volt, Ampere, Polarität); Steckdosenplan.
+- [ ] **Netzteile:** welches Netzteil gehört zu welchem Gerät (Volt, Ampere, Polarität). (Steckdosenplan: erledigt in 1.30.0)
 - [ ] **Kabel-Inventar:** Anzahl, Typ und Länge; Abgleich mit dem Studio-Plan („Was brauche ich für dieses Setup?“).
 - [ ] **Setups speichern:** Patchbay-/Routing-Zustände unter Namen sichern und wieder abrufen.
 - [ ] **QR-Etiketten:** Aufkleber pro Gerät drucken; Scan öffnet das Datenblatt.
@@ -67,6 +67,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Anschlüsse je Gerät (Audio, MIDI, USB) mit Verbindungen von Anschluss zu Anschluss, „Im Studio-Plan anzeigen“, Funktion USB-Hub, neue Patchbay-Darstellung (oben Eingänge, unten Ausgänge) mit Anschlussnummern in Ansicht und PDF; Racks & Strom: 19"-Racks, Steckdosenleisten, Rack-Übersicht (1.30.0)
 - [x] Durchgehender Signalweg über die Patchbay im Geräte-Editor und bei „Wo hängt …?“ (1.29.1)
 - [x] Anschlüsse im Geräte-Editor: Audio-Ein-/Ausgänge, MIDI-In/-Out und MIDI-Kanal mit den Geräten des Studio-Plans verbinden (1.29.0)
 - [x] Oberfläche überarbeitet: gruppierte, einklappbare Seitenleiste, globale Suche (Strg+K), Katalog mit Spaltensortierung und Mehrfachauswahl, Sprungleiste, gebündelte Hinweise, Kurzmeldungen, Darstellungsgröße; Skins: eigene Skins mit Editor, Akzentfarbe, automatisch hell/dunkel, Dekor, Schrift, Hoher Kontrast, Studioname/Logo, PDF-Farben; Sprach- und Hilfedateien im Ordner Localization mit Erhalt eigener Änderungen (1.28.0)

@@ -40,6 +40,7 @@ public partial class EditDeviceWindow
     private TextBox _midiChannelBox, _hubCount1, _hubCount2;
     private StackPanel _portsHost, _hubPanel;
     private readonly Dictionary<string, StackPanel> _groups = new();
+    private readonly Dictionary<string, FrameworkElement> _groupHeads = new();
     private bool _connLoading;
 
     private long OwnId => _existing?.Device.Id ?? 0;
@@ -161,6 +162,13 @@ public partial class EditDeviceWindow
         bool on = _planBox.IsChecked == true;
         _hubPanel.Visibility = on && Role.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         _portsHost.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        // nummerierte Anschlüsse eines Studio-Plan-Geräts werden im Studio-Plan bearbeitet
+        foreach (var (kind, panel) in _groups)
+        {
+            var vis = HubPorts.IsNumbered(Role, kind) ? Visibility.Collapsed : Visibility.Visible;
+            panel.Visibility = vis;
+            if (_groupHeads.TryGetValue(kind, out var h)) h.Visibility = vis;
+        }
     }
 
     private StackPanel Group(string kind)
@@ -223,6 +231,7 @@ public partial class EditDeviceWindow
                 break;
         }
         head.Children.Add(adds);
+        _groupHeads[kind] = head;
         _portsHost.Children.Add(head);
         _portsHost.Children.Add(panel);
         return panel;

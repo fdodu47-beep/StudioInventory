@@ -1534,3 +1534,125 @@ Die Anschlüsse konnten nicht gespeichert werden:\n{0}	Les connexions n'ont pas 
 Patchbay-Punkt getrennt – oben und unten sind nicht verbunden	Point de patchbay séparé – haut et bas ne sont pas reliés
 Weiter:	Continue vers :
 Kommt von:	Provient de :
+# --- 1.30.0 Anschlüsse je Gerät, USB-Hub, Racks & Strom
+Anschlüsse & Studio-Plan	Connexions & plan du studio
+Rack & Strom	Rack & alimentation
+Racks & Strom	Racks & alimentation
+Im Studio-Plan anzeigen	Afficher dans le plan du studio
+Funktion	Fonction
+Normales Gerät	Appareil normal
+USB-Hub	Hub USB
+Audio-Ausgänge	Sorties audio
+Audio-Eingänge	Entrées audio
+MIDI-Ausgänge (Out / Thru)	Sorties MIDI (Out / Thru)
+USB-Anschluss des Geräts	Prise USB de l'appareil
+USB-Ports (Hub / Rechner)	Ports USB (hub / ordinateur)
+USB-Ports	Ports USB
+Upstream (zum Rechner)	Upstream (vers l'ordinateur)
+Upstream-Anschlüsse (zum Rechner)	Ports upstream (vers l'ordinateur)
+Angeschlossenes Gerät (USB)	Appareil branché (USB)
+Rechner / übergeordneter Hub	Ordinateur / hub parent
+Verbunden mit	Relié à
+Verbunden mit (Gerät · USB)	Relié à (appareil · USB)
+Lege die Buchsen des Geräts an und wähle, womit sie verbunden sind. Dasselbe Kabel erscheint beim anderen Gerät und im Studio-Plan.	Crée les prises de l'appareil et choisis à quoi elles sont reliées. Le même câble apparaît pour l'autre appareil et dans le plan du studio.
+Die Belegung der nummerierten Anschlüsse bearbeitest du im Studio-Plan. Weitere Anschlüsse (z. B. MIDI am Mischpult) lassen sich unten ergänzen.	Tu modifies l'affectation des connexions numérotées dans le plan du studio. D'autres connexions (p. ex. MIDI sur la console) peuvent être ajoutées ci-dessous.
+Punkte (je oben Eingang, unten Ausgang)	Points (entrée en haut, sortie en bas)
+Ausgänge (Main, Aux …)	Sorties (Main, Aux …)
+Stereo-Paar L/R	Paire stéréo L/R
+mehrere …	plusieurs …
+Mehrere Anschlüsse	Plusieurs connexions
+Wie viele? Sie werden fortlaufend nummeriert.	Combien ? Elles sont numérotées à la suite.
+USB-Port	Port USB
+Bezeichnung, z. B. Out L	Désignation, p. ex. Out L
+Anschluss entfernen	Supprimer la connexion
+hier schon gewählt	déjà choisi ici
+neu	nouveau
+➕  Neuen Anschluss anlegen …	➕  Créer une nouvelle connexion …
+Neuer Anschluss	Nouvelle connexion
+Bezeichnung des neuen Anschlusses an „{0}“:	Désignation de la nouvelle connexion sur « {0} » :
+Anzahl der Anschlüsse: bitte eine Zahl von 1 bis 256.	Nombre de connexions : indique un nombre de 1 à 256.
+„{0}“ aus dem Studio-Plan nehmen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht.	Retirer « {0} » du plan du studio ? Les connexions numérotées et leurs câbles seront supprimés.
+Funktion von „{0}“ ändern? Nicht mehr passende Anschlüsse und ihre Kabel werden gelöscht.	Changer la fonction de « {0} » ? Les connexions qui ne conviennent plus et leurs câbles seront supprimés.
+Punkt {0} oben	Point {0} haut
+Punkt {0} unten	Point {0} bas
+{0} Punkte (je oben Eingang, unten Ausgang), davon {1} belegt	{0} points (entrée en haut, sortie en bas), dont {1} occupés
+{0} Anschlüsse, davon {1} verbunden	{0} connexions, dont {1} reliées
+(Wishlist – Planung)	(liste d'envies – planification)
+Oben steckt die Quelle (ein Ausgang), unten das Ziel (ein Eingang). Änderungen werden sofort gespeichert.	En haut se branche la source (une sortie), en bas la destination (une entrée). Les changements sont enregistrés immédiatement.
+Quelle (Gerät · Anschluss)	Source (appareil · connexion)
+Ziel (Gerät · Anschluss)	Destination (appareil · connexion)
+Buchse	Prise
+Route / Kanäle / Filter	Route / canaux / filtre
+Änderungen werden sofort gespeichert.	Les changements sont enregistrés immédiatement.
+Oben	Haut
+Unten	Bas
+Eingänge ←	Entrées ←
+Ausgänge →	Sorties →
+nicht verbunden	non relié
+USB-Port →	Port USB →
+USB ←	USB ←
+Für dieses Gerät sind noch keine Anschlüsse eingetragen. Im Geräte-Editor unter „Anschlüsse & Studio-Plan“ anlegen.	Aucune connexion n'est encore saisie pour cet appareil. Crée-les dans l'éditeur d'appareil sous « Connexions & plan du studio ».
+Ausgeblendete Geräte (z. B. Eurorack-Module) fehlen hier; im Geräte-Editor lässt sich „Im Studio-Plan anzeigen“ einschalten.	Les appareils masqués (p. ex. modules Eurorack) n'apparaissent pas ici ; « Afficher dans le plan du studio » s'active dans l'éditeur d'appareil.
+MIDI-Kanäle gespeichert.	Canaux MIDI enregistrés.
+Jeder Punkt hat oben einen Eingang (Quelle) und unten einen Ausgang (Ziel). Eine Patchbay mit 48 Buchsen je Seite hat 24 Punkte.	Chaque point a une entrée en haut (source) et une sortie en bas (destination). Une patchbay avec 48 prises par face a 24 points.
+Pro USB-Port das angeschlossene Gerät; der Upstream-Anschluss führt zum Rechner oder zu einem übergeordneten Hub.	Pour chaque port USB l'appareil branché ; le port upstream mène à l'ordinateur ou à un hub parent.
+{0} belegte oder beschriftete Anschlüsse fallen durch die kleinere Anzahl weg. Trotzdem übernehmen?	{0} connexions occupées ou nommées disparaissent avec le nombre réduit. Appliquer quand même ?
+„{0}“ aus dem Studio-Plan entfernen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht – das Gerät selbst bleibt erhalten.	Retirer « {0} » du plan du studio ? Les connexions numérotées et leurs câbles seront supprimés – l'appareil lui-même est conservé.
+19"-Rack	Rack 19"
+ab HE (oben = 1)	à partir de U (haut = 1)
+Höhe (HE)	Hauteur (U)
+Steckdosenleiste	Multiprise
+Steckdose	Prise
+Noch keine Racks oder Steckdosenleisten angelegt. Das geht im Studio-Plan unter „Racks & Strom“.	Aucun rack ni multiprise créé. Cela se fait dans le plan du studio sous « Racks & alimentation ».
+Auch Tischgeräte auf einem Fachboden lassen sich einem Rack zuordnen (Höhe = belegte HE).	Les appareils de table sur une tablette peuvent aussi être affectés à un rack (hauteur = U occupées).
+Rack „{0}“ hat {1} HE – Position und Höhe passen nicht hinein.	Le rack « {0} » a {1} U – la position et la hauteur ne tiennent pas.
+An dieser Stelle im Rack sitzt schon „{0}“. Trotzdem so eintragen?	« {0} » occupe déjà cet emplacement du rack. L'enregistrer quand même ?
+Rack und Strom konnten nicht gespeichert werden:\n{0}	Le rack et l'alimentation n'ont pas pu être enregistrés :\n{0}
+Rack anlegen	Créer un rack
+Rack bearbeiten	Modifier le rack
+Steckdosenleiste anlegen	Créer une multiprise
+Steckdosenleiste bearbeiten	Modifier la multiprise
+Lege deine 19"-Racks (mit Anzahl der Höheneinheiten) und Steckdosenleisten an. Danach ordnest du Geräte per Klick auf eine freie HE bzw. Steckdose zu – oder im Geräte-Editor unter „Rack & Strom“.	Crée tes racks 19" (avec leur nombre d'unités) et tes multiprises. Ensuite, affecte les appareils en cliquant sur une U ou une prise libre – ou dans l'éditeur d'appareil sous « Rack & alimentation ».
+Leiste hinzufügen	Ajouter une multiprise
+Noch keine Steckdosenleiste in diesem Rack.	Pas encore de multiprise dans ce rack.
+Steckdosenleisten ohne Rack	Multiprises sans rack
+Noch offen	Encore à faire
+19"-Rackgeräte ohne Platz im Rack	Appareils rack 19" sans place dans un rack
+Geräte im Rack ohne eingetragene Steckdose	Appareils dans un rack sans prise attribuée
+HE {0} frei – klicken, um ein Gerät einzusetzen	U {0} libre – clique pour installer un appareil
+HE {0}	U {0}
+Überschneidet sich mit einem anderen Eintrag	Chevauche une autre entrée
+Klicken: Gerät öffnen  ·  Rechtsklick: aus dem Rack nehmen	Clic : ouvrir l'appareil  ·  clic droit : retirer du rack
+„{0}“ aus dem Rack nehmen?	Retirer « {0} » du rack ?
+Steckdosenleiste – klicken zum Bearbeiten	Multiprise – clique pour modifier
+{0} von {1} belegt	{0} sur {1} occupées
+Klicken: Gerät einstecken	Clic : brancher un appareil
+Klicken: anderes Gerät einstecken  ·  Rechtsklick: Stecker ziehen	Clic : brancher un autre appareil  ·  clic droit : débrancher
+Stecker von „{0}“ ziehen?	Débrancher « {0} » ?
+Gerät in {0}, HE {1} einsetzen	Installer un appareil dans {0}, U {1}
+Höhe im Rack	Hauteur dans le rack
+Wie viele Höheneinheiten belegt „{0}“?	Combien d'unités occupe « {0} » ?
+Ab HE {0} ist nicht genug Platz für {1} HE.	À partir de U {0}, il n'y a pas assez de place pour {1} U.
+Gerät an {0}, Steckdose {1}	Appareil sur {0}, prise {1}
+Höheneinheiten (HE)	Unités (U)
+Rack {0}	Rack {0}
+Leiste {0}	Multiprise {0}
+Bitte eine Anzahl Höheneinheiten von 1 bis 60 angeben.	Indique un nombre d'unités de 1 à 60.
+Rack „{0}“ löschen? Die Geräte und Steckdosenleisten bleiben erhalten, nur ohne Rack.	Supprimer le rack « {0} » ? Les appareils et multiprises sont conservés, simplement sans rack.
+Anzahl Steckdosen	Nombre de prises
+Rack (noch keins angelegt – leer lassen)	Rack (aucun créé – laisser vide)
+Rack (leer = ohne; vorhanden: {0})	Rack (vide = aucun ; disponibles : {0})
+Höheneinheit im Rack (leer = hinten oder seitlich montiert)	Unité dans le rack (vide = montée à l'arrière ou sur le côté)
+Bitte eine Anzahl Steckdosen von 1 bis 48 angeben.	Indique un nombre de prises de 1 à 48.
+Kein Rack mit dem Namen „{0}“ gefunden.	Aucun rack nommé « {0} » trouvé.
+Rack „{0}“ hat {1} HE.	Le rack « {0} » a {1} U.
+Steckdosenleiste „{0}“ löschen? Die Zuordnung der Geräte zu ihren Steckdosen entfällt.	Supprimer la multiprise « {0} » ? L'affectation des appareils à ses prises disparaît.
+Belegung	Affectation
+HE	U
+Strom (Leiste · Dose)	Alimentation (multiprise · prise)
+Dose	Prise
+Rack	Rack
+Frontansicht (oben Quelle · unten Ziel)	Face avant (haut source · bas destination)
+Punkt	Point
+Line mono	Line mono
+CV / Gate	CV / Gate

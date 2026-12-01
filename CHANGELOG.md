@@ -2,6 +2,24 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.30.0 – 01.12.2026
+- **Anschlüsse je Gerät:** Jedes Gerät bekommt eigene Buchsen – Audio-Ausgänge und -Eingänge (mit Art), MIDI Out/Thru und In,
+  USB. Angelegt werden sie im Geräte-Editor im neuen Abschnitt **Anschlüsse & Studio-Plan** (auch als Stereo-Paar oder
+  mehrere auf einmal). Verbindungen führen immer von Anschluss zu Anschluss (Gerät · Buchse) statt Freitext; ein Kabel wird
+  einmal gespeichert und erscheint bei beiden Geräten, im Studio-Plan, bei „Wo hängt …?“ und im PDF.
+- **Im Studio-Plan anzeigen** pro Gerät; Eurorack-Module, Software und Zubehör sind standardmäßig ausgeblendet, Modulen lassen
+  sich bei Bedarf Anschlüsse geben.
+- **Funktion** pro Gerät: normales Gerät, Patchbay, Mischpult, Audio-Interface, MIDI-Router oder neu **USB-Hub** – mit
+  nummerierten Anschlüssen, deren Anzahl im Editor oder im Studio-Plan festgelegt wird.
+- **Patchbay neu dargestellt:** Punkte mit oben Eingang und unten Ausgang, Frontansicht in zwei Reihen „Oben · Eingänge“ und
+  „Unten · Ausgänge“ mit Gerät und Anschluss; im PDF Tabelle mit Anschlussnummern und Frontansicht. Mischpult-, Interface-
+  und Router-Anschlüsse zeigen Quelle bzw. Ziel mit Anschluss und den Ursprung über die Patchbay.
+- **Racks & Strom (neuer Reiter im Studio-Plan):** 19"-Racks mit Höheneinheiten und Steckdosenleisten anlegen; Geräte per Klick
+  in eine HE einsetzen und an eine Steckdose hängen (oder im Geräte-Editor unter **Rack & Strom**); Rack-Übersicht mit
+  Belegung, offene Punkte (Rackgeräte ohne Platz, Geräte ohne Steckdose) und PDF.
+- Die bisherige Belegung wird beim ersten Start übernommen; die Patchbay mit 48 Punkten wird zu 24 Punkten, fehlende
+  Anschlussnummern werden aus Punkt bzw. Kanal abgeleitet. Die alte Tabelle bleibt unverändert in der Datenbank.
+
 ## 1.29.1 – 01.12.2026
 - **Durchgehender Signalweg über die Patchbay:** Geräte-Editor (unter jeder Verbindung) und „Wo hängt …?“ zeigen den ganzen
   Weg, z. B. „Out L → Patchbay · Punkt 5 → Mischpult · K5“ bzw. bei Eingängen, woher das Signal kommt. Erkannt wird das

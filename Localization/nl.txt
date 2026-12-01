@@ -1534,3 +1534,125 @@ Die Anschlüsse konnten nicht gespeichert werden:\n{0}	De aansluitingen konden n
 Patchbay-Punkt getrennt – oben und unten sind nicht verbunden	Patchbaypunt gescheiden – boven en onder zijn niet verbonden
 Weiter:	Gaat verder naar:
 Kommt von:	Komt van:
+# --- 1.30.0 Anschlüsse je Gerät, USB-Hub, Racks & Strom
+Anschlüsse & Studio-Plan	Aansluitingen & studioplan
+Rack & Strom	Rack & stroom
+Racks & Strom	Racks & stroom
+Im Studio-Plan anzeigen	In studioplan tonen
+Funktion	Functie
+Normales Gerät	Normaal apparaat
+USB-Hub	USB-hub
+Audio-Ausgänge	Audio-uitgangen
+Audio-Eingänge	Audio-ingangen
+MIDI-Ausgänge (Out / Thru)	MIDI-uitgangen (Out / Thru)
+USB-Anschluss des Geräts	USB-aansluiting van het apparaat
+USB-Ports (Hub / Rechner)	USB-poorten (hub / computer)
+USB-Ports	USB-poorten
+Upstream (zum Rechner)	Upstream (naar computer)
+Upstream-Anschlüsse (zum Rechner)	Upstream-aansluitingen (naar computer)
+Angeschlossenes Gerät (USB)	Aangesloten apparaat (USB)
+Rechner / übergeordneter Hub	Computer / bovenliggende hub
+Verbunden mit	Verbonden met
+Verbunden mit (Gerät · USB)	Verbonden met (apparaat · USB)
+Lege die Buchsen des Geräts an und wähle, womit sie verbunden sind. Dasselbe Kabel erscheint beim anderen Gerät und im Studio-Plan.	Leg de bussen van het apparaat aan en kies waarmee ze verbonden zijn. Dezelfde kabel verschijnt bij het andere apparaat en in het studioplan.
+Die Belegung der nummerierten Anschlüsse bearbeitest du im Studio-Plan. Weitere Anschlüsse (z. B. MIDI am Mischpult) lassen sich unten ergänzen.	De bezetting van de genummerde aansluitingen bewerk je in het studioplan. Verdere aansluitingen (bijv. MIDI op het mengpaneel) kun je hieronder toevoegen.
+Punkte (je oben Eingang, unten Ausgang)	Punten (boven ingang, onder uitgang)
+Ausgänge (Main, Aux …)	Uitgangen (Main, Aux …)
+Stereo-Paar L/R	Stereopaar L/R
+mehrere …	meerdere …
+Mehrere Anschlüsse	Meerdere aansluitingen
+Wie viele? Sie werden fortlaufend nummeriert.	Hoeveel? Ze worden doorlopend genummerd.
+USB-Port	USB-poort
+Bezeichnung, z. B. Out L	Omschrijving, bijv. Out L
+Anschluss entfernen	Aansluiting verwijderen
+hier schon gewählt	hier al gekozen
+neu	nieuw
+➕  Neuen Anschluss anlegen …	➕  Nieuwe aansluiting aanleggen …
+Neuer Anschluss	Nieuwe aansluiting
+Bezeichnung des neuen Anschlusses an „{0}“:	Omschrijving van de nieuwe aansluiting op ‘{0}’:
+Anzahl der Anschlüsse: bitte eine Zahl von 1 bis 256.	Aantal aansluitingen: geef een getal van 1 tot 256.
+„{0}“ aus dem Studio-Plan nehmen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht.	‘{0}’ uit het studioplan halen? De genummerde aansluitingen en hun kabels worden verwijderd.
+Funktion von „{0}“ ändern? Nicht mehr passende Anschlüsse und ihre Kabel werden gelöscht.	Functie van ‘{0}’ wijzigen? Niet meer passende aansluitingen en hun kabels worden verwijderd.
+Punkt {0} oben	Punt {0} boven
+Punkt {0} unten	Punt {0} onder
+{0} Punkte (je oben Eingang, unten Ausgang), davon {1} belegt	{0} punten (boven ingang, onder uitgang), waarvan {1} bezet
+{0} Anschlüsse, davon {1} verbunden	{0} aansluitingen, waarvan {1} verbonden
+(Wishlist – Planung)	(verlanglijst – planning)
+Oben steckt die Quelle (ein Ausgang), unten das Ziel (ein Eingang). Änderungen werden sofort gespeichert.	Boven zit de bron (een uitgang), onder de bestemming (een ingang). Wijzigingen worden direct opgeslagen.
+Quelle (Gerät · Anschluss)	Bron (apparaat · aansluiting)
+Ziel (Gerät · Anschluss)	Bestemming (apparaat · aansluiting)
+Buchse	Bus
+Route / Kanäle / Filter	Route / kanalen / filter
+Änderungen werden sofort gespeichert.	Wijzigingen worden direct opgeslagen.
+Oben	Boven
+Unten	Onder
+Eingänge ←	Ingangen ←
+Ausgänge →	Uitgangen →
+nicht verbunden	niet verbonden
+USB-Port →	USB-poort →
+USB ←	USB ←
+Für dieses Gerät sind noch keine Anschlüsse eingetragen. Im Geräte-Editor unter „Anschlüsse & Studio-Plan“ anlegen.	Voor dit apparaat zijn nog geen aansluitingen ingevoerd. Leg ze aan in de apparaat-editor onder ‘Aansluitingen & studioplan’.
+Ausgeblendete Geräte (z. B. Eurorack-Module) fehlen hier; im Geräte-Editor lässt sich „Im Studio-Plan anzeigen“ einschalten.	Verborgen apparaten (bijv. Eurorack-modules) ontbreken hier; ‘In studioplan tonen’ zet je aan in de apparaat-editor.
+MIDI-Kanäle gespeichert.	MIDI-kanalen opgeslagen.
+Jeder Punkt hat oben einen Eingang (Quelle) und unten einen Ausgang (Ziel). Eine Patchbay mit 48 Buchsen je Seite hat 24 Punkte.	Elk punt heeft boven een ingang (bron) en onder een uitgang (bestemming). Een patchbay met 48 bussen per kant heeft 24 punten.
+Pro USB-Port das angeschlossene Gerät; der Upstream-Anschluss führt zum Rechner oder zu einem übergeordneten Hub.	Per USB-poort het aangesloten apparaat; de upstream-aansluiting gaat naar de computer of een bovenliggende hub.
+{0} belegte oder beschriftete Anschlüsse fallen durch die kleinere Anzahl weg. Trotzdem übernehmen?	{0} bezette of benoemde aansluitingen vervallen door het kleinere aantal. Toch toepassen?
+„{0}“ aus dem Studio-Plan entfernen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht – das Gerät selbst bleibt erhalten.	‘{0}’ uit het studioplan verwijderen? De genummerde aansluitingen en hun kabels worden verwijderd – het apparaat zelf blijft behouden.
+19"-Rack	19"-rack
+ab HE (oben = 1)	vanaf HE (boven = 1)
+Höhe (HE)	Hoogte (HE)
+Steckdosenleiste	Stekkerdoos
+Steckdose	Stopcontact
+Noch keine Racks oder Steckdosenleisten angelegt. Das geht im Studio-Plan unter „Racks & Strom“.	Nog geen racks of stekkerdozen aangelegd. Dat doe je in het studioplan onder ‘Racks & stroom’.
+Auch Tischgeräte auf einem Fachboden lassen sich einem Rack zuordnen (Höhe = belegte HE).	Ook tafelapparaten op een legbord kun je aan een rack toewijzen (hoogte = bezette HE).
+Rack „{0}“ hat {1} HE – Position und Höhe passen nicht hinein.	Rack ‘{0}’ heeft {1} HE – positie en hoogte passen er niet in.
+An dieser Stelle im Rack sitzt schon „{0}“. Trotzdem so eintragen?	Op deze plek in het rack zit al ‘{0}’. Toch zo invoeren?
+Rack und Strom konnten nicht gespeichert werden:\n{0}	Rack en stroom konden niet worden opgeslagen:\n{0}
+Rack anlegen	Rack aanleggen
+Rack bearbeiten	Rack bewerken
+Steckdosenleiste anlegen	Stekkerdoos aanleggen
+Steckdosenleiste bearbeiten	Stekkerdoos bewerken
+Lege deine 19"-Racks (mit Anzahl der Höheneinheiten) und Steckdosenleisten an. Danach ordnest du Geräte per Klick auf eine freie HE bzw. Steckdose zu – oder im Geräte-Editor unter „Rack & Strom“.	Leg je 19"-racks (met aantal hoogte-eenheden) en stekkerdozen aan. Daarna wijs je apparaten toe met een klik op een vrije HE of een stopcontact – of in de apparaat-editor onder ‘Rack & stroom’.
+Leiste hinzufügen	Stekkerdoos toevoegen
+Noch keine Steckdosenleiste in diesem Rack.	Nog geen stekkerdoos in dit rack.
+Steckdosenleisten ohne Rack	Stekkerdozen zonder rack
+Noch offen	Nog open
+19"-Rackgeräte ohne Platz im Rack	19"-rackapparaten zonder plek in een rack
+Geräte im Rack ohne eingetragene Steckdose	Apparaten in een rack zonder toegewezen stopcontact
+HE {0} frei – klicken, um ein Gerät einzusetzen	HE {0} vrij – klik om een apparaat te plaatsen
+HE {0}	HE {0}
+Überschneidet sich mit einem anderen Eintrag	Overlapt met een andere invoer
+Klicken: Gerät öffnen  ·  Rechtsklick: aus dem Rack nehmen	Klik: apparaat openen  ·  rechtsklik: uit het rack halen
+„{0}“ aus dem Rack nehmen?	‘{0}’ uit het rack halen?
+Steckdosenleiste – klicken zum Bearbeiten	Stekkerdoos – klik om te bewerken
+{0} von {1} belegt	{0} van {1} bezet
+Klicken: Gerät einstecken	Klik: apparaat insteken
+Klicken: anderes Gerät einstecken  ·  Rechtsklick: Stecker ziehen	Klik: ander apparaat insteken  ·  rechtsklik: stekker eruit trekken
+Stecker von „{0}“ ziehen?	Stekker van ‘{0}’ eruit trekken?
+Gerät in {0}, HE {1} einsetzen	Apparaat plaatsen in {0}, HE {1}
+Höhe im Rack	Hoogte in het rack
+Wie viele Höheneinheiten belegt „{0}“?	Hoeveel hoogte-eenheden neemt ‘{0}’ in?
+Ab HE {0} ist nicht genug Platz für {1} HE.	Vanaf HE {0} is er niet genoeg ruimte voor {1} HE.
+Gerät an {0}, Steckdose {1}	Apparaat op {0}, stopcontact {1}
+Höheneinheiten (HE)	Hoogte-eenheden (HE)
+Rack {0}	Rack {0}
+Leiste {0}	Stekkerdoos {0}
+Bitte eine Anzahl Höheneinheiten von 1 bis 60 angeben.	Geef een aantal hoogte-eenheden van 1 tot 60 op.
+Rack „{0}“ löschen? Die Geräte und Steckdosenleisten bleiben erhalten, nur ohne Rack.	Rack ‘{0}’ verwijderen? De apparaten en stekkerdozen blijven behouden, alleen zonder rack.
+Anzahl Steckdosen	Aantal stopcontacten
+Rack (noch keins angelegt – leer lassen)	Rack (nog geen aangelegd – leeg laten)
+Rack (leer = ohne; vorhanden: {0})	Rack (leeg = geen; beschikbaar: {0})
+Höheneinheit im Rack (leer = hinten oder seitlich montiert)	Hoogte-eenheid in het rack (leeg = achter of aan de zijkant gemonteerd)
+Bitte eine Anzahl Steckdosen von 1 bis 48 angeben.	Geef een aantal stopcontacten van 1 tot 48 op.
+Kein Rack mit dem Namen „{0}“ gefunden.	Geen rack met de naam ‘{0}’ gevonden.
+Rack „{0}“ hat {1} HE.	Rack ‘{0}’ heeft {1} HE.
+Steckdosenleiste „{0}“ löschen? Die Zuordnung der Geräte zu ihren Steckdosen entfällt.	Stekkerdoos ‘{0}’ verwijderen? De toewijzing van apparaten aan de stopcontacten vervalt.
+Belegung	Bezetting
+HE	HE
+Strom (Leiste · Dose)	Stroom (stekkerdoos · stopcontact)
+Dose	Stopcontact
+Rack	Rack
+Frontansicht (oben Quelle · unten Ziel)	Frontaanzicht (boven bron · onder bestemming)
+Punkt	Punt
+Line mono	Line mono
+CV / Gate	CV / Gate

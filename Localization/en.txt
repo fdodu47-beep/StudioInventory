@@ -1589,3 +1589,125 @@ Die Anschlüsse konnten nicht gespeichert werden:\n{0}	The connections could not
 Patchbay-Punkt getrennt – oben und unten sind nicht verbunden	Patchbay point separated – top and bottom are not connected
 Weiter:	Continues to:
 Kommt von:	Comes from:
+# --- 1.30.0 Anschlüsse je Gerät, USB-Hub, Racks & Strom
+Anschlüsse & Studio-Plan	Connections & studio plan
+Rack & Strom	Rack & power
+Racks & Strom	Racks & power
+Im Studio-Plan anzeigen	Show in studio plan
+Funktion	Function
+Normales Gerät	Normal device
+USB-Hub	USB hub
+Audio-Ausgänge	Audio outputs
+Audio-Eingänge	Audio inputs
+MIDI-Ausgänge (Out / Thru)	MIDI outputs (Out / Thru)
+USB-Anschluss des Geräts	USB port of the device
+USB-Ports (Hub / Rechner)	USB ports (hub / computer)
+USB-Ports	USB ports
+Upstream (zum Rechner)	Upstream (to computer)
+Upstream-Anschlüsse (zum Rechner)	Upstream ports (to computer)
+Angeschlossenes Gerät (USB)	Connected device (USB)
+Rechner / übergeordneter Hub	Computer / parent hub
+Verbunden mit	Connected to
+Verbunden mit (Gerät · USB)	Connected to (device · USB)
+Lege die Buchsen des Geräts an und wähle, womit sie verbunden sind. Dasselbe Kabel erscheint beim anderen Gerät und im Studio-Plan.	Create the device's sockets and choose what they are connected to. The same cable appears for the other device and in the studio plan.
+Die Belegung der nummerierten Anschlüsse bearbeitest du im Studio-Plan. Weitere Anschlüsse (z. B. MIDI am Mischpult) lassen sich unten ergänzen.	You edit the assignment of the numbered connections in the studio plan. Further connections (e.g. MIDI on the mixer) can be added below.
+Punkte (je oben Eingang, unten Ausgang)	Points (input at top, output at bottom)
+Ausgänge (Main, Aux …)	Outputs (Main, Aux …)
+Stereo-Paar L/R	Stereo pair L/R
+mehrere …	several …
+Mehrere Anschlüsse	Several connections
+Wie viele? Sie werden fortlaufend nummeriert.	How many? They are numbered consecutively.
+USB-Port	USB port
+Bezeichnung, z. B. Out L	Label, e.g. Out L
+Anschluss entfernen	Remove connection
+hier schon gewählt	already chosen here
+neu	new
+➕  Neuen Anschluss anlegen …	➕  Create new connection …
+Neuer Anschluss	New connection
+Bezeichnung des neuen Anschlusses an „{0}“:	Label of the new connection on "{0}":
+Anzahl der Anschlüsse: bitte eine Zahl von 1 bis 256.	Number of connections: please enter a number from 1 to 256.
+„{0}“ aus dem Studio-Plan nehmen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht.	Remove "{0}" from the studio plan? The numbered connections and their cables will be deleted.
+Funktion von „{0}“ ändern? Nicht mehr passende Anschlüsse und ihre Kabel werden gelöscht.	Change the function of "{0}"? Connections that no longer fit and their cables will be deleted.
+Punkt {0} oben	Point {0} top
+Punkt {0} unten	Point {0} bottom
+{0} Punkte (je oben Eingang, unten Ausgang), davon {1} belegt	{0} points (input at top, output at bottom), {1} in use
+{0} Anschlüsse, davon {1} verbunden	{0} connections, {1} connected
+(Wishlist – Planung)	(wishlist – planning)
+Oben steckt die Quelle (ein Ausgang), unten das Ziel (ein Eingang). Änderungen werden sofort gespeichert.	The source (an output) is plugged in at the top, the destination (an input) at the bottom. Changes are saved immediately.
+Quelle (Gerät · Anschluss)	Source (device · connection)
+Ziel (Gerät · Anschluss)	Destination (device · connection)
+Buchse	Socket
+Route / Kanäle / Filter	Route / channels / filter
+Änderungen werden sofort gespeichert.	Changes are saved immediately.
+Oben	Top
+Unten	Bottom
+Eingänge ←	Inputs ←
+Ausgänge →	Outputs →
+nicht verbunden	not connected
+USB-Port →	USB port →
+USB ←	USB ←
+Für dieses Gerät sind noch keine Anschlüsse eingetragen. Im Geräte-Editor unter „Anschlüsse & Studio-Plan“ anlegen.	No connections have been entered for this device yet. Create them in the device editor under "Connections & studio plan".
+Ausgeblendete Geräte (z. B. Eurorack-Module) fehlen hier; im Geräte-Editor lässt sich „Im Studio-Plan anzeigen“ einschalten.	Hidden devices (e.g. Eurorack modules) are missing here; "Show in studio plan" can be switched on in the device editor.
+MIDI-Kanäle gespeichert.	MIDI channels saved.
+Jeder Punkt hat oben einen Eingang (Quelle) und unten einen Ausgang (Ziel). Eine Patchbay mit 48 Buchsen je Seite hat 24 Punkte.	Each point has an input at the top (source) and an output at the bottom (destination). A patchbay with 48 sockets per side has 24 points.
+Pro USB-Port das angeschlossene Gerät; der Upstream-Anschluss führt zum Rechner oder zu einem übergeordneten Hub.	For each USB port the connected device; the upstream port leads to the computer or a parent hub.
+{0} belegte oder beschriftete Anschlüsse fallen durch die kleinere Anzahl weg. Trotzdem übernehmen?	{0} used or labelled connections will be dropped by the smaller number. Apply anyway?
+„{0}“ aus dem Studio-Plan entfernen? Die nummerierten Anschlüsse und ihre Kabel werden gelöscht – das Gerät selbst bleibt erhalten.	Remove "{0}" from the studio plan? The numbered connections and their cables will be deleted – the device itself is kept.
+19"-Rack	19" rack
+ab HE (oben = 1)	from U (top = 1)
+Höhe (HE)	Height (U)
+Steckdosenleiste	Power strip
+Steckdose	Socket
+Noch keine Racks oder Steckdosenleisten angelegt. Das geht im Studio-Plan unter „Racks & Strom“.	No racks or power strips created yet. You can do that in the studio plan under "Racks & power".
+Auch Tischgeräte auf einem Fachboden lassen sich einem Rack zuordnen (Höhe = belegte HE).	Desktop devices on a shelf can also be assigned to a rack (height = occupied U).
+Rack „{0}“ hat {1} HE – Position und Höhe passen nicht hinein.	Rack "{0}" has {1} U – position and height do not fit.
+An dieser Stelle im Rack sitzt schon „{0}“. Trotzdem so eintragen?	"{0}" already sits at this place in the rack. Enter it anyway?
+Rack und Strom konnten nicht gespeichert werden:\n{0}	Rack and power could not be saved:\n{0}
+Rack anlegen	Create rack
+Rack bearbeiten	Edit rack
+Steckdosenleiste anlegen	Create power strip
+Steckdosenleiste bearbeiten	Edit power strip
+Lege deine 19"-Racks (mit Anzahl der Höheneinheiten) und Steckdosenleisten an. Danach ordnest du Geräte per Klick auf eine freie HE bzw. Steckdose zu – oder im Geräte-Editor unter „Rack & Strom“.	Create your 19" racks (with their number of rack units) and power strips. Then assign devices by clicking a free U or socket – or in the device editor under "Rack & power".
+Leiste hinzufügen	Add strip
+Noch keine Steckdosenleiste in diesem Rack.	No power strip in this rack yet.
+Steckdosenleisten ohne Rack	Power strips without rack
+Noch offen	Still open
+19"-Rackgeräte ohne Platz im Rack	19" rack devices without a place in a rack
+Geräte im Rack ohne eingetragene Steckdose	Devices in a rack without an assigned socket
+HE {0} frei – klicken, um ein Gerät einzusetzen	U {0} free – click to insert a device
+HE {0}	U {0}
+Überschneidet sich mit einem anderen Eintrag	Overlaps with another entry
+Klicken: Gerät öffnen  ·  Rechtsklick: aus dem Rack nehmen	Click: open device  ·  right-click: remove from rack
+„{0}“ aus dem Rack nehmen?	Remove "{0}" from the rack?
+Steckdosenleiste – klicken zum Bearbeiten	Power strip – click to edit
+{0} von {1} belegt	{0} of {1} in use
+Klicken: Gerät einstecken	Click: plug in a device
+Klicken: anderes Gerät einstecken  ·  Rechtsklick: Stecker ziehen	Click: plug in another device  ·  right-click: pull the plug
+Stecker von „{0}“ ziehen?	Pull the plug of "{0}"?
+Gerät in {0}, HE {1} einsetzen	Insert device in {0}, U {1}
+Höhe im Rack	Height in rack
+Wie viele Höheneinheiten belegt „{0}“?	How many rack units does "{0}" occupy?
+Ab HE {0} ist nicht genug Platz für {1} HE.	There is not enough space for {1} U from U {0}.
+Gerät an {0}, Steckdose {1}	Device on {0}, socket {1}
+Höheneinheiten (HE)	Rack units (U)
+Rack {0}	Rack {0}
+Leiste {0}	Strip {0}
+Bitte eine Anzahl Höheneinheiten von 1 bis 60 angeben.	Please enter a number of rack units from 1 to 60.
+Rack „{0}“ löschen? Die Geräte und Steckdosenleisten bleiben erhalten, nur ohne Rack.	Delete rack "{0}"? The devices and power strips are kept, just without a rack.
+Anzahl Steckdosen	Number of sockets
+Rack (noch keins angelegt – leer lassen)	Rack (none created yet – leave empty)
+Rack (leer = ohne; vorhanden: {0})	Rack (empty = none; available: {0})
+Höheneinheit im Rack (leer = hinten oder seitlich montiert)	Rack unit (empty = mounted at the back or side)
+Bitte eine Anzahl Steckdosen von 1 bis 48 angeben.	Please enter a number of sockets from 1 to 48.
+Kein Rack mit dem Namen „{0}“ gefunden.	No rack named "{0}" found.
+Rack „{0}“ hat {1} HE.	Rack "{0}" has {1} U.
+Steckdosenleiste „{0}“ löschen? Die Zuordnung der Geräte zu ihren Steckdosen entfällt.	Delete power strip "{0}"? The assignment of devices to its sockets is removed.
+Belegung	Assignment
+HE	U
+Strom (Leiste · Dose)	Power (strip · socket)
+Dose	Socket
+Rack	Rack
+Frontansicht (oben Quelle · unten Ziel)	Front view (top source · bottom destination)
+Punkt	Point
+Line mono	Line mono
+CV / Gate	CV / Gate
