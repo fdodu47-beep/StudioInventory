@@ -87,14 +87,18 @@ Tes boîtiers à leur largeur réelle (p. ex. 2 × 140 HP) avec tous les modules
 
 ## Plan du studio {#studio}
 
-Le câblage de ton studio :
+Le câblage de ton studio – audio, MIDI, USB et alimentation :
 
-- **Patchbay, table de mixage, interface audio et routeur MIDI :** pour chaque connexion, désignation, source ou destination, signal et note.
+- **Connexions par appareil :** dans l'éditeur d'appareil, sous **Connexions & plan du studio**, tu crées les prises d'un appareil – sorties et entrées audio (avec type, p. ex. Line mono), MIDI Out/Thru et In, USB (prise de l'appareil ou ports d'un hub). « Paire stéréo L/R » ou « plusieurs … » (numérotées à la suite) vont plus vite. Pour chaque prise, tu choisis **l'appareil et la connexion** à l'autre bout ; s'il n'y a pas de connexion adaptée, elle est créée. Un câble n'est enregistré qu'une fois et apparaît pour les deux appareils.
+- **Afficher dans le plan du studio :** activable ou non par appareil. Les modules Eurorack, logiciels et accessoires sont masqués par défaut ; active l'option pour donner des connexions à un module.
+- **Fonction :** appareil normal, **patchbay, console, interface audio, routeur MIDI ou hub USB**. Ces appareils ont des connexions numérotées (nombre dans l'éditeur ou via « Modifier le nombre ») et leur propre onglet dans le plan du studio. Une **patchbay** a des points avec **une entrée en haut** (source) et **une sortie en bas** (destination) – 48 prises par face font 24 points.
+- **Onglet par appareil :** vue d'ensemble en face avant – pour la patchbay deux rangées « Haut · entrées » et « Bas · sorties » avec appareil et connexion, pour la console les canaux avec source et origine (p. ex. « ← PX3000 · Point 1 ← Protein · Out 1 »). En dessous, l'affectation à modifier ; les changements sont enregistrés immédiatement.
+- **Chemin du signal complet :** à travers les patchbays, l'éditeur, le plan du studio et « Où est branché … ? » affichent tout le chemin, p. ex. « Out 1 → PX3000 · Point 1 → RX1202FX · K1 ». Les points en mode « Séparé » l'interrompent.
+- **Racks & alimentation :** crée les racks 19" avec leur nombre d'unités (U) et les multiprises (éventuellement avec leur propre U dans le rack). Un clic sur une U libre installe un appareil, un clic sur une prise branche un appareil ; un clic droit le retire ou débranche. Dans l'éditeur d'appareil, sous **Rack & alimentation**, tu choisis directement rack, U supérieure, hauteur, multiprise et prise. « Encore à faire » montre les appareils rack sans place et les appareils sans prise.
 - **Canaux MIDI :** quel appareil reçoit sur quel canal – les doubles affectations sont signalées.
-- **Où est branché … ?** trouve toutes les connexions d'un appareil.
-- **Dans l'éditeur d'appareil** (« Modifier »), sous **Connexions dans le plan du studio**, tu indiques directement à quelle connexion de la patchbay, de la console, de l'interface ou du routeur MIDI sont reliées les sorties et entrées audio ainsi que MIDI In/Out de l'appareil, et tu définis le canal MIDI. Le choix porte sur les appareils créés dans le plan du studio et leurs connexions (les libres d'abord) ; si une connexion est déjà occupée, le programme demande avant de rebrancher. Le plan du studio affiche les mêmes connexions.
-- **Chemin du signal complet :** si un appareil passe par la patchbay, l'éditeur et « Où est branché … ? » affichent tout le chemin, p. ex. « Out L → Patchbay · Point 5 → Console · K5 ». Pour cela, indiquer la destination en bas du point de patchbay, ou indiquer la patchbay comme source du canal de console avec le numéro du point comme connexion (p. ex. « Point 5 »). Les points en mode « Séparé » interrompent le chemin.
-- Chaque plan peut être exporté **en PDF**.
+- **Où est branché … ?** liste toutes les connexions d'un appareil avec l'autre bout et le chemin ; en dessous, les appareils pas encore câblés.
+- Chaque onglet peut être exporté **en PDF** (patchbay avec face avant, racks & alimentation avec affectation des U et des prises).
+- Au premier démarrage de 1.30.0, l'affectation existante est reprise ; les numéros de connexion manquants sont déduits du point ou du canal.
 
 ## Logiciels {#software}
 

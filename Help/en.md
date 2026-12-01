@@ -87,14 +87,18 @@ Your cases at their real width (e.g. 2 × 140 HP) with all installed modules.
 
 ## Studio plan {#studio}
 
-The wiring of your studio:
+The wiring of your studio – audio, MIDI, USB and power:
 
-- **Patchbay, mixing desk, audio interface and MIDI router:** label, source or destination, signal and note for each connection.
+- **Connections per device:** in the device editor under **Connections & studio plan** you create the sockets of a device – audio outputs and inputs (with type, e.g. Line mono), MIDI Out/Thru and In, USB (device port or ports of a hub). "Stereo pair L/R" or "several …" (numbered consecutively) make this quick. For each socket you choose the **device and connection** at the other end; if a suitable connection is missing there, it is created. A cable is stored only once and appears for both devices.
+- **Show in studio plan:** can be switched on or off per device. Eurorack modules, software and accessories are hidden by default; switch it on to give a module connections.
+- **Function:** normal device, **patchbay, mixer, audio interface, MIDI router or USB hub**. These devices get numbered connections (number in the editor or via "Change number") and their own tab in the studio plan. A **patchbay** has points with **an input at the top** (source) and **an output at the bottom** (destination) – 48 sockets per side are 24 points.
+- **Tab per device:** overview as a front view – for the patchbay two rows "Top · inputs" and "Bottom · outputs" with device and connection, for the mixer the channels with source and origin (e.g. "← PX3000 · Point 1 ← Protein · Out 1"). Below it the assignment for editing; changes are saved immediately.
+- **Complete signal path:** across patchbays, the editor, the studio plan and "Where is …?" show the whole path, e.g. "Out 1 → PX3000 · Point 1 → RX1202FX · K1". Points in "Separated" mode interrupt it.
+- **Racks & power:** create 19" racks with their number of rack units (U) and power strips (optionally with their own U in the rack). Clicking a free U inserts a device, clicking a socket plugs a device in; right-click removes it or pulls the plug. In the device editor under **Rack & power** you can choose rack, top U, height, strip and socket directly. "Still open" shows rack devices without a place and devices without a socket.
 - **MIDI channels:** which device receives on which channel – duplicate assignments are highlighted.
-- **Where is …?** finds all connections of a device.
-- **In the device editor** ("Edit"), under **Connections in the studio plan**, you set directly which connection of the patchbay, mixer, interface or MIDI router the device's audio outputs and inputs and its MIDI In/Out are connected to, and set the MIDI channel. You choose from the devices set up in the studio plan and their connections (free ones first); if a connection is already in use, the program asks before re-patching. The studio plan shows the same connections.
-- **Complete signal path:** if a device runs through the patchbay, the editor and "Where is …?" show the whole path, e.g. "Out L → Patchbay · Point 5 → Mixer · K5". To do so, enter the destination at the bottom of the patchbay point, or enter the patchbay as source of the mixer channel with the point number as connection (e.g. "Point 5"). Points in "Separated" mode interrupt the path.
-- Every plan can be exported **as PDF**.
+- **Where is …?** lists all connections of a device with the other end and the path; below, the devices not yet wired.
+- Every tab can be exported **as PDF** (patchbay with front view, racks & power with U and socket assignment).
+- On the first start of 1.30.0 the previous assignment is taken over; missing connection numbers are derived from the point or channel.
 
 ## Software {#software}
 

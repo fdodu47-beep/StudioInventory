@@ -87,14 +87,18 @@ Je behuizingen op ware breedte (bijv. 2 × 140 HP) met alle ingebouwde modules.
 
 ## Studioplan {#studio}
 
-De bekabeling van je studio:
+De bekabeling van je studio – audio, MIDI, USB en stroom:
 
-- **Patchbay, mengpaneel, audio-interface en MIDI-router:** per aansluiting omschrijving, bron of bestemming, signaal en notitie.
+- **Aansluitingen per apparaat:** in de apparaat-editor onder **Aansluitingen & studioplan** leg je de bussen van een apparaat aan – audio-uitgangen en -ingangen (met soort, bijv. Line mono), MIDI Out/Thru en In, USB (apparaataansluiting of poorten van een hub). Met ‘Stereopaar L/R’ of ‘meerdere …’ (doorlopend genummerd) gaat het snel. Per bus kies je **apparaat en aansluiting** aan de andere kant; ontbreekt daar een passende aansluiting, dan wordt die aangelegd. Een kabel wordt maar één keer opgeslagen en verschijnt bij beide apparaten.
+- **In studioplan tonen:** per apparaat aan of uit. Eurorack-modules, software en toebehoren zijn standaard verborgen; zet het aan om een module aansluitingen te geven.
+- **Functie:** normaal apparaat, **patchbay, mengpaneel, audio-interface, MIDI-router of USB-hub**. Deze apparaten krijgen genummerde aansluitingen (aantal in de editor of via ‘Aantal wijzigen’) en een eigen tabblad in het studioplan. Een **patchbay** heeft punten met **boven een ingang** (bron) en **onder een uitgang** (bestemming) – 48 bussen per kant zijn 24 punten.
+- **Tabblad per apparaat:** overzicht als frontaanzicht – bij de patchbay twee rijen ‘Boven · ingangen’ en ‘Onder · uitgangen’ met apparaat en aansluiting, bij het mengpaneel de kanalen met bron en herkomst (bijv. ‘← PX3000 · Punt 1 ← Protein · Out 1’). Daaronder de bezetting om te bewerken; wijzigingen worden direct opgeslagen.
+- **Volledig signaalpad:** over patchbays heen tonen editor, studioplan en ‘Waar hangt …?’ de hele weg, bijv. ‘Out 1 → PX3000 · Punt 1 → RX1202FX · K1’. Punten in de modus ‘Gescheiden’ onderbreken het.
+- **Racks & stroom:** leg 19"-racks aan met hun aantal hoogte-eenheden (HE) en stekkerdozen (eventueel met een eigen HE in het rack). Een klik op een vrije HE plaatst een apparaat, een klik op een stopcontact steekt een apparaat in; rechtsklik haalt het eruit of trekt de stekker eruit. In de apparaat-editor onder **Rack & stroom** kies je rack, bovenste HE, hoogte, stekkerdoos en stopcontact direct. ‘Nog open’ toont rackapparaten zonder plek en apparaten zonder stopcontact.
 - **MIDI-kanalen:** welk apparaat op welk kanaal ontvangt – dubbele toewijzingen worden gemarkeerd.
-- **Waar hangt …?** vindt alle verbindingen van een apparaat.
-- **In de apparaat-editor** (‘Bewerken’) leg je onder **Aansluitingen in het studioplan** direct vast op welke aansluiting van patchbay, mengpaneel, interface of MIDI-router de audio-uitgangen en -ingangen en MIDI In/Out van het apparaat zijn aangesloten, en stel je het MIDI-kanaal in. Je kiest uit de in het studioplan aangelegde apparaten en hun aansluitingen (vrije eerst); is een aansluiting al bezet, dan vraagt het programma eerst of het mag ompluggen. Het studioplan toont dezelfde verbindingen.
-- **Volledig signaalpad:** loopt een apparaat via de patchbay, dan tonen de editor en ‘Waar hangt …?’ de hele weg, bijv. ‘Out L → Patchbay · Punt 5 → Mengpaneel · K5’. Vul daarvoor onderaan het patchbaypunt de bestemming in, of vul bij het mengpaneelkanaal de patchbay in als bron met het puntnummer als aansluiting (bijv. ‘Punt 5’). Punten in de modus ‘Gescheiden’ onderbreken het pad.
-- Elk plan kan **als pdf** worden geëxporteerd.
+- **Waar hangt …?** toont alle aansluitingen van een apparaat met de tegenkant en het pad; daaronder de nog niet bekabelde apparaten.
+- Elk tabblad kan **als pdf** worden geëxporteerd (patchbay met frontaanzicht, racks & stroom met HE- en stopcontactbezetting).
+- Bij de eerste start van 1.30.0 wordt de bestaande bezetting overgenomen; ontbrekende aansluitnummers worden afgeleid uit punt of kanaal.
 
 ## Software {#software}
 

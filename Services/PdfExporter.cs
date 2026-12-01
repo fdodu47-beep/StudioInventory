@@ -204,13 +204,13 @@ public static class PdfExporter
         }
         else
         {
-            var sections = dev.RoutingRole switch
+            var sections = (dev.RoutingRole switch
             {
                 RoutingRoles.Mixer => new[] { (PortKinds.AudioIn, "Eingangskanäle", "Quelle (Gerät · Anschluss)"), (PortKinds.AudioOut, "Ausgänge", "Ziel (Gerät · Anschluss)") },
                 RoutingRoles.MidiRouter => new[] { (PortKinds.MidiIn, "MIDI-Eingänge", "Quelle (Gerät · Anschluss)"), (PortKinds.MidiOut, "MIDI-Ausgänge", "Ziel (Gerät · Anschluss)") },
                 RoutingRoles.UsbHub => new[] { (PortKinds.UsbHost, "USB-Ports", "Angeschlossenes Gerät (USB)"), (PortKinds.UsbDevice, "Upstream (zum Rechner)", "Verbunden mit") },
                 _ => new[] { (PortKinds.AudioIn, "Eingänge", "Quelle (Gerät · Anschluss)"), (PortKinds.AudioOut, "Ausgänge", "Ziel (Gerät · Anschluss)") }
-            }.ToList();
+            }).ToList();
             foreach (var k in PortKinds.All.Where(k => sections.All(s => s.Item1 != k)))
                 sections.Add((k, PortKinds.Title(k), PortKinds.IsOut(k) ? "Ziel (Gerät · Anschluss)" : "Quelle (Gerät · Anschluss)"));
             foreach (var (kind, title, what) in sections)

@@ -87,14 +87,18 @@ Deine Gehäuse in echter Breite (z. B. 2 × 140 HP) mit allen eingebauten Module
 
 ## Studio-Plan {#studio}
 
-Die Verkabelung deines Studios:
+Die Verkabelung deines Studios – Audio, MIDI, USB und Strom:
 
-- **Patchbay, Mischpult, Audio-Interface und MIDI-Router:** je Anschluss Bezeichnung, Quelle bzw. Ziel, Signal und Notiz.
+- **Anschlüsse je Gerät:** Im Geräte-Editor unter **Anschlüsse & Studio-Plan** legst du die Buchsen eines Geräts an – Audio-Ausgänge und -Eingänge (mit Art, z. B. Line mono), MIDI Out/Thru und In, USB (Geräte-Anschluss bzw. Ports eines Hubs). Schnell geht das mit „Stereo-Paar L/R“ oder „mehrere …“ (fortlaufend nummeriert). Zu jeder Buchse wählst du **Gerät und Anschluss** am anderen Ende; fehlt dort ein passender Anschluss, wird er angelegt. Ein Kabel wird nur einmal gespeichert und erscheint bei beiden Geräten.
+- **Im Studio-Plan anzeigen:** pro Gerät ein- oder ausschaltbar. Eurorack-Module, Software und Zubehör sind standardmäßig ausgeblendet; wer einem Modul Anschlüsse geben will, schaltet es ein.
+- **Funktion:** normales Gerät, **Patchbay, Mischpult, Audio-Interface, MIDI-Router oder USB-Hub**. Diese Geräte bekommen nummerierte Anschlüsse (Anzahl im Editor oder über „Anzahl ändern“) und einen eigenen Reiter im Studio-Plan. Eine **Patchbay** hat Punkte mit je **oben einem Eingang** (Quelle) und **unten einem Ausgang** (Ziel) – 48 Buchsen je Seite sind 24 Punkte.
+- **Reiter je Gerät:** Übersicht als Frontansicht – bei der Patchbay zwei Reihen „Oben · Eingänge“ und „Unten · Ausgänge“ mit Gerät und Anschluss, beim Mischpult die Kanäle mit Quelle und Ursprung (z. B. „← PX3000 · Punkt 1 ← Protein · Out 1“). Darunter die Belegung zum Bearbeiten; Änderungen werden sofort gespeichert.
+- **Durchgehender Signalweg:** Über Patchbays hinweg zeigen Editor, Studio-Plan und „Wo hängt …?“ den ganzen Weg, z. B. „Out 1 → PX3000 · Punkt 1 → RX1202FX · K1“. Punkte im Modus „Getrennt“ unterbrechen ihn.
+- **Racks & Strom:** 19"-Racks mit Anzahl der Höheneinheiten (HE) und Steckdosenleisten anlegen (optional mit eigener HE im Rack). Ein Klick auf eine freie HE setzt ein Gerät ein, ein Klick auf eine Steckdose steckt ein Gerät ein; Rechtsklick nimmt es heraus bzw. zieht den Stecker. Im Geräte-Editor unter **Rack & Strom** lassen sich Rack, oberste HE, Höhe sowie Leiste und Steckdose direkt wählen. „Noch offen“ zeigt Rackgeräte ohne Platz und Geräte ohne Steckdose.
 - **MIDI-Kanäle:** welches Gerät auf welchem Kanal empfängt – Doppelbelegungen werden markiert.
-- **Wo hängt …?** findet alle Verbindungen eines Geräts.
-- **Im Geräte-Editor** („Bearbeiten“) legst du unter **Anschlüsse im Studio-Plan** direkt fest, mit welchem Anschluss von Patchbay, Mischpult, Interface oder MIDI-Router die Audio-Ausgänge und -Eingänge sowie MIDI-In/-Out des Geräts verbunden sind, und setzt den MIDI-Kanal. Zur Auswahl stehen die im Studio-Plan angelegten Geräte und ihre Anschlüsse (freie zuerst); ist ein Anschluss schon belegt, fragt das Programm vor dem Umstecken nach. Der Studio-Plan zeigt dieselben Verbindungen.
-- **Durchgehender Signalweg:** Läuft ein Gerät über die Patchbay, zeigen Editor und „Wo hängt …?“ den ganzen Weg, z. B. „Out L → Patchbay · Punkt 5 → Mischpult · K5“. Dafür bei der Patchbay unten das Ziel eintragen oder beim Mischpult-Kanal die Patchbay als Quelle mit der Punktnummer als Anschluss (z. B. „Punkt 5“). Punkte im Modus „Getrennt“ unterbrechen den Weg.
-- Jeder Plan lässt sich **als PDF** exportieren.
+- **Wo hängt …?** listet alle Anschlüsse eines Geräts mit Gegenstelle und Weg; darunter die noch nicht verkabelten Geräte.
+- Jeder Reiter lässt sich **als PDF** exportieren (Patchbay mit Frontansicht, Racks & Strom mit HE- und Steckdosenbelegung).
+- Beim ersten Start von 1.30.0 wird die bisherige Belegung übernommen; fehlende Anschlussnummern werden aus Punkt bzw. Kanal abgeleitet.
 
 ## Software {#software}
 
