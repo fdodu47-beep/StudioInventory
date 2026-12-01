@@ -18,7 +18,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Seriennummer, Kauf & Garantie** | Seriennummer, Kaufdatum, Händler, Preis, Garantie (aus Kaufdatum berechenbar) und Kaufbelege je Gerät. |
 | **Wishlist** | Wunschgeräte mit Zielpreis und Händler-Link; mit einem Klick als gekauft ins Inventar übernehmen. |
 | **Eurorack** | Gehäuse in echter Breite (z. B. 2 × 140 HP), Module per Drag & Drop verschieben – auch zwischen Gehäusen und in das virtuelle Rack „Nicht eingebaut“. |
-| **Studio-Plan** | Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router, Verbindungssuche („Wo hängt …?“) und Belegung der MIDI-Kanäle; als PDF. Anschlüsse (Audio-Ein-/Ausgänge, MIDI-In/-Out, MIDI-Kanal) lassen sich auch direkt im Geräte-Editor auswählen. |
+| **Studio-Plan** | Verkabelung von Patchbay, Mischpult, Audio-Interface und MIDI-Router, Verbindungssuche („Wo hängt …?“) und Belegung der MIDI-Kanäle; als PDF. Anschlüsse (Audio-Ein-/Ausgänge, MIDI-In/-Out, MIDI-Kanal) lassen sich auch direkt im Geräte-Editor auswählen; der durchgehende Signalweg über die Patchbay wird angezeigt (z. B. Out L → Patchbay 5 → Mischpult K5). |
 | **Wartung & Pflege** | Einträge wie Saitenwechsel, Setup oder Reinigung mit Kosten; Erinnerungen in Monaten pro Gerät, allgemeine Saitenwechsel-Erinnerung; Übersicht „Fällige Wartung“. |
 | **Verkaufsliste** | Geräte zum Verkauf mit Preisvorschlag (Reverb-Median), Anzeigentext für Kleinanzeigen (optional per KI formuliert), Verkauf mit Erlös und Datum, Historie. |
 

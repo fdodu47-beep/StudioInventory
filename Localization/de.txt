@@ -1568,3 +1568,7 @@ Verbindung entfernen	Verbindung entfernen
 Ein Anschluss ist doppelt ausgewählt.	Ein Anschluss ist doppelt ausgewählt.
 Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:	Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:
 Die Anschlüsse konnten nicht gespeichert werden:\n{0}	Die Anschlüsse konnten nicht gespeichert werden:\n{0}
+# --- 1.29.1 Signalweg
+Patchbay-Punkt getrennt – oben und unten sind nicht verbunden	Patchbay-Punkt getrennt – oben und unten sind nicht verbunden
+Weiter:	Weiter:
+Kommt von:	Kommt von:

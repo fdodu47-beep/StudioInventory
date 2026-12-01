@@ -516,7 +516,8 @@ public partial class StudioPlanView : UserControl
                 {
                     Direction = SlotTypes.IsMidi(s.SlotType) ? "MIDI Out →" : "Ausgang →",
                     OwnPort = string.IsNullOrWhiteSpace(s.SourcePort) ? "–" : s.SourcePort,
-                    Where = place + (s.SlotType == SlotTypes.Patch ? " (oben)" : ""),
+                    Where = place + (s.SlotType == SlotTypes.Patch ? " (oben)" : "")
+                            + (SignalPath.Downstream(s, all, x => NameOf(x)) is { Count: > 0 } down ? "  " + SignalPath.Arrow(down, true) : ""),
                     Detail = string.Join("  ·  ", new[] { s.Mode, s.Notes }.Where(x => !string.IsNullOrWhiteSpace(x)))
                 });
             if (s.TargetDeviceId == id)
@@ -524,7 +525,8 @@ public partial class StudioPlanView : UserControl
                 {
                     Direction = SlotTypes.IsMidi(s.SlotType) ? "MIDI In ←" : "Eingang ←",
                     OwnPort = string.IsNullOrWhiteSpace(s.TargetPort) ? "–" : s.TargetPort,
-                    Where = place + (s.SlotType == SlotTypes.Patch ? " (unten)" : ""),
+                    Where = place + (s.SlotType == SlotTypes.Patch ? " (unten)" : "")
+                            + (SignalPath.Upstream(s, all, x => NameOf(x)) is { Count: > 0 } up ? "  " + SignalPath.Arrow(up, false) : ""),
                     Detail = string.Join("  ·  ", new[] { s.Mode, s.Notes }.Where(x => !string.IsNullOrWhiteSpace(x)))
                 });
         }

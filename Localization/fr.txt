@@ -1530,3 +1530,7 @@ Verbindung entfernen	Supprimer la connexion
 Ein Anschluss ist doppelt ausgewählt.	Une connexion est sélectionnée deux fois.
 Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:	Ces connexions sont déjà utilisées par un autre appareil et seront rebranchées :
 Die Anschlüsse konnten nicht gespeichert werden:\n{0}	Les connexions n'ont pas pu être enregistrées :\n{0}
+# --- 1.29.1 Signalweg
+Patchbay-Punkt getrennt – oben und unten sind nicht verbunden	Point de patchbay séparé – haut et bas ne sont pas reliés
+Weiter:	Continue vers :
+Kommt von:	Provient de :

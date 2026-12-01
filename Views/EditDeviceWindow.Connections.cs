@@ -215,10 +215,33 @@ public partial class EditDeviceWindow
             r.SlotBox.SelectedItem = list.FirstOrDefault(c => c.Type == r.SlotType && c.Number == r.Number)
                                      ?? list.FirstOrDefault(c => c.Free) ?? list.FirstOrDefault();   // erster freier Anschluss
         }
-        r.HubBox.SelectionChanged += (_, _) => FillSlots();
+        // durchgehender Signalweg unter der Zeile, z. B. „→ Mischpult · K5“
+        var path = new TextBlock { FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0), Visibility = Visibility.Collapsed };
+        path.SetResourceReference(TextBlock.ForegroundProperty, "AccentSoftBrush");
+        Loc.SetSkip(path, true);
+        Grid.SetRow(path, 1);
+        Grid.SetColumn(path, 2);
+        Grid.SetColumnSpan(path, 3);
+        g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        g.Children.Add(path);
+        void UpdatePath()
+        {
+            var all = _hubSlots.Values.SelectMany(x => x).ToList();
+            var slot = r.HubId is long h && _hubSlots.TryGetValue(h, out var sl) ? sl.FirstOrDefault(x => x.SlotType == r.SlotType && x.Number == r.Number) : null;
+            string Name(long id) => _deviceNames.TryGetValue(id, out var n) ? n : "?";
+            var text = slot == null || r.Midi ? "" :
+                r.Outgoing ? SignalPath.Arrow(SignalPath.Downstream(slot, all, Name), true)
+                           : SignalPath.Arrow(SignalPath.Upstream(slot, all, Name), false);
+            if (slot != null && slot.SlotType == SlotTypes.Patch && slot.Mode == "Getrennt") text = Loc.T("Patchbay-Punkt getrennt – oben und unten sind nicht verbunden");
+            path.Text = text.Length == 0 ? "" : Loc.T(r.Outgoing ? "Weiter:" : "Kommt von:") + "  " + text;
+            path.Visibility = text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        }
+        r.HubBox.SelectionChanged += (_, _) => { FillSlots(); UpdatePath(); };
         r.SlotBox.SelectionChanged += (_, _) =>
         {
             if (r.SlotBox.SelectedItem is SlotChoice c) { r.SlotType = c.Type; r.Number = c.Number; }
+            UpdatePath();
         };
         r.HubBox.SelectedItem = ((List<DeviceChoice>)r.HubBox.ItemsSource).FirstOrDefault(c => c.Id == r.HubId)
                                 ?? ((List<DeviceChoice>)r.HubBox.ItemsSource).FirstOrDefault();

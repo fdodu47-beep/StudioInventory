@@ -1585,3 +1585,7 @@ Verbindung entfernen	Remove connection
 Ein Anschluss ist doppelt ausgewählt.	A connection is selected twice.
 Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:	These connections are already used by another device and will be re-patched:
 Die Anschlüsse konnten nicht gespeichert werden:\n{0}	The connections could not be saved:\n{0}
+# --- 1.29.1 Signalweg
+Patchbay-Punkt getrennt – oben und unten sind nicht verbunden	Patchbay point separated – top and bottom are not connected
+Weiter:	Continues to:
+Kommt von:	Comes from:

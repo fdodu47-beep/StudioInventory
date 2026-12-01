@@ -66,6 +66,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
+- [x] Complete signal path through the patchbay in the device editor and in "Where is …?" (1.29.1)
 - [x] Connections in the device editor: connect audio inputs/outputs, MIDI In/Out and MIDI channel to the studio plan devices (1.29.0)
 - [x] Interface reworked: grouped, collapsible sidebar, global search (Ctrl+K), catalog with column sorting and multi-select, jump bar, bundled notices, short messages, display size; skins: own skins with editor, accent colour, automatic light/dark, decoration, font, high contrast, studio name/logo, PDF colours; language and help files in the Localization folder with own changes kept (1.28.0)
 - [x] Data quality check (report with hiding and PDF), second backup target e.g. on an external drive, help via F1 in a separate window, cover page for the PDF manual (1.28.0)

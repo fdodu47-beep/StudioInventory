@@ -2,6 +2,12 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.29.1 – 01.12.2026
+- **Durchgehender Signalweg über die Patchbay:** Geräte-Editor (unter jeder Verbindung) und „Wo hängt …?“ zeigen den ganzen
+  Weg, z. B. „Out L → Patchbay · Punkt 5 → Mischpult · K5“ bzw. bei Eingängen, woher das Signal kommt. Erkannt wird das
+  Ziel unten am Patchbay-Punkt oder ein Mischpult-/Interface-Anschluss mit der Patchbay als Quelle und der Punktnummer
+  als Anschluss; Punkte im Modus „Getrennt“ unterbrechen den Weg.
+
 ## 1.29.0 – 01.12.2026
 - **Anschlüsse im Geräte-Editor:** Neuer Abschnitt „Anschlüsse im Studio-Plan“ beim Bearbeiten eines Geräts.
   - **Audio-Ausgänge** des Geräts mit Patchbay-Punkt (oben), Mischpult-Kanal oder Interface-Eingang verbinden,

@@ -1530,3 +1530,7 @@ Verbindung entfernen	Verbinding verwijderen
 Ein Anschluss ist doppelt ausgewählt.	Een aansluiting is dubbel gekozen.
 Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:	Deze aansluitingen zijn al met een ander apparaat verbonden en worden omgeplugd:
 Die Anschlüsse konnten nicht gespeichert werden:\n{0}	De aansluitingen konden niet worden opgeslagen:\n{0}
+# --- 1.29.1 Signalweg
+Patchbay-Punkt getrennt – oben und unten sind nicht verbunden	Patchbaypunt gescheiden – boven en onder zijn niet verbonden
+Weiter:	Gaat verder naar:
+Kommt von:	Komt van:
