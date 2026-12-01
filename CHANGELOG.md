@@ -2,6 +2,11 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.31.1 – 02.12.2026
+- **Gerätekatalog (Listenansicht):** Die Spalten stehen jetzt in allen Zeilen bündig. Bisher richtete sich die Breite der
+  Preisspalte nach dem Preis der jeweiligen Zeile; bei Geräten ohne Preis („–“, z. B. Eurorack-Module) war sie schmaler und
+  Kategorie, Inventar-ID und Status rutschten nach rechts. Die Preisspalte hat jetzt eine feste Breite.
+
 ## 1.31.0 – 01.12.2026
 - **PDF / Drucken auf jeder Übersichtsseite** (oben rechts, mit Vorschau, „Als PDF speichern“ und „Drucken“):
   - **Geräte:** die angezeigte Liste mit Filter und Sortierung; die **Versicherungsliste** ist jetzt hier.

@@ -68,7 +68,7 @@
                     <ColumnDefinition Width="1.3*" />
                     <ColumnDefinition Width="1.2*" />
                     <ColumnDefinition Width="1.1*" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="120" />
                     <ColumnDefinition Width="40" />
                 </Grid.ColumnDefinitions>
                 <Border Style="{StaticResource ImageBox}" Margin="0,8">
@@ -88,8 +88,8 @@
                     <Ellipse Width="9" Height="9" Fill="{Binding DisplayStatusBrush}" Margin="0,0,8,0" />
                     <TextBlock Text="{Binding DisplayStatus}" FontSize="13" Foreground="{Binding DisplayStatusBrush}" />
                 </StackPanel>
-                <Border Grid.Column="5" Style="{StaticResource PricePill}">
-                    <TextBlock Text="{Binding PriceText}" Foreground="{DynamicResource PillTextBrush}" FontSize="13" />
+                <Border Grid.Column="5" Style="{StaticResource PricePill}" HorizontalAlignment="Center">
+                    <TextBlock Text="{Binding PriceText}" Foreground="{DynamicResource PillTextBrush}" FontSize="13" TextTrimming="CharacterEllipsis" />
                 </Border>
                 <Button Grid.Column="6" HorizontalAlignment="Right" Content="{Binding FavoriteGlyph}" Click="Favorite_Click">
                     <Button.Style>
@@ -211,7 +211,7 @@
                 <ColumnDefinition Width="1.3*" />
                 <ColumnDefinition Width="1.2*" />
                 <ColumnDefinition Width="1.1*" />
-                <ColumnDefinition Width="Auto" MinWidth="90" />
+                <ColumnDefinition Width="120" />
                 <ColumnDefinition Width="40" />
             </Grid.ColumnDefinitions>
             <Button x:Name="HeadName" Grid.Column="1" Style="{StaticResource LinkButton}" Content="Name" Margin="16,0,0,0" FontSize="12.5" Click="Header_Click" HorizontalAlignment="Left" />
