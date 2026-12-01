@@ -1502,3 +1502,31 @@ Der Skin konnte nicht gespeichert werden:\n{0}	Le thème n'a pas pu être enregi
 Das Logo konnte nicht übernommen werden:\n{0}	Le logo n'a pas pu être repris :\n{0}
 Datei nicht gefunden: {0}	Fichier introuvable : {0}
 Inventarliste	Liste d'inventaire
+# --- 1.29.0 Anschlüsse im Geräte-Editor
+Anschlüsse im Studio-Plan	Connexions dans le plan du studio
+Noch keine Patchbay, kein Mischpult, Interface oder MIDI-Router im Studio-Plan. Lege sie dort an (Studio-Plan → „Gerät einrichten“), dann lassen sich die Anschlüsse hier auswählen.	Pas encore de patchbay, console, interface ou routeur MIDI dans le plan du studio. Crée-les d'abord (Plan du studio → « Configurer l'appareil »), puis leurs connexions pourront être choisies ici.
+Mit welchem Anschluss von Patchbay, Mischpult, Interface oder MIDI-Router ist das Gerät verbunden? Die Angaben erscheinen auch im Studio-Plan.	À quelle connexion de la patchbay, de la console, de l'interface ou du routeur MIDI l'appareil est-il relié ? Les indications apparaissent aussi dans le plan du studio.
+Audio-Ausgänge des Geräts	Sorties audio de l'appareil
+Audio-Eingänge des Geräts	Entrées audio de l'appareil
+Ausgang verbinden	Relier une sortie
+Eingang verbinden	Relier une entrée
+MIDI-In verbinden	Relier MIDI In
+MIDI-Out verbinden	Relier MIDI Out
+MIDI-Kanal	Canal MIDI
+z. B. 1, 1–4 oder Omni	p. ex. 1, 1–4 ou Omni
+Mehrere Kanäle mit Komma oder Bereich; die Übersicht „MIDI-Kanäle“ im Studio-Plan zeigt Überschneidungen.	Plusieurs canaux avec virgules ou plage ; l'aperçu « Canaux MIDI » du plan du studio montre les chevauchements.
+Punkt {0} oben (Eingang)	Point {0} haut (entrée)
+Punkt {0} unten (Ausgang)	Point {0} bas (sortie)
+Kanal {0}	Canal {0}
+Eingang {0}	Entrée {0}
+Ausgang {0}	Sortie {0}
+MIDI In {0}	MIDI In {0}
+MIDI Out {0}	MIDI Out {0}
+belegt: {0}	occupé : {0}
+belegt	occupé
+Eigener Ausgang, z. B. Out L/R	Sortie de l'appareil, p. ex. Out L/R
+Eigener Eingang, z. B. Audio In	Entrée de l'appareil, p. ex. Audio In
+Verbindung entfernen	Supprimer la connexion
+Ein Anschluss ist doppelt ausgewählt.	Une connexion est sélectionnée deux fois.
+Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:	Ces connexions sont déjà utilisées par un autre appareil et seront rebranchées :
+Die Anschlüsse konnten nicht gespeichert werden:\n{0}	Les connexions n'ont pas pu être enregistrées :\n{0}

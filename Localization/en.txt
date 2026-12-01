@@ -1557,3 +1557,31 @@ Der Skin konnte nicht gespeichert werden:\n{0}	The skin could not be saved:\n{0}
 Das Logo konnte nicht übernommen werden:\n{0}	The logo could not be applied:\n{0}
 Datei nicht gefunden: {0}	File not found: {0}
 Inventarliste	Inventory list
+# --- 1.29.0 Anschlüsse im Geräte-Editor
+Anschlüsse im Studio-Plan	Connections in the studio plan
+Noch keine Patchbay, kein Mischpult, Interface oder MIDI-Router im Studio-Plan. Lege sie dort an (Studio-Plan → „Gerät einrichten“), dann lassen sich die Anschlüsse hier auswählen.	No patchbay, mixer, interface or MIDI router in the studio plan yet. Set them up there (Studio plan → "Set up device"), then their connections can be selected here.
+Mit welchem Anschluss von Patchbay, Mischpult, Interface oder MIDI-Router ist das Gerät verbunden? Die Angaben erscheinen auch im Studio-Plan.	Which connection of the patchbay, mixer, interface or MIDI router is the device connected to? The details also appear in the studio plan.
+Audio-Ausgänge des Geräts	Audio outputs of the device
+Audio-Eingänge des Geräts	Audio inputs of the device
+Ausgang verbinden	Connect output
+Eingang verbinden	Connect input
+MIDI-In verbinden	Connect MIDI In
+MIDI-Out verbinden	Connect MIDI Out
+MIDI-Kanal	MIDI channel
+z. B. 1, 1–4 oder Omni	e.g. 1, 1–4 or Omni
+Mehrere Kanäle mit Komma oder Bereich; die Übersicht „MIDI-Kanäle“ im Studio-Plan zeigt Überschneidungen.	Several channels with commas or a range; the "MIDI channels" overview in the studio plan shows overlaps.
+Punkt {0} oben (Eingang)	Point {0} top (input)
+Punkt {0} unten (Ausgang)	Point {0} bottom (output)
+Kanal {0}	Channel {0}
+Eingang {0}	Input {0}
+Ausgang {0}	Output {0}
+MIDI In {0}	MIDI In {0}
+MIDI Out {0}	MIDI Out {0}
+belegt: {0}	in use: {0}
+belegt	in use
+Eigener Ausgang, z. B. Out L/R	Own output, e.g. Out L/R
+Eigener Eingang, z. B. Audio In	Own input, e.g. Audio In
+Verbindung entfernen	Remove connection
+Ein Anschluss ist doppelt ausgewählt.	A connection is selected twice.
+Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:	These connections are already used by another device and will be re-patched:
+Die Anschlüsse konnten nicht gespeichert werden:\n{0}	The connections could not be saved:\n{0}

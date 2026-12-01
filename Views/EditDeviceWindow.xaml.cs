@@ -46,6 +46,7 @@ public partial class EditDeviceWindow : Window
         StatusBox.ItemsSource = Catalog.Statuses;
         ModuleTypeBox.ItemsSource = Catalog.ModuleTypes;
 
+        BuildConnections();
         SpecsList.ItemsSource = _specs;
         FirmwareList.ItemsSource = _firmware;
         LinksList.ItemsSource = _links;
@@ -404,6 +405,8 @@ public partial class EditDeviceWindow : Window
         if (!Fmt.TryParseFlexDate(WarrantyBox.Text, out var warranty))
         { ErrorText.Text = "Garantiedatum ungültig (z. B. 15.04.2028)."; WarrantyBox.Focus(); return; }
 
+        if (!ConfirmConnections()) return;
+
         var d = _existing?.Device ?? new Device();
         d.SerialNumber = SerialBox.Text.Trim();
         d.PurchaseDate = purchase;
@@ -425,6 +428,7 @@ public partial class EditDeviceWindow : Window
             _links.Select(r => new DeviceLink { Title = r.A, Url = r.B }),
             _firmware.Select(r => new FirmwareEntry { Component = r.A, Version = r.B, State = r.C }));
 
+        SaveConnections(SavedId);
         StartLookup = _existing == null && LookupAfterSave.IsChecked == true;
 
         // Produktfoto aus dem Shop speichern

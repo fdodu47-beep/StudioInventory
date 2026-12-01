@@ -92,6 +92,7 @@ Die Verkabelung deines Studios:
 - **Patchbay, Mischpult, Audio-Interface und MIDI-Router:** je Anschluss Bezeichnung, Quelle bzw. Ziel, Signal und Notiz.
 - **MIDI-Kanäle:** welches Gerät auf welchem Kanal empfängt – Doppelbelegungen werden markiert.
 - **Wo hängt …?** findet alle Verbindungen eines Geräts.
+- **Im Geräte-Editor** („Bearbeiten“) legst du unter **Anschlüsse im Studio-Plan** direkt fest, mit welchem Anschluss von Patchbay, Mischpult, Interface oder MIDI-Router die Audio-Ausgänge und -Eingänge sowie MIDI-In/-Out des Geräts verbunden sind, und setzt den MIDI-Kanal. Zur Auswahl stehen die im Studio-Plan angelegten Geräte und ihre Anschlüsse (freie zuerst); ist ein Anschluss schon belegt, fragt das Programm vor dem Umstecken nach. Der Studio-Plan zeigt dieselben Verbindungen.
 - Jeder Plan lässt sich **als PDF** exportieren.
 
 ## Software {#software}

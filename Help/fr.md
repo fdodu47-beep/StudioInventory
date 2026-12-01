@@ -92,6 +92,7 @@ Le câblage de ton studio :
 - **Patchbay, table de mixage, interface audio et routeur MIDI :** pour chaque connexion, désignation, source ou destination, signal et note.
 - **Canaux MIDI :** quel appareil reçoit sur quel canal – les doubles affectations sont signalées.
 - **Où est branché … ?** trouve toutes les connexions d'un appareil.
+- **Dans l'éditeur d'appareil** (« Modifier »), sous **Connexions dans le plan du studio**, tu indiques directement à quelle connexion de la patchbay, de la console, de l'interface ou du routeur MIDI sont reliées les sorties et entrées audio ainsi que MIDI In/Out de l'appareil, et tu définis le canal MIDI. Le choix porte sur les appareils créés dans le plan du studio et leurs connexions (les libres d'abord) ; si une connexion est déjà occupée, le programme demande avant de rebrancher. Le plan du studio affiche les mêmes connexions.
 - Chaque plan peut être exporté **en PDF**.
 
 ## Logiciels {#software}

@@ -18,7 +18,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Serial number, purchase & warranty** | Serial number, purchase date, dealer, price, warranty (can be calculated from the purchase date) and receipts per device. |
 | **Wishlist** | Wanted devices with target price and dealer link; move to the inventory as bought with one click. |
 | **Eurorack** | Cases at their real width (e.g. 2 × 140 HP); move modules by drag & drop – also between cases and into the virtual rack "Not installed". |
-| **Studio plan** | Wiring of patchbay, mixing desk, audio interface and MIDI router, connection search ("Where is …?") and MIDI channel assignment; as PDF. |
+| **Studio plan** | Wiring of patchbay, mixing desk, audio interface and MIDI router, connection search ("Where is …?") and MIDI channel assignment; as PDF. Connections (audio inputs/outputs, MIDI In/Out, MIDI channel) can also be selected directly in the device editor. |
 | **Maintenance & care** | Entries such as string change, setup or cleaning with costs; reminders in months per device, general string change reminder; "Maintenance due" overview. |
 | **Sales list** | Devices for sale with price suggestion (Reverb median), ad text for Kleinanzeigen (optionally rephrased by AI), sale with revenue and date, history. |
 

@@ -92,6 +92,7 @@ The wiring of your studio:
 - **Patchbay, mixing desk, audio interface and MIDI router:** label, source or destination, signal and note for each connection.
 - **MIDI channels:** which device receives on which channel – duplicate assignments are highlighted.
 - **Where is …?** finds all connections of a device.
+- **In the device editor** ("Edit"), under **Connections in the studio plan**, you set directly which connection of the patchbay, mixer, interface or MIDI router the device's audio outputs and inputs and its MIDI In/Out are connected to, and set the MIDI channel. You choose from the devices set up in the studio plan and their connections (free ones first); if a connection is already in use, the program asks before re-patching. The studio plan shows the same connections.
 - Every plan can be exported **as PDF**.
 
 ## Software {#software}

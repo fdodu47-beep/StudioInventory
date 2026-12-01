@@ -1540,3 +1540,31 @@ Der Skin konnte nicht gespeichert werden:\n{0}	Der Skin konnte nicht gespeichert
 Das Logo konnte nicht übernommen werden:\n{0}	Das Logo konnte nicht übernommen werden:\n{0}
 Datei nicht gefunden: {0}	Datei nicht gefunden: {0}
 Inventarliste	Inventarliste
+# --- 1.29.0 Anschlüsse im Geräte-Editor
+Anschlüsse im Studio-Plan	Anschlüsse im Studio-Plan
+Noch keine Patchbay, kein Mischpult, Interface oder MIDI-Router im Studio-Plan. Lege sie dort an (Studio-Plan → „Gerät einrichten“), dann lassen sich die Anschlüsse hier auswählen.	Noch keine Patchbay, kein Mischpult, Interface oder MIDI-Router im Studio-Plan. Lege sie dort an (Studio-Plan → „Gerät einrichten“), dann lassen sich die Anschlüsse hier auswählen.
+Mit welchem Anschluss von Patchbay, Mischpult, Interface oder MIDI-Router ist das Gerät verbunden? Die Angaben erscheinen auch im Studio-Plan.	Mit welchem Anschluss von Patchbay, Mischpult, Interface oder MIDI-Router ist das Gerät verbunden? Die Angaben erscheinen auch im Studio-Plan.
+Audio-Ausgänge des Geräts	Audio-Ausgänge des Geräts
+Audio-Eingänge des Geräts	Audio-Eingänge des Geräts
+Ausgang verbinden	Ausgang verbinden
+Eingang verbinden	Eingang verbinden
+MIDI-In verbinden	MIDI-In verbinden
+MIDI-Out verbinden	MIDI-Out verbinden
+MIDI-Kanal	MIDI-Kanal
+z. B. 1, 1–4 oder Omni	z. B. 1, 1–4 oder Omni
+Mehrere Kanäle mit Komma oder Bereich; die Übersicht „MIDI-Kanäle“ im Studio-Plan zeigt Überschneidungen.	Mehrere Kanäle mit Komma oder Bereich; die Übersicht „MIDI-Kanäle“ im Studio-Plan zeigt Überschneidungen.
+Punkt {0} oben (Eingang)	Punkt {0} oben (Eingang)
+Punkt {0} unten (Ausgang)	Punkt {0} unten (Ausgang)
+Kanal {0}	Kanal {0}
+Eingang {0}	Eingang {0}
+Ausgang {0}	Ausgang {0}
+MIDI In {0}	MIDI In {0}
+MIDI Out {0}	MIDI Out {0}
+belegt: {0}	belegt: {0}
+belegt	belegt
+Eigener Ausgang, z. B. Out L/R	Eigener Ausgang, z. B. Out L/R
+Eigener Eingang, z. B. Audio In	Eigener Eingang, z. B. Audio In
+Verbindung entfernen	Verbindung entfernen
+Ein Anschluss ist doppelt ausgewählt.	Ein Anschluss ist doppelt ausgewählt.
+Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:	Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:
+Die Anschlüsse konnten nicht gespeichert werden:\n{0}	Die Anschlüsse konnten nicht gespeichert werden:\n{0}

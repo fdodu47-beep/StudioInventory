@@ -67,6 +67,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Anschlüsse im Geräte-Editor: Audio-Ein-/Ausgänge, MIDI-In/-Out und MIDI-Kanal mit den Geräten des Studio-Plans verbinden (1.29.0)
 - [x] Oberfläche überarbeitet: gruppierte, einklappbare Seitenleiste, globale Suche (Strg+K), Katalog mit Spaltensortierung und Mehrfachauswahl, Sprungleiste, gebündelte Hinweise, Kurzmeldungen, Darstellungsgröße; Skins: eigene Skins mit Editor, Akzentfarbe, automatisch hell/dunkel, Dekor, Schrift, Hoher Kontrast, Studioname/Logo, PDF-Farben; Sprach- und Hilfedateien im Ordner Localization mit Erhalt eigener Änderungen (1.28.0)
 - [x] Datenqualität prüfen (Bericht mit Ausblenden und PDF), zweites Sicherungsziel z. B. auf externer Platte, Hilfe per F1 im eigenen Fenster, Deckblatt für das PDF-Handbuch (1.28.0)
 - [x] Mehrere Installer je Software mit Plattform-Erkennung (Windows, macOS, Linux), passende Installer in der Checkliste Neuinstallation (1.27.0)

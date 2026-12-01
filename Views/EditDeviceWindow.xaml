@@ -233,6 +233,10 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
+                    <!-- Anschlüsse im Studio-Plan (ab 1.29.0) -->
+                    <TextBlock Style="{StaticResource SectionHeader}" Text="Anschlüsse im Studio-Plan" />
+                    <StackPanel x:Name="ConnectionsPanel" Margin="0,0,0,10" />
+
                     <!-- Links -->
                     <Grid>
                         <TextBlock Style="{StaticResource SectionHeader}" Text="Hersteller &amp; Ressourcen (Links)" />

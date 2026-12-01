@@ -92,6 +92,7 @@ De bekabeling van je studio:
 - **Patchbay, mengpaneel, audio-interface en MIDI-router:** per aansluiting omschrijving, bron of bestemming, signaal en notitie.
 - **MIDI-kanalen:** welk apparaat op welk kanaal ontvangt – dubbele toewijzingen worden gemarkeerd.
 - **Waar hangt …?** vindt alle verbindingen van een apparaat.
+- **In de apparaat-editor** (‘Bewerken’) leg je onder **Aansluitingen in het studioplan** direct vast op welke aansluiting van patchbay, mengpaneel, interface of MIDI-router de audio-uitgangen en -ingangen en MIDI In/Out van het apparaat zijn aangesloten, en stel je het MIDI-kanaal in. Je kiest uit de in het studioplan aangelegde apparaten en hun aansluitingen (vrije eerst); is een aansluiting al bezet, dan vraagt het programma eerst of het mag ompluggen. Het studioplan toont dezelfde verbindingen.
 - Elk plan kan **als pdf** worden geëxporteerd.
 
 ## Software {#software}

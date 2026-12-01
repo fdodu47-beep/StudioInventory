@@ -1502,3 +1502,31 @@ Der Skin konnte nicht gespeichert werden:\n{0}	De skin kon niet worden opgeslage
 Das Logo konnte nicht übernommen werden:\n{0}	Het logo kon niet worden overgenomen:\n{0}
 Datei nicht gefunden: {0}	Bestand niet gevonden: {0}
 Inventarliste	Inventarislijst
+# --- 1.29.0 Anschlüsse im Geräte-Editor
+Anschlüsse im Studio-Plan	Aansluitingen in het studioplan
+Noch keine Patchbay, kein Mischpult, Interface oder MIDI-Router im Studio-Plan. Lege sie dort an (Studio-Plan → „Gerät einrichten“), dann lassen sich die Anschlüsse hier auswählen.	Nog geen patchbay, mengpaneel, interface of MIDI-router in het studioplan. Leg ze daar aan (Studioplan → ‘Apparaat instellen’), dan zijn de aansluitingen hier te kiezen.
+Mit welchem Anschluss von Patchbay, Mischpult, Interface oder MIDI-Router ist das Gerät verbunden? Die Angaben erscheinen auch im Studio-Plan.	Op welke aansluiting van patchbay, mengpaneel, interface of MIDI-router is het apparaat aangesloten? De gegevens verschijnen ook in het studioplan.
+Audio-Ausgänge des Geräts	Audio-uitgangen van het apparaat
+Audio-Eingänge des Geräts	Audio-ingangen van het apparaat
+Ausgang verbinden	Uitgang verbinden
+Eingang verbinden	Ingang verbinden
+MIDI-In verbinden	MIDI In verbinden
+MIDI-Out verbinden	MIDI Out verbinden
+MIDI-Kanal	MIDI-kanaal
+z. B. 1, 1–4 oder Omni	bijv. 1, 1–4 of Omni
+Mehrere Kanäle mit Komma oder Bereich; die Übersicht „MIDI-Kanäle“ im Studio-Plan zeigt Überschneidungen.	Meerdere kanalen met komma of bereik; het overzicht ‘MIDI-kanalen’ in het studioplan toont overlappingen.
+Punkt {0} oben (Eingang)	Punt {0} boven (ingang)
+Punkt {0} unten (Ausgang)	Punt {0} onder (uitgang)
+Kanal {0}	Kanaal {0}
+Eingang {0}	Ingang {0}
+Ausgang {0}	Uitgang {0}
+MIDI In {0}	MIDI In {0}
+MIDI Out {0}	MIDI Out {0}
+belegt: {0}	bezet: {0}
+belegt	bezet
+Eigener Ausgang, z. B. Out L/R	Eigen uitgang, bijv. Out L/R
+Eigener Eingang, z. B. Audio In	Eigen ingang, bijv. Audio In
+Verbindung entfernen	Verbinding verwijderen
+Ein Anschluss ist doppelt ausgewählt.	Een aansluiting is dubbel gekozen.
+Diese Anschlüsse sind schon mit einem anderen Gerät verbunden und werden umgesteckt:	Deze aansluitingen zijn al met een ander apparaat verbonden en worden omgeplugd:
+Die Anschlüsse konnten nicht gespeichert werden:\n{0}	De aansluitingen konden niet worden opgeslagen:\n{0}

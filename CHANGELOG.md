@@ -2,6 +2,16 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.29.0 – 01.12.2026
+- **Anschlüsse im Geräte-Editor:** Neuer Abschnitt „Anschlüsse im Studio-Plan“ beim Bearbeiten eines Geräts.
+  - **Audio-Ausgänge** des Geräts mit Patchbay-Punkt (oben), Mischpult-Kanal oder Interface-Eingang verbinden,
+    **Audio-Eingänge** mit Patchbay-Punkt (unten) oder einem Mischpult-/Interface-Ausgang – je mit eigener Anschluss-Bezeichnung
+    (z. B. „Out L/R“).
+  - **MIDI-In/-Out** mit den Ein- und Ausgängen des MIDI-Routers verbinden und den **MIDI-Kanal** setzen.
+  - Auswählbar sind die im Studio-Plan angelegten Geräte und ihre Anschlüsse mit Bezeichnung und Belegung; freie Anschlüsse
+    werden vorgeschlagen, belegte nur nach Rückfrage umgesteckt.
+  - Gespeichert wird in der Belegung des Studio-Plans – Studio-Plan, „Wo hängt …?“ und PDF zeigen dieselben Verbindungen.
+
 ## 1.28.1 – 30.11.2026
 - Globale Suche: Treffer in den Farben des Skins (Titel waren in dunklen Skins kaum lesbar).
 
