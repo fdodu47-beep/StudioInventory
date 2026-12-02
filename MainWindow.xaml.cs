@@ -40,6 +40,7 @@ public partial class MainWindow : Window
         Loaded += (_, _) => OnSkinChanged();
         // Update-Prüfung gegen die GitHub-Releases (ab 1.32.0)
         Loaded += (_, _) => UpdateWindow.CheckOnStartup(this);
+        Loaded += (_, _) => PriceWatch.CheckOnStartup();
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == System.Windows.Input.Key.K && (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Control) != 0)

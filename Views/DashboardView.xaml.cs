@@ -22,7 +22,33 @@ public partial class DashboardView : UserControl
     {
         InitializeComponent();
         Load();
+        PriceWatch.Changed += OnPriceWatchChanged;
+        Unloaded += (_, _) => PriceWatch.Changed -= OnPriceWatchChanged;
     }
+
+    private void OnPriceWatchChanged()
+    {
+        if (!IsLoaded) return;
+        ShowPriceAlarms();
+        UpdateNotices();
+    }
+
+    /// <summary>Preisalarm: Zahl neuer Angebote und betroffene Wünsche.</summary>
+    private void ShowPriceAlarms()
+    {
+        var wishes = App.Db.GetDevices().Where(d => d.IsWishlist).ToDictionary(d => d.Id);
+        var alarms = App.Db.GetOffers().Where(o => o.HasAlarm && wishes.ContainsKey(o.DeviceId)).ToList();
+        PricePanel.Visibility = alarms.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (alarms.Count == 0) return;
+        PriceTitle.Text = Loc.N(alarms.Count, "Preisalarm: {0} neues Angebot", "Preisalarm: {0} neue Angebote");
+        PriceSummary.Text = string.Join("  ·  ", alarms.GroupBy(o => o.DeviceId).Select(g =>
+        {
+            var best = g.Where(o => o.Price.HasValue).OrderBy(o => o.Price).FirstOrDefault();
+            return wishes[g.Key].Name + (best != null ? " " + Loc.F("ab {0}", Fmt.Price(best.Price)) : "");
+        }));
+    }
+
+    private void PriceOpen_Click(object sender, RoutedEventArgs e) => PriceOffersWindow.ShowFor(Window.GetWindow(this), null);
 
     private void Load()
     {
@@ -77,6 +103,7 @@ public partial class DashboardView : UserControl
             QualityItem(),
         };
         ShowBackup2();
+        ShowPriceAlarms();
         UpdateNotices();
     }
 
@@ -86,7 +113,7 @@ public partial class DashboardView : UserControl
         var panels = new (FrameworkElement Panel, string Name)[]
         {
             (InvoicePanel, "Rechnungen"), (Backup2Panel, "Zweite Sicherung"), (FilesPanel, "Neue Dateien"),
-            (SwPanel, "Software"), (DuePanel, "Fällige Wartung")
+            (SwPanel, "Software"), (PricePanel, "Preisalarm"), (DuePanel, "Fällige Wartung")
         };
         var visible = panels.Where(p => p.Panel.Visibility == Visibility.Visible).ToList();
         NoticesCard.Visibility = visible.Count > 0 ? Visibility.Visible : Visibility.Collapsed;

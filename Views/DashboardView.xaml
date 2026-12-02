@@ -126,6 +126,23 @@
                         </Grid>
                     </Border>
 
+                    <!-- Preisalarm (Wishlist): schmale Leiste -->
+                    <Border x:Name="PricePanel" Padding="2,10,0,10" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Visibility="Collapsed">
+                        <Grid MinHeight="40">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xEA8F;" FontSize="17" Foreground="{DynamicResource SuccessBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" x:Name="PriceTitle" Text="Preisalarm" FontSize="15.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0" />
+                            <TextBlock Grid.Column="2" x:Name="PriceSummary" Style="{StaticResource Muted}" FontSize="13.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            <Button Grid.Column="3" Style="{StaticResource LinkButton}" Tag="&#xE72A;" Content="Angebote ansehen"
+                                    VerticalAlignment="Center" Margin="12,0,6,0" Click="PriceOpen_Click" />
+                        </Grid>
+                    </Border>
+
                     <!-- Fällige Wartung: schmale Leiste, Liste aufklappbar -->
                     <Border x:Name="DuePanel" Padding="2,10,0,10" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Visibility="Collapsed">
                         <StackPanel>

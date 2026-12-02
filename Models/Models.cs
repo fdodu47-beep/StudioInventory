@@ -373,6 +373,12 @@ public class Device : Observable
     public int LinkCount { get; set; }
     public string FirstUrl { get; set; }
 
+    // Preisalarm – nur Anzeige in der Wishlist (ab 1.35.0)
+    public string WatchText { get; set; } = "";
+    public string AlarmText { get; set; } = "";
+    public bool HasWatchText => !string.IsNullOrEmpty(WatchText) || !string.IsNullOrEmpty(AlarmText);
+    public bool HasAlarm => !string.IsNullOrEmpty(AlarmText);
+
     private bool _fav;
     public bool IsFavorite
     {

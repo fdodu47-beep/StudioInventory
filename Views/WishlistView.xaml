@@ -16,6 +16,10 @@
                     <TextBlock Style="{StaticResource Subtitle}" Text="Geräte, die du im Blick hast – mit Zielpreis und Händler-Link." />
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button x:Name="AlarmButton" Style="{StaticResource PrimaryButton}" Tag="&#xEA8F;" Content="0 neue Angebote" Margin="0,0,12,0" Click="Alarms_Click"
+                            Visibility="Collapsed" ToolTip="Neue Angebote, gesunkene Preise und Preise unter dem Zielpreis" />
+                    <Button x:Name="CheckButton" Style="{StaticResource SecondaryButton}" Tag="&#xE72C;" Content="Preise prüfen" Margin="0,0,12,0" Click="CheckPrices_Click"
+                            ToolTip="Preise in den Shops und bei Kleinanzeigen für alle Wünsche prüfen" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE749;" Content="PDF / Drucken" Margin="0,0,12,0" Click="Pdf_Click" ToolTip="Diese Übersicht als PDF speichern oder drucken" />
                     <Button Style="{StaticResource PrimaryButton}" Tag="&#xE710;" Content="Neuer Wunsch" Click="New_Click" />
                 </StackPanel>
@@ -74,6 +78,14 @@
                                         <TextBlock Text="{Binding Manufacturer}" Style="{StaticResource Muted}" Margin="12,0,0,0" VerticalAlignment="Center" />
                                     </StackPanel>
                                     <TextBlock Text="{Binding UpdatedText, StringFormat='hinzugefügt / geändert {0}'}" Style="{StaticResource Muted}" FontSize="12" Margin="0,8,0,0" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding HasWatchText, Converter={StaticResource BoolToVis}}">
+                                        <Border Background="{DynamicResource OkPillBgBrush}" BorderBrush="{DynamicResource OkPillBorderBrush}" BorderThickness="1"
+                                                CornerRadius="9" Padding="8,1" Margin="0,0,10,0" VerticalAlignment="Center"
+                                                Visibility="{Binding HasAlarm, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Text="{Binding AlarmText}" FontSize="12" Foreground="{DynamicResource OkPillTextBrush}" />
+                                        </Border>
+                                        <TextBlock Text="{Binding WatchText}" FontSize="13" Foreground="{DynamicResource TextSoftBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
                                 </StackPanel>
                                 <Border Grid.Column="2" Style="{StaticResource PricePill}" Margin="0,0,20,0" Padding="14,5">
                                     <TextBlock Text="{Binding PriceText}" Foreground="{DynamicResource PillTextBrush}" FontSize="15" FontWeight="SemiBold" />
@@ -83,6 +95,8 @@
                                             Visibility="{Binding HasUrl, Converter={StaticResource BoolToVis}}" ToolTip="{Binding FirstUrl}" />
                                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Kleinanzeigen" Margin="10,0,0,0" Click="Kleinanzeigen_Click"
                                             ToolTip="Gebrauchtangebote bei kleinanzeigen.de suchen (deutschlandweit)" />
+                                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8EC;" Content="Angebote" Margin="10,0,0,0" Click="Offers_Click"
+                                            ToolTip="Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf" />
                                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE719;" Content="Preisvergleich" Margin="10,0,0,0" Click="Compare_Click"
                                             ToolTip="In deinen Favoriten-Shops suchen (Einstellungen → Shops)" />
                                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Margin="10,0,0,0" Click="Edit_Click" />

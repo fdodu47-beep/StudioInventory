@@ -64,6 +64,7 @@ public partial class SettingsView : UserControl
         UpdateReverbState();
         BuildUpdatePanel();
         BuildWebViewPanel();
+        BuildPricePanel();
         _ready = true;
     }
 

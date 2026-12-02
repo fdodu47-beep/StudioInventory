@@ -382,6 +382,7 @@ ALTER TABLE devices ADD COLUMN sold_date TEXT NOT NULL DEFAULT '';");
         EnsurePortsSchema(c);
         EnsureRackSchema(c);
         EnsureCableSchema(c);
+        EnsurePriceWatchSchema(c);
     }
 
     private static readonly Regex BoughtLine = new(@"^\s*Gekauft:\s*(\S+)\s*$", RegexOptions.IgnoreCase | RegexOptions.Multiline);
