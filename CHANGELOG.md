@@ -24,6 +24,9 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
   gefundene Angebote und Preisverlauf werden mit entfernt.
 - **Wishlist-Darstellung:** Die Knöpfe stehen jetzt in einer eigenen Zeile unter Name und Preis; lange Bezeichnungen,
   Kategorie und Hersteller werden nicht mehr abgeschnitten, der Name bricht bei Bedarf um.
+- **Behoben:** Auswahlfelder, in die man auch selbst tippen kann (z. B. Stecker A/B unter „Kabeltyp hinzufügen“),
+  zeigten die gewählte Stecker-Art nicht an und übernahmen sie nicht. Sie haben jetzt ein Eingabefeld: Auswahl aus der Liste
+  oder eigener Text.
 - **Neuer Modultyp „Gitarre“** im Geräte-Editor; Gitarren bekommen automatisch die allgemeine
   Saitenwechsel-Erinnerung.
 

@@ -635,11 +635,23 @@
                         <StackPanel Margin="{TemplateBinding Padding}" VerticalAlignment="Center" IsHitTestVisible="False">
                             <TextBlock x:Name="Lbl" Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
                                        FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,1" />
-                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                            <ContentPresenter x:Name="Sel" Content="{TemplateBinding SelectionBoxItem}"
                                               ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
                                               ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
                                               TextBlock.Foreground="{TemplateBinding Foreground}" />
                         </StackPanel>
+                        <!-- Eingabefeld für IsEditable=True (Auswahl aus der Liste oder eigener Text, ab 1.36.0) -->
+                        <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Margin="{TemplateBinding Padding}"
+                                 VerticalAlignment="Center" Background="Transparent" BorderThickness="0" Padding="0"
+                                 Foreground="{TemplateBinding Foreground}" CaretBrush="{DynamicResource TextBrush}"
+                                 FontSize="{TemplateBinding FontSize}" Cursor="IBeam"
+                                 IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}">
+                            <TextBox.Template>
+                                <ControlTemplate TargetType="TextBox">
+                                    <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                                </ControlTemplate>
+                            </TextBox.Template>
+                        </TextBox>
                         <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
                                IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
                                PopupAnimation="Fade">
@@ -656,6 +668,11 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="Tag" Value="{x:Null}">
                             <Setter TargetName="Lbl" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsEditable" Value="True">
+                            <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Sel" Property="Visibility" Value="Collapsed" />
+                            <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.5" />
