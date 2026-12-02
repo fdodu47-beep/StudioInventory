@@ -63,6 +63,7 @@ public partial class SettingsView : UserControl
         UpdateKeyState();
         UpdateReverbState();
         BuildUpdatePanel();
+        BuildWebViewPanel();
         _ready = true;
     }
 

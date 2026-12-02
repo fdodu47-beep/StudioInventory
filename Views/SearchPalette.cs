@@ -165,6 +165,11 @@ public class SearchPalette : Window
         });
         Cmd("Datenqualität prüfen …", "", DataQualityWindow.Open);
         Cmd("Handbuch als PDF", "", PdfExporter.ExportManual);
+        Cmd("WebView aktualisieren", "", () =>
+        {
+            try { var n = WebViewExporter.Export(); Toast.Show(Loc.N(n, "WebView aktualisiert ({0} Eintrag).", "WebView aktualisiert ({0} Einträge)."), "WebView", Toast.Kind.Success, translate: false); }
+            catch (Exception ex) { Dlg.Show(main, "Die WebView konnte nicht geschrieben werden:" + "\n\n" + ex.Message, "WebView", MessageBoxButton.OK, MessageBoxImage.Error); }
+        });
         Cmd("Jetzt sichern", "", () =>
         {
             try { BackupService.Create("manuell"); Toast.Show("Sicherung erstellt", "Sicherung"); }

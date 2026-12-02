@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2a37">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FU Studio Inventar</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--text:#1d2329;--muted:#66707a;--line:#e3e6ea;--accent:#2f6fd0;--ok-bg:#e3f4ea;--ok:#1e7a46;--warn-bg:#fdf1dc;--warn:#8a5a08;--grey-bg:#eceef1;--bad-bg:#fbe6e6;--bad:#9b2c2c;--info-bg:#e5eefb;--info:#1f4f99}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--line:#2c3138;--accent:#7fb0ff;--ok-bg:#16301f;--ok:#7fd3a0;--warn-bg:#33270f;--warn:#f0c46a;--grey-bg:#262a30;--bad-bg:#3a1c1c;--bad:#f09a9a;--info-bg:#18273f;--info:#9cc2ff}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;font-weight:600;margin:0}
+.stand{font-size:12px;color:var(--muted)}
+.search{margin-top:8px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.search input{flex:1;border:0;background:transparent;color:var(--text);font-size:16px;padding:10px 0;outline:none}
+.search button{border:0;background:none;color:var(--muted);font-size:20px;padding:0 4px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:4px 11px;font-size:13px}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+main{padding:10px 12px calc(84px + env(safe-area-inset-bottom))}
+.banner{border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:14px}
+.banner.ok{background:var(--ok-bg);color:var(--ok)}.banner.warn{background:var(--warn-bg);color:var(--warn)}.banner.none{background:var(--grey-bg);color:var(--muted)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;gap:11px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.row:first-child{border-top:0}
+.thumb{width:46px;height:46px;flex:none;border-radius:8px;background:var(--grey-bg);object-fit:cover;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;font-weight:600}
+.grow{flex:1;min-width:0}
+.t{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{flex:none;font-size:11.5px;border-radius:6px;padding:2px 7px;background:var(--grey-bg);color:var(--muted)}
+.b-inv{background:var(--ok-bg);color:var(--ok)}.b-wish{background:var(--warn-bg);color:var(--warn)}.b-repair{background:var(--bad-bg);color:var(--bad)}.b-lent{background:var(--info-bg);color:var(--info)}
+.group{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:16px 4px 6px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.back{display:inline-block;color:var(--accent);text-decoration:none;font-size:15px;margin:2px 0 10px}
+.hero{width:100%;max-height:300px;object-fit:contain;background:var(--grey-bg);border-radius:12px;margin-bottom:12px;display:block}
+.dt{font-size:19px;font-weight:650;margin:0 0 2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child td{border-top:0}
+td.k{color:var(--muted);width:42%;padding-right:10px}
+.h{font-size:13px;font-weight:600;margin:0 0 6px;color:var(--muted)}
+.pre{white-space:pre-wrap;font-size:14px}
+ul.plain{list-style:none;margin:0;padding:0;font-size:14px}
+ul.plain li{padding:5px 0;border-top:1px solid var(--line)}
+ul.plain li:first-child{border-top:0}
+a{color:var(--accent)}
+.free{color:var(--muted)}
+.u{display:inline-block;min-width:64px;color:var(--muted);font-variant-numeric:tabular-nums}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:10px 2px 9px;font-size:12.5px;color:var(--muted);text-decoration:none}
+nav a.on{color:var(--accent);font-weight:600}
+nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.off{font-size:12px;color:var(--warn);margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="stand" id="stand"></div>
+  <div id="offline" class="off" hidden></div>
+  <div class="search" id="searchbox"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button id="clear" type="button" hidden aria-label="x">×</button></div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.FUSI;
+  var main = document.getElementById("main");
+  if (!D) { main.textContent = "data.js?"; return; }
+  var U = D.ui || {};
+  document.title = D.title;
+  document.documentElement.lang = D.lang || "de";
+  document.getElementById("title").textContent = D.title;
+  document.getElementById("stand").textContent = U.stand + ": " + D.generated;
+
+  var ICONS = {
+    devices: '<path d="M4 6h16v12H4z"/><path d="M8 10v4M12 10v4M16 10v4"/>',
+    wishlist: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    software: '<path d="M4 5h16v11H4z"/><path d="M9 20h6M12 16v4"/>',
+    cables: '<path d="M7 3v5M11 3v5M5 8h8v3a4 4 0 0 1-8 0z"/><path d="M9 15v2a4 4 0 0 0 8 0V7"/>',
+    racks: '<path d="M5 3h14v18H5z"/><path d="M5 9h14M5 15h14M9 6h.01M9 12h.01M9 18h.01"/>'
+  };
+  var sections = D.sections || [];
+  var tabs = ["devices"].concat(["wishlist", "software", "cables", "racks"].filter(function (s) { return sections.indexOf(s) >= 0; }));
+  var devices = D.devices || [];
+  var byId = {};
+  devices.forEach(function (d) { byId[d.id] = d; });
+  var state = { q: "", cat: "" };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function norm(s) { return (s == null ? "" : String(s)).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function matches(obj, keys) {
+    if (!state.q) return true;
+    var hay = keys.map(function (k) { return norm(obj[k]); }).join(" ");
+    return norm(state.q).split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
+  }
+  var DKEYS = ["name", "maker", "cat", "inv", "serial", "desc", "place"];
+
+  // ---------------------------------------------------------- Navigation
+  var nav = document.getElementById("nav");
+  tabs.forEach(function (t) {
+    var a = el("a");
+    a.href = "#" + t;
+    a.dataset.tab = t;
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[t] + "</svg>";
+    a.appendChild(document.createTextNode(U[t] || t));
+    nav.appendChild(a);
+  });
+
+  var q = document.getElementById("q");
+  var clear = document.getElementById("clear");
+  q.placeholder = U.search;
+  q.addEventListener("input", function () { state.q = q.value.trim(); clear.hidden = !q.value; render(); });
+  clear.addEventListener("click", function () { q.value = ""; state.q = ""; clear.hidden = true; render(); q.focus(); });
+  window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
+
+  function route() {
+    var h = (location.hash || "#devices").slice(1);
+    if (h.indexOf("d/") === 0) return { tab: "detail", id: h.slice(2) };
+    return { tab: tabs.indexOf(h) >= 0 ? h : "devices" };
+  }
+
+  // ---------------------------------------------------------- Bausteine
+  function thumb(d) {
+    if (d.img) { var i = el("img", "thumb"); i.loading = "lazy"; i.alt = ""; i.src = d.img; return i; }
+    return el("div", "thumb", ((d.maker || d.name || "?").trim().charAt(0) || "?").toUpperCase());
+  }
+  function deviceRow(d) {
+    var a = el("a", "row");
+    a.href = "#d/" + d.id;
+    a.appendChild(thumb(d));
+    var g = el("div", "grow");
+    g.appendChild(el("div", "t", d.name));
+    var sub = [d.cat];
+    if (d.place) sub.push(d.place);
+    else if (d.st === "wish" && d.price) sub.push(d.price);
+    else if (d.inv) sub.push(d.inv);
+    g.appendChild(el("div", "s", sub.filter(Boolean).join(" · ")));
+    a.appendChild(g);
+    a.appendChild(el("span", "badge b-" + d.st, d.status));
+    return a;
+  }
+  function listOf(items, make) {
+    if (!items.length) return el("div", "empty", U.empty);
+    var l = el("div", "list");
+    items.forEach(function (x) { l.appendChild(make(x)); });
+    return l;
+  }
+  function chips(items) {
+    var box = document.getElementById("chips");
+    box.innerHTML = "";
+    var cats = [];
+    items.forEach(function (d) { if (d.cat && cats.indexOf(d.cat) < 0) cats.push(d.cat); });
+    cats.sort(function (a, b) { return a.localeCompare(b); });
+    if (cats.length < 2) { box.hidden = true; state.cat = ""; return; }
+    box.hidden = false;
+    if (cats.indexOf(state.cat) < 0) state.cat = "";
+    [""].concat(cats).forEach(function (c) {
+      var b = el("button", "chip" + (state.cat === c ? " on" : ""), c || U.all);
+      b.type = "button";
+      b.addEventListener("click", function () { state.cat = c; render(); });
+      box.appendChild(b);
+    });
+  }
+  function banner() {
+    if (!state.q) return null;
+    var own = devices.filter(function (d) { return ["inv", "lent", "repair", "other"].indexOf(d.st) >= 0 && matches(d, DKEYS); }).length;
+    var sw = (D.software || []).filter(function (s) { return matches(s, ["name", "maker", "cat", "type"]); }).length;
+    var wish = devices.filter(function (d) { return d.st === "wish" && matches(d, DKEYS); }).length;
+    var b;
+    if (own + sw > 0) b = el("div", "banner ok", "✓ " + U.have + " · " + (own + sw) + " " + U.hits);
+    else if (wish > 0) b = el("div", "banner warn", "♡ " + U.wished + " · " + wish + " " + U.hits);
+    else b = el("div", "banner none", U.notfound);
+    return b;
+  }
+
+  // ---------------------------------------------------------- Seiten
+  function pageDevices(wish) {
+    var base = devices.filter(function (d) { return wish ? d.st === "wish" : d.st !== "wish"; });
+    chips(base);
+    var items = base.filter(function (d) { return (!state.cat || d.cat === state.cat) && matches(d, DKEYS); });
+    var f = document.createDocumentFragment();
+    var b = banner(); if (b) f.appendChild(b);
+    f.appendChild(listOf(items, deviceRow));
+    if (!wish && state.q && (D.software || []).length) {
+      var sw = D.software.filter(function (s) { return matches(s, ["name", "maker", "cat", "type"]); });
+      if (sw.length) { f.appendChild(el("div", "group", U.software)); f.appendChild(listOf(sw, softwareRow)); }
+    }
+    return f;
+  }
+  function softwareRow(s) {
+    var r = el("div", "row");
+    var g = el("div", "grow");
+    g.appendChild(el("div", "t", (s.maker ? s.maker + " " : "") + s.name));
+    g.appendChild(el("div", "s", [s.type, s.format, s.version ? "v" + s.version : "", s.on].filter(Boolean).join(" · ")));
+    r.appendChild(g);
+    r.appendChild(el("span", "badge", s.status));
+    return r;
+  }
+  function pageSoftware() {
+    var all = D.software || [];
+    var items = all.filter(function (s) { return matches(s, ["name", "maker", "cat", "type", "format"]); });
+    var f = document.createDocumentFragment();
+    f.appendChild(listOf(items, softwareRow));
+    return f;
+  }
+  function pageCables() {
+    var items = (D.cables || []).filter(function (c) { return matches(c, ["name", "plugs", "color", "loc"]); });
+    return listOf(items, function (c) {
+      var r = el("div", "row");
+      var g = el("div", "grow");
+      g.appendChild(el("div", "t", c.name || c.plugs));
+      g.appendChild(el("div", "s", [c.name ? c.plugs : "", c.len, c.color, c.loc].filter(Boolean).join(" · ")));
+      r.appendChild(g);
+      r.appendChild(el("span", "badge" + (c.qty > 0 ? " b-inv" : ""), "× " + c.qty));
+      return r;
+    });
+  }
+  function pageRacks() {
+    var f = document.createDocumentFragment();
+    (D.racks || []).forEach(function (r) {
+      if (state.q && !norm(r.name).includes(norm(state.q)) && !r.items.some(function (i) { return matches(i, ["name"]); })) return;
+      var c = el("div", "card");
+      c.appendChild(el("div", "t", r.name + " · " + r.units + " " + U.unit));
+      var ul = el("ul", "plain");
+      var u = 1, freeFrom = 0;
+      function flushFree(to) {
+        if (!freeFrom) return;
+        var li = el("li");
+        li.appendChild(el("span", "u", U.unit + " " + (to > freeFrom ? freeFrom + "–" + to : freeFrom)));
+        li.appendChild(el("span", "free", U.free));
+        ul.appendChild(li);
+        freeFrom = 0;
+      }
+      while (u <= r.units) {
+        var it = r.items.filter(function (i) { return i.u === u; });
+        if (!it.length) { if (!freeFrom) freeFrom = u; u++; continue; }
+        flushFree(u - 1);
+        var h = 1;
+        it.forEach(function (i) {
+          h = Math.max(h, i.h);
+          var li = el("li");
+          li.appendChild(el("span", "u", U.unit + " " + (i.h > 1 ? u + "–" + (u + i.h - 1) : u)));
+          if (i.id && byId[i.id]) { var a = el("a", null, i.name); a.href = "#d/" + i.id; li.appendChild(a); }
+          else li.appendChild(el("span", i.strip ? "free" : null, i.name));
+          ul.appendChild(li);
+        });
+        u += h;
+      }
+      flushFree(r.units);
+      c.appendChild(ul);
+      f.appendChild(c);
+    });
+    if ((D.strips || []).length) {
+      f.appendChild(el("div", "group", U.strips));
+      D.strips.forEach(function (s) {
+        var c = el("div", "card");
+        c.appendChild(el("div", "t", s.name));
+        if (s.where) c.appendChild(el("div", "s", s.where));
+        var ul = el("ul", "plain");
+        s.sockets.forEach(function (n, i) {
+          var li = el("li");
+          li.appendChild(el("span", "u", U.socket + " " + (i + 1)));
+          li.appendChild(el("span", n ? null : "free", n || U.free));
+          ul.appendChild(li);
+        });
+        c.appendChild(ul);
+        f.appendChild(c);
+      });
+    }
+    if (!f.childNodes.length) f.appendChild(el("div", "empty", U.empty));
+    return f;
+  }
+  function pageDetail(id) {
+    var d = byId[id];
+    var f = document.createDocumentFragment();
+    var back = el("a", "back", "‹ " + U.back);
+    back.href = "#" + (d && d.st === "wish" && tabs.indexOf("wishlist") >= 0 ? "wishlist" : "devices");
+    back.addEventListener("click", function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+    f.appendChild(back);
+    if (!d) { f.appendChild(el("div", "empty", U.empty)); return f; }
+    if (d.img) { var im = el("img", "hero"); im.src = d.img; im.alt = ""; f.appendChild(im); }
+    var head = el("div", "card");
+    head.appendChild(el("div", "dt", d.name));
+    head.appendChild(el("div", "s", [d.maker, d.cat].filter(Boolean).join(" · ")));
+    var st = el("div"); st.style.marginTop = "6px"; st.appendChild(el("span", "badge b-" + d.st, d.status)); head.appendChild(st);
+    var rows = [["inv", d.inv], ["place", d.place], ["power", d.power], ["serial", d.serial], ["bought", d.bought], ["dealer", d.dealer],
+      ["warranty", d.warranty], ["price", d.price], ["market", d.market], ["asking", d.asking], ["soldon", d.sold]].filter(function (x) { return x[1]; });
+    if (rows.length) {
+      var t = el("table"); t.style.marginTop = "10px";
+      rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "k", U[x[0]])); tr.appendChild(el("td", null, x[1])); t.appendChild(tr); });
+      head.appendChild(t);
+    }
+    f.appendChild(head);
+    function block(title, node) { var c = el("div", "card"); c.appendChild(el("div", "h", title)); c.appendChild(node); f.appendChild(c); }
+    if (d.desc) block(U.desc, el("div", "pre", d.desc));
+    if (d.conn) { var ul = el("ul", "plain"); d.conn.forEach(function (x) { ul.appendChild(el("li", null, x)); }); block(U.conn, ul); }
+    if (d.specs) {
+      var t2 = el("table");
+      d.specs.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "k", x[0])); tr.appendChild(el("td", null, x[1])); t2.appendChild(tr); });
+      block(U.specs, t2);
+    }
+    if (d.links) {
+      var ul2 = el("ul", "plain");
+      d.links.forEach(function (x) { var li = el("li"); var a = el("a", null, x[0]); a.href = x[1]; a.target = "_blank"; a.rel = "noopener noreferrer"; li.appendChild(a); ul2.appendChild(li); });
+      block(U.links, ul2);
+    }
+    if (d.notes) block(U.notes, el("div", "pre", d.notes));
+    return f;
+  }
+
+  function render() {
+    var r = route();
+    var detail = r.tab === "detail";
+    document.getElementById("searchbox").hidden = detail;
+    document.getElementById("chips").hidden = true;
+    Array.prototype.forEach.call(nav.children, function (a) {
+      var cur = detail ? (byId[r.id] && byId[r.id].st === "wish" ? "wishlist" : "devices") : r.tab;
+      a.classList.toggle("on", a.dataset.tab === cur);
+    });
+    main.innerHTML = "";
+    var page =
+      detail ? pageDetail(r.id) :
+      r.tab === "wishlist" ? pageDevices(true) :
+      r.tab === "software" ? pageSoftware() :
+      r.tab === "cables" ? pageCables() :
+      r.tab === "racks" ? pageRacks() : pageDevices(false);
+    main.appendChild(page);
+  }
+
+  function online() {
+    var o = document.getElementById("offline");
+    o.textContent = U.offline;
+    o.hidden = navigator.onLine !== false;
+  }
+  window.addEventListener("online", online);
+  window.addEventListener("offline", online);
+  online();
+  render();
+
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>

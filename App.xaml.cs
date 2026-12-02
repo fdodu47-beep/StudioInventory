@@ -76,6 +76,7 @@ public partial class App : Application
         {
             BackupService.AutoBackupOnExit();
             try { SecondBackup.OnExit(); } catch { }
+            WebViewExporter.OnExit();
         }
         InstanceLock.Release();
         SqliteConnection.ClearAllPools();
