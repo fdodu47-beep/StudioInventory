@@ -93,6 +93,7 @@ public partial class DeviceDetailView : UserControl
         var dev = _det.Device;
         SellButton.Visibility = dev.IsWishlist || dev.Status == Catalog.StatusSold ? Visibility.Collapsed : Visibility.Visible;
         SellButton.Content = dev.ForSale ? "In der Verkaufsliste" : "Verkaufen";
+        RenderLoans();
 
         SpecsEmpty.Visibility = _det.Specs.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         DocsEmpty.Visibility = _det.Documents.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -749,7 +750,7 @@ public partial class DeviceDetailView : UserControl
         var targets = new (string Label, FrameworkElement El)[]
         {
             ("Bilder", JumpImages), ("Notizen", JumpNotes), ("Übersicht", JumpOverview), ("Technische Daten", JumpSpecs),
-            ("Kauf & Garantie", JumpPurchase), ("Dokumente", JumpDocs), ("Firmware", JumpFirmware), ("Links", JumpLinks),
+            ("Kauf & Garantie", JumpPurchase), ("Verleih", JumpLoan), ("Dokumente", JumpDocs), ("Firmware", JumpFirmware), ("Links", JumpLinks),
             ("Software & Treiber", JumpSoftware), ("Sounds & Presets", JumpSounds), ("Wartung", JumpMaint),
         };
         foreach (var (label, el) in targets)

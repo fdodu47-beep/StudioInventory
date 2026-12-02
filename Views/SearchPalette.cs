@@ -165,6 +165,7 @@ public class SearchPalette : Window
         });
         Cmd("Datenqualität prüfen …", "", DataQualityWindow.Open);
         Cmd("Handbuch als PDF", "", PdfExporter.ExportManual);
+        Cmd("Verliehene Geräte", "", () => main.OpenCatalog(0, Catalog.StatusLent));
         Cmd("WebView aktualisieren", "", () =>
         {
             try { var n = WebViewExporter.Export(); Toast.Show(Loc.N(n, "WebView aktualisiert ({0} Eintrag).", "WebView aktualisiert ({0} Einträge)."), "WebView", Toast.Kind.Success, translate: false); }

@@ -48,6 +48,23 @@ public partial class DashboardView : UserControl
         }));
     }
 
+    /// <summary>Verliehene Geräte: an wen, überfällige zuerst.</summary>
+    private void ShowLoans(List<Device> all)
+    {
+        var lent = all.Where(d => d.IsLent).OrderByDescending(d => d.LoanOverdue).ThenBy(d => d.LoanSince).ToList();
+        LoanPanel.Visibility = lent.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (lent.Count == 0) return;
+        int overdue = lent.Count(d => d.LoanOverdue);
+        LoanTitle.Text = overdue > 0
+            ? Loc.N(lent.Count, "{0} Gerät verliehen", "{0} Geräte verliehen") + " · " + Loc.N(overdue, "{0} überfällig", "{0} überfällig")
+            : Loc.N(lent.Count, "{0} Gerät verliehen", "{0} Geräte verliehen");
+        LoanIcon.Foreground = overdue > 0 ? Brushes2.Danger : (Brush)FindResource("AccentSoftBrush");
+        LoanSummary.Text = string.Join("  ·  ", lent.Select(d => d.Name + (string.IsNullOrEmpty(d.LoanTo) ? "" : " → " + d.LoanTo)
+            + (d.LoanOverdue ? " (" + Loc.T("überfällig") + ")" : "")));
+    }
+
+    private void LoanOpen_Click(object sender, RoutedEventArgs e) => MainWindow.Instance?.OpenCatalog(0, Catalog.StatusLent);
+
     private void PriceOpen_Click(object sender, RoutedEventArgs e) => PriceOffersWindow.ShowFor(Window.GetWindow(this), null);
 
     private void Load()
@@ -103,6 +120,7 @@ public partial class DashboardView : UserControl
             QualityItem(),
         };
         ShowBackup2();
+        ShowLoans(all);
         ShowPriceAlarms();
         UpdateNotices();
     }
@@ -113,7 +131,7 @@ public partial class DashboardView : UserControl
         var panels = new (FrameworkElement Panel, string Name)[]
         {
             (InvoicePanel, "Rechnungen"), (Backup2Panel, "Zweite Sicherung"), (FilesPanel, "Neue Dateien"),
-            (SwPanel, "Software"), (PricePanel, "Preisalarm"), (DuePanel, "Fällige Wartung")
+            (SwPanel, "Software"), (LoanPanel, "Verliehen"), (PricePanel, "Preisalarm"), (DuePanel, "Fällige Wartung")
         };
         var visible = panels.Where(p => p.Panel.Visibility == Visibility.Visible).ToList();
         NoticesCard.Visibility = visible.Count > 0 ? Visibility.Visible : Visibility.Collapsed;

@@ -47,6 +47,7 @@ public static class WebViewExporter
         ("market", "Marktwert", false),
         ("asking", "Angebotspreis (Verkauf)", false),
         ("notes", "Notizen", false),
+        ("loan", "Verleih (an wen, seit wann)", false),
     };
 
     // ------------------------------------------------------------ Einstellungen (in der Datenbank, für alle Rechner gleich)
@@ -182,6 +183,7 @@ public static class WebViewExporter
             if (F("market") && d.MarketValue.HasValue) o["market"] = Fmt.Price(d.MarketValue);
             if (F("asking") && d.ForSale && d.AskingPrice.HasValue) o["asking"] = Fmt.Price(d.AskingPrice);
             if (d.Status == Catalog.StatusSold && !string.IsNullOrWhiteSpace(d.SoldDate)) o["sold"] = d.SoldDate;
+            if (F("loan") && d.IsLent && !string.IsNullOrEmpty(d.LoanText)) o["loan"] = d.LoanText;
 
             if (F("place"))
             {
@@ -380,6 +382,7 @@ public static class WebViewExporter
         ["market"] = Loc.T("Marktwert"),
         ["asking"] = Loc.T("Angebotspreis"),
         ["soldon"] = Loc.T("Verkauft am"),
+        ["loan"] = Loc.T("Verliehen"),
         ["place"] = Loc.T("Standort"),
         ["power"] = Loc.T("Strom"),
         ["conn"] = Loc.T("Anschlüsse"),

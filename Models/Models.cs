@@ -223,6 +223,7 @@ public static class Catalog
     public const string StatusInventory = "Im Inventar";
     public const string StatusWishlist = "Wishlist";
     public const string StatusSold = "Verkauft";
+    public const string StatusLent = "Verliehen";
     public const string EurorackCategory = "Eurorack-Modul";
 
     public static readonly string[] Statuses =
@@ -364,8 +365,32 @@ public class Device : Observable
     public double? SoldPrice { get; set; }
     public string SoldDate { get; set; } = "";
 
-    public string DisplayStatus => ForSale && Status == Catalog.StatusInventory ? "Zu verkaufen" : Status;
-    public Brush DisplayStatusBrush => ForSale && Status == Catalog.StatusInventory ? Brushes2.Warning : StatusBrush;
+    public string DisplayStatus => ForSale && Status == Catalog.StatusInventory ? "Zu verkaufen"
+        : IsLent && !string.IsNullOrEmpty(LoanTo) ? Services.Loc.F("Verliehen an {0}", LoanTo) : Status;
+    public Brush DisplayStatusBrush => ForSale && Status == Catalog.StatusInventory ? Brushes2.Warning
+        : LoanOverdue ? Brushes2.Danger : StatusBrush;
+
+    // Verleih (ab 1.36.0): offener Verleih aus der Tabelle loans
+    public string LoanTo { get; set; } = "";
+    public string LoanSince { get; set; } = "";
+    public string LoanDue { get; set; } = "";
+    public bool IsLent => Status == Catalog.StatusLent;
+    public bool LoanOverdue => IsLent && Fmt.FlexDateStart(LoanDue) is DateTime d && d.Date < DateTime.Today;
+    /// <summary>„an Max seit 12.11.2026 · zurück bis 01.12.2026“</summary>
+    public string LoanText
+    {
+        get
+        {
+            if (!IsLent) return "";
+            var parts = new List<string>();
+            if (!string.IsNullOrEmpty(LoanTo)) parts.Add(Services.Loc.F("an {0}", LoanTo));
+            if (!string.IsNullOrEmpty(LoanSince)) parts.Add(Services.Loc.F("seit {0}", Fmt.FlexDate(LoanSince)));
+            var s = string.Join(" ", parts);
+            if (!string.IsNullOrEmpty(LoanDue))
+                s += (s.Length > 0 ? " · " : "") + Services.Loc.F(LoanOverdue ? "Rückgabe überfällig ({0})" : "zurück bis {0}", Fmt.FlexDate(LoanDue));
+            return s;
+        }
+    }
 
     // aus Abfragen ergänzt
     public string PrimaryImage { get; set; }

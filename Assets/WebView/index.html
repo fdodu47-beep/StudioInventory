@@ -304,7 +304,7 @@ nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:
     head.appendChild(el("div", "s", [d.maker, d.cat].filter(Boolean).join(" · ")));
     var st = el("div"); st.style.marginTop = "6px"; st.appendChild(el("span", "badge b-" + d.st, d.status)); head.appendChild(st);
     var rows = [["inv", d.inv], ["place", d.place], ["power", d.power], ["serial", d.serial], ["bought", d.bought], ["dealer", d.dealer],
-      ["warranty", d.warranty], ["price", d.price], ["market", d.market], ["asking", d.asking], ["soldon", d.sold]].filter(function (x) { return x[1]; });
+      ["warranty", d.warranty], ["price", d.price], ["market", d.market], ["asking", d.asking], ["soldon", d.sold], ["loan", d.loan]].filter(function (x) { return x[1]; });
     if (rows.length) {
       var t = el("table"); t.style.marginTop = "10px";
       rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "k", U[x[0]])); tr.appendChild(el("td", null, x[1])); t.appendChild(tr); });

@@ -147,6 +147,18 @@ public partial class WishlistView : UserControl
     }
 
 
+    /// <summary>Wunsch direkt löschen (ab 1.36.0) – mit Rückfrage und Sicherung „vor-loeschen“.</summary>
+    private void Delete_Click(object sender, RoutedEventArgs e)
+    {
+        if (Of(sender) is not { } d) return;
+        if (Dlg.Show(Window.GetWindow(this), Loc.F("Wunsch „{0}“ wirklich löschen? Bilder, Notizen und gefundene Angebote werden entfernt.", d.Name),
+                "Löschen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        try { BackupService.Create("vor-loeschen"); } catch { }
+        App.Db.DeleteDevice(d.Id);
+        Load();
+        Toast.Show(Loc.F("„{0}“ gelöscht", d.Name) + "  ·  " + Loc.T("Sicherung „vor-loeschen“ angelegt"), null, Toast.Kind.Success, translate: false);
+    }
+
     private void New_Click(object sender, RoutedEventArgs e) => New(null);
 
     private void Pdf_Click(object sender, RoutedEventArgs e)

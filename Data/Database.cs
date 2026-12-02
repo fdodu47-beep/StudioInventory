@@ -383,6 +383,7 @@ ALTER TABLE devices ADD COLUMN sold_date TEXT NOT NULL DEFAULT '';");
         EnsureRackSchema(c);
         EnsureCableSchema(c);
         EnsurePriceWatchSchema(c);
+        EnsureLoanSchema(c);
     }
 
     private static readonly Regex BoughtLine = new(@"^\s*Gekauft:\s*(\S+)\s*$", RegexOptions.IgnoreCase | RegexOptions.Multiline);
@@ -442,7 +443,10 @@ SELECT d.*,
   (SELECT path FROM device_images i WHERE i.device_id=d.id ORDER BY sort_order, id LIMIT 1) AS primary_image,
   (SELECT COUNT(*) FROM device_images i WHERE i.device_id=d.id) AS image_count,
   (SELECT COUNT(*) FROM device_links l WHERE l.device_id=d.id) AS link_count,
-  (SELECT url FROM device_links l WHERE l.device_id=d.id ORDER BY sort_order, id LIMIT 1) AS first_url
+  (SELECT url FROM device_links l WHERE l.device_id=d.id ORDER BY sort_order, id LIMIT 1) AS first_url,
+  (SELECT person FROM loans o WHERE o.device_id=d.id AND o.returned='' ORDER BY o.id DESC LIMIT 1) AS loan_to,
+  (SELECT since FROM loans o WHERE o.device_id=d.id AND o.returned='' ORDER BY o.id DESC LIMIT 1) AS loan_since,
+  (SELECT due FROM loans o WHERE o.device_id=d.id AND o.returned='' ORDER BY o.id DESC LIMIT 1) AS loan_due
 FROM devices d";
 
     private static Device ReadDevice(SqliteDataReader r)
@@ -502,7 +506,10 @@ FROM devices d";
             PrimaryImage = string.IsNullOrEmpty(primary) ? null : Resolve(primary),
             ImageCount = (int)L(r, "image_count"),
             LinkCount = (int)L(r, "link_count"),
-            FirstUrl = string.IsNullOrEmpty(firstUrl) ? null : firstUrl
+            FirstUrl = string.IsNullOrEmpty(firstUrl) ? null : firstUrl,
+            LoanTo = S(r, "loan_to"),
+            LoanSince = S(r, "loan_since"),
+            LoanDue = S(r, "loan_due")
         };
     }
 
@@ -584,6 +591,13 @@ rack_row=CASE WHEN case_name=$case THEN rack_row ELSE NULL END,rack_pos=CASE WHE
 case_name=$case,is_favorite=$fav,updated_at=$now,
 serial_number=$sn,purchase_date=$pd,dealer=$dealer,warranty_until=$wu WHERE id=$id", fields);
             upd.ExecuteNonQuery();
+            // Status im Editor von „Verliehen“ weggeändert: offenen Verleih als zurückgegeben vermerken (ab 1.36.0)
+            if (d.Status != Catalog.StatusLent)
+            {
+                using var ret = Cmd(c, tx, "UPDATE loans SET returned=$t WHERE device_id=$id AND returned=''",
+                    ("$t", DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)), ("$id", d.Id));
+                ret.ExecuteNonQuery();
+            }
         }
 
         foreach (var t in new[] { "device_specs", "device_links", "device_firmware" })
@@ -634,7 +648,9 @@ serial_number=$sn,purchase_date=$pd,dealer=$dealer,warranty_until=$wu WHERE id=$
     public void DeleteDevice(long id)
     {
         using (var c = Open())
-        using (var cmd = Cmd(c, null, "DELETE FROM devices WHERE id=$id", ("$id", id)))
+        using (var cmd = Cmd(c, null, "DELETE FROM devices WHERE id=$id; DELETE FROM price_offers WHERE device_id=$id; " +
+                                      "DELETE FROM price_history WHERE device_id=$id; DELETE FROM price_watch WHERE device_id=$id; " +
+                                      "DELETE FROM loans WHERE device_id=$id;", ("$id", id)))
             cmd.ExecuteNonQuery();
 
         foreach (var dir in new[] { Path.Combine(ImagesDir, id.ToString(CultureInfo.InvariantCulture)), Path.Combine(FilesDir, id.ToString(CultureInfo.InvariantCulture)) })

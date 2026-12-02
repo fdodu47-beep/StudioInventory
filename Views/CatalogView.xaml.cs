@@ -34,7 +34,7 @@ public partial class CatalogView : UserControl
     private static int _lastSort;
     private static bool _lastListMode = true;   // Standard: Listenansicht
 
-    public CatalogView(long selectId = 0)
+    public CatalogView(long selectId = 0, string status = null)
     {
         InitializeComponent();
         _selectId = selectId;
@@ -43,6 +43,7 @@ public partial class CatalogView : UserControl
         SortBox.SelectedIndex = _lastSort;
         StatusBox.ItemsSource = new[] { AllStatus }.Concat(Catalog.Statuses).ToList();
         StatusBox.SelectedIndex = 0;
+        if (status != null && Catalog.Statuses.Contains(status)) { StatusBox.SelectedItem = status; _lastSearch = ""; }
         SearchBox.Text = _lastSearch;
         if (_lastListMode) ListMode.IsChecked = true;
 
@@ -81,7 +82,7 @@ public partial class CatalogView : UserControl
             var terms = q.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             items = items.Where(d =>
             {
-                var hay = $"{d.Name} {d.Manufacturer} {d.Category} {d.InventoryId} {d.ModuleType} {d.CaseName} {d.SerialNumber} {d.Dealer}";
+                var hay = $"{d.Name} {d.Manufacturer} {d.Category} {d.InventoryId} {d.ModuleType} {d.CaseName} {d.SerialNumber} {d.Dealer} {(d.IsLent ? d.LoanTo : "")}";
                 return terms.All(t => hay.Contains(t, StringComparison.OrdinalIgnoreCase));
             });
         }

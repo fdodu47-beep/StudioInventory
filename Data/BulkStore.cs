@@ -1,3 +1,5 @@
+using FUStudioInventar.Models;
+
 namespace FUStudioInventar.Data;
 
 /// <summary>Sammelaktionen für mehrere Geräte (ab 1.28.0, Mehrfachauswahl im Gerätekatalog).</summary>
@@ -16,6 +18,11 @@ public partial class Database
         {
             using var cmd = Cmd(c, tx, $"UPDATE devices SET {column}=$v, updated_at=$u WHERE id=$id", ("$v", value ?? ""), ("$u", now), ("$id", id));
             cmd.ExecuteNonQuery();
+            if (column == "status" && value != Catalog.StatusLent)
+            {
+                using var ret = Cmd(c, tx, "UPDATE loans SET returned=$t WHERE device_id=$id AND returned=''", ("$t", now[..10]), ("$id", id));
+                ret.ExecuteNonQuery();
+            }
         }
         tx.Commit();
     }

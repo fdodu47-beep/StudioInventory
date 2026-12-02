@@ -102,6 +102,8 @@
                                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Margin="10,0,0,0" Click="Edit_Click" />
                                     <Button Style="{StaticResource PrimaryButton}" Tag="&#xE73E;" Content="Gekauft" Margin="10,0,0,0" Click="Bought_Click"
                                             ToolTip="Ins Inventar übernehmen" />
+                                    <Button Style="{StaticResource IconButton}" Content="&#xE74D;" Margin="8,0,0,0" Click="Delete_Click"
+                                            ToolTip="Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)" />
                                 </StackPanel>
                             </Grid>
                         </Border>

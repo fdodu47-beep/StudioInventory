@@ -317,14 +317,14 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Öffnet den Katalog und markiert das angegebene Gerät.</summary>
-    public void OpenCatalog(long selectId = 0)
+    public void OpenCatalog(long selectId = 0, string status = null)
     {
         _page = Page.Devices;
         SaveCurrent();
         _suppressNav = true;
         NavDevices.IsChecked = true;
         _suppressNav = false;
-        ContentHost.Content = new CatalogView(selectId);
+        ContentHost.Content = new CatalogView(selectId, status);
     }
 
     private void Nav_Checked(object sender, RoutedEventArgs e)
