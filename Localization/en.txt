@@ -1915,3 +1915,74 @@ Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbüch
 Jetzt aktualisieren	Update now
 Noch nicht erstellt.	Not created yet.
 Zuletzt aktualisiert: {0}	Last updated: {0}
+# --- Preisalarm (Wishlist, 1.35.0)
+{0} neues Angebot auf der Wishlist – siehe Wishlist bzw. Übersicht.	{0} new offer on the wishlist – see wishlist or overview.
+{0} neue Angebote auf der Wishlist – siehe Wishlist bzw. Übersicht.	{0} new offers on the wishlist – see wishlist or overview.
+Preisalarm	Price alert
+Die Preise werden gerade schon geprüft.	Prices are already being checked.
+Seite nicht erreichbar.	Page not reachable.
+Unter Zielpreis	Below target price
+Preis gesunken	Price dropped
+Neu	New
+Preisalarm – neue Angebote	Price alert – new offers
+Angebote: {0}	Offers: {0}
+Ausgeblendete Anzeigen zeigen	Show hidden ads
+Bei Kleinanzeigen öffnen	Open on Kleinanzeigen
+Alle Preise prüfen	Check all prices
+Jetzt prüfen	Check now
+Suchbegriff	Search term
+Leer = „{0}“	Empty = "{0}"
+Ausschließen (Wörter, durch Komma getrennt)	Exclude (words, separated by commas)
+Immer ausgeschlossen: 	Always excluded: 
+Preisalarm für diesen Wunsch	Price alert for this wish
+Prüfe „{0}“ …	Checking "{0}" …
+kein Zielpreis	no target price
+Zielpreis: {0}	Target price: {0}
+Noch nicht geprüft.	Not checked yet.
+Zuletzt geprüft: {0}	Last checked: {0}
+Keine neuen Angebote.	No new offers.
+{0} neues Angebot	{0} new offer
+{0} neue Angebote	{0} new offers
+Noch keine Angebote gefunden. „Jetzt prüfen“ sucht in den Shops und bei Kleinanzeigen.	No offers found yet. "Check now" searches the shops and Kleinanzeigen.
+Kein Shop-Preis gefunden. Hinterlege am Wunsch einen Shop-Link oder trage unter Einstellungen → Shops eine Such-Adresse ein.	No shop price found. Add a shop link to the wish or enter a search address under Settings → Shops.
+Kleinanzeigen ({0})	Kleinanzeigen ({0})
+Keine passenden Anzeigen.	No matching ads.
+Versand möglich	Shipping possible
+nicht mehr gefunden	no longer found
+ausgeblendet	hidden
+vorher {0}	previously {0}
+Einblenden	Show
+{0}: unverändert seit {1}	{0}: unchanged since {1}
+{0}: {1} bis {2} seit {3}	{0}: {1} to {2} since {3}
+Preisverlauf	Price history
+Prüft für jeden Wunsch die Shop-Links am Wunsch, sucht in deinen Favoriten-Shops und liest die Angebote bei kleinanzeigen.de (deutschlandweit). Alarm gibt es bei einem Preis bei oder unter dem Zielpreis, bei einem gesunkenen Preis und bei neuen Kleinanzeigen.	For every wish, checks the shop links on the wish, searches your favourite shops and reads the offers on kleinanzeigen.de (all of Germany). You get an alert for a price at or below the target price, a dropped price and new Kleinanzeigen ads.
+Beim Start automatisch prüfen (höchstens einmal täglich)	Check automatically at start-up (at most once a day)
+Kleinanzeigen einbeziehen	Include Kleinanzeigen
+In den Favoriten-Shops suchen	Search the favourite shops
+Durchsucht werden: {0}.	Searched: {0}.
+Kein Favoriten-Shop hat eine Such-Adresse.	No favourite shop has a search address.
+Ohne Such-Adresse (nur über Links am Wunsch): {0} – Such-Adresse unter „Shops“ eintragen.	Without search address (only via links on the wish): {0} – enter a search address under "Shops".
+Kleinanzeigen unter	Hide Kleinanzeigen ads below
+% des Zielpreises ausblenden (Zubehör, Lockangebote)	% of the target price (accessories, bait offers)
+Preise jetzt prüfen	Check prices now
+Protokoll öffnen	Open log
+Abrufe der Shops und von Kleinanzeigen (online.log im Datenordner)	Requests to the shops and Kleinanzeigen (online.log in the data folder)
+{0} Wunsch geprüft	{0} wish checked
+{0} Wünsche geprüft	{0} wishes checked
+Die Preise konnten nicht geprüft werden:	The prices could not be checked:
+Noch kein Protokoll vorhanden.	No log yet.
+Kleinanzeigen: {0} Anzeige	Kleinanzeigen: {0} ad
+Kleinanzeigen: {0} Anzeigen	Kleinanzeigen: {0} ads
+ab {0}	from {0}
+{0}: {1}	{0}: {1}
+Preise werden geprüft …	Checking prices …
+Preise prüfen	Check prices
+Preisalarm: {0} neues Angebot	Price alert: {0} new offer
+Preisalarm: {0} neue Angebote	Price alert: {0} new offers
+0 neue Angebote	0 new offers
+Neue Angebote, gesunkene Preise und Preise unter dem Zielpreis	New offers, dropped prices and prices below the target price
+Preise in den Shops und bei Kleinanzeigen für alle Wünsche prüfen	Check prices in the shops and on Kleinanzeigen for all wishes
+Angebote	Offers
+Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf	Offers found in the shops and on Kleinanzeigen, search term and price history
+Angebote ansehen	View offers
+Preisalarm (Wishlist)	Price alert (wishlist)

@@ -1860,3 +1860,74 @@ Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbüch
 Jetzt aktualisieren	Nu bijwerken
 Noch nicht erstellt.	Nog niet aangemaakt.
 Zuletzt aktualisiert: {0}	Laatst bijgewerkt: {0}
+# --- Preisalarm (Wishlist, 1.35.0)
+{0} neues Angebot auf der Wishlist – siehe Wishlist bzw. Übersicht.	{0} nieuwe aanbieding op de verlanglijst – zie verlanglijst of overzicht.
+{0} neue Angebote auf der Wishlist – siehe Wishlist bzw. Übersicht.	{0} nieuwe aanbiedingen op de verlanglijst – zie verlanglijst of overzicht.
+Preisalarm	Prijsalarm
+Die Preise werden gerade schon geprüft.	De prijzen worden al gecontroleerd.
+Seite nicht erreichbar.	Pagina niet bereikbaar.
+Unter Zielpreis	Onder streefprijs
+Preis gesunken	Prijs gedaald
+Neu	Nieuw
+Preisalarm – neue Angebote	Prijsalarm – nieuwe aanbiedingen
+Angebote: {0}	Aanbiedingen: {0}
+Ausgeblendete Anzeigen zeigen	Verborgen advertenties tonen
+Bei Kleinanzeigen öffnen	Openen op Kleinanzeigen
+Alle Preise prüfen	Alle prijzen controleren
+Jetzt prüfen	Nu controleren
+Suchbegriff	Zoekterm
+Leer = „{0}“	Leeg = ‘{0}’
+Ausschließen (Wörter, durch Komma getrennt)	Uitsluiten (woorden, gescheiden door komma's)
+Immer ausgeschlossen: 	Altijd uitgesloten: 
+Preisalarm für diesen Wunsch	Prijsalarm voor deze wens
+Prüfe „{0}“ …	Controleren van ‘{0}’ …
+kein Zielpreis	geen streefprijs
+Zielpreis: {0}	Streefprijs: {0}
+Noch nicht geprüft.	Nog niet gecontroleerd.
+Zuletzt geprüft: {0}	Laatst gecontroleerd: {0}
+Keine neuen Angebote.	Geen nieuwe aanbiedingen.
+{0} neues Angebot	{0} nieuwe aanbieding
+{0} neue Angebote	{0} nieuwe aanbiedingen
+Noch keine Angebote gefunden. „Jetzt prüfen“ sucht in den Shops und bei Kleinanzeigen.	Nog geen aanbiedingen gevonden. ‘Nu controleren’ zoekt in de winkels en op Kleinanzeigen.
+Kein Shop-Preis gefunden. Hinterlege am Wunsch einen Shop-Link oder trage unter Einstellungen → Shops eine Such-Adresse ein.	Geen winkelprijs gevonden. Voeg een winkellink toe aan de wens of vul onder Instellingen → Winkels een zoekadres in.
+Kleinanzeigen ({0})	Kleinanzeigen ({0})
+Keine passenden Anzeigen.	Geen passende advertenties.
+Versand möglich	Verzending mogelijk
+nicht mehr gefunden	niet meer gevonden
+ausgeblendet	verborgen
+vorher {0}	eerder {0}
+Einblenden	Tonen
+{0}: unverändert seit {1}	{0}: ongewijzigd sinds {1}
+{0}: {1} bis {2} seit {3}	{0}: {1} tot {2} sinds {3}
+Preisverlauf	Prijsverloop
+Prüft für jeden Wunsch die Shop-Links am Wunsch, sucht in deinen Favoriten-Shops und liest die Angebote bei kleinanzeigen.de (deutschlandweit). Alarm gibt es bei einem Preis bei oder unter dem Zielpreis, bei einem gesunkenen Preis und bei neuen Kleinanzeigen.	Controleert voor elke wens de winkellinks bij de wens, zoekt in je favoriete winkels en leest de aanbiedingen op kleinanzeigen.de (heel Duitsland). Alarm bij een prijs op of onder de streefprijs, een gedaalde prijs en nieuwe Kleinanzeigen-advertenties.
+Beim Start automatisch prüfen (höchstens einmal täglich)	Automatisch controleren bij het starten (hooguit eenmaal per dag)
+Kleinanzeigen einbeziehen	Kleinanzeigen meenemen
+In den Favoriten-Shops suchen	Zoeken in de favoriete winkels
+Durchsucht werden: {0}.	Doorzocht worden: {0}.
+Kein Favoriten-Shop hat eine Such-Adresse.	Geen favoriete winkel heeft een zoekadres.
+Ohne Such-Adresse (nur über Links am Wunsch): {0} – Such-Adresse unter „Shops“ eintragen.	Zonder zoekadres (alleen via links bij de wens): {0} – zoekadres invullen onder ‘Winkels’.
+Kleinanzeigen unter	Kleinanzeigen-advertenties onder
+% des Zielpreises ausblenden (Zubehör, Lockangebote)	% van de streefprijs verbergen (accessoires, lokaanbiedingen)
+Preise jetzt prüfen	Prijzen nu controleren
+Protokoll öffnen	Logboek openen
+Abrufe der Shops und von Kleinanzeigen (online.log im Datenordner)	Opvragingen bij de winkels en Kleinanzeigen (online.log in de gegevensmap)
+{0} Wunsch geprüft	{0} wens gecontroleerd
+{0} Wünsche geprüft	{0} wensen gecontroleerd
+Die Preise konnten nicht geprüft werden:	De prijzen konden niet worden gecontroleerd:
+Noch kein Protokoll vorhanden.	Nog geen logboek.
+Kleinanzeigen: {0} Anzeige	Kleinanzeigen: {0} advertentie
+Kleinanzeigen: {0} Anzeigen	Kleinanzeigen: {0} advertenties
+ab {0}	vanaf {0}
+{0}: {1}	{0}: {1}
+Preise werden geprüft …	Prijzen worden gecontroleerd …
+Preise prüfen	Prijzen controleren
+Preisalarm: {0} neues Angebot	Prijsalarm: {0} nieuwe aanbieding
+Preisalarm: {0} neue Angebote	Prijsalarm: {0} nieuwe aanbiedingen
+0 neue Angebote	0 nieuwe aanbiedingen
+Neue Angebote, gesunkene Preise und Preise unter dem Zielpreis	Nieuwe aanbiedingen, gedaalde prijzen en prijzen onder de streefprijs
+Preise in den Shops und bei Kleinanzeigen für alle Wünsche prüfen	Prijzen in de winkels en op Kleinanzeigen voor alle wensen controleren
+Angebote	Aanbiedingen
+Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf	Gevonden aanbiedingen in de winkels en op Kleinanzeigen, zoekterm en prijsverloop
+Angebote ansehen	Aanbiedingen bekijken
+Preisalarm (Wishlist)	Prijsalarm (verlanglijst)

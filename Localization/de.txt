@@ -1898,3 +1898,74 @@ Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbüch
 Jetzt aktualisieren	Jetzt aktualisieren
 Noch nicht erstellt.	Noch nicht erstellt.
 Zuletzt aktualisiert: {0}	Zuletzt aktualisiert: {0}
+# --- Preisalarm (Wishlist, 1.35.0)
+{0} neues Angebot auf der Wishlist – siehe Wishlist bzw. Übersicht.	{0} neues Angebot auf der Wishlist – siehe Wishlist bzw. Übersicht.
+{0} neue Angebote auf der Wishlist – siehe Wishlist bzw. Übersicht.	{0} neue Angebote auf der Wishlist – siehe Wishlist bzw. Übersicht.
+Preisalarm	Preisalarm
+Die Preise werden gerade schon geprüft.	Die Preise werden gerade schon geprüft.
+Seite nicht erreichbar.	Seite nicht erreichbar.
+Unter Zielpreis	Unter Zielpreis
+Preis gesunken	Preis gesunken
+Neu	Neu
+Preisalarm – neue Angebote	Preisalarm – neue Angebote
+Angebote: {0}	Angebote: {0}
+Ausgeblendete Anzeigen zeigen	Ausgeblendete Anzeigen zeigen
+Bei Kleinanzeigen öffnen	Bei Kleinanzeigen öffnen
+Alle Preise prüfen	Alle Preise prüfen
+Jetzt prüfen	Jetzt prüfen
+Suchbegriff	Suchbegriff
+Leer = „{0}“	Leer = „{0}“
+Ausschließen (Wörter, durch Komma getrennt)	Ausschließen (Wörter, durch Komma getrennt)
+Immer ausgeschlossen: 	Immer ausgeschlossen: 
+Preisalarm für diesen Wunsch	Preisalarm für diesen Wunsch
+Prüfe „{0}“ …	Prüfe „{0}“ …
+kein Zielpreis	kein Zielpreis
+Zielpreis: {0}	Zielpreis: {0}
+Noch nicht geprüft.	Noch nicht geprüft.
+Zuletzt geprüft: {0}	Zuletzt geprüft: {0}
+Keine neuen Angebote.	Keine neuen Angebote.
+{0} neues Angebot	{0} neues Angebot
+{0} neue Angebote	{0} neue Angebote
+Noch keine Angebote gefunden. „Jetzt prüfen“ sucht in den Shops und bei Kleinanzeigen.	Noch keine Angebote gefunden. „Jetzt prüfen“ sucht in den Shops und bei Kleinanzeigen.
+Kein Shop-Preis gefunden. Hinterlege am Wunsch einen Shop-Link oder trage unter Einstellungen → Shops eine Such-Adresse ein.	Kein Shop-Preis gefunden. Hinterlege am Wunsch einen Shop-Link oder trage unter Einstellungen → Shops eine Such-Adresse ein.
+Kleinanzeigen ({0})	Kleinanzeigen ({0})
+Keine passenden Anzeigen.	Keine passenden Anzeigen.
+Versand möglich	Versand möglich
+nicht mehr gefunden	nicht mehr gefunden
+ausgeblendet	ausgeblendet
+vorher {0}	vorher {0}
+Einblenden	Einblenden
+{0}: unverändert seit {1}	{0}: unverändert seit {1}
+{0}: {1} bis {2} seit {3}	{0}: {1} bis {2} seit {3}
+Preisverlauf	Preisverlauf
+Prüft für jeden Wunsch die Shop-Links am Wunsch, sucht in deinen Favoriten-Shops und liest die Angebote bei kleinanzeigen.de (deutschlandweit). Alarm gibt es bei einem Preis bei oder unter dem Zielpreis, bei einem gesunkenen Preis und bei neuen Kleinanzeigen.	Prüft für jeden Wunsch die Shop-Links am Wunsch, sucht in deinen Favoriten-Shops und liest die Angebote bei kleinanzeigen.de (deutschlandweit). Alarm gibt es bei einem Preis bei oder unter dem Zielpreis, bei einem gesunkenen Preis und bei neuen Kleinanzeigen.
+Beim Start automatisch prüfen (höchstens einmal täglich)	Beim Start automatisch prüfen (höchstens einmal täglich)
+Kleinanzeigen einbeziehen	Kleinanzeigen einbeziehen
+In den Favoriten-Shops suchen	In den Favoriten-Shops suchen
+Durchsucht werden: {0}.	Durchsucht werden: {0}.
+Kein Favoriten-Shop hat eine Such-Adresse.	Kein Favoriten-Shop hat eine Such-Adresse.
+Ohne Such-Adresse (nur über Links am Wunsch): {0} – Such-Adresse unter „Shops“ eintragen.	Ohne Such-Adresse (nur über Links am Wunsch): {0} – Such-Adresse unter „Shops“ eintragen.
+Kleinanzeigen unter	Kleinanzeigen unter
+% des Zielpreises ausblenden (Zubehör, Lockangebote)	% des Zielpreises ausblenden (Zubehör, Lockangebote)
+Preise jetzt prüfen	Preise jetzt prüfen
+Protokoll öffnen	Protokoll öffnen
+Abrufe der Shops und von Kleinanzeigen (online.log im Datenordner)	Abrufe der Shops und von Kleinanzeigen (online.log im Datenordner)
+{0} Wunsch geprüft	{0} Wunsch geprüft
+{0} Wünsche geprüft	{0} Wünsche geprüft
+Die Preise konnten nicht geprüft werden:	Die Preise konnten nicht geprüft werden:
+Noch kein Protokoll vorhanden.	Noch kein Protokoll vorhanden.
+Kleinanzeigen: {0} Anzeige	Kleinanzeigen: {0} Anzeige
+Kleinanzeigen: {0} Anzeigen	Kleinanzeigen: {0} Anzeigen
+ab {0}	ab {0}
+{0}: {1}	{0}: {1}
+Preise werden geprüft …	Preise werden geprüft …
+Preise prüfen	Preise prüfen
+Preisalarm: {0} neues Angebot	Preisalarm: {0} neues Angebot
+Preisalarm: {0} neue Angebote	Preisalarm: {0} neue Angebote
+0 neue Angebote	0 neue Angebote
+Neue Angebote, gesunkene Preise und Preise unter dem Zielpreis	Neue Angebote, gesunkene Preise und Preise unter dem Zielpreis
+Preise in den Shops und bei Kleinanzeigen für alle Wünsche prüfen	Preise in den Shops und bei Kleinanzeigen für alle Wünsche prüfen
+Angebote	Angebote
+Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf	Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf
+Angebote ansehen	Angebote ansehen
+Preisalarm (Wishlist)	Preisalarm (Wishlist)

@@ -1860,3 +1860,74 @@ Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbüch
 Jetzt aktualisieren	Mettre à jour maintenant
 Noch nicht erstellt.	Pas encore créée.
 Zuletzt aktualisiert: {0}	Dernière mise à jour : {0}
+# --- Preisalarm (Wishlist, 1.35.0)
+{0} neues Angebot auf der Wishlist – siehe Wishlist bzw. Übersicht.	{0} nouvelle offre sur la liste de souhaits – voir la liste ou l'aperçu.
+{0} neue Angebote auf der Wishlist – siehe Wishlist bzw. Übersicht.	{0} nouvelles offres sur la liste de souhaits – voir la liste ou l'aperçu.
+Preisalarm	Alerte de prix
+Die Preise werden gerade schon geprüft.	Les prix sont déjà en cours de vérification.
+Seite nicht erreichbar.	Page inaccessible.
+Unter Zielpreis	Sous le prix cible
+Preis gesunken	Prix en baisse
+Neu	Nouveau
+Preisalarm – neue Angebote	Alerte de prix – nouvelles offres
+Angebote: {0}	Offres : {0}
+Ausgeblendete Anzeigen zeigen	Afficher les annonces masquées
+Bei Kleinanzeigen öffnen	Ouvrir sur Kleinanzeigen
+Alle Preise prüfen	Vérifier tous les prix
+Jetzt prüfen	Vérifier maintenant
+Suchbegriff	Terme de recherche
+Leer = „{0}“	Vide = « {0} »
+Ausschließen (Wörter, durch Komma getrennt)	Exclure (mots séparés par des virgules)
+Immer ausgeschlossen: 	Toujours exclus : 
+Preisalarm für diesen Wunsch	Alerte de prix pour ce souhait
+Prüfe „{0}“ …	Vérification de « {0} » …
+kein Zielpreis	pas de prix cible
+Zielpreis: {0}	Prix cible : {0}
+Noch nicht geprüft.	Pas encore vérifié.
+Zuletzt geprüft: {0}	Dernière vérification : {0}
+Keine neuen Angebote.	Aucune nouvelle offre.
+{0} neues Angebot	{0} nouvelle offre
+{0} neue Angebote	{0} nouvelles offres
+Noch keine Angebote gefunden. „Jetzt prüfen“ sucht in den Shops und bei Kleinanzeigen.	Aucune offre trouvée pour l'instant. « Vérifier maintenant » cherche dans les boutiques et sur Kleinanzeigen.
+Kein Shop-Preis gefunden. Hinterlege am Wunsch einen Shop-Link oder trage unter Einstellungen → Shops eine Such-Adresse ein.	Aucun prix en boutique trouvé. Ajoute un lien de boutique au souhait ou saisis une adresse de recherche dans Paramètres → Boutiques.
+Kleinanzeigen ({0})	Kleinanzeigen ({0})
+Keine passenden Anzeigen.	Aucune annonce correspondante.
+Versand möglich	Envoi possible
+nicht mehr gefunden	plus trouvée
+ausgeblendet	masquée
+vorher {0}	avant {0}
+Einblenden	Afficher
+{0}: unverändert seit {1}	{0} : inchangé depuis le {1}
+{0}: {1} bis {2} seit {3}	{0} : de {1} à {2} depuis le {3}
+Preisverlauf	Historique des prix
+Prüft für jeden Wunsch die Shop-Links am Wunsch, sucht in deinen Favoriten-Shops und liest die Angebote bei kleinanzeigen.de (deutschlandweit). Alarm gibt es bei einem Preis bei oder unter dem Zielpreis, bei einem gesunkenen Preis und bei neuen Kleinanzeigen.	Pour chaque souhait, vérifie les liens de boutique du souhait, cherche dans tes boutiques favorites et lit les offres sur kleinanzeigen.de (toute l'Allemagne). Alerte pour un prix inférieur ou égal au prix cible, un prix en baisse et les nouvelles annonces Kleinanzeigen.
+Beim Start automatisch prüfen (höchstens einmal täglich)	Vérifier automatiquement au démarrage (au plus une fois par jour)
+Kleinanzeigen einbeziehen	Inclure Kleinanzeigen
+In den Favoriten-Shops suchen	Chercher dans les boutiques favorites
+Durchsucht werden: {0}.	Boutiques parcourues : {0}.
+Kein Favoriten-Shop hat eine Such-Adresse.	Aucune boutique favorite n'a d'adresse de recherche.
+Ohne Such-Adresse (nur über Links am Wunsch): {0} – Such-Adresse unter „Shops“ eintragen.	Sans adresse de recherche (uniquement via les liens du souhait) : {0} – saisir une adresse de recherche dans « Boutiques ».
+Kleinanzeigen unter	Masquer les annonces Kleinanzeigen sous
+% des Zielpreises ausblenden (Zubehör, Lockangebote)	% du prix cible (accessoires, offres d'appel)
+Preise jetzt prüfen	Vérifier les prix maintenant
+Protokoll öffnen	Ouvrir le journal
+Abrufe der Shops und von Kleinanzeigen (online.log im Datenordner)	Requêtes vers les boutiques et Kleinanzeigen (online.log dans le dossier de données)
+{0} Wunsch geprüft	{0} souhait vérifié
+{0} Wünsche geprüft	{0} souhaits vérifiés
+Die Preise konnten nicht geprüft werden:	Impossible de vérifier les prix :
+Noch kein Protokoll vorhanden.	Pas encore de journal.
+Kleinanzeigen: {0} Anzeige	Kleinanzeigen : {0} annonce
+Kleinanzeigen: {0} Anzeigen	Kleinanzeigen : {0} annonces
+ab {0}	à partir de {0}
+{0}: {1}	{0} : {1}
+Preise werden geprüft …	Vérification des prix …
+Preise prüfen	Vérifier les prix
+Preisalarm: {0} neues Angebot	Alerte de prix : {0} nouvelle offre
+Preisalarm: {0} neue Angebote	Alerte de prix : {0} nouvelles offres
+0 neue Angebote	0 nouvelles offres
+Neue Angebote, gesunkene Preise und Preise unter dem Zielpreis	Nouvelles offres, prix en baisse et prix sous le prix cible
+Preise in den Shops und bei Kleinanzeigen für alle Wünsche prüfen	Vérifier les prix dans les boutiques et sur Kleinanzeigen pour tous les souhaits
+Angebote	Offres
+Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf	Offres trouvées dans les boutiques et sur Kleinanzeigen, terme de recherche et historique des prix
+Angebote ansehen	Voir les offres
+Preisalarm (Wishlist)	Alerte de prix (liste de souhaits)
