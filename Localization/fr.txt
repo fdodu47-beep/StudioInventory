@@ -2017,3 +2017,25 @@ Wünsche per Telegram	Envies par Telegram
 Telegram	Telegram
 Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.	Aucun type de câble avec ces fiches dans le stock.
 Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.	Saisis d'abord les prises des connexions dans l'éditeur d'appareil.
+Recherche	Recherche
+Mehr	Plus
+Online-Recherche, Hersteller-Recherche und Kleinanzeigen	Recherche en ligne, recherche fabricant et Kleinanzeigen
+Als PDF exportieren, alles bearbeiten, Gerät löschen	Exporter en PDF, tout modifier, supprimer l'appareil
+Bilder online suchen …	Chercher des images en ligne …
+Bild hinzufügen – auch per Strg+V oder Ziehen auf das Bild	Ajouter une image – aussi avec Ctrl+V ou en la glissant sur l'image
+Übersicht bearbeiten	Modifier l'aperçu
+Technische Daten bearbeiten	Modifier les caractéristiques techniques
+Kauf & Garantie bearbeiten	Modifier achat & garantie
+Firmware-Stand bearbeiten	Modifier la version du firmware
+Links bearbeiten	Modifier les liens
+Hersteller-Recherche …	Recherche fabricant …
+Alles bearbeiten … (F2)	Tout modifier … (F2)
+Alle Angaben in einem Fenster – auch Anschlüsse, Studio-Plan, Rack & Strom	Toutes les données dans une fenêtre – y compris connexions, plan du studio, rack & alimentation
+Gerät löschen …	Supprimer l'appareil …
+Update-Dateien und Changelogs bleiben an der Komponente mit gleichem Namen.	Les fichiers de mise à jour et changelogs restent liés au composant du même nom.
+Es sind noch Karten im Bearbeiten-Modus. Ungespeicherte Änderungen verwerfen?	Des cartes sont encore en cours de modification. Abandonner les modifications non enregistrées ?
+Gerätedetails	Détails de l'appareil
+Noch keine technischen Daten – mit dem Stift oben rechts ergänzen.	Pas encore de caractéristiques techniques – les ajouter avec le crayon en haut à droite.
+Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.	Pas encore de données d'achat – ajouter numéro de série, date d'achat, revendeur et garantie avec le crayon en haut à droite.
+Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.	Saisir la version du firmware avec le crayon ; ajouter ici les fichiers de mise à jour et changelogs.
+Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.	Lier la page du fabricant, le téléchargement du manuel ou la boutique avec le crayon – ou les trouver via « Recherche » → « Recherche fabricant ».

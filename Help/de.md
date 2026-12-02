@@ -55,7 +55,9 @@ Die Detailseite fasst alles zu einem Gerät zusammen:
 - **Sounds & Presets:** SysEx-Dateien, Presets und Sample-Packs mit Notiz (z. B. „Bass für Song X“).
 - **Links, Wartung & Pflege.**
 
-Oben stehen die Aktionen: **Bearbeiten, Online-Recherche, Hersteller-Recherche, Kleinanzeigen, Verkaufen, Bild importieren, Als PDF exportieren**. Der Zurück-Link führt zur Seite, von der du gekommen bist.
+**Bearbeiten direkt in der Karte:** Übersicht, Technische Daten, Kauf & Garantie, Firmware-Stand und Links haben oben rechts einen **Stift**. Ein Klick macht aus der Karte ein Formular; „Speichern“ (oder Enter) übernimmt, „Abbrechen“ (oder Esc) verwirft. Dokumente, Firmware-Dateien, Software, Sounds, Wartung und Notizen bearbeitest du wie bisher direkt in ihrer Karte. **Bilder** fügst du in der Bildkarte hinzu: „+“ neben den Vorschaubildern, Strg+V oder Ziehen auf das Bild.
+
+Oben stehen nur noch drei Aktionen: **Recherche ▾** (Online-Recherche, Hersteller-Recherche, Kleinanzeigen), **Verleihen** bzw. **Zurücknehmen** und **Verkaufen** sowie **Mehr** mit „Als PDF exportieren“, „Alles bearbeiten … (F2)“ – alle Angaben in einem Fenster, auch Anschlüsse, Studio-Plan, Rack & Strom – und „Gerät löschen …“. Der Zurück-Link führt zur Seite, von der du gekommen bist.
 
 ### Online-Recherche {#research}
 

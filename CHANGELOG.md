@@ -3,6 +3,14 @@
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
 ## 1.36.1 – 02.12.2026
+- **Gerätedetails aufgeräumt:**
+  - **Stift je Karte:** Übersicht, Technische Daten, Kauf & Garantie, Firmware-Stand und Links werden direkt in der Karte
+    bearbeitet – Speichern/Enter übernimmt, Abbrechen/Esc verwirft. Gespeichert wird nur die jeweilige Karte.
+  - **Knopfleiste oben:** nur noch „Recherche ▾“ (Online-Recherche, Hersteller-Recherche, Kleinanzeigen), „Verleihen“
+    bzw. „Zurücknehmen“, „Verkaufen“ und „Mehr“ (Als PDF exportieren, Alles bearbeiten … (F2), Gerät löschen …).
+  - **Bilder** nur noch in der Bildkarte: „+“ neben den Vorschaubildern (Datei, Zwischenablage, online suchen), Strg+V
+    oder Ziehen auf das Bild.
+  - Das große Bearbeiten-Fenster gibt es weiter unter „Mehr → Alles bearbeiten“ (F2), z. B. für Anschlüsse und Rack.
 - **Kabel im Studio-Plan:** Die Kabelauswahl je Verbindung zeigt nur noch Kabeltypen, deren Stecker zu den Buchsen
   passen. Eine bereits gespeicherte, unpassende Zuweisung bleibt markiert sichtbar, damit sie sich ändern lässt. Fehlt die
   Buchse oder gibt es keinen passenden Typ, ist die Auswahl gesperrt; ein Hinweis nennt den Grund.

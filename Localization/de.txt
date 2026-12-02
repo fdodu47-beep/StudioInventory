@@ -2055,3 +2055,25 @@ Wünsche per Telegram	Wünsche per Telegram
 Telegram	Telegram
 Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.	Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.
 Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.	Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.
+Recherche	Recherche
+Mehr	Mehr
+Online-Recherche, Hersteller-Recherche und Kleinanzeigen	Online-Recherche, Hersteller-Recherche und Kleinanzeigen
+Als PDF exportieren, alles bearbeiten, Gerät löschen	Als PDF exportieren, alles bearbeiten, Gerät löschen
+Bilder online suchen …	Bilder online suchen …
+Bild hinzufügen – auch per Strg+V oder Ziehen auf das Bild	Bild hinzufügen – auch per Strg+V oder Ziehen auf das Bild
+Übersicht bearbeiten	Übersicht bearbeiten
+Technische Daten bearbeiten	Technische Daten bearbeiten
+Kauf & Garantie bearbeiten	Kauf & Garantie bearbeiten
+Firmware-Stand bearbeiten	Firmware-Stand bearbeiten
+Links bearbeiten	Links bearbeiten
+Hersteller-Recherche …	Hersteller-Recherche …
+Alles bearbeiten … (F2)	Alles bearbeiten … (F2)
+Alle Angaben in einem Fenster – auch Anschlüsse, Studio-Plan, Rack & Strom	Alle Angaben in einem Fenster – auch Anschlüsse, Studio-Plan, Rack & Strom
+Gerät löschen …	Gerät löschen …
+Update-Dateien und Changelogs bleiben an der Komponente mit gleichem Namen.	Update-Dateien und Changelogs bleiben an der Komponente mit gleichem Namen.
+Es sind noch Karten im Bearbeiten-Modus. Ungespeicherte Änderungen verwerfen?	Es sind noch Karten im Bearbeiten-Modus. Ungespeicherte Änderungen verwerfen?
+Gerätedetails	Gerätedetails
+Noch keine technischen Daten – mit dem Stift oben rechts ergänzen.	Noch keine technischen Daten – mit dem Stift oben rechts ergänzen.
+Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.	Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.
+Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.	Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.
+Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.	Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.

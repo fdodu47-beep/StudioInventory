@@ -55,7 +55,9 @@ La page de détails réunit tout ce qui concerne un appareil :
 - **Sons et presets :** fichiers SysEx, presets et packs d'échantillons avec une note (p. ex. « basse pour le morceau X »).
 - **Liens, entretien et soin.**
 
-Les actions sont en haut : **Modifier, Recherche en ligne, Recherche fabricant, Kleinanzeigen, Vendre, Importer une image, Exporter en PDF**. Le lien retour ramène à la page d'origine.
+**Modifier directement dans la carte :** aperçu, caractéristiques techniques, achat & garantie, version du firmware et liens ont un **crayon** en haut à droite. Un clic transforme la carte en formulaire ; « Enregistrer » (ou Entrée) valide, « Annuler » (ou Échap) abandonne. Documents, fichiers firmware, logiciels, sons, entretien et notes se modifient comme avant directement dans leur carte. Les **images** s'ajoutent dans la carte d'images : « + » à côté des miniatures, Ctrl+V ou glisser sur l'image.
+
+En haut, il ne reste que trois actions : **Recherche ▾** (recherche en ligne, recherche fabricant, Kleinanzeigen), **Prêter** ou **Reprendre** et **Vendre**, ainsi que **Plus** avec « Exporter en PDF », « Tout modifier … (F2) » – toutes les données dans une fenêtre, y compris connexions, plan du studio, rack & alimentation – et « Supprimer l'appareil … ». Le lien retour ramène à la page d'origine.
 
 ### Recherche en ligne {#research}
 

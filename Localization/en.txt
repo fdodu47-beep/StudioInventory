@@ -2072,3 +2072,25 @@ Wünsche per Telegram	Wishes via Telegram
 Telegram	Telegram
 Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.	There is no cable type with these plugs in the stock.
 Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.	First enter the sockets of the connections in the device editor.
+Recherche	Research
+Mehr	More
+Online-Recherche, Hersteller-Recherche und Kleinanzeigen	Online research, manufacturer research and Kleinanzeigen
+Als PDF exportieren, alles bearbeiten, Gerät löschen	Export as PDF, edit everything, delete device
+Bilder online suchen …	Search images online …
+Bild hinzufügen – auch per Strg+V oder Ziehen auf das Bild	Add image – also with Ctrl+V or by dragging onto the image
+Übersicht bearbeiten	Edit overview
+Technische Daten bearbeiten	Edit specifications
+Kauf & Garantie bearbeiten	Edit purchase & warranty
+Firmware-Stand bearbeiten	Edit firmware version
+Links bearbeiten	Edit links
+Hersteller-Recherche …	Manufacturer research …
+Alles bearbeiten … (F2)	Edit everything … (F2)
+Alle Angaben in einem Fenster – auch Anschlüsse, Studio-Plan, Rack & Strom	All details in one window – including connections, studio plan, rack & power
+Gerät löschen …	Delete device …
+Update-Dateien und Changelogs bleiben an der Komponente mit gleichem Namen.	Update files and changelogs stay with the component of the same name.
+Es sind noch Karten im Bearbeiten-Modus. Ungespeicherte Änderungen verwerfen?	Some cards are still being edited. Discard unsaved changes?
+Gerätedetails	Device details
+Noch keine technischen Daten – mit dem Stift oben rechts ergänzen.	No specifications yet – add them with the pencil at the top right.
+Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.	No purchase data yet – add serial number, purchase date, dealer and warranty with the pencil at the top right.
+Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.	Enter the firmware version with the pencil; add update files and changelogs here.
+Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.	Link the manufacturer page, manual download or shop with the pencil – or find them via "Research" → "Manufacturer research".

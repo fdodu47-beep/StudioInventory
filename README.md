@@ -23,7 +23,7 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 |---|---|
 | **Übersicht** | Kennzahlen, zuletzt bearbeitete Geräte, Wishlist-Highlights, Eurorack-Überblick, Datenstatus |
 | **Geräte** | Katalog mit Suche, Kategorie-/Statusfilter, Sortierung, Kachel- und Listenansicht, Favoriten, Detailpanel |
-| **Gerätedetail** | Bildergalerie (Drag & Drop), formatierte Notizen (Auto-Speichern), technische Daten, Dokumente, Firmware-Stände, Links, PDF-Datenblatt |
+| **Gerätedetail** | Bildergalerie (Drag & Drop), formatierte Notizen (Auto-Speichern), technische Daten, Dokumente, Firmware-Stände, Links, PDF-Datenblatt; jede Karte per Stift direkt bearbeitbar |
 | **Wishlist** | Wünsche mit Zielpreis, Shop-Link, Gesamtsumme, „Gekauft“ übernimmt ins Inventar (neue Inventar-ID) |
 | **Verliehen an** | Wer hat was seit wann, Rückgabe bis, Rückgabe-Vermerk, Verlauf, Hinweis in der Übersicht |
 | **Wünsche per Telegram** | Shop-Links und Gerätenamen vom Handy an den eigenen Bot, Eingang auf der Wishlist |

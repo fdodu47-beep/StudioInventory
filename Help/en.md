@@ -55,7 +55,9 @@ The detail page brings together everything about a device:
 - **Sounds & presets:** SysEx files, presets and sample packs with a note (e.g. "bass for song X").
 - **Links, maintenance & care.**
 
-The actions are at the top: **Edit, Online research, Manufacturer research, Kleinanzeigen, Sell, Import image, Export as PDF**. The back link returns to the page you came from.
+**Edit directly in the card:** overview, specifications, purchase & warranty, firmware version and links have a **pencil** at the top right. A click turns the card into a form; "Save" (or Enter) applies, "Cancel" (or Esc) discards. Documents, firmware files, software, sounds, maintenance and notes are edited directly in their card as before. **Images** are added in the image card: "+" next to the thumbnails, Ctrl+V or drag onto the image.
+
+Only three actions remain at the top: **Research ▾** (online research, manufacturer research, Kleinanzeigen), **Lend** or **Take back** and **Sell**, and **More** with "Export as PDF", "Edit everything … (F2)" – all details in one window, including connections, studio plan, rack & power – and "Delete device …". The back link returns to the page you came from.
 
 ### Online research {#research}
 

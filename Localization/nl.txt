@@ -2017,3 +2017,25 @@ Wünsche per Telegram	Wensen via Telegram
 Telegram	Telegram
 Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.	Er is geen kabeltype met deze stekkers in de voorraad.
 Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.	Voer eerst de bussen van de aansluitingen in de apparaat-editor in.
+Recherche	Onderzoek
+Mehr	Meer
+Online-Recherche, Hersteller-Recherche und Kleinanzeigen	Online onderzoek, fabrikantonderzoek en Kleinanzeigen
+Als PDF exportieren, alles bearbeiten, Gerät löschen	Als pdf exporteren, alles bewerken, apparaat verwijderen
+Bilder online suchen …	Afbeeldingen online zoeken …
+Bild hinzufügen – auch per Strg+V oder Ziehen auf das Bild	Afbeelding toevoegen – ook met Ctrl+V of door naar de afbeelding te slepen
+Übersicht bearbeiten	Overzicht bewerken
+Technische Daten bearbeiten	Technische gegevens bewerken
+Kauf & Garantie bearbeiten	Aankoop & garantie bewerken
+Firmware-Stand bearbeiten	Firmwareversie bewerken
+Links bearbeiten	Links bewerken
+Hersteller-Recherche …	Fabrikantonderzoek …
+Alles bearbeiten … (F2)	Alles bewerken … (F2)
+Alle Angaben in einem Fenster – auch Anschlüsse, Studio-Plan, Rack & Strom	Alle gegevens in één venster – ook aansluitingen, studioplan, rack & stroom
+Gerät löschen …	Apparaat verwijderen …
+Update-Dateien und Changelogs bleiben an der Komponente mit gleichem Namen.	Updatebestanden en changelogs blijven bij het onderdeel met dezelfde naam.
+Es sind noch Karten im Bearbeiten-Modus. Ungespeicherte Änderungen verwerfen?	Er worden nog kaarten bewerkt. Niet-opgeslagen wijzigingen verwerpen?
+Gerätedetails	Apparaatdetails
+Noch keine technischen Daten – mit dem Stift oben rechts ergänzen.	Nog geen technische gegevens – vul ze aan met het potlood rechtsboven.
+Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.	Nog geen aankoopgegevens – vul serienummer, aankoopdatum, verkoper en garantie aan met het potlood rechtsboven.
+Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.	Voer de firmwareversie in met het potlood; voeg hier updatebestanden en changelogs toe.
+Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.	Koppel de fabrikantpagina, handleiding-download of winkel met het potlood – of vind ze via ‘Onderzoek’ → ‘Fabrikantonderzoek’.

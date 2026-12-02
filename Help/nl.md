@@ -55,7 +55,9 @@ De detailpagina bundelt alles over een apparaat:
 - **Sounds en presets:** SysEx-bestanden, presets en samplepacks met een notitie (bijv. „bas voor nummer X”).
 - **Links, onderhoud en verzorging.**
 
-Bovenaan staan de acties: **Bewerken, Online onderzoek, Fabrikantonderzoek, Kleinanzeigen, Verkopen, Afbeelding importeren, Exporteren als pdf**. De terug-link brengt je naar de pagina waar je vandaan kwam.
+**Direct in de kaart bewerken:** overzicht, technische gegevens, aankoop & garantie, firmwareversie en links hebben rechtsboven een **potlood**. Een klik maakt van de kaart een formulier; ‘Opslaan’ (of Enter) neemt over, ‘Annuleren’ (of Esc) verwerpt. Documenten, firmwarebestanden, software, sounds, onderhoud en notities bewerk je zoals voorheen direct in hun kaart. **Afbeeldingen** voeg je toe in de afbeeldingskaart: ‘+’ naast de miniaturen, Ctrl+V of naar de afbeelding slepen.
+
+Bovenaan staan nog maar drie acties: **Onderzoek ▾** (online onderzoek, fabrikantonderzoek, Kleinanzeigen), **Uitlenen** of **Terugnemen** en **Verkopen**, en **Meer** met ‘Exporteren als pdf’, ‘Alles bewerken … (F2)’ – alle gegevens in één venster, ook aansluitingen, studioplan, rack & stroom – en ‘Apparaat verwijderen …’. De terug-link brengt je naar de pagina waar je vandaan kwam.
 
 ### Online onderzoek {#research}
 
