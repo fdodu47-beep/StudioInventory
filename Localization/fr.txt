@@ -1812,3 +1812,47 @@ Bestand ({0})	Stock ({0})
 Steckerpaar	Paire de fiches
 verwendet	utilisés
 Lagerort	Emplacement
+# --- WebView (Handy-Ansicht, 1.34.0)
+WebView (Handy-Ansicht)	WebView (vue mobile)
+WebView aktualisieren	Mettre à jour la WebView
+WebView aktualisiert ({0} Eintrag).	WebView mise à jour ({0} entrée).
+WebView aktualisiert ({0} Einträge).	WebView mise à jour ({0} entrées).
+Die WebView konnte nicht geschrieben werden:	Impossible d'écrire la WebView :
+Verkaufte Geräte	Appareils vendus
+Inventarnummer	Numéro d'inventaire
+Standort (Rack, Höheneinheit, Case)	Emplacement (rack, unité, case)
+Stromanschluss	Alimentation
+Anschlüsse (Studio-Plan)	Connexions (plan du studio)
+Links (Hersteller, Handbuch online)	Liens (fabricant, manuel en ligne)
+Kaufdatum und Händler	Date d'achat et revendeur
+Kaufpreis bzw. Wunschpreis	Prix d'achat ou prix souhaité
+Angebotspreis (Verkauf)	Prix demandé (vente)
+{0} · HE {1}–{2}	{0} · U {1}–{2}
+{0} · HE {1}	{0} · U {1}
+{0} · {1} TE	{0} · {1} HP
+{0} · Dose {1}	{0} · prise {1}
+Racks	Racks
+Hab ich das schon? Suchen …	Est-ce que je l'ai déjà ? Rechercher …
+Zurück	Retour
+Hast du schon	Tu l'as déjà
+Steht auf der Wishlist	Sur la liste de souhaits
+Nicht im Inventar	Pas dans l'inventaire
+Treffer	résultats
+Keine Einträge	Aucune entrée
+Stand vom	État au
+Angebotspreis	Prix demandé
+Standort	Emplacement
+Strom	Alimentation
+Anschlüsse	Connexions
+Steckdosenleisten	Multiprises
+Offline – letzter gespeicherter Stand	Hors ligne – dernier état enregistré
+Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Page web en lecture seule de l'inventaire pour le téléphone (« Est-ce que je l'ai déjà ? »). L'application l'écrit dans le dossier « WebView » du dossier de projet ; tu l'intègres toi-même dans ton serveur web (p. ex. la Web Station du Synology).
+Beim Beenden der App automatisch aktualisieren	Mettre à jour automatiquement à la fermeture de l'application
+Titel der Seite	Titre de la page
+Bereiche	Sections
+„Geräte“ ist immer dabei, mit Name, Hersteller, Kategorie und Status.	« Appareils » est toujours inclus, avec nom, fabricant, catégorie et statut.
+Angaben zu den Geräten	Informations sur les appareils
+Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbücher) werden nie exportiert. Vorsicht bei Preisen und Seriennummern, wenn die Seite aus dem Internet erreichbar ist.	Les clés de licence, e-mails de compte, identifiants et fichiers (factures, manuels) ne sont jamais exportés. Attention aux prix et numéros de série si la page est accessible depuis Internet.
+Jetzt aktualisieren	Mettre à jour maintenant
+Noch nicht erstellt.	Pas encore créée.
+Zuletzt aktualisiert: {0}	Dernière mise à jour : {0}

@@ -14,6 +14,8 @@
 :root{--bg:#f4f5f7;--card:#fff;--text:#1d2329;--muted:#66707a;--line:#e3e6ea;--accent:#2f6fd0;--ok-bg:#e3f4ea;--ok:#1e7a46;--warn-bg:#fdf1dc;--warn:#8a5a08;--grey-bg:#eceef1;--bad-bg:#fbe6e6;--bad:#9b2c2c;--info-bg:#e5eefb;--info:#1f4f99}
 @media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--line:#2c3138;--accent:#7fb0ff;--ok-bg:#16301f;--ok:#7fd3a0;--warn-bg:#33270f;--warn:#f0c46a;--grey-bg:#262a30;--bad-bg:#3a1c1c;--bad:#f09a9a;--info-bg:#18273f;--info:#9cc2ff}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line)}
 h1{font-size:17px;font-weight:600;margin:0}
@@ -83,7 +85,7 @@ nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:
   document.title = D.title;
   document.documentElement.lang = D.lang || "de";
   document.getElementById("title").textContent = D.title;
-  document.getElementById("stand").textContent = U.stand + ": " + D.generated;
+  document.getElementById("stand").textContent = U.stand + " " + D.generated;
 
   var ICONS = {
     devices: '<path d="M4 6h16v12H4z"/><path d="M8 10v4M12 10v4M16 10v4"/>',

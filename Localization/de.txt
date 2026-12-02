@@ -1850,3 +1850,47 @@ Bestand ({0})	Bestand ({0})
 Steckerpaar	Steckerpaar
 verwendet	verwendet
 Lagerort	Lagerort
+# --- WebView (Handy-Ansicht, 1.34.0)
+WebView (Handy-Ansicht)	WebView (Handy-Ansicht)
+WebView aktualisieren	WebView aktualisieren
+WebView aktualisiert ({0} Eintrag).	WebView aktualisiert ({0} Eintrag).
+WebView aktualisiert ({0} Einträge).	WebView aktualisiert ({0} Einträge).
+Die WebView konnte nicht geschrieben werden:	Die WebView konnte nicht geschrieben werden:
+Verkaufte Geräte	Verkaufte Geräte
+Inventarnummer	Inventarnummer
+Standort (Rack, Höheneinheit, Case)	Standort (Rack, Höheneinheit, Case)
+Stromanschluss	Stromanschluss
+Anschlüsse (Studio-Plan)	Anschlüsse (Studio-Plan)
+Links (Hersteller, Handbuch online)	Links (Hersteller, Handbuch online)
+Kaufdatum und Händler	Kaufdatum und Händler
+Kaufpreis bzw. Wunschpreis	Kaufpreis bzw. Wunschpreis
+Angebotspreis (Verkauf)	Angebotspreis (Verkauf)
+{0} · HE {1}–{2}	{0} · HE {1}–{2}
+{0} · HE {1}	{0} · HE {1}
+{0} · {1} TE	{0} · {1} TE
+{0} · Dose {1}	{0} · Dose {1}
+Racks	Racks
+Hab ich das schon? Suchen …	Hab ich das schon? Suchen …
+Zurück	Zurück
+Hast du schon	Hast du schon
+Steht auf der Wishlist	Steht auf der Wishlist
+Nicht im Inventar	Nicht im Inventar
+Treffer	Treffer
+Keine Einträge	Keine Einträge
+Stand vom	Stand vom
+Angebotspreis	Angebotspreis
+Standort	Standort
+Strom	Strom
+Anschlüsse	Anschlüsse
+Steckdosenleisten	Steckdosenleisten
+Offline – letzter gespeicherter Stand	Offline – letzter gespeicherter Stand
+Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.
+Beim Beenden der App automatisch aktualisieren	Beim Beenden der App automatisch aktualisieren
+Titel der Seite	Titel der Seite
+Bereiche	Bereiche
+„Geräte“ ist immer dabei, mit Name, Hersteller, Kategorie und Status.	„Geräte“ ist immer dabei, mit Name, Hersteller, Kategorie und Status.
+Angaben zu den Geräten	Angaben zu den Geräten
+Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbücher) werden nie exportiert. Vorsicht bei Preisen und Seriennummern, wenn die Seite aus dem Internet erreichbar ist.	Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbücher) werden nie exportiert. Vorsicht bei Preisen und Seriennummern, wenn die Seite aus dem Internet erreichbar ist.
+Jetzt aktualisieren	Jetzt aktualisieren
+Noch nicht erstellt.	Noch nicht erstellt.
+Zuletzt aktualisiert: {0}	Zuletzt aktualisiert: {0}

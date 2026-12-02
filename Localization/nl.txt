@@ -1812,3 +1812,47 @@ Bestand ({0})	Voorraad ({0})
 Steckerpaar	Stekkerpaar
 verwendet	gebruikt
 Lagerort	Opslagplaats
+# --- WebView (Handy-Ansicht, 1.34.0)
+WebView (Handy-Ansicht)	WebView (telefoonweergave)
+WebView aktualisieren	WebView bijwerken
+WebView aktualisiert ({0} Eintrag).	WebView bijgewerkt ({0} item).
+WebView aktualisiert ({0} Einträge).	WebView bijgewerkt ({0} items).
+Die WebView konnte nicht geschrieben werden:	De WebView kon niet worden geschreven:
+Verkaufte Geräte	Verkochte apparaten
+Inventarnummer	Inventarisnummer
+Standort (Rack, Höheneinheit, Case)	Locatie (rack, hoogte-eenheid, case)
+Stromanschluss	Stroomaansluiting
+Anschlüsse (Studio-Plan)	Aansluitingen (studioplan)
+Links (Hersteller, Handbuch online)	Links (fabrikant, online handleiding)
+Kaufdatum und Händler	Aankoopdatum en verkoper
+Kaufpreis bzw. Wunschpreis	Aankoop- of wensprijs
+Angebotspreis (Verkauf)	Vraagprijs (verkoop)
+{0} · HE {1}–{2}	{0} · HE {1}–{2}
+{0} · HE {1}	{0} · HE {1}
+{0} · {1} TE	{0} · {1} HP
+{0} · Dose {1}	{0} · contactdoos {1}
+Racks	Racks
+Hab ich das schon? Suchen …	Heb ik dit al? Zoeken …
+Zurück	Terug
+Hast du schon	Heb je al
+Steht auf der Wishlist	Staat op de verlanglijst
+Nicht im Inventar	Niet in de inventaris
+Treffer	treffers
+Keine Einträge	Geen items
+Stand vom	Stand van
+Angebotspreis	Vraagprijs
+Standort	Locatie
+Strom	Stroom
+Anschlüsse	Aansluitingen
+Steckdosenleisten	Stekkerdozen
+Offline – letzter gespeicherter Stand	Offline – laatst opgeslagen stand
+Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Alleen-lezen webpagina van de inventaris voor je telefoon (‘Heb ik dit al?’). De app schrijft haar in de map ‘WebView’ in de projectmap; je neemt haar zelf op in je webserver (bijv. Web Station van de Synology).
+Beim Beenden der App automatisch aktualisieren	Automatisch bijwerken bij het afsluiten van de app
+Titel der Seite	Titel van de pagina
+Bereiche	Onderdelen
+„Geräte“ ist immer dabei, mit Name, Hersteller, Kategorie und Status.	‘Apparaten’ is altijd aanwezig, met naam, fabrikant, categorie en status.
+Angaben zu den Geräten	Gegevens van de apparaten
+Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbücher) werden nie exportiert. Vorsicht bei Preisen und Seriennummern, wenn die Seite aus dem Internet erreichbar ist.	Licentiesleutels, account-e-mails, inloggegevens en bestanden (facturen, handleidingen) worden nooit geëxporteerd. Let op met prijzen en serienummers als de pagina via internet bereikbaar is.
+Jetzt aktualisieren	Nu bijwerken
+Noch nicht erstellt.	Nog niet aangemaakt.
+Zuletzt aktualisiert: {0}	Laatst bijgewerkt: {0}

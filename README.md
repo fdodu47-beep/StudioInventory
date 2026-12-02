@@ -31,6 +31,7 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 | **Einstellungen** | Reverb-Token und Claude-API-Key (verschlüsselt), Modell, Websuche, Verbindungstests |
 | **Statistik** | Gesamtwert, Verteilung nach Kategorie/Hersteller/Status (auch als PDF), CSV-Export (Excel), Datenbank-Sicherung |
 | **Kabel** | Kabelbestand je Typ, Abgleich mit dem Studio-Plan, fehlende Kabel auf die Wishlist |
+| **WebView** | Nur lesende Handy-Ansicht im Ordner `WebView` für den eigenen Webserver, Angaben in den Einstellungen wählbar |
 | **PDF / Drucken** | Auf jeder Übersichtsseite: Geräte (mit Versicherungsliste), Wishlist, Verkauf, Eurorack, Studio-Plan, Software, Dateien, Statistik |
 
 Inventar-IDs werden automatisch nach Kategorie vorgeschlagen (`ST-` Synths/Drums, `EU-` Eurorack,

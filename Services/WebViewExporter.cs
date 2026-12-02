@@ -341,7 +341,7 @@ public static class WebViewExporter
         ["notfound"] = Loc.T("Nicht im Inventar"),
         ["hits"] = Loc.T("Treffer"),
         ["empty"] = Loc.T("Keine Einträge"),
-        ["stand"] = Loc.T("Stand"),
+        ["stand"] = Loc.T("Stand vom"),
         ["inv"] = Loc.T("Inventarnummer"),
         ["serial"] = Loc.T("Seriennummer"),
         ["bought"] = Loc.T("Gekauft"),

@@ -1867,3 +1867,47 @@ Bestand ({0})	Stock ({0})
 Steckerpaar	Plug pair
 verwendet	used
 Lagerort	Storage place
+# --- WebView (Handy-Ansicht, 1.34.0)
+WebView (Handy-Ansicht)	WebView (phone view)
+WebView aktualisieren	Update WebView
+WebView aktualisiert ({0} Eintrag).	WebView updated ({0} entry).
+WebView aktualisiert ({0} Einträge).	WebView updated ({0} entries).
+Die WebView konnte nicht geschrieben werden:	The WebView could not be written:
+Verkaufte Geräte	Sold devices
+Inventarnummer	Inventory number
+Standort (Rack, Höheneinheit, Case)	Location (rack, unit, case)
+Stromanschluss	Power connection
+Anschlüsse (Studio-Plan)	Connections (studio plan)
+Links (Hersteller, Handbuch online)	Links (manufacturer, online manual)
+Kaufdatum und Händler	Purchase date and dealer
+Kaufpreis bzw. Wunschpreis	Purchase or target price
+Angebotspreis (Verkauf)	Asking price (sale)
+{0} · HE {1}–{2}	{0} · U {1}–{2}
+{0} · HE {1}	{0} · U {1}
+{0} · {1} TE	{0} · {1} HP
+{0} · Dose {1}	{0} · socket {1}
+Racks	Racks
+Hab ich das schon? Suchen …	Do I already have this? Search …
+Zurück	Back
+Hast du schon	You already have it
+Steht auf der Wishlist	On the wishlist
+Nicht im Inventar	Not in the inventory
+Treffer	hits
+Keine Einträge	No entries
+Stand vom	As of
+Angebotspreis	Asking price
+Standort	Location
+Strom	Power
+Anschlüsse	Connections
+Steckdosenleisten	Power strips
+Offline – letzter gespeicherter Stand	Offline – last saved state
+Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Read-only web page of the inventory for your phone ("Do I already have this?"). The app writes it into the "WebView" folder in the project folder; you add it to your web server yourself (e.g. Web Station on the Synology).
+Beim Beenden der App automatisch aktualisieren	Update automatically when the app closes
+Titel der Seite	Page title
+Bereiche	Sections
+„Geräte“ ist immer dabei, mit Name, Hersteller, Kategorie und Status.	"Devices" is always included, with name, manufacturer, category and status.
+Angaben zu den Geräten	Device details
+Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbücher) werden nie exportiert. Vorsicht bei Preisen und Seriennummern, wenn die Seite aus dem Internet erreichbar ist.	Licence keys, account e-mails, credentials and files (invoices, manuals) are never exported. Be careful with prices and serial numbers if the page can be reached from the internet.
+Jetzt aktualisieren	Update now
+Noch nicht erstellt.	Not created yet.
+Zuletzt aktualisiert: {0}	Last updated: {0}

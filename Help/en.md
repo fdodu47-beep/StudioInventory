@@ -159,6 +159,21 @@ Files are kept in folders next to the data folder: **Rechnungen (invoices), Manu
 - **Shops:** add your own shops with a search address, choose favourites and test the data fetch.
 - **Data & backup:** choose the data folder, view and restore backups, set the number of backups to keep, "Check data quality …".
 - **Second backup target:** an additional copy on an external drive (see "Data, synchronisation & backup").
+- **WebView (phone view):** create a web page of the inventory for your phone and choose what it shows (see "WebView").
+
+## WebView (phone view) {#webview}
+
+The WebView is a **read-only web page** of your inventory for the phone – e.g. in a shop: "Do I already have this?".
+
+- **Location:** the app writes the page into the **WebView** folder in the project folder (next to **Data**): `index.html`, `data.js` with the data, preview images in the `img` folder and the files for installing it as an app (`manifest.webmanifest`, `sw.js`, `icon.png`). You add the folder to your web server yourself, e.g. to the Web Station on the Synology.
+- **Updating:** automatically when the app closes (can be switched off) or under Settings → WebView with "Update now"; also via the search (Ctrl+K) "Update WebView". "Open in browser" shows the page directly from the PC.
+- **You choose what is shown in the settings:**
+  - **Sections:** wishlist, sold devices, software, cables, racks & power. "Devices" is always included.
+  - **Device details:** images, inventory number, description, technical data, location, power connection, connections from the studio plan, links, serial number, purchase date and dealer, warranty, purchase or target price, market value, asking price and notes. Name, manufacturer, category and status are always included.
+  - **Page title**, e.g. the name of your studio.
+- **Never exported:** licence keys, account e-mails, credentials and files (invoices, manuals). Prices and serial numbers are off at first – only switch them on if the page cannot be reached freely from the internet (e.g. home network only, via VPN or with password protection of the web server).
+- **On the phone:** search field at the top ("Do I already have this?") with a notice whether the device is already in the inventory or on the wishlist; filter by category; tap to open the detail page. At the bottom the tabs Devices, Wishlist, Software, Cables and Racks. The page follows the phone's light/dark mode and appears in the language of the app.
+- **As an app on the home screen:** via "Add to Home Screen" in the browser. If the page is served via https, it remembers the last state and also works without a connection.
 
 ## Data, synchronisation & backup {#data}
 

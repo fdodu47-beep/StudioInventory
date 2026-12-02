@@ -159,6 +159,21 @@ Les fichiers se trouvent dans des dossiers à côté du dossier de données : **
 - **Boutiques :** ajouter tes propres boutiques avec une adresse de recherche, choisir des favorites et tester la récupération des données.
 - **Données et sauvegarde :** choisir le dossier de données, afficher et restaurer les sauvegardes, définir le nombre de sauvegardes conservées, « Vérifier la qualité des données … ».
 - **Deuxième destination de sauvegarde :** copie supplémentaire sur un disque externe (voir « Données, synchronisation et sauvegarde »).
+- **WebView (vue mobile) :** créer une page web de l'inventaire pour le téléphone et choisir ce qu'elle affiche (voir « WebView »).
+
+## WebView (vue mobile) {#webview}
+
+La WebView est une **page web en lecture seule** de ton inventaire pour le téléphone – p. ex. en magasin : « Est-ce que je l'ai déjà ? ».
+
+- **Emplacement :** l'application écrit la page dans le dossier **WebView** du dossier de projet (à côté de **Data**) : `index.html`, `data.js` avec les données, les aperçus dans le dossier `img` et les fichiers pour l'installer comme application (`manifest.webmanifest`, `sw.js`, `icon.png`). Tu intègres toi-même le dossier dans ton serveur web, p. ex. dans la Web Station du Synology.
+- **Mise à jour :** automatiquement à la fermeture de l'application (désactivable) ou dans Paramètres → WebView avec « Mettre à jour maintenant » ; aussi via la recherche (Ctrl+K) « Mettre à jour la WebView ». « Ouvrir dans le navigateur » affiche la page directement depuis le PC.
+- **Ce qui est affiché se règle dans les paramètres :**
+  - **Sections :** liste de souhaits, appareils vendus, logiciels, câbles, racks et alimentation. « Appareils » est toujours inclus.
+  - **Informations sur les appareils :** images, numéro d'inventaire, description, caractéristiques techniques, emplacement, alimentation, connexions du plan du studio, liens, numéro de série, date d'achat et revendeur, garantie, prix d'achat ou prix souhaité, valeur marchande, prix demandé et notes. Nom, fabricant, catégorie et statut sont toujours inclus.
+  - **Titre de la page**, p. ex. le nom de ton studio.
+- **Jamais exportés :** clés de licence, e-mails de compte, identifiants et fichiers (factures, manuels). Les prix et numéros de série sont désactivés au départ – ne les active que si la page n'est pas librement accessible depuis Internet (p. ex. réseau domestique uniquement, via VPN ou avec la protection par mot de passe du serveur web).
+- **Sur le téléphone :** champ de recherche en haut (« Est-ce que je l'ai déjà ? ») avec une indication si l'appareil est déjà dans l'inventaire ou sur la liste de souhaits ; filtre par catégorie ; un appui ouvre la fiche détaillée. En bas les onglets Appareils, Liste de souhaits, Logiciels, Câbles et Racks. La page suit le mode clair/sombre du téléphone et s'affiche dans la langue de l'application.
+- **Comme application sur l'écran d'accueil :** via « Ajouter à l'écran d'accueil » dans le navigateur. Si la page est servie en https, elle garde le dernier état et fonctionne aussi sans connexion.
 
 ## Données, synchronisation et sauvegarde {#data}
 

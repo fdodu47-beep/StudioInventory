@@ -159,6 +159,21 @@ Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software
 - **Shops:** eigene Shops mit Such-Adresse eintragen, Favoriten wählen und den Datenabruf testen.
 - **Daten & Sicherung:** Datenordner wählen, Sicherungen anzeigen und wiederherstellen, Anzahl der Sicherungen festlegen, „Datenqualität prüfen …“.
 - **Zweites Sicherungsziel:** zusätzliche Kopie auf einer externen Platte (siehe „Daten, Synchronisation & Sicherung“).
+- **WebView (Handy-Ansicht):** Webseite des Inventars fürs Handy erstellen und festlegen, was sie zeigt (siehe „WebView“).
+
+## WebView (Handy-Ansicht) {#webview}
+
+Die WebView ist eine **nur lesende Webseite** deines Inventars fürs Handy – z. B. im Laden: „Hab ich das schon?“.
+
+- **Ablage:** Die App schreibt die Seite in den Ordner **WebView** im Projektordner (neben **Data**): `index.html`, `data.js` mit den Daten, Vorschaubilder im Ordner `img` und die Dateien für die Installation als App (`manifest.webmanifest`, `sw.js`, `icon.png`). Den Ordner bindest du selbst in deinen Webserver ein, z. B. in die Web Station der Synology.
+- **Aktualisieren:** automatisch beim Beenden der App (abschaltbar) oder unter Einstellungen → WebView mit „Jetzt aktualisieren“; auch über die Suche (Strg+K) „WebView aktualisieren“. „Im Browser öffnen“ zeigt die Seite direkt vom PC.
+- **Was angezeigt wird, legst du in den Einstellungen fest:**
+  - **Bereiche:** Wishlist, verkaufte Geräte, Software, Kabel, Racks & Strom. „Geräte“ ist immer dabei.
+  - **Angaben zu den Geräten:** Bilder, Inventarnummer, Beschreibung, technische Daten, Standort, Stromanschluss, Anschlüsse aus dem Studio-Plan, Links, Seriennummer, Kaufdatum und Händler, Garantie, Kaufpreis bzw. Wunschpreis, Marktwert, Angebotspreis und Notizen. Name, Hersteller, Kategorie und Status sind immer dabei.
+  - **Titel der Seite**, z. B. der Name deines Studios.
+- **Nie exportiert** werden Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien (Rechnungen, Handbücher). Preise und Seriennummern sind anfangs aus – schalte sie nur ein, wenn die Seite nicht frei aus dem Internet erreichbar ist (z. B. nur im Heimnetz, per VPN oder mit Passwortschutz des Webservers).
+- **Auf dem Handy:** Suchfeld oben („Hab ich das schon?“) mit Hinweis, ob das Gerät schon im Inventar oder auf der Wishlist ist; Filter nach Kategorie; Tippen öffnet die Detailseite. Unten die Reiter Geräte, Wishlist, Software, Kabel und Racks. Die Seite folgt dem Hell-/Dunkelmodus des Handys und erscheint in der Sprache der App.
+- **Als App auf dem Startbildschirm:** Über „Zum Startbildschirm hinzufügen“ im Browser. Wird die Seite über https bereitgestellt, merkt sie sich den letzten Stand und funktioniert auch ohne Verbindung.
 
 ## Daten, Synchronisation & Sicherung {#data}
 

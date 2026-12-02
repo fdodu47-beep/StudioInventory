@@ -159,6 +159,21 @@ Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals
 - **Winkels:** eigen winkels met zoekadres toevoegen, favorieten kiezen en het ophalen van gegevens testen.
 - **Gegevens en back-up:** gegevensmap kiezen, back-ups bekijken en terugzetten, het aantal te bewaren back-ups instellen, ‘Gegevenskwaliteit controleren …’.
 - **Tweede back-updoel:** extra kopie op een externe schijf (zie ‘Gegevens, synchronisatie en back-up’).
+- **WebView (telefoonweergave):** een webpagina van de inventaris voor je telefoon maken en kiezen wat erop staat (zie ‘WebView’).
+
+## WebView (telefoonweergave) {#webview}
+
+De WebView is een **alleen-lezen webpagina** van je inventaris voor de telefoon – bijv. in de winkel: ‘Heb ik dit al?’.
+
+- **Locatie:** de app schrijft de pagina in de map **WebView** in de projectmap (naast **Data**): `index.html`, `data.js` met de gegevens, voorbeeldafbeeldingen in de map `img` en de bestanden om haar als app te installeren (`manifest.webmanifest`, `sw.js`, `icon.png`). De map neem je zelf op in je webserver, bijv. in de Web Station van de Synology.
+- **Bijwerken:** automatisch bij het afsluiten van de app (uit te schakelen) of onder Instellingen → WebView met ‘Nu bijwerken’; ook via de zoekfunctie (Ctrl+K) ‘WebView bijwerken’. ‘In browser openen’ toont de pagina direct vanaf de pc.
+- **Wat er getoond wordt, stel je in bij de instellingen:**
+  - **Onderdelen:** verlanglijst, verkochte apparaten, software, kabels, racks en stroom. ‘Apparaten’ is altijd aanwezig.
+  - **Gegevens van de apparaten:** afbeeldingen, inventarisnummer, beschrijving, technische gegevens, locatie, stroomaansluiting, aansluitingen uit het studioplan, links, serienummer, aankoopdatum en verkoper, garantie, aankoop- of wensprijs, marktwaarde, vraagprijs en notities. Naam, fabrikant, categorie en status zijn altijd aanwezig.
+  - **Titel van de pagina**, bijv. de naam van je studio.
+- **Nooit geëxporteerd:** licentiesleutels, account-e-mails, inloggegevens en bestanden (facturen, handleidingen). Prijzen en serienummers staan eerst uit – zet ze alleen aan als de pagina niet vrij via internet bereikbaar is (bijv. alleen thuisnetwerk, via VPN of met wachtwoordbeveiliging van de webserver).
+- **Op de telefoon:** zoekveld bovenaan (‘Heb ik dit al?’) met een melding of het apparaat al in de inventaris of op de verlanglijst staat; filter op categorie; tikken opent de detailpagina. Onderaan de tabbladen Apparaten, Verlanglijst, Software, Kabels en Racks. De pagina volgt de lichte/donkere modus van de telefoon en verschijnt in de taal van de app.
+- **Als app op het beginscherm:** via ‘Toevoegen aan beginscherm’ in de browser. Wordt de pagina via https aangeboden, dan onthoudt ze de laatste stand en werkt ze ook zonder verbinding.
 
 ## Gegevens, synchronisatie en back-up {#data}
 

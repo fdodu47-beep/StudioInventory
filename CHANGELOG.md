@@ -2,6 +2,23 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.34.0 – 02.12.2026
+- **WebView – nur lesende Handy-Ansicht des Inventars („Hab ich das schon?“):**
+  - Die App schreibt eine statische Webseite in den Ordner **WebView** im Projektordner (neben „Data“): `index.html`,
+    `data.js` mit den Daten, Vorschaubilder (`img`) sowie Manifest, Service Worker und Symbol für die Installation als App.
+    Die Einbindung in den Webserver (z. B. Web Station der Synology) erfolgt durch dich.
+  - **Auf dem Handy:** Suche mit Hinweis „Hast du schon“ / „Steht auf der Wishlist“ / „Nicht im Inventar“ (auch über die
+    Software), Filter nach Kategorie, Detailseite je Gerät, Reiter Geräte, Wishlist, Software, Kabel und Racks (Belegung
+    nach Höheneinheit, Steckdosenleisten mit Dosen). Hell-/Dunkelmodus wie das Handy, Sprache wie die App; über https
+    auch offline mit dem zuletzt geladenen Stand.
+  - **Einstellungen → WebView:** Bereiche (Wishlist, verkaufte Geräte, Software, Kabel, Racks & Strom) und Angaben zu den
+    Geräten (Bilder, Inventarnummer, Beschreibung, technische Daten, Standort, Strom, Anschlüsse, Links, Seriennummer,
+    Kaufdaten, Garantie, Preise, Marktwert, Angebotspreis, Notizen) einzeln wählbar; Titel der Seite; „Jetzt aktualisieren“,
+    „Im Browser öffnen“, „Ordner öffnen“. Preise, Seriennummern und Notizen sind anfangs aus.
+  - Aktualisierung automatisch beim Beenden (abschaltbar) und über die Suche (Strg+K) „WebView aktualisieren“; Vorschaubilder
+    werden nur bei geänderten Bildern neu erzeugt.
+  - Lizenzschlüssel, Konto-E-Mails, Zugangsdaten und Dateien werden nie exportiert.
+
 ## 1.33.0 – 02.12.2026
 - **Kabel-Inventar (neue Seite „Kabel“ unter Studio):**
   - **Bestand** als Mengen je Kabeltyp mit Stecker A/B, Länge, Anzahl (− / + direkt in der Liste), Farbe, Lagerort und

@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 01.12.2026 · aktuelle Version: 1.33.0 · English version: `ROADMAP.en.md`
+Stand: 02.12.2026 · aktuelle Version: 1.34.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -59,10 +59,10 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 - [ ] **Netzteile:** welches Netzteil gehört zu welchem Gerät (Volt, Ampere, Polarität). (Steckdosenplan: erledigt in 1.30.0)
 - [ ] **Setups speichern:** Patchbay-/Routing-Zustände unter Namen sichern und wieder abrufen.
 - [ ] **QR-Etiketten:** Aufkleber pro Gerät drucken; Scan öffnet das Datenblatt.
-- [ ] **Nur-Lese-Ansicht fürs Handy:** Inventar als Webseite auf der Synology („Hab ich das schon?“).
 
 ## Erledigt
 
+- [x] WebView: nur lesende Handy-Ansicht als statische Webseite im Ordner „WebView“, Bereiche und Angaben in den Einstellungen wählbar, Aktualisierung beim Beenden, offline-fähig (1.34.0)
 - [x] Kabel-Inventar: Bestand als Mengen je Typ, Buchse je Anschluss, Abgleich mit dem Studio-Plan („Was brauche ich?“), fehlende Kabel auf die Wishlist, Netzkabel je Gerät (1.33.0)
 - [x] Windows-Installer (alle Benutzer oder nur der angemeldete Benutzer) mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation; Daten je Benutzer im AppData-Ordner; Update-Prüfung beim Start mit direkter Installation (1.32.0)
 - [x] PDF / Drucken auf allen Übersichtsseiten: neu Eurorack, Software-Liste, Verkaufsliste, Dateien und Statistik; Menüpunkt „Statistik“ (1.31.0)
