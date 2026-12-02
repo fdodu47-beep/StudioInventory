@@ -7,10 +7,11 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Priority 1 – next
 
-- [ ] **Shared data via Google Drive (concept: `SYNC.md`, German)**
-  Every device works on its own copy; the Google Drive folder only holds change logs per device which all others
-  apply – without a server of your own. Step 1 (1.38.0): sync for the Windows computers, both usable at the same time.
-  Step 2: Android app with search, device details, wishlist, loans, notes and camera.
+- [ ] **Phone copy via Google Drive and Android app (concept: `SYNC.md`, German)**
+  The data stays local; optionally the Windows app writes a copy (without licence keys and credentials) to Google
+  Drive. The Android app reads this copy; its changes come back as separate files and appear in the Windows app in the
+  inbox "From the phone". Step 1 (1.38.0): phone copy and inbox. Step 2: Android app with search, device details,
+  wishlist, loans, notes and camera.
 
 Align the interface with the design rules in `DESIGN.md` (review of 02.12.2026):
 

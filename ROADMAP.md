@@ -7,10 +7,11 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Priorität 1 – als Nächstes
 
-- [ ] **Gemeinsamer Datenbestand über Google Drive (Konzept: `SYNC.md`)**
-  Jedes Gerät arbeitet mit einer eigenen Kopie; im Google-Drive-Ordner liegen nur Änderungsprotokolle je Gerät, die
-  alle anderen übernehmen – ohne eigenen Server. Schritt 1 (1.38.0): Abgleich für die Windows-Rechner, beide
-  gleichzeitig nutzbar. Schritt 2: Android-App mit Suche, Gerätedetails, Wishlist, Verleih, Notizen und Kamera.
+- [ ] **Handy-Kopie über Google Drive und Android-App (Konzept: `SYNC.md`)**
+  Die Daten bleiben lokal; optional schreibt die Windows-App eine Kopie (ohne Lizenzschlüssel und Zugangsdaten) in
+  Google Drive. Die Android-App liest diese Kopie; ihre Änderungen kommen als eigene Dateien zurück und erscheinen in
+  der Windows-App im Eingang „Vom Handy“. Schritt 1 (1.38.0): Handy-Kopie und Eingang. Schritt 2: Android-App mit Suche,
+  Gerätedetails, Wishlist, Verleih, Notizen und Kamera.
 
 Oberfläche nach den Gestaltungsregeln in `DESIGN.md` angleichen (Prüfung vom 02.12.2026):
 
