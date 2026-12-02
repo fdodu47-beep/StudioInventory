@@ -34,6 +34,7 @@ public static class UpdateService
         public DateTime? Published { get; init; }
         public List<Asset> Assets { get; init; } = new();
         public Asset Setup => Assets.FirstOrDefault(a => a.Name.StartsWith("FUStudioInventar_Setup_", StringComparison.OrdinalIgnoreCase) && a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
+        public Asset Sums => Assets.FirstOrDefault(a => a.Name.Equals("SHA256SUMS.txt", StringComparison.OrdinalIgnoreCase));
         public Asset Exe => Assets.FirstOrDefault(a => a.Name.StartsWith("FUStudioInventar_v", StringComparison.OrdinalIgnoreCase) && a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
     }
 
@@ -172,6 +173,30 @@ public static class UpdateService
         File.Move(tmp, target);
     }
 
+    /// <summary>Prüfsumme (SHA-256) aus SHA256SUMS.txt des Releases mit der geladenen Datei vergleichen.
+    /// Gibt null zurück, wenn sie passt, sonst eine Fehlermeldung (die Datei wird dann gelöscht).</summary>
+    public static async Task<string> VerifyAsync(Release rel, Asset asset, string file, CancellationToken ct)
+    {
+        if (rel.Sums is not { } sums) return Loc.T("Das Release enthält keine Prüfsummen (SHA256SUMS.txt) – das Update wird aus Sicherheitsgründen nicht installiert.");
+        using var req = Request($"https://api.github.com/repos/{Owner}/{Repo}/releases/assets/{sums.Id}", "application/octet-stream");
+        using var resp = await Http.SendAsync(req, ct).ConfigureAwait(false);
+        resp.EnsureSuccessStatusCode();
+        var text = await resp.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+        string expected = null;
+        foreach (var line in text.Replace("\r", "").Split('\n'))
+        {
+            var parts = line.Trim().Split(new[] { ' ', '*' }, 2, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 2 && parts[1].Trim().TrimStart('*').Equals(asset.Name, StringComparison.OrdinalIgnoreCase)) expected = parts[0].Trim().ToLowerInvariant();
+        }
+        if (expected == null) return Loc.F("Für „{0}“ steht keine Prüfsumme im Release.", asset.Name);
+        string actual;
+        await using (var fs = File.OpenRead(file))
+            actual = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(fs, ct).ConfigureAwait(false)).ToLowerInvariant();
+        if (actual == expected) return null;
+        try { File.Delete(file); } catch { }
+        return Loc.T("Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.");
+    }
+
     /// <summary>Installiert das heruntergeladene Update und beendet das Programm. Gibt eine Fehlermeldung zurück oder null.</summary>
     public static async Task<string> InstallAsync(Release rel, IProgress<double> progress, CancellationToken ct)
     {
@@ -182,6 +207,7 @@ public static class UpdateService
             Directory.CreateDirectory(dir);
             var file = Path.Combine(dir, setup.Name);
             await DownloadAsync(setup, file, progress, ct);
+            if (await VerifyAsync(rel, setup, file, ct) is string bad) return bad;
             var lang = Loc.Current switch { "en" => "en", "fr" => "fr", "nl" => "nl", _ => "de" };
             var args = $"/SILENT /SP- /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /LANG={lang} " + (IsAllUsers ? "/ALLUSERS" : "/CURRENTUSER");
             Process.Start(new ProcessStartInfo(file, args) { UseShellExecute = true });
@@ -194,6 +220,7 @@ public static class UpdateService
         var fresh = Path.Combine(exeDir, Path.GetFileNameWithoutExtension(exe) + ".update.exe");
         try { await DownloadAsync(exeAsset, fresh, progress, ct); }
         catch (UnauthorizedAccessException) { return Loc.F("Keine Schreibrechte im Programmordner:\n{0}", exeDir); }
+        if (await VerifyAsync(rel, exeAsset, fresh, ct) is string bad2) return bad2;
         // nach dem Beenden austauschen und neu starten
         var pid = Environment.ProcessId;
         string Q(string s) => "'" + s.Replace("'", "''") + "'";

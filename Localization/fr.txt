@@ -1737,3 +1737,6 @@ Kein Token gespeichert. Ein „fine-grained“ Token mit Lesezugriff auf „Cont
 Token gespeichert (verschlüsselt, nur für diesen Windows-Benutzer auf diesem Rechner).	Jeton enregistré (chiffré, uniquement pour cet utilisateur Windows sur cet ordinateur).
 Token gespeichert.	Jeton enregistré.
 Jetzt nach Updates suchen	Rechercher des mises à jour maintenant
+Das Release enthält keine Prüfsummen (SHA256SUMS.txt) – das Update wird aus Sicherheitsgründen nicht installiert.	La version ne contient pas de sommes de contrôle (SHA256SUMS.txt) – par sécurité, la mise à jour n'est pas installée.
+Für „{0}“ steht keine Prüfsumme im Release.	Aucune somme de contrôle pour « {0} » dans la version.
+Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.	La somme de contrôle (SHA-256) du fichier téléchargé ne correspond pas – le fichier a été supprimé et n'a pas été installé.

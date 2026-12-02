@@ -1792,3 +1792,6 @@ Kein Token gespeichert. Ein „fine-grained“ Token mit Lesezugriff auf „Cont
 Token gespeichert (verschlüsselt, nur für diesen Windows-Benutzer auf diesem Rechner).	Token saved (encrypted, only for this Windows user on this computer).
 Token gespeichert.	Token saved.
 Jetzt nach Updates suchen	Check for updates now
+Das Release enthält keine Prüfsummen (SHA256SUMS.txt) – das Update wird aus Sicherheitsgründen nicht installiert.	The release contains no checksums (SHA256SUMS.txt) – for safety the update is not installed.
+Für „{0}“ steht keine Prüfsumme im Release.	There is no checksum for "{0}" in the release.
+Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.	The checksum (SHA-256) of the downloaded file does not match – the file was deleted and not installed.

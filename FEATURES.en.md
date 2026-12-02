@@ -61,7 +61,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | Feature | Short description |
 |---|---|
 | **Installation** | Windows installer for all users or only the signed-in user (with Start menu entry, desktop shortcut, update and uninstall) or a single EXE without installation; data per user in `%APPDATA%\FUStudioInventar`. |
-| **Updates** | Check at start-up against the GitHub releases, notice with changes and "Install now" (silent setup or EXE replacement, restart); skip, can be switched off per computer, GitHub access token for the private repository. |
+| **Updates** | Check at start-up against the GitHub releases, notice with changes and "Install now" (silent setup or EXE replacement, restart, SHA-256 check beforehand); skip, can be switched off per computer, GitHub access token for the private repository. |
 | **Synchronisation** | Data folder freely selectable (default: `%APPDATA%\FUStudioInventar\Data`, e.g. also in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
 | **Second backup target** | Additional copy per computer, e.g. on an external drive: database on exit (30 versions), images and storage folders in the background; nothing is ever deleted in the target, changed files go to `_Ersetzt`; notice after 14 days without a backup. |
 | **Check data quality** | Report: devices without serial number, receipt, purchase data or image, missing files, possible duplicates; filter, "Open", hide permanently, as PDF. |

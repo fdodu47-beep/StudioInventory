@@ -18,6 +18,8 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
   einzelnen EXE wird die Programmdatei nach dem Beenden ausgetauscht; danach startet das Programm neu. „Später“ oder
   „Diese Version überspringen“. Neuer Bereich Einstellungen → **Updates**: Prüfung pro Rechner abschaltbar, „Jetzt nach
   Updates suchen“, GitHub-Zugriffstoken (verschlüsselt; nötig, solange das Repository privat ist).
+- **SHA-256-Prüfsummen:** Jedes Release enthält `SHA256SUMS.txt` für EXE und Setup. Das Update prüft die geladene Datei
+  vor dem Installieren dagegen; stimmt sie nicht, wird sie gelöscht und nichts installiert.
 
 ## 1.31.1 – 02.12.2026
 - **Gerätekatalog (Listenansicht):** Die Spalten stehen jetzt in allen Zeilen bündig. Bisher richtete sich die Breite der
