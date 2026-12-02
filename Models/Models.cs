@@ -237,7 +237,7 @@ public static class Catalog
     };
 
     public static readonly string[] ModuleTypes =
-        { "Tischgerät", "19\"-Rackgerät", "Keyboard", "Eurorack", "Pedal", "Software", "Zubehör" };
+        { "Tischgerät", "19\"-Rackgerät", "Keyboard", "Gitarre", "Eurorack", "Pedal", "Software", "Zubehör" };
 
     public static readonly string[] FirmwareStates = { "Aktuell", "Update verfügbar", "Unbekannt" };
 
@@ -731,6 +731,7 @@ public static class MaintenanceKinds
     /// <summary>Saiteninstrument (für die allgemeine Saitenwechsel-Erinnerung)?</summary>
     public static bool IsStringInstrument(Device d)
     {
+        if (d.ModuleType == "Gitarre") return true;
         var c = (d.Category ?? "").ToLowerInvariant();
         return c.Contains("gitarre") || c.Contains("guitar") || c.Contains("bass") || c.Contains("ukulele")
                || c.Contains("banjo") || c.Contains("mandolin");

@@ -1971,3 +1971,4 @@ Verleih (an wen, seit wann)	Prêt (à qui, depuis quand)
 Verliehene Geräte	Appareils prêtés
 Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Noter à qui l'appareil est prêté – avec date et date de retour
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Supprimer l'envie (avec images, notes et offres trouvées)
+Gitarre	Guitare

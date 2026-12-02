@@ -2026,3 +2026,4 @@ Verleih (an wen, seit wann)	Loan (to whom, since when)
 Verliehene Geräte	Lent devices
 Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Record who the device is lent to – with date and return date
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Delete wish (with images, notes and offers found)
+Gitarre	Guitar

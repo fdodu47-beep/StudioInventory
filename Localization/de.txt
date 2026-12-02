@@ -2009,3 +2009,4 @@ Verleih (an wen, seit wann)	Verleih (an wen, seit wann)
 Verliehene Geräte	Verliehene Geräte
 Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)
+Gitarre	Gitarre

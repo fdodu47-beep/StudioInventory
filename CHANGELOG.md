@@ -16,6 +16,8 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
   - **WebView:** neue Angabe „Verleih (an wen, seit wann)“, anfangs aus.
 - **Wishlist:** Wünsche lassen sich direkt löschen (Papierkorb am Wunsch, mit Rückfrage und Sicherung „vor-loeschen“);
   gefundene Angebote und Preisverlauf werden mit entfernt.
+- **Neuer Modultyp „Gitarre“** im Geräte-Editor; Gitarren bekommen automatisch die allgemeine
+  Saitenwechsel-Erinnerung.
 
 ## 1.35.1 – 02.12.2026
 - **Preisalarm – Kleinanzeigen:** Die Ergebnisseite von kleinanzeigen.de hat einen neuen Aufbau; die Anzeigen wurden
