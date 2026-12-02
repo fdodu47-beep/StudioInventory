@@ -13,14 +13,34 @@ public partial class SettingsView
         WebViewPanel.Children.Clear();
         var intro = new TextBlock
         {
-            Text = Loc.T("Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst."),
+            Text = Loc.T("Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ausgabeordner (Standard: „WebView“ im Projektordner); die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst."),
             Style = (Style)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8)
         };
         WebViewPanel.Children.Add(intro);
 
-        var path = new TextBlock { Text = WebViewExporter.Folder, FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) };
+        WebViewPanel.Children.Add(new TextBlock { Text = Loc.T("Ausgabeordner"), Style = (Style)FindResource("FieldLabel"), Margin = new Thickness(0, 0, 0, 4) });
+        var pathRow = new WrapPanel { Margin = new Thickness(0, 0, 0, 12) };
+        var path = new TextBlock { Text = WebViewExporter.Folder, FontSize = 12.5, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0) };
         Loc.SetSkip(path, true);
-        WebViewPanel.Children.Add(path);
+        pathRow.Children.Add(path);
+        var change = new Button { Style = (Style)FindResource("LinkButton"), Content = Loc.T("Ordner ändern …"), VerticalAlignment = VerticalAlignment.Center };
+        change.Click += (_, _) =>
+        {
+            var dlg = new Microsoft.Win32.OpenFolderDialog { Title = Loc.T("Ausgabeordner für die WebView wählen") };
+            try { if (Directory.Exists(WebViewExporter.Folder)) dlg.InitialDirectory = WebViewExporter.Folder; } catch { }
+            if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
+            WebViewExporter.SetFolder(dlg.FolderName);
+            BuildWebViewPanel();
+            Toast.Show(Loc.F("Ausgabeordner: {0}", WebViewExporter.Folder), "WebView", Toast.Kind.Success, translate: false);
+        };
+        pathRow.Children.Add(change);
+        if (WebViewExporter.IsCustomFolder)
+        {
+            var reset = new Button { Style = (Style)FindResource("LinkButton"), Content = Loc.T("Standard wiederherstellen"), Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+            reset.Click += (_, _) => { WebViewExporter.SetFolder(null); BuildWebViewPanel(); };
+            pathRow.Children.Add(reset);
+        }
+        WebViewPanel.Children.Add(pathRow);
 
         var auto = new CheckBox { Content = Loc.T("Beim Beenden der App automatisch aktualisieren"), IsChecked = WebViewExporter.AutoExport, Margin = new Thickness(0, 0, 0, 12) };
         auto.Click += (_, _) => WebViewExporter.AutoExport = auto.IsChecked == true;

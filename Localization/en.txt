@@ -1901,7 +1901,11 @@ Strom	Power
 Anschlüsse	Connections
 Steckdosenleisten	Power strips
 Offline – letzter gespeicherter Stand	Offline – last saved state
-Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Read-only web page of the inventory for your phone ("Do I already have this?"). The app writes it into the "WebView" folder in the project folder; you add it to your web server yourself (e.g. Web Station on the Synology).
+Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ausgabeordner (Standard: „WebView“ im Projektordner); die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Read-only web page of the inventory for your phone ("Do I already have this?"). The app writes it into the output folder (default: "WebView" in the project folder); you add it to your web server yourself (e.g. Web Station on the Synology).
+Standard wiederherstellen	Restore default
+Ausgabeordner: {0}	Output folder: {0}
+Ausgabeordner für die WebView wählen	Choose the output folder for the WebView
+Ausgabeordner	Output folder
 Beim Beenden der App automatisch aktualisieren	Update automatically when the app closes
 Titel der Seite	Page title
 Bereiche	Sections

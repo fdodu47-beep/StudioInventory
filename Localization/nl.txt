@@ -1846,7 +1846,11 @@ Strom	Stroom
 Anschlüsse	Aansluitingen
 Steckdosenleisten	Stekkerdozen
 Offline – letzter gespeicherter Stand	Offline – laatst opgeslagen stand
-Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Alleen-lezen webpagina van de inventaris voor je telefoon (‘Heb ik dit al?’). De app schrijft haar in de map ‘WebView’ in de projectmap; je neemt haar zelf op in je webserver (bijv. Web Station van de Synology).
+Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ausgabeordner (Standard: „WebView“ im Projektordner); die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Alleen-lezen webpagina van de inventaris voor je telefoon (‘Heb ik dit al?’). De app schrijft haar in de uitvoermap (standaard: ‘WebView’ in de projectmap); je neemt haar zelf op in je webserver (bijv. Web Station van de Synology).
+Standard wiederherstellen	Standaard herstellen
+Ausgabeordner: {0}	Uitvoermap: {0}
+Ausgabeordner für die WebView wählen	Uitvoermap voor de WebView kiezen
+Ausgabeordner	Uitvoermap
 Beim Beenden der App automatisch aktualisieren	Automatisch bijwerken bij het afsluiten van de app
 Titel der Seite	Titel van de pagina
 Bereiche	Onderdelen

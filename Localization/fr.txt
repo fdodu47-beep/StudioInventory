@@ -1846,7 +1846,11 @@ Strom	Alimentation
 Anschlüsse	Connexions
 Steckdosenleisten	Multiprises
 Offline – letzter gespeicherter Stand	Hors ligne – dernier état enregistré
-Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Page web en lecture seule de l'inventaire pour le téléphone (« Est-ce que je l'ai déjà ? »). L'application l'écrit dans le dossier « WebView » du dossier de projet ; tu l'intègres toi-même dans ton serveur web (p. ex. la Web Station du Synology).
+Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ausgabeordner (Standard: „WebView“ im Projektordner); die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Page web en lecture seule de l'inventaire pour le téléphone (« Est-ce que je l'ai déjà ? »). L'application l'écrit dans le dossier de sortie (par défaut : « WebView » dans le dossier de projet) ; tu l'intègres toi-même dans ton serveur web (p. ex. la Web Station du Synology).
+Standard wiederherstellen	Rétablir la valeur par défaut
+Ausgabeordner: {0}	Dossier de sortie : {0}
+Ausgabeordner für die WebView wählen	Choisir le dossier de sortie de la WebView
+Ausgabeordner	Dossier de sortie
 Beim Beenden der App automatisch aktualisieren	Mettre à jour automatiquement à la fermeture de l'application
 Titel der Seite	Titre de la page
 Bereiche	Sections

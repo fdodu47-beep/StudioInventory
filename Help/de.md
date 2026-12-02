@@ -165,7 +165,7 @@ Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software
 
 Die WebView ist eine **nur lesende Webseite** deines Inventars fürs Handy – z. B. im Laden: „Hab ich das schon?“.
 
-- **Ablage:** Die App schreibt die Seite in den Ordner **WebView** im Projektordner (neben **Data**): `index.html`, `data.js` mit den Daten, Vorschaubilder im Ordner `img` und die Dateien für die Installation als App (`manifest.webmanifest`, `sw.js`, `icon.png`). Den Ordner bindest du selbst in deinen Webserver ein, z. B. in die Web Station der Synology.
+- **Ablage:** Die App schreibt die Seite in den Ausgabeordner – Standard ist der Ordner **WebView** im Projektordner (neben **Data**), unter Einstellungen → WebView mit „Ordner ändern …“ frei wählbar: `index.html`, `data.js` mit den Daten, Vorschaubilder im Ordner `img` und die Dateien für die Installation als App (`manifest.webmanifest`, `sw.js`, `icon.png`). Den Ordner bindest du selbst in deinen Webserver ein, z. B. in die Web Station der Synology.
 - **Aktualisieren:** automatisch beim Beenden der App (abschaltbar) oder unter Einstellungen → WebView mit „Jetzt aktualisieren“; auch über die Suche (Strg+K) „WebView aktualisieren“. „Im Browser öffnen“ zeigt die Seite direkt vom PC.
 - **Was angezeigt wird, legst du in den Einstellungen fest:**
   - **Bereiche:** Wishlist, verkaufte Geräte, Software, Kabel, Racks & Strom. „Geräte“ ist immer dabei.

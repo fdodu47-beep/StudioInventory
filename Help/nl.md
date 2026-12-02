@@ -165,7 +165,7 @@ Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals
 
 De WebView is een **alleen-lezen webpagina** van je inventaris voor de telefoon – bijv. in de winkel: ‘Heb ik dit al?’.
 
-- **Locatie:** de app schrijft de pagina in de map **WebView** in de projectmap (naast **Data**): `index.html`, `data.js` met de gegevens, voorbeeldafbeeldingen in de map `img` en de bestanden om haar als app te installeren (`manifest.webmanifest`, `sw.js`, `icon.png`). De map neem je zelf op in je webserver, bijv. in de Web Station van de Synology.
+- **Locatie:** de app schrijft de pagina in de uitvoermap – standaard de map **WebView** in de projectmap (naast **Data**), vrij te kiezen onder Instellingen → WebView met ‘Map wijzigen …’: `index.html`, `data.js` met de gegevens, voorbeeldafbeeldingen in de map `img` en de bestanden om haar als app te installeren (`manifest.webmanifest`, `sw.js`, `icon.png`). De map neem je zelf op in je webserver, bijv. in de Web Station van de Synology.
 - **Bijwerken:** automatisch bij het afsluiten van de app (uit te schakelen) of onder Instellingen → WebView met ‘Nu bijwerken’; ook via de zoekfunctie (Ctrl+K) ‘WebView bijwerken’. ‘In browser openen’ toont de pagina direct vanaf de pc.
 - **Wat er getoond wordt, stel je in bij de instellingen:**
   - **Onderdelen:** verlanglijst, verkochte apparaten, software, kabels, racks en stroom. ‘Apparaten’ is altijd aanwezig.

@@ -165,7 +165,7 @@ Les fichiers se trouvent dans des dossiers à côté du dossier de données : **
 
 La WebView est une **page web en lecture seule** de ton inventaire pour le téléphone – p. ex. en magasin : « Est-ce que je l'ai déjà ? ».
 
-- **Emplacement :** l'application écrit la page dans le dossier **WebView** du dossier de projet (à côté de **Data**) : `index.html`, `data.js` avec les données, les aperçus dans le dossier `img` et les fichiers pour l'installer comme application (`manifest.webmanifest`, `sw.js`, `icon.png`). Tu intègres toi-même le dossier dans ton serveur web, p. ex. dans la Web Station du Synology.
+- **Emplacement :** l'application écrit la page dans le dossier de sortie – par défaut le dossier **WebView** du dossier de projet (à côté de **Data**), au choix dans Paramètres → WebView avec « Changer de dossier … » : `index.html`, `data.js` avec les données, les aperçus dans le dossier `img` et les fichiers pour l'installer comme application (`manifest.webmanifest`, `sw.js`, `icon.png`). Tu intègres toi-même le dossier dans ton serveur web, p. ex. dans la Web Station du Synology.
 - **Mise à jour :** automatiquement à la fermeture de l'application (désactivable) ou dans Paramètres → WebView avec « Mettre à jour maintenant » ; aussi via la recherche (Ctrl+K) « Mettre à jour la WebView ». « Ouvrir dans le navigateur » affiche la page directement depuis le PC.
 - **Ce qui est affiché se règle dans les paramètres :**
   - **Sections :** liste de souhaits, appareils vendus, logiciels, câbles, racks et alimentation. « Appareils » est toujours inclus.

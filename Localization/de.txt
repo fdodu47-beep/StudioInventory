@@ -1884,7 +1884,11 @@ Strom	Strom
 Anschlüsse	Anschlüsse
 Steckdosenleisten	Steckdosenleisten
 Offline – letzter gespeicherter Stand	Offline – letzter gespeicherter Stand
-Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ordner „WebView“ im Projektordner; die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.
+Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ausgabeordner (Standard: „WebView“ im Projektordner); die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.	Nur lesende Webseite des Inventars fürs Handy („Hab ich das schon?“). Die App schreibt sie in den Ausgabeordner (Standard: „WebView“ im Projektordner); die Einbindung in den Webserver (z. B. Web Station der Synology) übernimmst du selbst.
+Standard wiederherstellen	Standard wiederherstellen
+Ausgabeordner: {0}	Ausgabeordner: {0}
+Ausgabeordner für die WebView wählen	Ausgabeordner für die WebView wählen
+Ausgabeordner	Ausgabeordner
 Beim Beenden der App automatisch aktualisieren	Beim Beenden der App automatisch aktualisieren
 Titel der Seite	Titel der Seite
 Bereiche	Bereiche

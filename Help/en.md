@@ -165,7 +165,7 @@ Files are kept in folders next to the data folder: **Rechnungen (invoices), Manu
 
 The WebView is a **read-only web page** of your inventory for the phone – e.g. in a shop: "Do I already have this?".
 
-- **Location:** the app writes the page into the **WebView** folder in the project folder (next to **Data**): `index.html`, `data.js` with the data, preview images in the `img` folder and the files for installing it as an app (`manifest.webmanifest`, `sw.js`, `icon.png`). You add the folder to your web server yourself, e.g. to the Web Station on the Synology.
+- **Location:** the app writes the page into the output folder – by default the **WebView** folder in the project folder (next to **Data**), freely selectable under Settings → WebView with "Change folder …": `index.html`, `data.js` with the data, preview images in the `img` folder and the files for installing it as an app (`manifest.webmanifest`, `sw.js`, `icon.png`). You add the folder to your web server yourself, e.g. to the Web Station on the Synology.
 - **Updating:** automatically when the app closes (can be switched off) or under Settings → WebView with "Update now"; also via the search (Ctrl+K) "Update WebView". "Open in browser" shows the page directly from the PC.
 - **You choose what is shown in the settings:**
   - **Sections:** wishlist, sold devices, software, cables, racks & power. "Devices" is always included.

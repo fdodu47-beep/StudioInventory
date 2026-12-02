@@ -87,15 +87,44 @@ public static class WebViewExporter
         App.Db.SetMeta("webview_items", string.Join(",", set.OrderBy(x => x)));
     }
 
-    /// <summary>Ordner „WebView“ im Projektordner (neben dem Datenordner).</summary>
-    public static string Folder
+    /// <summary>Projektordner (Ordner über dem Datenordner).</summary>
+    private static string ProjectDir
     {
         get
         {
             var data = App.Db.DataDir.TrimEnd('\\', '/');
-            var parent = Directory.GetParent(data)?.FullName ?? data;
-            return Path.Combine(parent, FolderName);
+            return Directory.GetParent(data)?.FullName ?? data;
         }
+    }
+
+    /// <summary>Standard: Ordner „WebView“ im Projektordner.</summary>
+    public static string DefaultFolder => Path.Combine(ProjectDir, FolderName);
+
+    /// <summary>Gewählter Ausgabeordner (in der Datenbank; innerhalb des Projektordners relativ gespeichert,
+    /// damit er auf allen Rechnern passt) oder der Standard.</summary>
+    public static string Folder
+    {
+        get
+        {
+            var f = App.Db.GetMeta("webview_folder");
+            if (string.IsNullOrWhiteSpace(f)) return DefaultFolder;
+            return Path.IsPathRooted(f) ? f : Path.GetFullPath(Path.Combine(ProjectDir, f));
+        }
+    }
+
+    public static bool IsCustomFolder => !string.IsNullOrWhiteSpace(App.Db.GetMeta("webview_folder"));
+
+    /// <summary>Ausgabeordner setzen; null oder der Standardordner stellt den Standard wieder her.</summary>
+    public static void SetFolder(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || string.Equals(Path.GetFullPath(path).TrimEnd('\\'), DefaultFolder.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
+        {
+            App.Db.SetMeta("webview_folder", "");
+            return;
+        }
+        var full = Path.GetFullPath(path).TrimEnd('\\');
+        var root = ProjectDir.TrimEnd('\\') + "\\";
+        App.Db.SetMeta("webview_folder", full.StartsWith(root, StringComparison.OrdinalIgnoreCase) ? full[root.Length..] : full);
     }
 
     public static string IndexFile => Path.Combine(Folder, "index.html");
