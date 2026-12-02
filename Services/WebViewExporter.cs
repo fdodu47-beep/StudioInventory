@@ -135,9 +135,17 @@ public static class WebViewExporter
     /// <summary>Webseite schreiben. Gibt die Zahl der exportierten Geräte zurück.</summary>
     public static int Export()
     {
+        var n = ExportTo(Folder);
+        LastExport = Fmt.DateAndTime(DateTime.Now);
+        return n;
+    }
+
+    /// <summary>Webseite in einen beliebigen Ordner schreiben (WebView-Ordner oder Zwischenordner der
+    /// Handy-Kopie, ab 1.38.0). Gibt die Zahl der exportierten Geräte zurück.</summary>
+    public static int ExportTo(string dir)
+    {
         var on = Enabled();
         bool F(string k) => on.Contains(k);
-        var dir = Folder;
         var imgDir = Path.Combine(dir, "img");
         Directory.CreateDirectory(imgDir);
 
@@ -326,8 +334,6 @@ public static class WebViewExporter
             ["icons"] = new[] { new Dictionary<string, string> { ["src"] = "icon.png", ["sizes"] = "256x256", ["type"] = "image/png" } },
         }, new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, WriteIndented = true });
         WriteAtomic(Path.Combine(dir, "manifest.webmanifest"), manifest);
-
-        LastExport = Fmt.DateAndTime(DateTime.Now);
         return devices.Count;
     }
 

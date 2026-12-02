@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Inventar</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 28px 22px; background: #f4f5f7; color: #1f2a37; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p { font-size: 16px; line-height: 1.5; color: #44505d; }
+  ol { font-size: 15px; line-height: 1.6; color: #44505d; padding-left: 20px; }
+  button { margin-top: 18px; width: 100%; padding: 16px; font-size: 17px; border: 0; border-radius: 10px;
+           background: #0b7c6e; color: #fff; }
+  .card { background: #fff; border-radius: 14px; padding: 18px 18px 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .err { color: #b42318; font-size: 15px; }
+</style>
+</head>
+<body>
+  <h1>Studio Inventar</h1>
+  <p>Hier siehst du dein Inventar unterwegs – aus der Handy-Kopie, die die Windows-App in Google Drive ablegt.</p>
+  <div class="card">
+    <ol>
+      <li>In der Windows-App: <b>Einstellungen → Android-App (Handy-Kopie)</b> einschalten und einen Ordner in Google Drive wählen.</li>
+      <li>„Jetzt aktualisieren“ drücken (oder die App beenden).</li>
+      <li>Hier unten die Datei <b>FUStudioInventar-Handy.zip</b> aus diesem Ordner wählen.</li>
+    </ol>
+  </div>
+  <button onclick="FUApp.pick()">Handy-Kopie in Google Drive wählen</button>
+  <p id="err" class="err"></p>
+  <script>
+    var e = (window.FUApp && FUApp.lastError) ? FUApp.lastError() : "";
+    if (e) document.getElementById("err").textContent = e;
+  </script>
+</body>
+</html>

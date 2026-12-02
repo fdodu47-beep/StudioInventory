@@ -87,7 +87,9 @@ public class WishInboxWindow : Window
         _fetch.Click += async (_, _) =>
         {
             _fetch.IsEnabled = false;
-            try { await TelegramInbox.FetchAsync(CancellationToken.None); }
+            try { await Task.Run(PhoneCopy.ImportInbox); }
+            catch (Exception ex) { Toast.Show(ex.Message, "Android", Toast.Kind.Warning, translate: false); }
+            try { if (TelegramInbox.HasToken && TelegramInbox.Connected) await TelegramInbox.FetchAsync(CancellationToken.None); }
             catch (Exception ex) { Toast.Show(ex.Message, "Telegram", Toast.Kind.Warning, translate: false); }
             finally { _fetch.IsEnabled = true; Render(); }
         };
@@ -123,7 +125,9 @@ public class WishInboxWindow : Window
             Loc.SetSkip(title, true);
             left.Children.Add(title);
             var parts = new List<string>();
+            parts.Add(it.Source == "android" ? Loc.T("Android-App") : "Telegram");
             if (it.Price.HasValue) parts.Add(Loc.F("Zielpreis {0}", Fmt.Price(it.Price)));
+            if (it.Source == "android" && it.Text.Length > 0) parts.Add(it.Text);
             if (it.Url.Length > 0) parts.Add(it.Url);
             if (DateTime.TryParse(it.Received, CultureInfo.InvariantCulture, DateTimeStyles.None, out var when)) parts.Add(Fmt.DateAndTime(when));
             var sub = new TextBlock { Text = string.Join("  ·  ", parts), Foreground = R("TextMutedBrush"), FontSize = 12.5, Margin = new Thickness(0, 3, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };

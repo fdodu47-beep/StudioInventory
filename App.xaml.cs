@@ -77,6 +77,7 @@ public partial class App : Application
             BackupService.AutoBackupOnExit();
             try { SecondBackup.OnExit(); } catch { }
             WebViewExporter.OnExit();
+            PhoneCopy.OnExit();
         }
         InstanceLock.Release();
         SqliteConnection.ClearAllPools();

@@ -180,7 +180,7 @@ public static class TelegramInbox
         return added;
     }
 
-    private static void Notify() => Application.Current?.Dispatcher.BeginInvoke(new Action(() => Changed?.Invoke()));
+    public static void Notify() => Application.Current?.Dispatcher.BeginInvoke(new Action(() => Changed?.Invoke()));
 
     /// <summary>Beim Start und danach alle 15 Minuten abholen (solange die App läuft).</summary>
     public static async void StartPolling()
