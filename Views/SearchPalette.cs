@@ -151,6 +151,7 @@ public class SearchPalette : Window
         Cmd("Verkauf", "", () => main.Navigate(MainWindow.Page.Sale), "Seite");
         Cmd("Eurorack", "", () => main.Navigate(MainWindow.Page.Eurorack), "Seite");
         Cmd("Studio-Plan", "", () => main.Navigate(MainWindow.Page.Studio), "Seite");
+        Cmd("Kabel", "", () => main.Navigate(MainWindow.Page.Cables), "Seite");
         Cmd("Software", "", () => main.Navigate(MainWindow.Page.Software), "Seite");
         Cmd("Dateien", "", () => main.Navigate(MainWindow.Page.Documents), "Seite");
         Cmd("Gerätebilder", "", () => main.Navigate(MainWindow.Page.Images), "Seite");

@@ -241,7 +241,7 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------ Navigation
 
-    public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Software, Documents, Images, Statistics, Settings, Help }
+    public enum Page { Overview, Devices, Wishlist, Sale, Eurorack, Studio, Cables, Software, Documents, Images, Statistics, Settings, Help }
 
     private RadioButton NavFor(Page page) => page switch
         {
@@ -250,6 +250,7 @@ public partial class MainWindow : Window
             Page.Sale => NavSale,
             Page.Eurorack => NavEurorack,
             Page.Studio => NavStudio,
+            Page.Cables => NavCables,
             Page.Software => NavSoftware,
             Page.Documents => NavDocuments,
             Page.Statistics => NavStats,
@@ -266,6 +267,7 @@ public partial class MainWindow : Window
         Page.Sale => "Zurück zur Verkaufsliste",
         Page.Eurorack => "Zurück zur Rackansicht",
         Page.Studio => "Zurück zum Studio-Plan",
+        Page.Cables => "Zurück zu den Kabeln",
         Page.Software => "Zurück zur Software",
         Page.Images => "Zurück zu den Gerätebildern",
         Page.Documents => "Zurück zu Dateien",
@@ -332,6 +334,7 @@ public partial class MainWindow : Window
         else if (sender == NavSale) ShowPage(Page.Sale);
         else if (sender == NavEurorack) ShowPage(Page.Eurorack);
         else if (sender == NavStudio) ShowPage(Page.Studio);
+        else if (sender == NavCables) ShowPage(Page.Cables);
         else if (sender == NavSoftware) ShowPage(Page.Software);
         else if (sender == NavDocuments) ShowPage(Page.Documents);
         else if (sender == NavStats) ShowPage(Page.Statistics);
@@ -351,6 +354,7 @@ public partial class MainWindow : Window
             Page.Sale => new SaleView(),
             Page.Eurorack => new EurorackView(),
             Page.Studio => new StudioPlanView(),
+            Page.Cables => new CablesView(),
             Page.Software => new SoftwareView(),
             Page.Images => new ImagesView(),
             Page.Documents => new DocumentsView(),

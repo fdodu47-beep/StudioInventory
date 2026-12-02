@@ -340,6 +340,8 @@ public class Device : Observable
     public int Rack19Height { get; set; } = 1;
     public long? PowerStripId { get; set; }
     public int? PowerSocket { get; set; }
+    /// <summary>Netzkabel aus dem Kabelbestand (ab 1.33.0), null = keins (z. B. Steckernetzteil).</summary>
+    public long? PowerCableTypeId { get; set; }
 
     public static bool PlanDefault(string category) =>
         category != Catalog.EurorackCategory && category != "Software" && !(category ?? "").Contains("Zubehör", StringComparison.OrdinalIgnoreCase);

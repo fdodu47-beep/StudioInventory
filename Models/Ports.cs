@@ -83,6 +83,11 @@ public class DevicePort
     /// <summary>Nur Patchbay (am Eingang „oben“): Normalisiert, Halb-normalisiert, Durchgeschleift, Getrennt.</summary>
     public string Mode { get; set; } = "";
     public string Notes { get; set; } = "";
+    /// <summary>Buchse (ab 1.33.0) für Audio-Anschlüsse, z. B. „Klinke 6,3 mono“ oder „XLR“. Bei MIDI/USB steht sie in <see cref="Signal"/>.</summary>
+    public string Connector { get; set; } = "";
+
+    /// <summary>Buchse für den Kabelabgleich: Audio aus <see cref="Connector"/>, MIDI/USB aus <see cref="Signal"/>.</summary>
+    public string Socket => !string.IsNullOrWhiteSpace(Connector) ? Connector : PortKinds.IsMidi(Kind) || PortKinds.IsUsb(Kind) ? Signal : "";
 
     public DevicePort Clone() => (DevicePort)MemberwiseClone();
 }
@@ -94,6 +99,8 @@ public class Cable
     public long OutPortId { get; set; }
     public long InPortId { get; set; }
     public string Notes { get; set; } = "";
+    /// <summary>Zugewiesener Kabeltyp aus dem Bestand (ab 1.33.0) oder null = automatisch.</summary>
+    public long? CableTypeId { get; set; }
 }
 
 /// <summary>Auswahl eines Anschlusses in Listen.</summary>
@@ -150,4 +157,85 @@ public class PowerStrip
     public int? RackUnit { get; set; }
     public string Notes { get; set; } = "";
     public override string ToString() => Name;
+}
+
+// ------------------------------------------------------------ Kabel-Inventar (ab 1.33.0)
+
+/// <summary>Steckerarten für Kabel und Buchsen.</summary>
+public static class Plugs
+{
+    public const string Jack = "Klinke 6,3 mono";
+    public const string JackTrs = "Klinke 6,3 TRS";
+    public const string Mini = "Miniklinke 3,5 mono";
+    public const string MiniTrs = "Miniklinke 3,5 TRS";
+    public const string Xlr = "XLR";
+    public const string Combo = "XLR/Klinke-Kombi";
+    public const string Rca = "Cinch";
+    public const string Speakon = "Speakon";
+    public const string MidiDin = "MIDI DIN 5";
+    public const string UsbA = "USB-A";
+    public const string UsbB = "USB-B";
+    public const string UsbC = "USB-C";
+    public const string MicroUsb = "Micro-USB";
+    public const string MiniUsb = "Mini-USB";
+    public const string Iec = "Kaltgeräte C13";
+    public const string Euro = "Euro C7";
+    public const string Schuko = "Schuko";
+    public const string Dc = "Hohlstecker (DC)";
+
+    /// <summary>Auswahl für Kabelstecker.</summary>
+    public static readonly string[] All =
+    {
+        Jack, JackTrs, Mini, MiniTrs, Xlr, Rca, Speakon, "Toslink", "S/PDIF koaxial", MidiDin,
+        UsbA, UsbB, UsbC, MicroUsb, MiniUsb, "Ethernet RJ45", Schuko, Iec, Euro, Dc, "Sonstiges"
+    };
+
+    /// <summary>Auswahl für Audio-Buchsen an Geräten.</summary>
+    public static readonly string[] AudioSockets = { Jack, JackTrs, Combo, Xlr, Mini, MiniTrs, Rca, Speakon, "Toslink", "S/PDIF koaxial" };
+
+    /// <summary>Stecker, der in eine Buchse passt (Kombi-Buchse: XLR oder Klinke). Leer = unbekannt.</summary>
+    public static string[] Fits(string socket) => socket switch
+    {
+        null or "" => Array.Empty<string>(),
+        Combo => new[] { Xlr, Jack, JackTrs },
+        "DIN 5-polig" => new[] { MidiDin },
+        "TRS Typ A" or "TRS Typ B" => new[] { MiniTrs },
+        "USB-Host" or "USB-A 3.x" => new[] { UsbA },
+        "USB-C 3.x" => new[] { UsbC },
+        "USB-B 3.x" => new[] { UsbB },
+        "USB-Gerät" => new[] { UsbB, UsbC, MicroUsb },
+        _ => new[] { socket }
+    };
+
+    /// <summary>Stecker-Paar unabhängig von der Richtung, z. B. „Klinke 6,3 mono ↔ XLR“.</summary>
+    public static string PairKey(string a, string b) =>
+        string.CompareOrdinal(a ?? "", b ?? "") <= 0 ? $"{a} ↔ {b}" : $"{b} ↔ {a}";
+}
+
+/// <summary>Ein Kabeltyp im Bestand (Mengen je Typ).</summary>
+public class CableType
+{
+    public long Id { get; set; }
+    public string Name { get; set; } = "";
+    public string PlugA { get; set; } = "";
+    public string PlugB { get; set; } = "";
+    public double? Length { get; set; }
+    public int Quantity { get; set; }
+    public string Color { get; set; } = "";
+    public string Location { get; set; } = "";
+    public string Notes { get; set; } = "";
+
+    public bool Matches(IEnumerable<string> a, IEnumerable<string> b)
+    {
+        var aa = a.ToList();
+        var bb = b.ToList();
+        return (aa.Contains(PlugA) && bb.Contains(PlugB)) || (aa.Contains(PlugB) && bb.Contains(PlugA));
+    }
+
+    public string LengthText => Length is double l ? (l < 1 ? $"{l * 100:0} cm" : $"{l:0.##} m") : "";
+
+    public string Title => !string.IsNullOrWhiteSpace(Name) ? Name
+        : (PlugA == PlugB ? PlugA : $"{PlugA} – {PlugB}") + (LengthText.Length > 0 ? ", " + LengthText : "");
+
+    public override string ToString() => Title;
 }

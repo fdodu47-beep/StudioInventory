@@ -50,6 +50,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_cables_in ON cables(in_port_id);
             alter.ExecuteNonQuery();
         }
 
+        // Spalten aus 1.33.0 vor der Übernahme anlegen (InsertPort schreibt die Buchse mit)
+        AddColumnIfMissing(c, "device_ports", "connector", "TEXT NOT NULL DEFAULT ''");
+        AddColumnIfMissing(c, "cables", "cable_type_id", "INTEGER NULL");
+
         bool migrated;
         using (var q = Cmd(c, null, "SELECT value FROM meta WHERE key=$k", ("$k", PortsMigratedKey)))
             migrated = q.ExecuteScalar() as string == "1";
@@ -84,7 +88,13 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_cables_in ON cables(in_port_id);
         Signal = S(r, "signal"),
         Mode = S(r, "mode"),
         Notes = S(r, "notes"),
+        Connector = SafeS(r, "connector"),
     };
+
+    private static string SafeS(SqliteDataReader r, string col)
+    {
+        try { return S(r, col); } catch { return ""; }
+    }
 
     /// <summary>Anschlüsse eines Geräts oder aller Geräte (null).</summary>
     public List<DevicePort> GetPorts(long? deviceId = null)
@@ -106,7 +116,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_cables_in ON cables(in_port_id);
         using var cmd = Cmd(c, null, "SELECT * FROM cables ORDER BY id");
         using var r = cmd.ExecuteReader();
         while (r.Read())
-            list.Add(new Cable { Id = L(r, "id"), OutPortId = L(r, "out_port_id"), InPortId = L(r, "in_port_id"), Notes = S(r, "notes") });
+            list.Add(new Cable { Id = L(r, "id"), OutPortId = L(r, "out_port_id"), InPortId = L(r, "in_port_id"), Notes = S(r, "notes"), CableTypeId = NInt(r, "cable_type_id") });
         return list;
     }
 
@@ -120,8 +130,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_cables_in ON cables(in_port_id);
 
     private static long InsertPort(SqliteConnection c, SqliteTransaction tx, DevicePort p)
     {
-        using var ins = Cmd(c, tx, @"INSERT INTO device_ports(device_id,kind,number,name,signal,mode,notes) VALUES($d,$k,$n,$na,$s,$m,$no); SELECT last_insert_rowid();",
-            ("$d", p.DeviceId), ("$k", p.Kind), ("$n", p.Number), ("$na", p.Name ?? ""), ("$s", p.Signal ?? ""), ("$m", p.Mode ?? ""), ("$no", p.Notes ?? ""));
+        using var ins = Cmd(c, tx, @"INSERT INTO device_ports(device_id,kind,number,name,signal,mode,notes,connector) VALUES($d,$k,$n,$na,$s,$m,$no,$co); SELECT last_insert_rowid();",
+            ("$d", p.DeviceId), ("$k", p.Kind), ("$n", p.Number), ("$na", p.Name ?? ""), ("$s", p.Signal ?? ""), ("$m", p.Mode ?? ""), ("$no", p.Notes ?? ""), ("$co", p.Connector ?? ""));
         p.Id = Convert.ToInt64(ins.ExecuteScalar(), CultureInfo.InvariantCulture);
         return p.Id;
     }
@@ -129,8 +139,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_cables_in ON cables(in_port_id);
     public void UpdatePort(DevicePort p)
     {
         using var c = Open();
-        using var cmd = Cmd(c, null, "UPDATE device_ports SET number=$n,name=$na,signal=$s,mode=$m,notes=$no WHERE id=$id",
-            ("$n", p.Number), ("$na", p.Name ?? ""), ("$s", p.Signal ?? ""), ("$m", p.Mode ?? ""), ("$no", p.Notes ?? ""), ("$id", p.Id));
+        using var cmd = Cmd(c, null, "UPDATE device_ports SET number=$n,name=$na,signal=$s,mode=$m,notes=$no,connector=$co WHERE id=$id",
+            ("$n", p.Number), ("$na", p.Name ?? ""), ("$s", p.Signal ?? ""), ("$m", p.Mode ?? ""), ("$no", p.Notes ?? ""), ("$co", p.Connector ?? ""), ("$id", p.Id));
         cmd.ExecuteNonQuery();
     }
 
@@ -156,8 +166,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_cables_in ON cables(in_port_id);
             p.DeviceId = deviceId;
             if (p.Id > 0 && existing.Contains(p.Id))
             {
-                using var u = Cmd(c, tx, "UPDATE device_ports SET kind=$k,number=$n,name=$na,signal=$s,mode=$m,notes=$no WHERE id=$id",
-                    ("$k", p.Kind), ("$n", p.Number), ("$na", p.Name ?? ""), ("$s", p.Signal ?? ""), ("$m", p.Mode ?? ""), ("$no", p.Notes ?? ""), ("$id", p.Id));
+                using var u = Cmd(c, tx, "UPDATE device_ports SET kind=$k,number=$n,name=$na,signal=$s,mode=$m,notes=$no,connector=$co WHERE id=$id",
+                    ("$k", p.Kind), ("$n", p.Number), ("$na", p.Name ?? ""), ("$s", p.Signal ?? ""), ("$m", p.Mode ?? ""), ("$no", p.Notes ?? ""), ("$co", p.Connector ?? ""), ("$id", p.Id));
                 u.ExecuteNonQuery();
             }
             else
@@ -175,6 +185,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_cables_in ON cables(in_port_id);
     public void Connect(long outPortId, long inPortId, string notes = "")
     {
         using var c = Open();
+        using (var same = Cmd(c, null, "SELECT COUNT(*) FROM cables WHERE out_port_id=$o AND in_port_id=$i", ("$o", outPortId), ("$i", inPortId)))
+            if (Convert.ToInt64(same.ExecuteScalar(), CultureInfo.InvariantCulture) > 0) return;   // steckt schon so (Kabeltyp bleibt)
         using var tx = c.BeginTransaction();
         using (var del = Cmd(c, tx, "DELETE FROM cables WHERE out_port_id=$o OR in_port_id=$i", ("$o", outPortId), ("$i", inPortId)))
             del.ExecuteNonQuery();

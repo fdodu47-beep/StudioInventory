@@ -21,7 +21,7 @@ public partial class EditDeviceWindow
         public long? PeerDevice;
         public long? PeerPort;            // &lt; 0: im Editor neu angelegter Anschluss am anderen Gerät
         public TextBox NameBox;
-        public ComboBox SignalBox, DeviceBox, PortBox;
+        public ComboBox SignalBox, DeviceBox, PortBox, ConnectorBox;
         public TextBlock Path;
         public FrameworkElement Row;
     }
@@ -38,6 +38,7 @@ public partial class EditDeviceWindow
     private bool _planTouched;
     private ComboBox _roleBox;
     private TextBox _midiChannelBox, _hubCount1, _hubCount2;
+    private ComboBox _hubSocketBox;
     private StackPanel _portsHost, _hubPanel;
     private readonly Dictionary<string, StackPanel> _groups = new();
     private readonly Dictionary<string, FrameworkElement> _groupHeads = new();
@@ -92,6 +93,21 @@ public partial class EditDeviceWindow
         var l1 = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
         var l2 = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
         hubRow.Children.Add(l1); hubRow.Children.Add(_hubCount1); hubRow.Children.Add(l2); hubRow.Children.Add(_hubCount2);
+        // Buchsen aller nummerierten Anschlüsse (für den Kabelabgleich, ab 1.33.0)
+        var socketLabel = new TextBlock { Text = Loc.T("Buchsen"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(24, 0, 10, 0) };
+        var socketList = new List<string> { Loc.T("– wie bisher –") };
+        socketList.AddRange(Plugs.AudioSockets);
+        socketList.AddRange(PortKinds.MidiConnectors);
+        socketList.AddRange(PortKinds.UsbHostTypes);
+        _hubSocketBox = new ComboBox { Width = 190, Height = 36, ItemsSource = socketList, SelectedIndex = 0, ToolTip = Loc.T("Gilt für alle nummerierten Anschlüsse dieses Geräts") };
+        hubRow.Children.Add(socketLabel);
+        hubRow.Children.Add(_hubSocketBox);
+        if (OwnId > 0 && OriginalRole.Length > 0)
+        {
+            var (hk1, _) = HubPorts.Kinds(OriginalRole);
+            var cur = _graph.PortsOf(OwnId, hk1).Select(p => PortKinds.IsMidi(p.Kind) || PortKinds.IsUsb(p.Kind) ? p.Signal : p.Connector).FirstOrDefault(s => !string.IsNullOrWhiteSpace(s));
+            if (cur != null && socketList.Contains(cur)) _hubSocketBox.SelectedItem = cur;
+        }
         _hubPanel.Children.Add(hubRow);
         _hubPanel.Children.Add(new TextBlock { Text = Loc.T("Die Belegung der nummerierten Anschlüsse bearbeitest du im Studio-Plan. Weitere Anschlüsse (z. B. MIDI am Mischpult) lassen sich unten ergänzen."),
             Style = (Style)FindResource("Muted"), FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
@@ -257,7 +273,7 @@ public partial class EditDeviceWindow
         var g = new Grid { Margin = new Thickness(0, 0, 0, 8) };
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.8, GridUnitType.Star) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(8) });
-        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.7, GridUnitType.Star) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(PortKinds.IsMidi(e.Port.Kind) || PortKinds.IsUsb(e.Port.Kind) ? 0.7 : 1.3, GridUnitType.Star) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(34) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.2, GridUnitType.Star) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(8) });
@@ -271,8 +287,29 @@ public partial class EditDeviceWindow
         var signals = PortKinds.Signals(e.Port.Kind).ToList();
         if (!string.IsNullOrWhiteSpace(e.Port.Signal) && !signals.Contains(e.Port.Signal)) signals.Insert(0, e.Port.Signal);
         e.SignalBox = new ComboBox { Height = 36, ItemsSource = signals, SelectedItem = string.IsNullOrWhiteSpace(e.Port.Signal) ? null : e.Port.Signal };
-        Grid.SetColumn(e.SignalBox, 2);
-        g.Children.Add(e.SignalBox);
+        e.SignalBox.ToolTip = Loc.T(PortKinds.IsMidi(e.Port.Kind) || PortKinds.IsUsb(e.Port.Kind) ? "Buchse" : "Art des Signals");
+        if (PortKinds.IsMidi(e.Port.Kind) || PortKinds.IsUsb(e.Port.Kind))
+        {
+            Grid.SetColumn(e.SignalBox, 2);
+            g.Children.Add(e.SignalBox);
+        }
+        else
+        {
+            // Audio: Art des Signals und Buchse (für den Kabelabgleich, ab 1.33.0)
+            var pair = new Grid();
+            pair.ColumnDefinitions.Add(new ColumnDefinition());
+            pair.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(6) });
+            pair.ColumnDefinitions.Add(new ColumnDefinition());
+            pair.Children.Add(e.SignalBox);
+            var sockets = Plugs.AudioSockets.ToList();
+            if (!string.IsNullOrWhiteSpace(e.Port.Connector) && !sockets.Contains(e.Port.Connector)) sockets.Insert(0, e.Port.Connector);
+            e.ConnectorBox = new ComboBox { Height = 36, ItemsSource = sockets, SelectedItem = string.IsNullOrWhiteSpace(e.Port.Connector) ? null : e.Port.Connector,
+                ToolTip = Loc.T("Buchse (für den Kabelabgleich)"), Tag = Loc.T("Buchse") };
+            Grid.SetColumn(e.ConnectorBox, 2);
+            pair.Children.Add(e.ConnectorBox);
+            Grid.SetColumn(pair, 2);
+            g.Children.Add(pair);
+        }
         var arrow = new TextBlock { Text = isOut ? "→" : "←", FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         arrow.SetResourceReference(TextBlock.ForegroundProperty, "AccentSoftBrush");
         Grid.SetColumn(arrow, 3);
@@ -463,6 +500,15 @@ public partial class EditDeviceWindow
                 int.TryParse(_hubCount2.Text.Trim(), out var n2);
                 if (role != OriginalRole && OriginalRole.Length > 0) App.Db.RemoveHub(id);
                 App.Db.SetupHub(id, role, n1, n2);
+                if (_hubSocketBox?.SelectedIndex > 0 && _hubSocketBox.SelectedItem is string sock)
+                {
+                    var (k1, k2) = HubPorts.Kinds(role);
+                    if (PortKinds.IsMidi(k1) || PortKinds.IsUsb(k1))
+                    {
+                        foreach (var p in App.Db.GetPorts(id).Where(p => p.Kind == k1 || p.Kind == k2)) { p.Signal = sock; App.Db.UpdatePort(p); }
+                    }
+                    else App.Db.SetConnectorForKinds(id, new[] { k1, k2 }, sock);
+                }
             }
 
             // eigene Anschlüsse (nummerierte des Studio-Plans bleiben unberührt)
@@ -472,6 +518,7 @@ public partial class EditDeviceWindow
             {
                 e.Port.Name = e.NameBox.Text.Trim();
                 e.Port.Signal = e.SignalBox.SelectedItem as string ?? "";
+                if (e.ConnectorBox != null) e.Port.Connector = e.ConnectorBox.SelectedItem as string ?? "";
                 if (e.Port.Name.Length == 0) e.Port.Name = PortKinds.DefaultName(e.Port.Kind, e.Port.Number);
             }
             App.Db.SavePorts(id, keep.Concat(mine.Select(e => e.Port)).ToList());

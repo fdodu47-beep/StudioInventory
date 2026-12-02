@@ -161,6 +161,28 @@ public static class PdfExporter
         Print(doc, title);
     }
 
+    /// <summary>Kabel: Bestand, fehlende Kabel und Kabel im Studio-Plan (ab 1.33.0).</summary>
+    public static void ExportCables(CableMatcher m)
+    {
+        var tables = new List<(string, string[], double[], IEnumerable<string[]>)>
+        {
+            ($"Bestand ({m.TotalStock})", new[] { "Kabel", "Stecker", "Länge", "Vorhanden", "verwendet", "frei", "Lagerort" },
+                new[] { 2.2, 2.2, 0.7, 0.8, 0.8, 0.6, 1.2 },
+                m.Types.Select(t => new[] { t.Title, $"{t.PlugA} – {t.PlugB}", t.LengthText, t.Quantity.ToString(), m.UsedOf(t).ToString(), m.FreeOf(t).ToString(), t.Location }))
+        };
+        if (m.Missing.Count > 0)
+            tables.Add(($"Es fehlen ({m.TotalMissing})", new[] { "Steckerpaar", "Anzahl", "für" }, new[] { 2.0, 0.6, 4.4 },
+                m.Missing.Select(s => new[] { s.Pair + (s.Length is double l ? ", " + new CableType { Length = l }.LengthText : ""), s.Count.ToString(), string.Join("\n", s.Where) })));
+        if (m.Links.Count > 0)
+            tables.Add(("Kabel im Studio-Plan", new[] { "Verbindung", "Stecker", "Kabel", "Status" }, new[] { 3.4, 1.8, 1.8, 0.9 },
+                m.Links.OrderBy(l => l.IsPower ? 1 : 0).ThenBy(l => l.Text).Select(l => new[]
+                {
+                    l.Text, l.Pair.Length > 0 ? l.Pair : "Buchse fehlt", l.Type?.Title ?? "",
+                    l.State switch { CableMatcher.State.Assigned => "zugewiesen", CableMatcher.State.Auto => "vorhanden", CableMatcher.State.Missing => "fehlt", _ => "Buchse fehlt" }
+                })));
+        ExportTables("Kabel", $"{m.Types.Count} Kabeltypen  ·  {m.TotalStock} Kabel  ·  {m.TotalMissing} fehlen", tables);
+    }
+
     /// <summary>Eurorack: je Gehäuse die Reihen mit Modulen, HP und Belegung.</summary>
     public static void ExportEurorack(IList<(string Name, bool Virtual, int HpPerRow, List<List<Device>> Rows)> cases)
     {

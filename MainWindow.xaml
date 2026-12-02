@@ -118,6 +118,7 @@
                         <TextBlock Style="{StaticResource NavGroup}" Text="Studio" />
                         <RadioButton x:Name="NavEurorack" Style="{StaticResource NavButton}" Tag="&#xE950;" Content="Eurorack" Checked="Nav_Checked" Click="Nav_Click" />
                         <RadioButton x:Name="NavStudio" Style="{StaticResource NavButton}" Tag="&#xE8B9;" Content="Studio-Plan" Checked="Nav_Checked" Click="Nav_Click" />
+                        <RadioButton x:Name="NavCables" Style="{StaticResource NavButton}" Tag="&#xE71B;" Content="Kabel" Checked="Nav_Checked" Click="Nav_Click" />
 
                         <TextBlock Style="{StaticResource NavGroup}" Text="Software &amp; Dateien" />
                         <RadioButton x:Name="NavSoftware" Style="{StaticResource NavButton}" Tag="&#xE74C;" Content="Software" Checked="Nav_Checked" Click="Nav_Click" />

@@ -18,6 +18,27 @@ public partial class EditDeviceWindow
     private List<Device> _allDevices = new();
     private ComboBox _rackBox, _stripBox, _socketBox;
     private TextBox _unitBox, _heightBox;
+    private ComboBox _powerCableBox;
+    private List<IdChoice> _powerChoices = new();
+
+    /// <summary>Netzkabel aus dem Kabelbestand (ab 1.33.0).</summary>
+    private void AddPowerCableRow()
+    {
+        List<CableType> types;
+        try { types = App.Db.GetCableTypes(); } catch { return; }
+        var power = new[] { Plugs.Schuko, Plugs.Iec, Plugs.Euro, Plugs.Dc };
+        _powerChoices = new List<IdChoice> { new(null, Loc.T("kein Netzkabel (z. B. Steckernetzteil)")) };
+        _powerChoices.AddRange(types.OrderBy(t => power.Contains(t.PlugA) || power.Contains(t.PlugB) ? 0 : 1).ThenBy(t => t.Title).Select(t => new IdChoice(t.Id, t.Title)));
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
+        row.Children.Add(new TextBlock { Text = Loc.T("Netzkabel"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) });
+        _powerCableBox = new ComboBox { Width = 340, Height = 36, ItemsSource = _powerChoices,
+            SelectedItem = _powerChoices.FirstOrDefault(c => c.Id == _existing?.Device.PowerCableTypeId) ?? _powerChoices[0] };
+        Loc.SetSkip(_powerCableBox, true);
+        row.Children.Add(_powerCableBox);
+        if (types.Count == 0)
+            row.Children.Add(new TextBlock { Text = Loc.T("Kabeltypen legst du auf der Seite „Kabel“ an."), Style = (Style)FindResource("Muted"), FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) });
+        RackPanel.Children.Add(row);
+    }
 
     private void BuildRack()
     {
@@ -38,6 +59,7 @@ public partial class EditDeviceWindow
                 Text = Loc.T("Noch keine Racks oder Steckdosenleisten angelegt. Das geht im Studio-Plan unter „Racks & Strom“."),
                 Style = (Style)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, FontSize = 13
             });
+            AddPowerCableRow();
             return;
         }
 
@@ -106,6 +128,7 @@ public partial class EditDeviceWindow
         if (!rackDevice && d?.Rack19Id == null)
             RackPanel.Children.Add(new TextBlock { Text = Loc.T("Auch Tischgeräte auf einem Fachboden lassen sich einem Rack zuordnen (Höhe = belegte HE)."),
                 Style = (Style)FindResource("Muted"), FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+        AddPowerCableRow();
     }
 
     private int ParseHeight() => int.TryParse(_heightBox?.Text.Trim(), out var h) && h > 0 ? h : 1;
@@ -152,6 +175,15 @@ public partial class EditDeviceWindow
 
     private void SaveRack(long id)
     {
+        try
+        {
+            if (_powerCableBox != null)
+            {
+                var pc = (_powerCableBox.SelectedItem as IdChoice)?.Id;
+                if (pc != _existing?.Device.PowerCableTypeId) App.Db.SetPowerCable(id, pc);
+            }
+        }
+        catch { }
         if (_rackBox == null) return;
         try
         {

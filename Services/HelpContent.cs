@@ -88,6 +88,7 @@ public static class HelpContent
         MainWindow.Page.Sale => "sale",
         MainWindow.Page.Eurorack => "eurorack",
         MainWindow.Page.Studio => "studio",
+        MainWindow.Page.Cables => "cables",
         MainWindow.Page.Software => "software",
         MainWindow.Page.Documents => "files",
         MainWindow.Page.Statistics => "statistics",
