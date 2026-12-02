@@ -33,7 +33,7 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 | **Online-Recherche** | Kostenlos: Reverb (Gebrauchtpreis-Median & Spanne, Neu-Angebote, Fotos), ModularGrid (Eurorack: Frontplatte, HP, Stromaufnahme), Produktfotos von Herstellerseiten; Wikipedia nur als Rückfall. Optional KI-Recherche per Claude-API mit Websuche (Herstellerseite, Synthmania, Sequencer.de, Händler): technische Daten, Neupreis, Links, Firmware-Stand – alles mit Vorschau und Auswahl |
 | **Einstellungen** | Reverb-Token und Claude-API-Key (verschlüsselt), Modell, Websuche, Verbindungstests |
 | **Statistik** | Gesamtwert, Verteilung nach Kategorie/Hersteller/Status (auch als PDF), CSV-Export (Excel), Datenbank-Sicherung |
-| **Kabel** | Kabelbestand je Typ, Abgleich mit dem Studio-Plan, fehlende Kabel auf die Wishlist |
+| **Kabel** | Kabelbestand je Typ, Abgleich mit dem Studio-Plan, passende Kabeltypen je Verbindung, fehlende Kabel auf die Wishlist |
 | **WebView** | Nur lesende Handy-Ansicht im Ordner `WebView` (änderbar) für den eigenen Webserver, Angaben in den Einstellungen wählbar |
 | **PDF / Drucken** | Auf jeder Übersichtsseite: Geräte (mit Versicherungsliste), Wishlist, Verkauf, Eurorack, Studio-Plan, Software, Dateien, Statistik |
 

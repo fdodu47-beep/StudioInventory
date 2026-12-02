@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 02.12.2026 · version 1.36.0 · German version: `FEATURES.md`
+As of 02.12.2026 · version 1.36.1 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -22,7 +22,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Eurorack** | Cases at their real width (e.g. 2 × 140 HP); move modules by drag & drop – also between cases and into the virtual rack "Not installed". |
 | **Studio plan** | Wiring from connection to connection: every device has its own audio inputs/outputs, MIDI Out/Thru/In and USB, created and connected in the device editor; can be shown or hidden per device (Eurorack modules hidden by default). Patchbay (points with input at the top, output at the bottom, front view in two rows), mixer, audio interface, MIDI router and USB hub with numbered connections; complete signal path (e.g. Out 1 → PX3000 point 1 → RX1202FX K1), "Where is …?", MIDI channels; everything as PDF. |
 | **Racks & power** | 19" racks with rack units and power strips (position freely selectable, used units blocked); insert devices and strips into a U and plug them into sockets with a click, or assign them in the device editor; rack overview, open items and PDF. |
-| **Cables** | Cable stock as quantities per type (plugs, length, quantity, colour, storage place); comparison with the studio plan via the sockets of the connections: used, free, missing; missing cables onto the wishlist with a click; cable type assignable per connection; power cable per device; PDF. |
+| **Cables** | Cable stock as quantities per type (plugs, length, quantity, colour, storage place); comparison with the studio plan via the sockets of the connections: used, free, missing; missing cables onto the wishlist with a click; cable type assignable per connection (only matching types offered); power cable per device; PDF. |
 | **Lent to** | Lend with person, contact, date, return-by date and note; take back with a return note and restored status; history per device; "Lent to …" in the catalog (overdue in red), notice in the overview. |
 | **Maintenance & care** | Entries such as string change, setup or cleaning with costs; reminders in months per device, general string change reminder; "Maintenance due" overview. |
 | **Sales list** | Devices for sale with price suggestion (Reverb median), ad text for Kleinanzeigen (optionally rephrased by AI), sale with revenue and date, history. |

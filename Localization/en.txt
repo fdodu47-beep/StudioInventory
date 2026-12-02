@@ -2070,3 +2070,5 @@ Per Telegram geschickte Wünsche übernehmen oder verwerfen	Take over or discard
 Ansehen	View
 Wünsche per Telegram	Wishes via Telegram
 Telegram	Telegram
+Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.	There is no cable type with these plugs in the stock.
+Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.	First enter the sockets of the connections in the device editor.

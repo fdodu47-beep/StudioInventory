@@ -324,11 +324,25 @@ public sealed class CablesView : UserControl
             var choices = new List<(long? Id, string Text)>();
             if (!l.IsPower) choices.Add((null, l.State == CableMatcher.State.Auto ? Loc.F("automatisch: {0}", l.Type.Title) : Loc.T("automatisch")));
             else choices.Add((null, Loc.T("kein Netzkabel")));
-            foreach (var ct in _m.Types.OrderBy(ct => ct.Matches(l.FitsOut, l.FitsIn) ? 0 : 1).ThenBy(ct => ct.Title))
-                choices.Add((ct.Id, ct.Title + (ct.Matches(l.FitsOut, l.FitsIn) || l.IsPower ? "" : "  ·  " + Loc.T("passt nicht"))));
+            long? current = l.IsPower ? l.PowerDevice.PowerCableTypeId : l.Cable.CableTypeId;
+            // Nur passende Kabeltypen anbieten; eine bereits gespeicherte, unpassende Zuweisung bleibt
+            // sichtbar (markiert), damit man sie ändern kann.
+            foreach (var ct in _m.Types.OrderBy(ct => ct.Title, StringComparer.CurrentCultureIgnoreCase))
+            {
+                bool fits = l.IsPower || ct.Matches(l.FitsOut, l.FitsIn);
+                if (fits) choices.Add((ct.Id, ct.Title));
+                else if (ct.Id == current) choices.Add((ct.Id, ct.Title + "  ·  " + Loc.T("passt nicht")));
+            }
             var box = new ComboBox { Height = 34, Margin = new Thickness(0, 0, 12, 0), ItemsSource = choices.Select(c => c.Text).ToList() };
             Loc.SetSkip(box, true);
-            long? current = l.IsPower ? l.PowerDevice.PowerCableTypeId : l.Cable.CableTypeId;
+            if (choices.Count == 1 && !l.IsPower)
+            {
+                box.IsEnabled = false;
+                box.ToolTip = l.Pair.Length > 0
+                    ? Loc.T("Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.")
+                    : Loc.T("Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.");
+                ToolTipService.SetShowOnDisabled(box, true);
+            }
             box.SelectedIndex = Math.Max(0, choices.FindIndex(c => c.Id == current));
             box.SelectionChanged += (_, _) =>
             {

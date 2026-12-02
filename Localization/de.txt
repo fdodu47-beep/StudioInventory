@@ -2053,3 +2053,5 @@ Per Telegram geschickte Wünsche übernehmen oder verwerfen	Per Telegram geschic
 Ansehen	Ansehen
 Wünsche per Telegram	Wünsche per Telegram
 Telegram	Telegram
+Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.	Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.
+Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.	Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.

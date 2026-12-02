@@ -2,6 +2,11 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.36.1 – 02.12.2026
+- **Kabel im Studio-Plan:** Die Kabelauswahl je Verbindung zeigt nur noch Kabeltypen, deren Stecker zu den Buchsen
+  passen. Eine bereits gespeicherte, unpassende Zuweisung bleibt markiert sichtbar, damit sie sich ändern lässt. Fehlt die
+  Buchse oder gibt es keinen passenden Typ, ist die Auswahl gesperrt; ein Hinweis nennt den Grund.
+
 ## 1.36.0 – 02.12.2026
 - **Verliehen an:**
   - **Verleihen** in den Gerätedetails: an wen (bekannte Namen zur Auswahl), Kontakt, Datum, Rückgabe bis und Notiz;

@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 02.12.2026 · current version: 1.36.0 · German version: `ROADMAP.md`
+As of 02.12.2026 · current version: 1.36.1 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.

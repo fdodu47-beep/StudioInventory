@@ -2015,3 +2015,5 @@ Per Telegram geschickte Wünsche übernehmen oder verwerfen	Via Telegram gestuur
 Ansehen	Bekijken
 Wünsche per Telegram	Wensen via Telegram
 Telegram	Telegram
+Im Bestand gibt es keinen Kabeltyp mit diesen Steckern.	Er is geen kabeltype met deze stekkers in de voorraad.
+Erst die Buchsen der Anschlüsse im Geräte-Editor eintragen.	Voer eerst de bussen van de aansluitingen in de apparaat-editor in.
