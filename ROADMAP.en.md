@@ -11,6 +11,7 @@ Completed items are ticked off and marked with the version in which they were im
   Every device works on its own copy; the Google Drive folder only holds change logs per device which all others
   apply – without a server of your own. Step 1 (1.38.0): sync for the Windows computers, both usable at the same time.
   Step 2: Android app with search, device details, wishlist, loans, notes and camera.
+
 Align the interface with the design rules in `DESIGN.md` (review of 02.12.2026):
 
 - [ ] **Package B – wishlist and overview:** per wish only "Bought" as the main button, shop/Kleinanzeigen/offers/

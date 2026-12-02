@@ -11,6 +11,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
   Jedes Gerät arbeitet mit einer eigenen Kopie; im Google-Drive-Ordner liegen nur Änderungsprotokolle je Gerät, die
   alle anderen übernehmen – ohne eigenen Server. Schritt 1 (1.38.0): Abgleich für die Windows-Rechner, beide
   gleichzeitig nutzbar. Schritt 2: Android-App mit Suche, Gerätedetails, Wishlist, Verleih, Notizen und Kamera.
+
 Oberfläche nach den Gestaltungsregeln in `DESIGN.md` angleichen (Prüfung vom 02.12.2026):
 
 - [ ] **Paket B – Wishlist und Übersicht:** je Wunsch nur „Gekauft“ als Hauptknopf, Shop/Kleinanzeigen/Angebote/
