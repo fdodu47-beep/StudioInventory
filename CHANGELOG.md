@@ -16,6 +16,8 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
   - **WebView:** neue Angabe „Verleih (an wen, seit wann)“, anfangs aus.
 - **Wishlist:** Wünsche lassen sich direkt löschen (Papierkorb am Wunsch, mit Rückfrage und Sicherung „vor-loeschen“);
   gefundene Angebote und Preisverlauf werden mit entfernt.
+- **Wishlist-Darstellung:** Die Knöpfe stehen jetzt in einer eigenen Zeile unter Name und Preis; lange Bezeichnungen,
+  Kategorie und Hersteller werden nicht mehr abgeschnitten, der Name bricht bei Bedarf um.
 - **Neuer Modultyp „Gitarre“** im Geräte-Editor; Gitarren bekommen automatisch die allgemeine
   Saitenwechsel-Erinnerung.
 
