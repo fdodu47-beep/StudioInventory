@@ -77,6 +77,18 @@ Devices you have your eye on – with target price and dealer link.
 - **Shop, Kleinanzeigen, Price comparison:** opens the product page, the search on kleinanzeigen.de or the search in your favourite shops.
 - **Bought** moves the wish into the inventory with one click.
 
+### Price alert {#pricealert}
+
+The app watches the prices of your wishes and tells you when something happens.
+
+- **Sources:** the shop links on the wish (e.g. Thomann), the search in your **favourite shops with a search address** (Settings → Shops; the app picks the matching item from the results and remembers it) and **kleinanzeigen.de** (all of Germany, offers only).
+- **Alert** when an offer is **at or below the target price** (the price on the wish), when a shop price or an ad has **become cheaper** and for every **new Kleinanzeigen ad** since the last check. On the very first check of a wish, only offers below the target price count.
+- **When:** automatically in the background at start-up, at most once a day, and any time with **Check prices** on the wishlist.
+- **Display:** on the wishlist each wish shows the cheapest shop price and the number of Kleinanzeigen ads with the cheapest price, plus a badge for new alerts; at the top "x new offers" appears. The overview shows a "Price alert" notice.
+- **Offers** (button on the wish) lists all offers found with price, previous price, location, date and "Shipping possible"; "Open" shows the offer in the browser, "Hide" permanently hides an unsuitable ad. There you also set an **own search term** and **exclusion words**, switch the price alert off for the wish and see the **price history** of the shops. Closing the window marks the alerts as seen.
+- **Filtered out** are wanted ads, swaps, accessories (e.g. Decksaver, bag, power supply), defective devices and ads below 30 % of the target price (adjustable).
+- **Settings → Price alert:** automatic check, Kleinanzeigen and shop search on/off, limit for accessories, "Check prices now" and the log of the requests (online.log).
+
 ## Sales {#sale}
 
 Devices with the status "for sale".
@@ -159,6 +171,7 @@ Files are kept in folders next to the data folder: **Rechnungen (invoices), Manu
 - **Shops:** add your own shops with a search address, choose favourites and test the data fetch.
 - **Data & backup:** choose the data folder, view and restore backups, set the number of backups to keep, "Check data quality …".
 - **Second backup target:** an additional copy on an external drive (see "Data, synchronisation & backup").
+- **Price alert:** automatic check, sources and accessory limit (see "Price alert" under Wishlist).
 - **WebView (phone view):** create a web page of the inventory for your phone and choose what it shows (see "WebView").
 
 ## WebView (phone view) {#webview}

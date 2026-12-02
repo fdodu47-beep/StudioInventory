@@ -2,6 +2,24 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.35.0 – 02.12.2026
+- **Preisalarm für die Wishlist:**
+  - **Quellen:** Shop-Links am Wunsch, automatische Suche in den Favoriten-Shops mit Such-Adresse (bester passender
+    Artikel, wird gemerkt und bei jeder Prüfung neu gelesen) und **kleinanzeigen.de** (deutschlandweit, nur Angebote; Titel,
+    Preis mit VB, alter Preis, Ort, Datum, „Versand möglich“).
+  - **Alarm** bei einem Preis bei oder unter dem Zielpreis, bei gesunkenem Shop- oder Anzeigenpreis und bei jeder neuen
+    Kleinanzeige seit der letzten Prüfung; Preisverlauf der Shops je Tag.
+  - **Prüfung** beim Start im Hintergrund (höchstens einmal täglich, abschaltbar) und mit „Preise prüfen“ auf der Wishlist.
+  - **Wishlist:** je Wunsch günstigster Shop-Preis, Zahl der Kleinanzeigen mit günstigstem Preis und Alarm-Hinweis;
+    Knopf „x neue Angebote“; neues Fenster **Angebote** je Wunsch mit allen Angeboten, Öffnen, Ausblenden, eigenem
+    Suchbegriff, Ausschlusswörtern, Preisalarm ein/aus und Preisverlauf.
+  - **Übersicht:** Hinweis „Preisalarm: x neue Angebote“.
+  - Aussortiert werden Gesuche, Tausch, Zubehör, defekte Geräte und Anzeigen unter 30 % des Zielpreises (einstellbar).
+  - **Einstellungen → Preisalarm:** automatische Prüfung, Kleinanzeigen und Shop-Suche ein/aus, Zubehör-Grenze,
+    „Preise jetzt prüfen“, Protokoll der Abrufe.
+- **WebView:** Der Ausgabeordner ist unter Einstellungen → WebView änderbar („Ordner ändern …“, „Standard
+  wiederherstellen“); liegt er im Projektordner, wird er relativ gespeichert und passt so auf allen Rechnern.
+
 ## 1.34.0 – 02.12.2026
 - **WebView – nur lesende Handy-Ansicht des Inventars („Hab ich das schon?“):**
   - Die App schreibt eine statische Webseite in den Ordner **WebView** im Projektordner (neben „Data“): `index.html`,

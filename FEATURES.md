@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 02.12.2026 · Version 1.34.0 · English version: `FEATURES.en.md`
+Stand: 02.12.2026 · Version 1.35.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -17,6 +17,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Bildergalerie** | Alle Gerätebilder als Kacheln mit Suche und Filtern; Klick öffnet das Gerät. |
 | **Seriennummer, Kauf & Garantie** | Seriennummer, Kaufdatum, Händler, Preis, Garantie (aus Kaufdatum berechenbar) und Kaufbelege je Gerät. |
 | **Wishlist** | Wunschgeräte mit Zielpreis und Händler-Link; mit einem Klick als gekauft ins Inventar übernehmen. |
+| **Preisalarm** | Prüft je Wunsch die Shop-Links, sucht in den Favoriten-Shops und liest kleinanzeigen.de (deutschlandweit); Alarm bei Preis unter Zielpreis, Preissenkung und neuen Anzeigen; günstigster Preis an jedem Wunsch, Fenster „Angebote“ mit Ausblenden, eigenem Suchbegriff und Preisverlauf; Hinweis in der Übersicht; Prüfung beim Start (1× täglich) oder per Knopf. |
 | **Eurorack** | Gehäuse in echter Breite (z. B. 2 × 140 HP), Module per Drag & Drop verschieben – auch zwischen Gehäusen und in das virtuelle Rack „Nicht eingebaut“. |
 | **Studio-Plan** | Verkabelung von Anschluss zu Anschluss: jedes Gerät hat eigene Audio-Ein-/Ausgänge, MIDI Out/Thru/In und USB, im Geräte-Editor angelegt und verbunden; pro Gerät ein-/ausblendbar (Eurorack-Module standardmäßig aus). Patchbay (Punkte mit oben Eingang, unten Ausgang, Frontansicht in zwei Reihen), Mischpult, Audio-Interface, MIDI-Router und USB-Hub mit nummerierten Anschlüssen; durchgehender Signalweg (z. B. Out 1 → PX3000 Punkt 1 → RX1202FX K1), „Wo hängt …?“, MIDI-Kanäle; alles als PDF. |
 | **Racks & Strom** | 19"-Racks mit Höheneinheiten und Steckdosenleisten (Position frei wählbar, belegte HE gesperrt); Geräte und Leisten per Klick in HE einsetzen und an Steckdosen hängen oder im Geräte-Editor zuordnen; Rack-Übersicht, offene Punkte und PDF. |
@@ -63,7 +64,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 |---|---|
 | **Installation** | Windows-Installer für alle Benutzer oder nur den angemeldeten Benutzer (mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation) oder einzelne EXE ohne Installation; Daten je Benutzer in `%APPDATA%\FUStudioInventar`. |
 | **Updates** | Prüfung beim Start gegen die GitHub-Releases, Hinweis mit Änderungen und „Jetzt installieren“ (Setup still bzw. EXE-Austausch, Neustart, vorher SHA-256-Prüfung); überspringen, pro Rechner abschaltbar, GitHub-Zugriffstoken für das private Repository. |
-| **WebView (Handy-Ansicht)** | Nur lesende Webseite des Inventars fürs Handy im Ordner `WebView` im Projektordner (für den eigenen Webserver, z. B. Synology Web Station): Suche „Hab ich das schon?“, Gerätedetails, Wishlist, Software, Kabel, Racks; Bereiche und Angaben in den Einstellungen wählbar; Aktualisierung beim Beenden; als App auf dem Startbildschirm, über https offline nutzbar; Lizenzschlüssel und Zugangsdaten werden nie exportiert. |
+| **WebView (Handy-Ansicht)** | Nur lesende Webseite des Inventars fürs Handy im Ordner `WebView` im Projektordner (Ausgabeordner änderbar) (für den eigenen Webserver, z. B. Synology Web Station): Suche „Hab ich das schon?“, Gerätedetails, Wishlist, Software, Kabel, Racks; Bereiche und Angaben in den Einstellungen wählbar; Aktualisierung beim Beenden; als App auf dem Startbildschirm, über https offline nutzbar; Lizenzschlüssel und Zugangsdaten werden nie exportiert. |
 | **Synchronisation** | Datenordner frei wählbar (Standard: `%APPDATA%\FUStudioInventar\Data`, z. B. auch in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
 | **Zweites Sicherungsziel** | Zusätzliche Kopie pro Rechner, z. B. auf einer externen Platte: Datenbank beim Beenden (30 Stände), Bilder und Ablageordner im Hintergrund; im Ziel wird nie gelöscht, geänderte Dateien wandern nach `_Ersetzt`; Hinweis nach 14 Tagen ohne Sicherung. |
 | **Datenqualität prüfen** | Bericht: Geräte ohne Seriennummer, Kaufbeleg, Kaufdaten oder Bild, fehlende Dateien, mögliche Doppelte; Filter, „Öffnen“, dauerhaft ausblenden, als PDF. |

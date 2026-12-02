@@ -77,6 +77,18 @@ Les appareils que tu as en vue – avec prix cible et lien vers le revendeur.
 - **Boutique, Kleinanzeigen, Comparer les prix :** ouvre la page produit, la recherche sur kleinanzeigen.de ou la recherche dans tes boutiques favorites.
 - **Acheté** transfère l'envie dans l'inventaire en un clic.
 
+### Alerte de prix {#pricealert}
+
+L'application surveille les prix de tes envies et te prévient quand quelque chose bouge.
+
+- **Sources :** les liens de boutique de l'envie (p. ex. Thomann), la recherche dans tes **boutiques favorites avec adresse de recherche** (Paramètres → Boutiques ; l'application choisit l'article correspondant dans les résultats et le mémorise) et **kleinanzeigen.de** (toute l'Allemagne, offres uniquement).
+- **Alerte** quand une offre est **inférieure ou égale au prix cible** (le prix de l'envie), quand un prix en boutique ou une annonce est **devenu moins cher** et pour chaque **nouvelle annonce Kleinanzeigen** depuis la dernière vérification. Lors de la toute première vérification d'une envie, seules les offres sous le prix cible comptent.
+- **Quand :** automatiquement en arrière-plan au démarrage, au plus une fois par jour, et à tout moment avec **Vérifier les prix** sur la liste d'envies.
+- **Affichage :** sur la liste d'envies, chaque envie indique le prix en boutique le plus bas et le nombre d'annonces Kleinanzeigen avec le prix le plus bas, ainsi qu'un badge pour les nouvelles alertes ; en haut apparaît « x nouvelles offres ». L'aperçu affiche une indication « Alerte de prix ».
+- **Offres** (bouton de l'envie) affiche toutes les offres trouvées avec prix, prix précédent, lieu, date et « Envoi possible » ; « Ouvrir » affiche l'offre dans le navigateur, « Masquer » masque définitivement une annonce inadaptée. Tu y règles aussi un **terme de recherche propre** et des **mots à exclure**, désactives l'alerte pour l'envie et vois l'**historique des prix** des boutiques. À la fermeture, les alertes sont considérées comme vues.
+- **Écartées :** recherches, échanges, accessoires (p. ex. Decksaver, housse, bloc d'alimentation), appareils défectueux et annonces sous 30 % du prix cible (réglable).
+- **Paramètres → Alerte de prix :** vérification automatique, Kleinanzeigen et recherche en boutique activées/désactivées, seuil pour les accessoires, « Vérifier les prix maintenant » et journal des requêtes (online.log).
+
 ## Vente {#sale}
 
 Les appareils avec le statut « à vendre ».
@@ -159,6 +171,7 @@ Les fichiers se trouvent dans des dossiers à côté du dossier de données : **
 - **Boutiques :** ajouter tes propres boutiques avec une adresse de recherche, choisir des favorites et tester la récupération des données.
 - **Données et sauvegarde :** choisir le dossier de données, afficher et restaurer les sauvegardes, définir le nombre de sauvegardes conservées, « Vérifier la qualité des données … ».
 - **Deuxième destination de sauvegarde :** copie supplémentaire sur un disque externe (voir « Données, synchronisation et sauvegarde »).
+- **Alerte de prix :** vérification automatique, sources et seuil pour les accessoires (voir « Alerte de prix » sous Liste d'envies).
 - **WebView (vue mobile) :** créer une page web de l'inventaire pour le téléphone et choisir ce qu'elle affiche (voir « WebView »).
 
 ## WebView (vue mobile) {#webview}
@@ -168,11 +181,11 @@ La WebView est une **page web en lecture seule** de ton inventaire pour le tél�
 - **Emplacement :** l'application écrit la page dans le dossier de sortie – par défaut le dossier **WebView** du dossier de projet (à côté de **Data**), au choix dans Paramètres → WebView avec « Changer de dossier … » : `index.html`, `data.js` avec les données, les aperçus dans le dossier `img` et les fichiers pour l'installer comme application (`manifest.webmanifest`, `sw.js`, `icon.png`). Tu intègres toi-même le dossier dans ton serveur web, p. ex. dans la Web Station du Synology.
 - **Mise à jour :** automatiquement à la fermeture de l'application (désactivable) ou dans Paramètres → WebView avec « Mettre à jour maintenant » ; aussi via la recherche (Ctrl+K) « Mettre à jour la WebView ». « Ouvrir dans le navigateur » affiche la page directement depuis le PC.
 - **Ce qui est affiché se règle dans les paramètres :**
-  - **Sections :** liste de souhaits, appareils vendus, logiciels, câbles, racks et alimentation. « Appareils » est toujours inclus.
+  - **Sections :** liste d'envies, appareils vendus, logiciels, câbles, racks et alimentation. « Appareils » est toujours inclus.
   - **Informations sur les appareils :** images, numéro d'inventaire, description, caractéristiques techniques, emplacement, alimentation, connexions du plan du studio, liens, numéro de série, date d'achat et revendeur, garantie, prix d'achat ou prix souhaité, valeur marchande, prix demandé et notes. Nom, fabricant, catégorie et statut sont toujours inclus.
   - **Titre de la page**, p. ex. le nom de ton studio.
 - **Jamais exportés :** clés de licence, e-mails de compte, identifiants et fichiers (factures, manuels). Les prix et numéros de série sont désactivés au départ – ne les active que si la page n'est pas librement accessible depuis Internet (p. ex. réseau domestique uniquement, via VPN ou avec la protection par mot de passe du serveur web).
-- **Sur le téléphone :** champ de recherche en haut (« Est-ce que je l'ai déjà ? ») avec une indication si l'appareil est déjà dans l'inventaire ou sur la liste de souhaits ; filtre par catégorie ; un appui ouvre la fiche détaillée. En bas les onglets Appareils, Liste de souhaits, Logiciels, Câbles et Racks. La page suit le mode clair/sombre du téléphone et s'affiche dans la langue de l'application.
+- **Sur le téléphone :** champ de recherche en haut (« Est-ce que je l'ai déjà ? ») avec une indication si l'appareil est déjà dans l'inventaire ou sur la liste d'envies ; filtre par catégorie ; un appui ouvre la fiche détaillée. En bas les onglets Appareils, Liste d'envies, Logiciels, Câbles et Racks. La page suit le mode clair/sombre du téléphone et s'affiche dans la langue de l'application.
 - **Comme application sur l'écran d'accueil :** via « Ajouter à l'écran d'accueil » dans le navigateur. Si la page est servie en https, elle garde le dernier état et fonctionne aussi sans connexion.
 
 ## Données, synchronisation et sauvegarde {#data}

@@ -77,6 +77,18 @@ Geräte, die du im Blick hast – mit Zielpreis und Händler-Link.
 - **Shop, Kleinanzeigen, Preisvergleich:** öffnet die Produktseite, die Suche auf kleinanzeigen.de bzw. die Suche in deinen Favoriten-Shops.
 - **Gekauft** übernimmt den Wunsch mit einem Klick ins Inventar.
 
+### Preisalarm {#pricealert}
+
+Die App beobachtet die Preise deiner Wünsche und meldet sich, wenn sich etwas tut.
+
+- **Quellen:** die Shop-Links am Wunsch (z. B. Thomann), die Suche in deinen **Favoriten-Shops mit Such-Adresse** (Einstellungen → Shops; die App nimmt den passenden Artikel aus der Trefferliste und merkt ihn sich) und **kleinanzeigen.de** (deutschlandweit, nur Angebote).
+- **Alarm** gibt es, wenn ein Angebot **bei oder unter dem Zielpreis** liegt (der Preis am Wunsch), wenn ein Shop-Preis oder eine Anzeige **günstiger geworden** ist und bei jeder **neuen Kleinanzeige** seit der letzten Prüfung. Bei der allerersten Prüfung eines Wunsches zählen nur Angebote unter dem Zielpreis.
+- **Wann:** beim Start automatisch im Hintergrund, höchstens einmal täglich, und jederzeit mit **Preise prüfen** auf der Wishlist.
+- **Anzeige:** Auf der Wishlist steht unter jedem Wunsch der günstigste Shop-Preis und die Zahl der Kleinanzeigen mit dem günstigsten Preis, dazu ein Hinweis bei neuen Alarmen; oben erscheint „x neue Angebote“. In der Übersicht steht ein Hinweis „Preisalarm“.
+- **Angebote** (Knopf am Wunsch) zeigt alle gefundenen Angebote mit Preis, vorherigem Preis, Ort, Datum und „Versand möglich“; „Öffnen“ zeigt das Angebot im Browser, „Ausblenden“ blendet eine unpassende Anzeige dauerhaft aus. Dort stellst du auch einen **eigenen Suchbegriff** und **Ausschlusswörter** ein, schaltest den Preisalarm für den Wunsch ab und siehst den **Preisverlauf** der Shops. Beim Schließen gelten die Alarme als gesehen.
+- **Aussortiert** werden Gesuche, Tausch, Zubehör (z. B. Decksaver, Tasche, Netzteil), defekte Geräte und Anzeigen unter 30 % des Zielpreises (einstellbar).
+- **Einstellungen → Preisalarm:** automatische Prüfung, Kleinanzeigen und Shop-Suche ein/aus, Grenze für Zubehör, „Preise jetzt prüfen“ und das Protokoll der Abrufe (online.log).
+
 ## Verkauf {#sale}
 
 Geräte mit dem Status „Zu verkaufen“.
@@ -159,6 +171,7 @@ Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software
 - **Shops:** eigene Shops mit Such-Adresse eintragen, Favoriten wählen und den Datenabruf testen.
 - **Daten & Sicherung:** Datenordner wählen, Sicherungen anzeigen und wiederherstellen, Anzahl der Sicherungen festlegen, „Datenqualität prüfen …“.
 - **Zweites Sicherungsziel:** zusätzliche Kopie auf einer externen Platte (siehe „Daten, Synchronisation & Sicherung“).
+- **Preisalarm:** automatische Prüfung, Quellen und Zubehör-Grenze (siehe „Preisalarm“ unter Wishlist).
 - **WebView (Handy-Ansicht):** Webseite des Inventars fürs Handy erstellen und festlegen, was sie zeigt (siehe „WebView“).
 
 ## WebView (Handy-Ansicht) {#webview}

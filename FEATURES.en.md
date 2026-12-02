@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 02.12.2026 · version 1.34.0 · German version: `FEATURES.md`
+As of 02.12.2026 · version 1.35.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -17,6 +17,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Image gallery** | All device images as tiles with search and filters; a click opens the device. |
 | **Serial number, purchase & warranty** | Serial number, purchase date, dealer, price, warranty (can be calculated from the purchase date) and receipts per device. |
 | **Wishlist** | Wanted devices with target price and dealer link; move to the inventory as bought with one click. |
+| **Price alert** | Checks the shop links of every wish, searches the favourite shops and reads kleinanzeigen.de (all of Germany); alert for prices below the target price, price drops and new ads; cheapest price on every wish, "Offers" window with hiding, own search term and price history; notice in the overview; check at start-up (once a day) or by button. |
 | **Eurorack** | Cases at their real width (e.g. 2 × 140 HP); move modules by drag & drop – also between cases and into the virtual rack "Not installed". |
 | **Studio plan** | Wiring from connection to connection: every device has its own audio inputs/outputs, MIDI Out/Thru/In and USB, created and connected in the device editor; can be shown or hidden per device (Eurorack modules hidden by default). Patchbay (points with input at the top, output at the bottom, front view in two rows), mixer, audio interface, MIDI router and USB hub with numbered connections; complete signal path (e.g. Out 1 → PX3000 point 1 → RX1202FX K1), "Where is …?", MIDI channels; everything as PDF. |
 | **Racks & power** | 19" racks with rack units and power strips (position freely selectable, used units blocked); insert devices and strips into a U and plug them into sockets with a click, or assign them in the device editor; rack overview, open items and PDF. |
@@ -63,7 +64,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 |---|---|
 | **Installation** | Windows installer for all users or only the signed-in user (with Start menu entry, desktop shortcut, update and uninstall) or a single EXE without installation; data per user in `%APPDATA%\FUStudioInventar`. |
 | **Updates** | Check at start-up against the GitHub releases, notice with changes and "Install now" (silent setup or EXE replacement, restart, SHA-256 check beforehand); skip, can be switched off per computer, GitHub access token for the private repository. |
-| **WebView (phone view)** | Read-only web page of the inventory for the phone in the `WebView` folder of the project folder (for your own web server, e.g. Synology Web Station): search "Do I already have this?", device details, wishlist, software, cables, racks; sections and details selectable in the settings; update on exit; as an app on the home screen, usable offline via https; licence keys and credentials are never exported. |
+| **WebView (phone view)** | Read-only web page of the inventory for the phone in the `WebView` folder of the project folder (output folder changeable) (for your own web server, e.g. Synology Web Station): search "Do I already have this?", device details, wishlist, software, cables, racks; sections and details selectable in the settings; update on exit; as an app on the home screen, usable offline via https; licence keys and credentials are never exported. |
 | **Synchronisation** | Data folder freely selectable (default: `%APPDATA%\FUStudioInventar\Data`, e.g. also in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
 | **Second backup target** | Additional copy per computer, e.g. on an external drive: database on exit (30 versions), images and storage folders in the background; nothing is ever deleted in the target, changed files go to `_Ersetzt`; notice after 14 days without a backup. |
 | **Check data quality** | Report: devices without serial number, receipt, purchase data or image, missing files, possible duplicates; filter, "Open", hide permanently, as PDF. |

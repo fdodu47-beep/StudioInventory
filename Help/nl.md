@@ -77,6 +77,18 @@ Apparaten die je op het oog hebt – met streefprijs en link naar de verkoper.
 - **Winkel, Kleinanzeigen, Prijsvergelijking:** opent de productpagina, de zoekfunctie op kleinanzeigen.de of de zoekfunctie in je favoriete winkels.
 - **Gekocht** zet de wens met één klik in de inventaris.
 
+### Prijsalarm {#pricealert}
+
+De app houdt de prijzen van je wensen in de gaten en meldt zich als er iets verandert.
+
+- **Bronnen:** de winkellinks bij de wens (bijv. Thomann), de zoekfunctie in je **favoriete winkels met zoekadres** (Instellingen → Winkels; de app kiest het passende artikel uit de resultaten en onthoudt het) en **kleinanzeigen.de** (heel Duitsland, alleen aanbiedingen).
+- **Alarm** als een aanbieding **op of onder de streefprijs** ligt (de prijs bij de wens), als een winkelprijs of advertentie **goedkoper is geworden** en bij elke **nieuwe Kleinanzeigen-advertentie** sinds de laatste controle. Bij de allereerste controle van een wens tellen alleen aanbiedingen onder de streefprijs.
+- **Wanneer:** automatisch op de achtergrond bij het starten, hooguit eenmaal per dag, en altijd met **Prijzen controleren** op de verlanglijst.
+- **Weergave:** op de verlanglijst staat bij elke wens de laagste winkelprijs en het aantal Kleinanzeigen-advertenties met de laagste prijs, plus een label bij nieuwe alarmen; bovenaan verschijnt ‘x nieuwe aanbiedingen’. Het overzicht toont een melding ‘Prijsalarm’.
+- **Aanbiedingen** (knop bij de wens) toont alle gevonden aanbiedingen met prijs, vorige prijs, plaats, datum en ‘Verzending mogelijk’; ‘Openen’ toont de aanbieding in de browser, ‘Verbergen’ verbergt een ongeschikte advertentie blijvend. Daar stel je ook een **eigen zoekterm** en **uitsluitingswoorden** in, zet je het prijsalarm voor de wens uit en zie je het **prijsverloop** van de winkels. Bij het sluiten gelden de alarmen als gezien.
+- **Weggefilterd** worden zoekertjes, ruil, accessoires (bijv. Decksaver, tas, voeding), defecte apparaten en advertenties onder 30 % van de streefprijs (instelbaar).
+- **Instellingen → Prijsalarm:** automatische controle, Kleinanzeigen en winkelzoekfunctie aan/uit, grens voor accessoires, ‘Prijzen nu controleren’ en het logboek van de opvragingen (online.log).
+
 ## Verkoop {#sale}
 
 Apparaten met de status „te koop”.
@@ -159,6 +171,7 @@ Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals
 - **Winkels:** eigen winkels met zoekadres toevoegen, favorieten kiezen en het ophalen van gegevens testen.
 - **Gegevens en back-up:** gegevensmap kiezen, back-ups bekijken en terugzetten, het aantal te bewaren back-ups instellen, ‘Gegevenskwaliteit controleren …’.
 - **Tweede back-updoel:** extra kopie op een externe schijf (zie ‘Gegevens, synchronisatie en back-up’).
+- **Prijsalarm:** automatische controle, bronnen en grens voor accessoires (zie ‘Prijsalarm’ onder Verlanglijst).
 - **WebView (telefoonweergave):** een webpagina van de inventaris voor je telefoon maken en kiezen wat erop staat (zie ‘WebView’).
 
 ## WebView (telefoonweergave) {#webview}

@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 02.12.2026 · aktuelle Version: 1.34.0 · English version: `ROADMAP.en.md`
+Stand: 02.12.2026 · aktuelle Version: 1.35.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -24,8 +24,6 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 - [ ] **Wertentwicklung**
   Kaufpreis vs. Marktwert über die Zeit (Verlauf der Reverb-Abfragen speichern), Diagramm in der Statistik.
-- [ ] **Wunschliste mit Preisalarm**
-  Thomann-/Reverb-Preise der Wunschliste regelmäßig prüfen, Hinweis bei Preissenkung.
 - [ ] **Andere Plattformen: macOS, Linux, Android, iOS und Webanwendung**
   Das Inventar auch auf dem Mac, unter Linux, auf Handy/Tablet und im Browser nutzen. Dafür muss die Oberfläche
   (heute WPF, nur Windows) auf eine plattformübergreifende Technik umgestellt werden (z. B. .NET MAUI/Avalonia oder
@@ -62,6 +60,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Wishlist mit Preisalarm: Shop-Links, Suche in den Favoriten-Shops und Kleinanzeigen; Alarm unter Zielpreis, bei Preissenkung und neuen Anzeigen; Fenster „Angebote“, Preisverlauf; WebView-Ausgabeordner änderbar (1.35.0)
 - [x] WebView: nur lesende Handy-Ansicht als statische Webseite im Ordner „WebView“, Bereiche und Angaben in den Einstellungen wählbar, Aktualisierung beim Beenden, offline-fähig (1.34.0)
 - [x] Kabel-Inventar: Bestand als Mengen je Typ, Buchse je Anschluss, Abgleich mit dem Studio-Plan („Was brauche ich?“), fehlende Kabel auf die Wishlist, Netzkabel je Gerät (1.33.0)
 - [x] Windows-Installer (alle Benutzer oder nur der angemeldete Benutzer) mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation; Daten je Benutzer im AppData-Ordner; Update-Prüfung beim Start mit direkter Installation (1.32.0)

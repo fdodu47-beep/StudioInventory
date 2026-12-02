@@ -25,13 +25,14 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 | **Geräte** | Katalog mit Suche, Kategorie-/Statusfilter, Sortierung, Kachel- und Listenansicht, Favoriten, Detailpanel |
 | **Gerätedetail** | Bildergalerie (Drag & Drop), formatierte Notizen (Auto-Speichern), technische Daten, Dokumente, Firmware-Stände, Links, PDF-Datenblatt |
 | **Wishlist** | Wünsche mit Zielpreis, Shop-Link, Gesamtsumme, „Gekauft“ übernimmt ins Inventar (neue Inventar-ID) |
+| **Preisalarm** | Shop-Preise und Kleinanzeigen je Wunsch, Alarm unter Zielpreis, bei Preissenkung und neuen Anzeigen |
 | **Eurorack** | Module nach Gehäuse gruppiert, Rack-Ansicht nach HP-Breite, Summen |
 | **Dokumente · Firmware** | Alle Handbücher/Belege und Firmware-Stände geräteübergreifend, durchsuchbar |
 | **Online-Recherche** | Kostenlos: Reverb (Gebrauchtpreis-Median & Spanne, Neu-Angebote, Fotos), ModularGrid (Eurorack: Frontplatte, HP, Stromaufnahme), Produktfotos von Herstellerseiten; Wikipedia nur als Rückfall. Optional KI-Recherche per Claude-API mit Websuche (Herstellerseite, Synthmania, Sequencer.de, Händler): technische Daten, Neupreis, Links, Firmware-Stand – alles mit Vorschau und Auswahl |
 | **Einstellungen** | Reverb-Token und Claude-API-Key (verschlüsselt), Modell, Websuche, Verbindungstests |
 | **Statistik** | Gesamtwert, Verteilung nach Kategorie/Hersteller/Status (auch als PDF), CSV-Export (Excel), Datenbank-Sicherung |
 | **Kabel** | Kabelbestand je Typ, Abgleich mit dem Studio-Plan, fehlende Kabel auf die Wishlist |
-| **WebView** | Nur lesende Handy-Ansicht im Ordner `WebView` für den eigenen Webserver, Angaben in den Einstellungen wählbar |
+| **WebView** | Nur lesende Handy-Ansicht im Ordner `WebView` (änderbar) für den eigenen Webserver, Angaben in den Einstellungen wählbar |
 | **PDF / Drucken** | Auf jeder Übersichtsseite: Geräte (mit Versicherungsliste), Wishlist, Verkauf, Eurorack, Studio-Plan, Software, Dateien, Statistik |
 
 Inventar-IDs werden automatisch nach Kategorie vorgeschlagen (`ST-` Synths/Drums, `EU-` Eurorack,

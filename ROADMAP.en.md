@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 02.12.2026 · current version: 1.34.0 · German version: `ROADMAP.md`
+As of 02.12.2026 · current version: 1.35.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -25,8 +25,6 @@ Completed items are ticked off and marked with the version in which they were im
 
 - [ ] **Value development**
   Purchase price vs. market value over time (store the history of Reverb queries), chart in the statistics.
-- [ ] **Wishlist with price alert**
-  Check Thomann/Reverb prices of the wishlist regularly, notice when a price drops.
 - [ ] **Other platforms: macOS, Linux, Android, iOS and web app**
   Use the inventory on the Mac, on Linux, on phone/tablet and in the browser. This requires moving the interface
   (today WPF, Windows only) to a cross-platform technology (e.g. .NET MAUI/Avalonia or a web interface); the data
@@ -61,6 +59,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
+- [x] Wishlist with price alert: shop links, search in the favourite shops and Kleinanzeigen; alert below the target price, on price drops and new ads; "Offers" window, price history; WebView output folder changeable (1.35.0)
 - [x] WebView: read-only phone view as a static web page in the "WebView" folder, sections and details selectable in the settings, update on exit, works offline (1.34.0)
 - [x] Cable inventory: stock as quantities per type, socket per connection, comparison with the studio plan ("What do I need?"), missing cables onto the wishlist, power cable per device (1.33.0)
 - [x] Windows installer (all users or only the signed-in user) with Start menu entry, desktop shortcut, update and uninstall; data per user in the AppData folder; update check at start-up with direct installation (1.32.0)
