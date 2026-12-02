@@ -198,7 +198,7 @@
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8AB;" Content="Status …" Margin="0,0,8,0" Click="BulkStatus_Click" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8EC;" Content="Kategorie …" Margin="0,0,8,0" Click="BulkCategory_Click" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE734;" Content="Favorit" Margin="0,0,8,0" Click="BulkFavorite_Click" />
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE749;" Content="Als PDF" Margin="0,0,8,0" Click="BulkPdf_Click" />
+                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE749;" Content="Als PDF exportieren" Margin="0,0,8,0" Click="BulkPdf_Click" />
                     <Button Style="{StaticResource SecondaryButton}" Tag="&#xE74D;" Content="Löschen …" Margin="0,0,8,0" Click="BulkDelete_Click" />
                 </WrapPanel>
             </DockPanel>
@@ -309,15 +309,8 @@
                     </ScrollViewer>
                     <StackPanel Grid.Row="2" Margin="0,14,0,0">
                         <Button Style="{StaticResource PrimaryButton}" Tag="&#xE8A7;" Content="Details öffnen" Padding="16,12" FontSize="15" Click="OpenDetails_Click" />
-                        <Grid Margin="0,10,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="10" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B9;" Content="Bild importieren" Padding="8,10" FontSize="13" Click="ImportImage_Click" />
-                            <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Padding="8,10" FontSize="13" Click="Edit_Click" />
-                        </Grid>
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE70F;" Content="Alles bearbeiten … (F2)" Padding="8,10" FontSize="13" Margin="0,10,0,0"
+                                Click="Edit_Click" ToolTip="Alle Angaben in einem Fenster – auch Anschlüsse, Studio-Plan, Rack &amp; Strom" />
                     </StackPanel>
                 </Grid>
             </Grid>

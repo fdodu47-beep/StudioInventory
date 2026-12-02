@@ -191,9 +191,9 @@ public sealed class CablesView : UserControl
                 if (_m.FreeOf(t) > 0) f.Foreground = Brushes2.Accent;
 
                 var actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-                var edit = new Button { Style = Res<Style>("LinkButton"), Tag = "", Content = Loc.T("Bearbeiten"), Margin = new Thickness(0, 0, 12, 0) };
+                var edit = new Button { Style = Res<Style>("IconButton"), Content = "\uE70F", ToolTip = Loc.T("Kabeltyp bearbeiten") };
                 edit.Click += (_, _) => Edit(t);
-                var del = new Button { Style = Res<Style>("LinkButton"), Tag = "", Content = Loc.T("Löschen") };
+                var del = new Button { Style = Res<Style>("IconButton"), Content = "\uE74D", ToolTip = Loc.T("Kabeltyp löschen"), Margin = new Thickness(4, 0, 0, 0) };
                 del.Click += (_, _) =>
                 {
                     if (Dlg.Show(Loc.F("Kabeltyp „{0}“ löschen? Zuordnungen im Studio-Plan fallen auf „automatisch“ zurück.", t.Title), "Kabel",

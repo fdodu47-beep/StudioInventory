@@ -169,10 +169,8 @@
 
             <!-- ===== Titelleiste rechts ===== -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                <TextBlock x:Name="VersionText" Text="NATIVE 1.0.0  ·  SQLITE" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
-                           VerticalAlignment="Center" Margin="0,0,10,0" />
-                <Ellipse Width="9" Height="9" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,18,0"
-                         ToolTip="Datenbank verbunden" WindowChrome.IsHitTestVisibleInChrome="True" />
+                <TextBlock x:Name="VersionText" Text="Version 1.0.0" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                           VerticalAlignment="Center" Margin="0,0,18,0" />
                 <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="Minimize_Click" ToolTip="Minimieren" />
                 <Button x:Name="MaxButton" Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="Maximize_Click" ToolTip="Maximieren" />
                 <Button Style="{StaticResource CloseCaptionButton}" Content="&#xE8BB;" Click="Close_Click" ToolTip="Schließen" />

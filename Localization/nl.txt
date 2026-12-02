@@ -2039,3 +2039,11 @@ Noch keine technischen Daten – mit dem Stift oben rechts ergänzen.	Nog geen t
 Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.	Nog geen aankoopgegevens – vul serienummer, aankoopdatum, verkoper en garantie aan met het potlood rechtsboven.
 Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.	Voer de firmwareversie in met het potlood; voeg hier updatebestanden en changelogs toe.
 Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.	Koppel de fabrikantpagina, handleiding-download of winkel met het potlood – of vind ze via ‘Onderzoek’ → ‘Fabrikantonderzoek’.
+Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen …“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.	Nog geen apparaat in het studioplan. Voeg een patchbay, mengpaneel, audio-interface of MIDI-router toe met „Apparaat toevoegen …”.
+Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version in den Gerätedetails unter „Firmware“ mit dem Stift ein, dann wird sie künftig abgeglichen.	Actuele firmware volgens onderzoek: {0}. Voer je geïnstalleerde versie in bij de apparaatdetails onder „Firmware” met het potlood, dan wordt die voortaan vergeleken.
+Keine Firmware-Einträge. Firmware-Stände trägst du in den Gerätedetails unter „Firmware“ mit dem Stift ein; Update-Dateien legst du in den Ordner Firmware.	Geen firmware-items. Voer firmwareversies in bij de apparaatdetails onder „Firmware” met het potlood; zet updatebestanden in de map Firmware.
+Kabeltyp löschen	Kabeltype verwijderen
+Rack löschen	Rack verwijderen
+Steckdosenleiste löschen	Stekkerdoos verwijderen
+Weitere Aktionen	Meer acties
+Version {0}	Versie {0}

@@ -168,7 +168,7 @@ public partial class DocumentsView : UserControl
         var list = _fw.Where(f => Match(f.DeviceName, f.Component, f.Version, f.DisplayState) || f.Files.Any(x => Match(x.Title, x.Role)))
             .OrderBy(f => f.DisplayState == "Update verfügbar" ? 0 : 1).ThenBy(f => f.DeviceName, StringComparer.CurrentCultureIgnoreCase).ToList();
         SetHeader("", "Firmware", list.Count,
-            "Keine Firmware-Einträge. Firmware-Stände trägst du über „Bearbeiten“ beim Gerät ein; Update-Dateien legst du in den Ordner Firmware.");
+            "Keine Firmware-Einträge. Firmware-Stände trägst du in den Gerätedetails unter „Firmware“ mit dem Stift ein; Update-Dateien legst du in den Ordner Firmware.");
         int updates = _fw.Count(f => f.DisplayState == "Update verfügbar");
         ListInfo.Text = updates > 0 ? Loc.N(updates, "{0} Update verfügbar", "{0} Updates verfügbar") : "";
 
@@ -377,7 +377,7 @@ public partial class DocumentsView : UserControl
 
     private Button MenuButton((string Label, Action Act)[] actions)
     {
-        var b = new Button { Style = Res<Style>("IconButton"), Content = "", VerticalAlignment = VerticalAlignment.Center };
+        var b = new Button { Style = Res<Style>("IconButton"), Content = "", ToolTip = Loc.T("Weitere Aktionen"), VerticalAlignment = VerticalAlignment.Center };
         var cm = new ContextMenu();
         foreach (var (label, act) in actions)
         {

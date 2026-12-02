@@ -53,7 +53,7 @@ public partial class DeviceDetailView
             btns.Children.Add(back);
             if (open != null)
             {
-                var edit = new Button { Style = (Style)FindResource("LinkButton"), Content = Loc.T("Bearbeiten"), Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+                var edit = new Button { Style = (Style)FindResource("IconButton"), Content = "\uE70F", ToolTip = Loc.T("Verleih bearbeiten"), Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
                 edit.Click += (_, _) => { if (LoanDialog.Edit(Window.GetWindow(this), dev, open)) Reload(); };
                 btns.Children.Add(edit);
             }
@@ -72,7 +72,7 @@ public partial class DeviceDetailView
                 Text = $"{l.Person}  ·  {Fmt.FlexDate(l.Since)} – {Fmt.FlexDate(l.Returned)}" + (string.IsNullOrEmpty(l.ReturnNote) ? "" : "  ·  " + l.ReturnNote) };
             Loc.SetSkip(t, true);
             row.Children.Add(t);
-            var edit = new Button { Style = (Style)FindResource("LinkButton"), Content = Loc.T("Bearbeiten"), FontSize = 12.5, VerticalAlignment = VerticalAlignment.Top };
+            var edit = new Button { Style = (Style)FindResource("IconButton"), Content = "\uE70F", ToolTip = Loc.T("Verleih bearbeiten"), VerticalAlignment = VerticalAlignment.Top };
             var loan = l;
             edit.Click += (_, _) => { if (LoanDialog.Edit(Window.GetWindow(this), dev, loan)) Reload(); };
             Grid.SetColumn(edit, 1);

@@ -2039,3 +2039,11 @@ Noch keine technischen Daten – mit dem Stift oben rechts ergänzen.	Pas encore
 Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.	Pas encore de données d'achat – ajouter numéro de série, date d'achat, revendeur et garantie avec le crayon en haut à droite.
 Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.	Saisir la version du firmware avec le crayon ; ajouter ici les fichiers de mise à jour et changelogs.
 Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.	Lier la page du fabricant, le téléchargement du manuel ou la boutique avec le crayon – ou les trouver via « Recherche » → « Recherche fabricant ».
+Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen …“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.	Pas encore d'appareil dans le plan du studio. Ajoute une patchbay, une table de mixage, une interface audio ou un routeur MIDI avec « Ajouter un appareil … ».
+Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version in den Gerätedetails unter „Firmware“ mit dem Stift ein, dann wird sie künftig abgeglichen.	Firmware actuel selon la recherche : {0}. Saisis ta version installée dans les détails de l'appareil sous « Firmware » avec le crayon, elle sera comparée à l'avenir.
+Keine Firmware-Einträge. Firmware-Stände trägst du in den Gerätedetails unter „Firmware“ mit dem Stift ein; Update-Dateien legst du in den Ordner Firmware.	Aucune entrée de firmware. Saisis les versions dans les détails de l'appareil sous « Firmware » avec le crayon ; place les fichiers de mise à jour dans le dossier Firmware.
+Kabeltyp löschen	Supprimer le type de câble
+Rack löschen	Supprimer le rack
+Steckdosenleiste löschen	Supprimer la multiprise
+Weitere Aktionen	Autres actions
+Version {0}	Version {0}

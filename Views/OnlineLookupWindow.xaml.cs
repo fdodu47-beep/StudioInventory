@@ -354,7 +354,7 @@ public partial class OnlineLookupWindow : Window
             {
                 UseFirmware.Visibility = Visibility.Collapsed;
                 FirmwareInfo.Visibility = Visibility.Visible;
-                FirmwareInfo.Text = $"Aktuelle Firmware laut Recherche: {r.FirmwareLatest}. Trage deine installierte Version über „Bearbeiten“ ein, dann wird sie künftig abgeglichen.";
+                FirmwareInfo.Text = $"Aktuelle Firmware laut Recherche: {r.FirmwareLatest}. Trage deine installierte Version in den Gerätedetails unter „Firmware“ mit dem Stift ein, dann wird sie künftig abgeglichen.";
             }
         }
 

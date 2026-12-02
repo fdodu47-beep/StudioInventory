@@ -53,8 +53,8 @@ public partial class StudioPlanView
             head.Children.Add(title);
             var links = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top };
             links.Children.Add(Link("", "Leiste hinzufügen", (_, _) => EditStrip(null, rack.Id)));
-            links.Children.Add(Link("", "Bearbeiten", (_, _) => EditRack(rack)));
-            links.Children.Add(Link("", "Löschen", (_, _) => DeleteRack(rack)));
+            links.Children.Add(IconAction("\uE70F", "Rack bearbeiten", (_, _) => EditRack(rack)));
+            links.Children.Add(IconAction("\uE74D", "Rack löschen", (_, _) => DeleteRack(rack)));
             head.Children.Add(links);
             panel.Children.Add(head);
             if (!string.IsNullOrWhiteSpace(rack.Notes)) panel.Children.Add(Muted(rack.Notes));
@@ -254,8 +254,8 @@ public partial class StudioPlanView
         Loc.SetSkip(title, true);
         head.Children.Add(title);
         var links = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        links.Children.Add(Link("", "Bearbeiten", (_, _) => EditStrip(s, s.RackId)));
-        links.Children.Add(Link("", "Löschen", (_, _) => DeleteStrip(s)));
+        links.Children.Add(IconAction("\uE70F", "Steckdosenleiste bearbeiten", (_, _) => EditStrip(s, s.RackId)));
+        links.Children.Add(IconAction("\uE74D", "Steckdosenleiste löschen", (_, _) => DeleteStrip(s)));
         head.Children.Add(links);
         panel.Children.Add(head);
         if (!string.IsNullOrWhiteSpace(s.Notes)) panel.Children.Add(Muted(s.Notes));

@@ -2094,3 +2094,11 @@ Noch keine technischen Daten – mit dem Stift oben rechts ergänzen.	No specifi
 Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.	No purchase data yet – add serial number, purchase date, dealer and warranty with the pencil at the top right.
 Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.	Enter the firmware version with the pencil; add update files and changelogs here.
 Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.	Link the manufacturer page, manual download or shop with the pencil – or find them via "Research" → "Manufacturer research".
+Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen …“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.	No device in the studio plan yet. Use "Add device …" to add a patchbay, mixing desk, audio interface or MIDI router.
+Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version in den Gerätedetails unter „Firmware“ mit dem Stift ein, dann wird sie künftig abgeglichen.	Current firmware according to research: {0}. Enter your installed version in the device details under "Firmware" with the pencil and it will be compared in future.
+Keine Firmware-Einträge. Firmware-Stände trägst du in den Gerätedetails unter „Firmware“ mit dem Stift ein; Update-Dateien legst du in den Ordner Firmware.	No firmware entries. Enter firmware versions in the device details under "Firmware" with the pencil; put update files into the Firmware folder.
+Kabeltyp löschen	Delete cable type
+Rack löschen	Delete rack
+Steckdosenleiste löschen	Delete power strip
+Weitere Aktionen	More actions
+Version {0}	Version {0}

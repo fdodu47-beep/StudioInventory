@@ -113,7 +113,7 @@ public class DataQualityWindow : Window
         _showIgnored.Unchecked += (_, _) => Render();
         fg.Children.Add(_showIgnored);
         var btns = new StackPanel { Orientation = Orientation.Horizontal };
-        var pdf = new Button { Style = St("SecondaryButton"), Tag = "", Content = Loc.T("Als PDF") };
+        var pdf = new Button { Style = St("SecondaryButton"), Tag = "", Content = Loc.T("PDF / Drucken") };
         pdf.Click += (_, _) => PdfExporter.ExportDataQuality(_issues.Where(i => !i.Ignored).ToList());
         var again = new Button { Style = St("SecondaryButton"), Tag = "", Content = Loc.T("Neu prüfen"), Margin = new Thickness(12, 0, 0, 0) };
         again.Click += (_, _) => Refresh();

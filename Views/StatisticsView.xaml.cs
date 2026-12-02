@@ -55,7 +55,7 @@ public partial class StatisticsView : UserControl
         ManufacturerBars.ItemsSource = byMan.Select(x => new BarItem
         {
             Label = x.Label, ValueText = Loc.N(x.Count, "{0} Gerät", "{0} Geräte"), Fraction = x.Count / maxMan,
-            Fill = Brushes2.Make("#5AA9F0")
+            Fill = (System.Windows.Media.Brush)FindResource("AccentSoftBrush")   // Skin-Farbe statt festem Blau (ab 1.37.0)
         }).ToList();
 
         // Status

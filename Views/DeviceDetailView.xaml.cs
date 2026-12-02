@@ -638,7 +638,7 @@ public partial class DeviceDetailView : UserControl
 
     private Button MenuButton((string Label, Action Act)[] actions)
     {
-        var b = new Button { Style = Res<Style>("IconButton"), Content = "\uE712", VerticalAlignment = VerticalAlignment.Center };
+        var b = new Button { Style = Res<Style>("IconButton"), Content = "\uE712", ToolTip = Loc.T("Weitere Aktionen"), VerticalAlignment = VerticalAlignment.Center };
         var cm = new ContextMenu();
         foreach (var (label, act) in actions)
         {

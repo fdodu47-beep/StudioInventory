@@ -15,12 +15,12 @@
     <SolidColorBrush x:Key="ImageBgBrush" Color="#EDF2F3" />
     <SolidColorBrush x:Key="PopupBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="DividerBrush" Color="#E0E7E9" />
-    <SolidColorBrush x:Key="AccentBrush" Color="#0B7F70" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#0B7C6E" />
     <SolidColorBrush x:Key="AccentSoftBrush" Color="#0B7366" />
     <SolidColorBrush x:Key="AccentDimBrush" Color="#D5F1EC" />
     <SolidColorBrush x:Key="TextBrush" Color="#14262C" />
     <SolidColorBrush x:Key="TextMutedBrush" Color="#566C73" />
-    <SolidColorBrush x:Key="TextFaintBrush" Color="#76898F" />
+    <SolidColorBrush x:Key="TextFaintBrush" Color="#5D7279" />
     <SolidColorBrush x:Key="SuccessBrush" Color="#16733E" />
     <SolidColorBrush x:Key="WarningBrush" Color="#9A5C00" />
     <SolidColorBrush x:Key="DangerBrush" Color="#C0352D" />

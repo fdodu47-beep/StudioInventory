@@ -20,7 +20,7 @@ public partial class MainWindow : Window
         Instance = this;
 
         var v = Assembly.GetExecutingAssembly().GetName().Version;
-        if (v != null) VersionText.Text = $"NATIVE {v.Major}.{v.Minor}.{v.Build}  ·  SQLITE";
+        if (v != null) VersionText.Text = $"Version {v.Major}.{v.Minor}.{v.Build}";
 
         FitToScreen();
         StateChanged += (_, _) => UpdateMaxState();
@@ -50,11 +50,36 @@ public partial class MainWindow : Window
                 SearchPalette.Open(this);
                 return;
             }
+            // Strg+N (ab 1.37.0): der „+“-Hauptknopf der aktuellen Seite – Neues Gerät, Neuer Wunsch, Neue Software …
+            if (e.Key == System.Windows.Input.Key.N && System.Windows.Input.Keyboard.Modifiers == System.Windows.Input.ModifierKeys.Control)
+            {
+                if (FindNewButton(ContentHost) is { } nb)
+                {
+                    e.Handled = true;
+                    nb.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                }
+                return;
+            }
             if (e.Key != System.Windows.Input.Key.F1) return;
             e.Handled = true;
             // F1: Hilfe im eigenen Fenster, beim Abschnitt zur aktuellen Seite
             HelpWindow.ShowSection(ContentHost.Content is DeviceDetailView ? "details" : HelpContent.SectionFor(_page));
         };
+    }
+
+    /// <summary>Erster sichtbarer, aktiver Hauptknopf mit „+“-Symbol auf der aktuellen Seite.</summary>
+    private System.Windows.Controls.Button FindNewButton(DependencyObject root)
+    {
+        var primary = TryFindResource("PrimaryButton");
+        int n = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
+        for (int i = 0; i < n; i++)
+        {
+            var c = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+            if (c is UIElement u && !u.IsVisible) continue;
+            if (c is System.Windows.Controls.Button b && b.IsEnabled && b.Style == primary && b.Tag as string == "\uE710") return b;
+            if (FindNewButton(c) is { } found) return found;
+        }
+        return null;
     }
 
     private string _helpSection;

@@ -2077,3 +2077,11 @@ Noch keine technischen Daten – mit dem Stift oben rechts ergänzen.	Noch keine
 Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.	Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen.
 Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.	Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen.
 Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.	Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden.
+Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen …“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.	Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen …“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.
+Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version in den Gerätedetails unter „Firmware“ mit dem Stift ein, dann wird sie künftig abgeglichen.	Aktuelle Firmware laut Recherche: {0}. Trage deine installierte Version in den Gerätedetails unter „Firmware“ mit dem Stift ein, dann wird sie künftig abgeglichen.
+Keine Firmware-Einträge. Firmware-Stände trägst du in den Gerätedetails unter „Firmware“ mit dem Stift ein; Update-Dateien legst du in den Ordner Firmware.	Keine Firmware-Einträge. Firmware-Stände trägst du in den Gerätedetails unter „Firmware“ mit dem Stift ein; Update-Dateien legst du in den Ordner Firmware.
+Kabeltyp löschen	Kabeltyp löschen
+Rack löschen	Rack löschen
+Steckdosenleiste löschen	Steckdosenleiste löschen
+Weitere Aktionen	Weitere Aktionen
+Version {0}	Version {0}

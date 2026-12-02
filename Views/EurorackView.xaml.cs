@@ -186,7 +186,7 @@ public partial class EurorackView : UserControl
                 BorderThickness = new Thickness(1), BorderBrush = new SolidColorBrush(Color.FromRgb(0x1A, 0x2A, 0x30)),
                 Child = new TextBlock
                 {
-                    Text = free >= 4 ? $"frei\n{free} HP" : "", Foreground = new SolidColorBrush(Color.FromRgb(0x5D, 0x74, 0x7B)), FontSize = 11,
+                    Text = free >= 4 ? $"frei\n{free} HP" : "", Foreground = new SolidColorBrush(Color.FromRgb(0x8E, 0xA4, 0xAB)), FontSize = 11,
                     HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, TextAlignment = TextAlignment.Center
                 }
             };

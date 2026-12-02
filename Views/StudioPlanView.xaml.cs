@@ -106,7 +106,7 @@ public partial class StudioPlanView : UserControl
 
         Body.Children.Add(Card(new TextBlock
         {
-            Text = "Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.",
+            Text = "Noch kein Gerät im Studio-Plan. Mit „Gerät hinzufügen …“ eine Patchbay, ein Mischpult, das Audio-Interface oder einen MIDI-Router aufnehmen.",
             Style = (Style)FindResource("Muted"), TextWrapping = TextWrapping.Wrap
         }));
     }
@@ -896,6 +896,14 @@ public partial class StudioPlanView : UserControl
         sp.Children.Add(new TextBlock { Style = (Style)FindResource("Icon"), Text = glyph, FontSize = 20, Foreground = (Brush)FindResource("AccentSoftBrush"), Margin = new Thickness(0, 0, 14, 0) });
         sp.Children.Add(new TextBlock { Style = (Style)FindResource("H2"), Text = text });
         return sp;
+    }
+
+    /// <summary>Symbolknopf (Stift, Papierkorb …) mit Tooltip – ab 1.37.0 statt Text-Links „Bearbeiten“/„Löschen“.</summary>
+    private Button IconAction(string glyph, string tooltip, RoutedEventHandler click)
+    {
+        var b = new Button { Style = (Style)FindResource("IconButton"), Content = glyph, ToolTip = Loc.T(tooltip), Margin = new Thickness(6, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        b.Click += click;
+        return b;
     }
 
     private Button Link(string glyph, string text, RoutedEventHandler click)

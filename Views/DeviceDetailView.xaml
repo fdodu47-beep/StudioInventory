@@ -424,7 +424,7 @@
                                                 <TextBlock Text="{Binding SizeText}" FontSize="13" HorizontalAlignment="Right" />
                                                 <TextBlock Text="{Binding DateText}" Style="{StaticResource Muted}" FontSize="12" HorizontalAlignment="Right" Margin="0,2,0,0" />
                                             </StackPanel>
-                                            <Button Grid.Column="2" Style="{StaticResource IconButton}" Content="&#xE712;" Click="DocMenu_Click">
+                                            <Button Grid.Column="2" Style="{StaticResource IconButton}" Content="&#xE712;" Click="DocMenu_Click" ToolTip="Weitere Aktionen">
                                                 <Button.ContextMenu>
                                                     <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                                                         <MenuItem Header="Öffnen" Click="OpenDocument_Click" />
