@@ -216,7 +216,7 @@ public static class TelegramInbox
             item.Url = url.Value.TrimEnd('.', ',', ')', '>');
             rest = text.Remove(url.Index, url.Length);
         }
-        var price = Regex.Match(rest, @"(?:\b(?:bis|max\.?|maximal|ziel(?:preis)?|für)\s*)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?\s*(?:€|eur(?:o)?)?|(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?\s*(?:€|eur(?:o)?\b)",
+        var price = Regex.Match(rest, @"(?:(?:\b(?:bis|max\.?|maximal|ziel(?:preis)?|für|unter|up to|tot)|jusqu'à|jusqu’à)\s*)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?\s*(?:€|eur(?:o)?)?|(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?\s*(?:€|eur(?:o)?\b)",
             RegexOptions.IgnoreCase);
         if (price.Success)
         {

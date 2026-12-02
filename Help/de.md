@@ -101,6 +101,16 @@ Die App beobachtet die Preise deiner Wünsche und meldet sich, wenn sich etwas t
 - **Aussortiert** werden Gesuche, defekte Geräte und Bastlerware (nach Wörtern im Titel) sowie Zubehör und Lockangebote über die Preisgrenze: Anzeigen unter 30 % des Zielpreises (einstellbar). Ein „Hydrasynth mit Decksaver“ bleibt also drin.
 - **Einstellungen → Preisalarm:** automatische Prüfung, Kleinanzeigen und Shop-Suche ein/aus, Grenze für Zubehör, „Preise jetzt prüfen“ und das Protokoll der Abrufe (online.log).
 
+### Wünsche vom Handy (Telegram) {#telegram}
+
+Unterwegs etwas entdeckt? Schick es deinem eigenen Telegram-Bot – die App holt es ab.
+
+- **Einrichten (einmalig):** In Telegram @BotFather öffnen, /newbot schicken, einen Namen vergeben und den Zugangsschlüssel (Token) kopieren. Unter Einstellungen → Wünsche per Telegram einfügen und „Speichern und prüfen“; dann „Verbinden“ und deinem Bot /start schicken. Der Schlüssel wird verschlüsselt nur auf diesem Rechner gespeichert – auf dem zweiten Rechner noch einmal eintragen.
+- **Schicken:** einen Shop-Link (z. B. über „Teilen“ in der Thomann-App) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Als Preis zählt eine Zahl mit € bzw. EUR oder nach „bis“, „max.“, „Ziel“ – Modellnummern wie „Behringer 2600“ bleiben Teil des Namens. /hilfe zeigt eine Kurzanleitung.
+- **Abholen:** beim Start und danach alle 15 Minuten, solange die App läuft (abschaltbar), oder mit „Jetzt abholen“. Der Bot antwortet mit „📥 Im Eingang der Wishlist: …“.
+- **Übernehmen:** Auf der Wishlist erscheint „x Wünsche vom Handy“, in der Übersicht ein Hinweis. „Übernehmen“ öffnet „Neuer Wunsch“ mit Name, Zielpreis und – bei einem Shop-Link – den Daten von der Produktseite; „Verwerfen“ löscht den Eintrag. Danach gilt für den Wunsch automatisch der Preisalarm.
+- Angenommen werden nur Nachrichten aus dem verbundenen Chat. Telegram hält ungelesene Nachrichten etwa 24 Stunden bereit – war die App länger aus, gehen ältere Nachrichten verloren.
+
 ## Verkauf {#sale}
 
 Geräte mit dem Status „Zu verkaufen“.
@@ -184,6 +194,7 @@ Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software
 - **Daten & Sicherung:** Datenordner wählen, Sicherungen anzeigen und wiederherstellen, Anzahl der Sicherungen festlegen, „Datenqualität prüfen …“.
 - **Zweites Sicherungsziel:** zusätzliche Kopie auf einer externen Platte (siehe „Daten, Synchronisation & Sicherung“).
 - **Preisalarm:** automatische Prüfung, Quellen und Zubehör-Grenze (siehe „Preisalarm“ unter Wishlist).
+- **Wünsche per Telegram:** eigenen Bot verbinden (siehe „Wünsche vom Handy“ unter Wishlist).
 - **WebView (Handy-Ansicht):** Webseite des Inventars fürs Handy erstellen und festlegen, was sie zeigt (siehe „WebView“).
 
 ## WebView (Handy-Ansicht) {#webview}

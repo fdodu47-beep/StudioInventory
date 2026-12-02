@@ -1972,3 +1972,46 @@ Verliehene Geräte	Uitgeleende apparaten
 Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Vastleggen aan wie het apparaat is uitgeleend – met datum en terugbrengdatum
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Wens verwijderen (met afbeeldingen, notities en gevonden aanbiedingen)
 Gitarre	Gitaar
+# --- Wünsche per Telegram (1.36.0)
+Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Verbonden met FU Studio Inventar. Stuur me een winkellink of apparaatnaam – bijv. ‘Moog Labyrinth tot 650 €’ – en hij komt in de inbox van de verlanglijst.
+Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.	Stuur een winkellink (bijv. van Thomann) of apparaatnaam, eventueel met streefprijs: ‘Moog Labyrinth tot 650 €’. De app haalt de berichten op bij het starten en elke 15 minuten.
+Im Eingang der Wishlist: {0}	In de inbox van de verlanglijst: {0}
+Zielpreis {0}	streefprijs {0}
+Wünsche vom Handy	Wensen van de telefoon
+Jetzt abholen	Nu ophalen
+Keine neuen Wünsche. Schick deinem Telegram-Bot einen Shop-Link oder einen Gerätenamen, z. B. „Moog Labyrinth bis 650 €“.	Geen nieuwe wensen. Stuur je Telegram-bot een winkellink of apparaatnaam, bijv. ‘Moog Labyrinth tot 650 €’.
+Verwerfen	Verwerpen
+Unterwegs einen Shop-Link oder Gerätenamen an deinen eigenen Telegram-Bot schicken – z. B. „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab; sie erscheinen auf der Wishlist unter „Wünsche vom Handy“.	Onderweg een winkellink of apparaatnaam naar je eigen Telegram-bot sturen – bijv. ‘Moog Labyrinth tot 650 €’. De app haalt de berichten op bij het starten en elke 15 minuten; ze verschijnen op de verlanglijst onder ‘Wensen van de telefoon’.
+Einrichten: 1. In Telegram @BotFather öffnen, /newbot schicken, Namen vergeben und den Zugangsschlüssel (Token) kopieren. 2. Hier einfügen und speichern. 3. „Verbinden“ klicken und deinem Bot /start schicken.	Instellen: 1. Open in Telegram @BotFather, stuur /newbot, kies een naam en kopieer de toegangssleutel (token). 2. Hier plakken en opslaan. 3. Klik op ‘Verbinden’ en stuur je bot /start.
+Zugangsschlüssel des Bots	Toegangssleutel van de bot
+Speichern und prüfen	Opslaan en controleren
+Gespeichert ({0}) – verschlüsselt nur auf diesem Rechner; auf dem zweiten Rechner noch einmal eintragen.	Opgeslagen ({0}) – versleuteld alleen op deze computer; op de tweede computer opnieuw invoeren.
+Noch kein Zugangsschlüssel gespeichert.	Nog geen toegangssleutel opgeslagen.
+Verbunden mit {0}.	Verbonden met {0}.
+deinem Telegram	je Telegram
+Zuletzt abgeholt: {0}	Laatst opgehaald: {0}
+Nicht verbunden.	Niet verbonden.
+Beim Start und alle 15 Minuten abholen	Ophalen bij het starten en elke 15 minuten
+Verbinden	Verbinden
+Neu verbinden	Opnieuw verbinden
+Trennen	Verbreken
+Angenommen werden nur Nachrichten aus dem verbundenen Chat. Telegram hält ungelesene Nachrichten etwa 24 Stunden bereit – war die App länger aus, gehen ältere Nachrichten verloren.	Alleen berichten uit de verbonden chat worden aangenomen. Telegram bewaart ongelezen berichten ongeveer 24 uur – was de app langer uit, dan gaan oudere berichten verloren.
+Bitte den Zugangsschlüssel aus @BotFather einfügen.	Plak de toegangssleutel van @BotFather.
+Bot {0} gefunden.	Bot {0} gevonden.
+Der Zugangsschlüssel wurde nicht angenommen:	De toegangssleutel is niet geaccepteerd:
+Schick jetzt deinem Bot {0} in Telegram die Nachricht /start … (wartet bis zu 2 Minuten)	Stuur nu je bot {0} in Telegram het bericht /start … (wacht tot 2 minuten)
+Telegram verbunden.	Telegram verbonden.
+Keine /start-Nachricht angekommen – bitte noch einmal versuchen.	Geen /start-bericht ontvangen – probeer het opnieuw.
+{0} neuer Wunsch vom Handy – siehe Wishlist.	{0} nieuwe wens van de telefoon – zie verlanglijst.
+{0} neue Wünsche vom Handy – siehe Wishlist.	{0} nieuwe wensen van de telefoon – zie verlanglijst.
+{0} Wunsch vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.	{0} wens van de telefoon – overnemen opent ‘Nieuwe wens’ met de gegevens uit het bericht.
+{0} Wünsche vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.	{0} wensen van de telefoon – overnemen opent ‘Nieuwe wens’ met de gegevens uit het bericht.
+{0} Wunsch vom Handy	{0} wens van de telefoon
+{0} Wünsche vom Handy	{0} wensen van de telefoon
+{0} neuer Wunsch vom Handy.	{0} nieuwe wens van de telefoon.
+{0} neue Wünsche vom Handy.	{0} nieuwe wensen van de telefoon.
+0 Wünsche vom Handy	0 wensen van de telefoon
+Per Telegram geschickte Wünsche übernehmen oder verwerfen	Via Telegram gestuurde wensen overnemen of verwerpen
+Ansehen	Bekijken
+Wünsche per Telegram	Wensen via Telegram
+Telegram	Telegram

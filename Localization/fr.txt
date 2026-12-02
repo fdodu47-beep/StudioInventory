@@ -1972,3 +1972,46 @@ Verliehene Geräte	Appareils prêtés
 Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Noter à qui l'appareil est prêté – avec date et date de retour
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Supprimer l'envie (avec images, notes et offres trouvées)
 Gitarre	Guitare
+# --- Wünsche per Telegram (1.36.0)
+Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Connecté à FU Studio Inventar. Envoie-moi un lien de boutique ou un nom d'appareil – p. ex. « Moog Labyrinth jusqu'à 650 € » – et il arrive dans la boîte d'entrée de la liste d'envies.
+Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.	Envoie un lien de boutique (p. ex. Thomann) ou un nom d'appareil, avec prix cible si tu veux : « Moog Labyrinth jusqu'à 650 € ». L'application récupère les messages au démarrage et toutes les 15 minutes.
+Im Eingang der Wishlist: {0}	Dans la boîte d'entrée de la liste d'envies : {0}
+Zielpreis {0}	prix cible {0}
+Wünsche vom Handy	Envies depuis le téléphone
+Jetzt abholen	Récupérer maintenant
+Keine neuen Wünsche. Schick deinem Telegram-Bot einen Shop-Link oder einen Gerätenamen, z. B. „Moog Labyrinth bis 650 €“.	Aucune nouvelle envie. Envoie à ton bot Telegram un lien de boutique ou un nom d'appareil, p. ex. « Moog Labyrinth jusqu'à 650 € ».
+Verwerfen	Ignorer
+Unterwegs einen Shop-Link oder Gerätenamen an deinen eigenen Telegram-Bot schicken – z. B. „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab; sie erscheinen auf der Wishlist unter „Wünsche vom Handy“.	En déplacement, envoie un lien de boutique ou un nom d'appareil à ton propre bot Telegram – p. ex. « Moog Labyrinth jusqu'à 650 € ». L'application récupère les messages au démarrage et toutes les 15 minutes ; ils apparaissent sur la liste d'envies sous « Envies depuis le téléphone ».
+Einrichten: 1. In Telegram @BotFather öffnen, /newbot schicken, Namen vergeben und den Zugangsschlüssel (Token) kopieren. 2. Hier einfügen und speichern. 3. „Verbinden“ klicken und deinem Bot /start schicken.	Configuration : 1. Dans Telegram, ouvre @BotFather, envoie /newbot, choisis un nom et copie la clé d'accès (token). 2. Colle-la ici et enregistre. 3. Clique sur « Connecter » et envoie /start à ton bot.
+Zugangsschlüssel des Bots	Clé d'accès du bot
+Speichern und prüfen	Enregistrer et vérifier
+Gespeichert ({0}) – verschlüsselt nur auf diesem Rechner; auf dem zweiten Rechner noch einmal eintragen.	Enregistrée ({0}) – chiffrée uniquement sur cet ordinateur ; à saisir à nouveau sur le deuxième ordinateur.
+Noch kein Zugangsschlüssel gespeichert.	Aucune clé d'accès enregistrée.
+Verbunden mit {0}.	Connecté à {0}.
+deinem Telegram	ton Telegram
+Zuletzt abgeholt: {0}	Dernière récupération : {0}
+Nicht verbunden.	Non connecté.
+Beim Start und alle 15 Minuten abholen	Récupérer au démarrage et toutes les 15 minutes
+Verbinden	Connecter
+Neu verbinden	Reconnecter
+Trennen	Déconnecter
+Angenommen werden nur Nachrichten aus dem verbundenen Chat. Telegram hält ungelesene Nachrichten etwa 24 Stunden bereit – war die App länger aus, gehen ältere Nachrichten verloren.	Seuls les messages du chat connecté sont acceptés. Telegram conserve les messages non lus environ 24 heures – si l'application est restée fermée plus longtemps, les messages plus anciens sont perdus.
+Bitte den Zugangsschlüssel aus @BotFather einfügen.	Colle la clé d'accès de @BotFather.
+Bot {0} gefunden.	Bot {0} trouvé.
+Der Zugangsschlüssel wurde nicht angenommen:	La clé d'accès n'a pas été acceptée :
+Schick jetzt deinem Bot {0} in Telegram die Nachricht /start … (wartet bis zu 2 Minuten)	Envoie maintenant /start à ton bot {0} dans Telegram … (attente jusqu'à 2 minutes)
+Telegram verbunden.	Telegram connecté.
+Keine /start-Nachricht angekommen – bitte noch einmal versuchen.	Aucun message /start reçu – réessaie.
+{0} neuer Wunsch vom Handy – siehe Wishlist.	{0} nouvelle envie depuis le téléphone – voir la liste d'envies.
+{0} neue Wünsche vom Handy – siehe Wishlist.	{0} nouvelles envies depuis le téléphone – voir la liste d'envies.
+{0} Wunsch vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.	{0} envie depuis le téléphone – la reprendre ouvre « Nouvelle envie » avec les données du message.
+{0} Wünsche vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.	{0} envies depuis le téléphone – en reprendre une ouvre « Nouvelle envie » avec les données du message.
+{0} Wunsch vom Handy	{0} envie depuis le téléphone
+{0} Wünsche vom Handy	{0} envies depuis le téléphone
+{0} neuer Wunsch vom Handy.	{0} nouvelle envie depuis le téléphone.
+{0} neue Wünsche vom Handy.	{0} nouvelles envies depuis le téléphone.
+0 Wünsche vom Handy	0 envies depuis le téléphone
+Per Telegram geschickte Wünsche übernehmen oder verwerfen	Reprendre ou ignorer les envies envoyées par Telegram
+Ansehen	Voir
+Wünsche per Telegram	Envies par Telegram
+Telegram	Telegram

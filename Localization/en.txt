@@ -2027,3 +2027,46 @@ Verliehene Geräte	Lent devices
 Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Record who the device is lent to – with date and return date
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Delete wish (with images, notes and offers found)
 Gitarre	Guitar
+# --- Wünsche per Telegram (1.36.0)
+Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Connected to FU Studio Inventar. Send me a shop link or a device name – e.g. "Moog Labyrinth up to 650 €" – and it lands in the wishlist inbox.
+Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.	Send a shop link (e.g. from Thomann) or a device name, optionally with a target price: "Moog Labyrinth up to 650 €". The app fetches messages at start-up and every 15 minutes.
+Im Eingang der Wishlist: {0}	In the wishlist inbox: {0}
+Zielpreis {0}	target price {0}
+Wünsche vom Handy	Wishes from the phone
+Jetzt abholen	Fetch now
+Keine neuen Wünsche. Schick deinem Telegram-Bot einen Shop-Link oder einen Gerätenamen, z. B. „Moog Labyrinth bis 650 €“.	No new wishes. Send your Telegram bot a shop link or a device name, e.g. "Moog Labyrinth up to 650 €".
+Verwerfen	Discard
+Unterwegs einen Shop-Link oder Gerätenamen an deinen eigenen Telegram-Bot schicken – z. B. „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab; sie erscheinen auf der Wishlist unter „Wünsche vom Handy“.	On the go, send a shop link or device name to your own Telegram bot – e.g. "Moog Labyrinth up to 650 €". The app fetches the messages at start-up and every 15 minutes; they appear on the wishlist under "Wishes from the phone".
+Einrichten: 1. In Telegram @BotFather öffnen, /newbot schicken, Namen vergeben und den Zugangsschlüssel (Token) kopieren. 2. Hier einfügen und speichern. 3. „Verbinden“ klicken und deinem Bot /start schicken.	Setup: 1. In Telegram open @BotFather, send /newbot, choose a name and copy the access key (token). 2. Paste it here and save. 3. Click "Connect" and send /start to your bot.
+Zugangsschlüssel des Bots	Bot access key
+Speichern und prüfen	Save and check
+Gespeichert ({0}) – verschlüsselt nur auf diesem Rechner; auf dem zweiten Rechner noch einmal eintragen.	Saved ({0}) – encrypted on this computer only; enter it again on the second computer.
+Noch kein Zugangsschlüssel gespeichert.	No access key saved yet.
+Verbunden mit {0}.	Connected to {0}.
+deinem Telegram	your Telegram
+Zuletzt abgeholt: {0}	Last fetched: {0}
+Nicht verbunden.	Not connected.
+Beim Start und alle 15 Minuten abholen	Fetch at start-up and every 15 minutes
+Verbinden	Connect
+Neu verbinden	Reconnect
+Trennen	Disconnect
+Angenommen werden nur Nachrichten aus dem verbundenen Chat. Telegram hält ungelesene Nachrichten etwa 24 Stunden bereit – war die App länger aus, gehen ältere Nachrichten verloren.	Only messages from the connected chat are accepted. Telegram keeps unread messages for about 24 hours – if the app was off longer, older messages are lost.
+Bitte den Zugangsschlüssel aus @BotFather einfügen.	Please paste the access key from @BotFather.
+Bot {0} gefunden.	Bot {0} found.
+Der Zugangsschlüssel wurde nicht angenommen:	The access key was not accepted:
+Schick jetzt deinem Bot {0} in Telegram die Nachricht /start … (wartet bis zu 2 Minuten)	Now send /start to your bot {0} in Telegram … (waits up to 2 minutes)
+Telegram verbunden.	Telegram connected.
+Keine /start-Nachricht angekommen – bitte noch einmal versuchen.	No /start message arrived – please try again.
+{0} neuer Wunsch vom Handy – siehe Wishlist.	{0} new wish from the phone – see wishlist.
+{0} neue Wünsche vom Handy – siehe Wishlist.	{0} new wishes from the phone – see wishlist.
+{0} Wunsch vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.	{0} wish from the phone – taking it over opens "New wish" with the details from the message.
+{0} Wünsche vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.	{0} wishes from the phone – taking one over opens "New wish" with the details from the message.
+{0} Wunsch vom Handy	{0} wish from the phone
+{0} Wünsche vom Handy	{0} wishes from the phone
+{0} neuer Wunsch vom Handy.	{0} new wish from the phone.
+{0} neue Wünsche vom Handy.	{0} new wishes from the phone.
+0 Wünsche vom Handy	0 wishes from the phone
+Per Telegram geschickte Wünsche übernehmen oder verwerfen	Take over or discard wishes sent via Telegram
+Ansehen	View
+Wünsche per Telegram	Wishes via Telegram
+Telegram	Telegram

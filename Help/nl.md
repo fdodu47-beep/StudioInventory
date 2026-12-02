@@ -101,6 +101,16 @@ De app houdt de prijzen van je wensen in de gaten en meldt zich als er iets vera
 - **Weggefilterd** worden zoekertjes, defecte apparaten en knutselwaar (op woorden in de titel) en accessoires en lokaanbiedingen via de prijsgrens: advertenties onder 30 % van de streefprijs (instelbaar). Een ‘Hydrasynth met Decksaver’ blijft dus staan.
 - **Instellingen → Prijsalarm:** automatische controle, Kleinanzeigen en winkelzoekfunctie aan/uit, grens voor accessoires, ‘Prijzen nu controleren’ en het logboek van de opvragingen (online.log).
 
+### Wensen van de telefoon (Telegram) {#telegram}
+
+Onderweg iets gezien? Stuur het naar je eigen Telegram-bot – de app haalt het op.
+
+- **Instellen (eenmalig):** open in Telegram @BotFather, stuur /newbot, kies een naam en kopieer de toegangssleutel (token). Plak hem onder Instellingen → Wensen via Telegram en klik op ‘Opslaan en controleren’; dan ‘Verbinden’ en je bot /start sturen. De sleutel wordt versleuteld alleen op deze computer opgeslagen – op de tweede computer opnieuw invoeren.
+- **Sturen:** een winkellink (bijv. via ‘Delen’ in de Thomann-app) of een apparaatnaam, eventueel met streefprijs: ‘Moog Labyrinth tot 650 €’. Een getal met € of EUR, of na ‘tot’, ‘max.’ of ‘bis’, geldt als prijs – modelnummers zoals ‘Behringer 2600’ blijven deel van de naam. /hilfe toont een korte uitleg.
+- **Ophalen:** bij het starten en daarna elke 15 minuten zolang de app draait (uit te schakelen), of met ‘Nu ophalen’. De bot antwoordt met ‘📥 In de inbox van de verlanglijst: …’.
+- **Overnemen:** op de verlanglijst verschijnt ‘x wensen van de telefoon’, in het overzicht een melding. ‘Overnemen’ opent ‘Nieuwe wens’ met naam, streefprijs en – bij een winkellink – de gegevens van de productpagina; ‘Verwerpen’ verwijdert de regel. Daarna geldt automatisch het prijsalarm.
+- Alleen berichten uit de verbonden chat worden aangenomen. Telegram bewaart ongelezen berichten ongeveer 24 uur – was de app langer uit, dan gaan oudere berichten verloren.
+
 ## Verkoop {#sale}
 
 Apparaten met de status „te koop”.
@@ -184,6 +194,7 @@ Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals
 - **Gegevens en back-up:** gegevensmap kiezen, back-ups bekijken en terugzetten, het aantal te bewaren back-ups instellen, ‘Gegevenskwaliteit controleren …’.
 - **Tweede back-updoel:** extra kopie op een externe schijf (zie ‘Gegevens, synchronisatie en back-up’).
 - **Prijsalarm:** automatische controle, bronnen en grens voor accessoires (zie ‘Prijsalarm’ onder Verlanglijst).
+- **Wensen via Telegram:** je eigen bot verbinden (zie ‘Wensen van de telefoon’ onder Verlanglijst).
 - **WebView (telefoonweergave):** een webpagina van de inventaris voor je telefoon maken en kiezen wat erop staat (zie ‘WebView’).
 
 ## WebView (telefoonweergave) {#webview}

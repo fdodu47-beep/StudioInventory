@@ -56,7 +56,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
-- [x] Lent to: lend and take back with date, return-by date and return note, history per device, marking in catalog and overview; delete wishes directly (1.36.0)
+- [x] Lent to: lend and take back with date, return-by date and return note, history per device, marking in catalog and overview; wishes from the phone via Telegram; delete wishes directly (1.36.0)
 - [x] Wishlist with price alert: shop links, search in the favourite shops and Kleinanzeigen; alert below the target price, on price drops and new ads; "Offers" window, price history; WebView output folder changeable (1.35.0)
 - [x] WebView: read-only phone view as a static web page in the "WebView" folder, sections and details selectable in the settings, update on exit, works offline (1.34.0)
 - [x] Cable inventory: stock as quantities per type, socket per connection, comparison with the studio plan ("What do I need?"), missing cables onto the wishlist, power cable per device (1.33.0)

@@ -101,6 +101,16 @@ L'application surveille les prix de tes envies et te prévient quand quelque cho
 - **Écartées :** les recherches, les appareils défectueux et pour bricoleurs (d'après les mots du titre), ainsi que les accessoires et offres d'appel via le seuil de prix : annonces sous 30 % du prix cible (réglable). Un « Hydrasynth avec Decksaver » reste donc dans la liste.
 - **Paramètres → Alerte de prix :** vérification automatique, Kleinanzeigen et recherche en boutique activées/désactivées, seuil pour les accessoires, « Vérifier les prix maintenant » et journal des requêtes (online.log).
 
+### Envies depuis le téléphone (Telegram) {#telegram}
+
+Tu as repéré quelque chose en déplacement ? Envoie-le à ton propre bot Telegram – l'application le récupère.
+
+- **Configuration (une fois) :** dans Telegram, ouvre @BotFather, envoie /newbot, choisis un nom et copie la clé d'accès (token). Colle-la dans Paramètres → Envies par Telegram et clique sur « Enregistrer et vérifier » ; puis « Connecter » et envoie /start à ton bot. La clé est enregistrée chiffrée uniquement sur cet ordinateur – à saisir à nouveau sur le deuxième ordinateur.
+- **Envoyer :** un lien de boutique (p. ex. via « Partager » dans l'application Thomann) ou un nom d'appareil, avec prix cible si tu veux : « Moog Labyrinth jusqu'à 650 € ». Un nombre avec € ou EUR, ou après « jusqu'à », « max. » ou « bis », compte comme prix – les numéros de modèle comme « Behringer 2600 » restent dans le nom. /hilfe affiche un petit guide.
+- **Récupérer :** au démarrage puis toutes les 15 minutes tant que l'application tourne (désactivable), ou avec « Récupérer maintenant ». Le bot répond « 📥 Dans la boîte d'entrée de la liste d'envies : … ».
+- **Reprendre :** la liste d'envies affiche « x envies depuis le téléphone », l'aperçu une indication. « Reprendre » ouvre « Nouvelle envie » avec nom, prix cible et – pour un lien de boutique – les données de la page produit ; « Ignorer » supprime l'entrée. Ensuite, l'alerte de prix s'applique automatiquement.
+- Seuls les messages du chat connecté sont acceptés. Telegram conserve les messages non lus environ 24 heures – si l'application est restée fermée plus longtemps, les messages plus anciens sont perdus.
+
 ## Vente {#sale}
 
 Les appareils avec le statut « à vendre ».
@@ -184,6 +194,7 @@ Les fichiers se trouvent dans des dossiers à côté du dossier de données : **
 - **Données et sauvegarde :** choisir le dossier de données, afficher et restaurer les sauvegardes, définir le nombre de sauvegardes conservées, « Vérifier la qualité des données … ».
 - **Deuxième destination de sauvegarde :** copie supplémentaire sur un disque externe (voir « Données, synchronisation et sauvegarde »).
 - **Alerte de prix :** vérification automatique, sources et seuil pour les accessoires (voir « Alerte de prix » sous Liste d'envies).
+- **Envies par Telegram :** connecter ton propre bot (voir « Envies depuis le téléphone » sous Liste d'envies).
 - **WebView (vue mobile) :** créer une page web de l'inventaire pour le téléphone et choisir ce qu'elle affiche (voir « WebView »).
 
 ## WebView (vue mobile) {#webview}

@@ -14,6 +14,12 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
     Befehl „Verliehene Geräte“ in der Suche (Strg+K).
   - Wird der Status von Hand von „Verliehen“ weggeändert, gilt der Verleih als zurückgegeben.
   - **WebView:** neue Angabe „Verleih (an wen, seit wann)“, anfangs aus.
+- **Wünsche per Telegram:** Unterwegs einen Shop-Link oder Gerätenamen (gern mit Zielpreis, z. B. „Moog Labyrinth bis
+  650 €“) an den eigenen Telegram-Bot schicken. Die App holt die Nachrichten beim Start und alle 15 Minuten ab (ohne
+  eigenen Server), der Bot bestätigt den Eingang. Auf der Wishlist erscheint „x Wünsche vom Handy“ (auch als Hinweis in der
+  Übersicht); „Übernehmen“ öffnet „Neuer Wunsch“ mit Name, Zielpreis und den Daten der Produktseite, „Verwerfen“ löscht.
+  Einrichtung unter Einstellungen → Wünsche per Telegram; der Zugangsschlüssel des Bots wird verschlüsselt pro Rechner
+  gespeichert, angenommen werden nur Nachrichten aus dem verbundenen Chat.
 - **Wishlist:** Wünsche lassen sich direkt löschen (Papierkorb am Wunsch, mit Rückfrage und Sicherung „vor-loeschen“);
   gefundene Angebote und Preisverlauf werden mit entfernt.
 - **Wishlist-Darstellung:** Die Knöpfe stehen jetzt in einer eigenen Zeile unter Name und Preis; lange Bezeichnungen,

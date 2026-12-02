@@ -2010,3 +2010,46 @@ Verliehene Geräte	Verliehene Geräte
 Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)
 Gitarre	Gitarre
+# --- Wünsche per Telegram (1.36.0)
+Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.
+Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.	Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.
+Im Eingang der Wishlist: {0}	Im Eingang der Wishlist: {0}
+Zielpreis {0}	Zielpreis {0}
+Wünsche vom Handy	Wünsche vom Handy
+Jetzt abholen	Jetzt abholen
+Keine neuen Wünsche. Schick deinem Telegram-Bot einen Shop-Link oder einen Gerätenamen, z. B. „Moog Labyrinth bis 650 €“.	Keine neuen Wünsche. Schick deinem Telegram-Bot einen Shop-Link oder einen Gerätenamen, z. B. „Moog Labyrinth bis 650 €“.
+Verwerfen	Verwerfen
+Unterwegs einen Shop-Link oder Gerätenamen an deinen eigenen Telegram-Bot schicken – z. B. „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab; sie erscheinen auf der Wishlist unter „Wünsche vom Handy“.	Unterwegs einen Shop-Link oder Gerätenamen an deinen eigenen Telegram-Bot schicken – z. B. „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab; sie erscheinen auf der Wishlist unter „Wünsche vom Handy“.
+Einrichten: 1. In Telegram @BotFather öffnen, /newbot schicken, Namen vergeben und den Zugangsschlüssel (Token) kopieren. 2. Hier einfügen und speichern. 3. „Verbinden“ klicken und deinem Bot /start schicken.	Einrichten: 1. In Telegram @BotFather öffnen, /newbot schicken, Namen vergeben und den Zugangsschlüssel (Token) kopieren. 2. Hier einfügen und speichern. 3. „Verbinden“ klicken und deinem Bot /start schicken.
+Zugangsschlüssel des Bots	Zugangsschlüssel des Bots
+Speichern und prüfen	Speichern und prüfen
+Gespeichert ({0}) – verschlüsselt nur auf diesem Rechner; auf dem zweiten Rechner noch einmal eintragen.	Gespeichert ({0}) – verschlüsselt nur auf diesem Rechner; auf dem zweiten Rechner noch einmal eintragen.
+Noch kein Zugangsschlüssel gespeichert.	Noch kein Zugangsschlüssel gespeichert.
+Verbunden mit {0}.	Verbunden mit {0}.
+deinem Telegram	deinem Telegram
+Zuletzt abgeholt: {0}	Zuletzt abgeholt: {0}
+Nicht verbunden.	Nicht verbunden.
+Beim Start und alle 15 Minuten abholen	Beim Start und alle 15 Minuten abholen
+Verbinden	Verbinden
+Neu verbinden	Neu verbinden
+Trennen	Trennen
+Angenommen werden nur Nachrichten aus dem verbundenen Chat. Telegram hält ungelesene Nachrichten etwa 24 Stunden bereit – war die App länger aus, gehen ältere Nachrichten verloren.	Angenommen werden nur Nachrichten aus dem verbundenen Chat. Telegram hält ungelesene Nachrichten etwa 24 Stunden bereit – war die App länger aus, gehen ältere Nachrichten verloren.
+Bitte den Zugangsschlüssel aus @BotFather einfügen.	Bitte den Zugangsschlüssel aus @BotFather einfügen.
+Bot {0} gefunden.	Bot {0} gefunden.
+Der Zugangsschlüssel wurde nicht angenommen:	Der Zugangsschlüssel wurde nicht angenommen:
+Schick jetzt deinem Bot {0} in Telegram die Nachricht /start … (wartet bis zu 2 Minuten)	Schick jetzt deinem Bot {0} in Telegram die Nachricht /start … (wartet bis zu 2 Minuten)
+Telegram verbunden.	Telegram verbunden.
+Keine /start-Nachricht angekommen – bitte noch einmal versuchen.	Keine /start-Nachricht angekommen – bitte noch einmal versuchen.
+{0} neuer Wunsch vom Handy – siehe Wishlist.	{0} neuer Wunsch vom Handy – siehe Wishlist.
+{0} neue Wünsche vom Handy – siehe Wishlist.	{0} neue Wünsche vom Handy – siehe Wishlist.
+{0} Wunsch vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.	{0} Wunsch vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.
+{0} Wünsche vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.	{0} Wünsche vom Handy – übernehmen öffnet „Neuer Wunsch“ mit den Angaben aus der Nachricht.
+{0} Wunsch vom Handy	{0} Wunsch vom Handy
+{0} Wünsche vom Handy	{0} Wünsche vom Handy
+{0} neuer Wunsch vom Handy.	{0} neuer Wunsch vom Handy.
+{0} neue Wünsche vom Handy.	{0} neue Wünsche vom Handy.
+0 Wünsche vom Handy	0 Wünsche vom Handy
+Per Telegram geschickte Wünsche übernehmen oder verwerfen	Per Telegram geschickte Wünsche übernehmen oder verwerfen
+Ansehen	Ansehen
+Wünsche per Telegram	Wünsche per Telegram
+Telegram	Telegram

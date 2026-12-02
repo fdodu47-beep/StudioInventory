@@ -57,7 +57,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
-- [x] Verliehen an: Verleihen und Zurücknehmen mit Datum, Rückgabe bis und Rückgabe-Vermerk, Verlauf je Gerät, Kennzeichnung in Katalog und Übersicht; Wünsche direkt löschen (1.36.0)
+- [x] Verliehen an: Verleihen und Zurücknehmen mit Datum, Rückgabe bis und Rückgabe-Vermerk, Verlauf je Gerät, Kennzeichnung in Katalog und Übersicht; Wünsche per Telegram vom Handy; Wünsche direkt löschen (1.36.0)
 - [x] Wishlist mit Preisalarm: Shop-Links, Suche in den Favoriten-Shops und Kleinanzeigen; Alarm unter Zielpreis, bei Preissenkung und neuen Anzeigen; Fenster „Angebote“, Preisverlauf; WebView-Ausgabeordner änderbar (1.35.0)
 - [x] WebView: nur lesende Handy-Ansicht als statische Webseite im Ordner „WebView“, Bereiche und Angaben in den Einstellungen wählbar, Aktualisierung beim Beenden, offline-fähig (1.34.0)
 - [x] Kabel-Inventar: Bestand als Mengen je Typ, Buchse je Anschluss, Abgleich mit dem Studio-Plan („Was brauche ich?“), fehlende Kabel auf die Wishlist, Netzkabel je Gerät (1.33.0)

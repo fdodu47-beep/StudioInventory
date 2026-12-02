@@ -101,6 +101,16 @@ The app watches the prices of your wishes and tells you when something happens.
 - **Filtered out** are wanted ads, defective devices and items for tinkerers (by words in the title), plus accessories and bait offers via the price limit: ads below 30 % of the target price (adjustable). A "Hydrasynth with Decksaver" therefore stays in.
 - **Settings → Price alert:** automatic check, Kleinanzeigen and shop search on/off, limit for accessories, "Check prices now" and the log of the requests (online.log).
 
+### Wishes from the phone (Telegram) {#telegram}
+
+Spotted something on the go? Send it to your own Telegram bot – the app picks it up.
+
+- **Setup (once):** in Telegram open @BotFather, send /newbot, choose a name and copy the access key (token). Paste it under Settings → Wishes via Telegram and click "Save and check"; then "Connect" and send /start to your bot. The key is stored encrypted on this computer only – enter it again on the second computer.
+- **Send:** a shop link (e.g. via "Share" in the Thomann app) or a device name, optionally with a target price: "Moog Labyrinth up to 650 €". A number with € or EUR, or after "up to", "max." or "bis", counts as the price – model numbers like "Behringer 2600" stay part of the name. /hilfe shows a short guide.
+- **Fetch:** at start-up and then every 15 minutes while the app is running (can be switched off), or with "Fetch now". The bot replies with "📥 In the wishlist inbox: …".
+- **Take over:** the wishlist shows "x wishes from the phone", the overview a notice. "Take over" opens "New wish" with name, target price and – for a shop link – the data from the product page; "Discard" deletes the entry. Afterwards the price alert applies to the wish automatically.
+- Only messages from the connected chat are accepted. Telegram keeps unread messages for about 24 hours – if the app was off longer, older messages are lost.
+
 ## Sales {#sale}
 
 Devices with the status "for sale".
@@ -184,6 +194,7 @@ Files are kept in folders next to the data folder: **Rechnungen (invoices), Manu
 - **Data & backup:** choose the data folder, view and restore backups, set the number of backups to keep, "Check data quality …".
 - **Second backup target:** an additional copy on an external drive (see "Data, synchronisation & backup").
 - **Price alert:** automatic check, sources and accessory limit (see "Price alert" under Wishlist).
+- **Wishes via Telegram:** connect your own bot (see "Wishes from the phone" under Wishlist).
 - **WebView (phone view):** create a web page of the inventory for your phone and choose what it shows (see "WebView").
 
 ## WebView (phone view) {#webview}
