@@ -1931,3 +1931,43 @@ Angebote	Aanbiedingen
 Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf	Gevonden aanbiedingen in de winkels en op Kleinanzeigen, zoekterm en prijsverloop
 Angebote ansehen	Aanbiedingen bekijken
 Preisalarm (Wishlist)	Prijsalarm (verlanglijst)
+# --- Verleih, Wunsch löschen (1.36.0)
+An wen	Aan wie
+Kontakt (Telefon, E-Mail – optional)	Contact (telefoon, e-mail – optioneel)
+Verliehen am	Uitgeleend op
+Rückgabe bis (optional)	Terug uiterlijk (optioneel)
+Notiz (z. B. Zubehör, Zustand)	Notitie (bijv. accessoires, staat)
+Zurückgegeben am	Teruggegeven op
+Rückgabe-Vermerk	Retouropmerking
+Bitte angeben, an wen das Gerät verliehen ist.	Geef aan aan wie het apparaat is uitgeleend.
+Bitte ein gültiges Datum für „Verliehen am“ angeben.	Geef een geldige datum op voor ‘Uitgeleend op’.
+Bitte ein gültiges Datum für „Rückgabe bis“ angeben.	Geef een geldige datum op voor ‘Terug uiterlijk’.
+Bitte ein gültiges Rückgabedatum angeben.	Geef een geldige retourdatum op.
+„{0}“ verleihen	‘{0}’ uitlenen
+Verleih bearbeiten	Uitlening bewerken
+„{0}“ ist an {1} verliehen.	‘{0}’ is uitgeleend aan {1}.
+Verleih	Uitlening
+Verliehen an {0} seit {1}.	Uitgeleend aan {0} sinds {1}.
+Rückgabe-Vermerk (optional, z. B. „alles in Ordnung“ oder „Kratzer am Gehäuse“)	Retouropmerking (optioneel, bijv. ‘alles in orde’ of ‘kras op de behuizing’)
+„{0}“ zurückgenommen	‘{0}’ teruggenomen
+Rückgabe von „{0}“ vermerkt.	Teruggave van ‘{0}’ vastgelegd.
+Zurücknehmen	Terugnemen
+Verleihen	Uitlenen
+Verliehen an {0}	Uitgeleend aan {0}
+Verliehen (ohne Angaben)	Uitgeleend (zonder gegevens)
+seit {0}	sinds {0}
+an {0}	aan {0}
+Rückgabe überfällig ({0})	Teruggave te laat ({0})
+zurück bis {0}	terug uiterlijk {0}
+Zurückgenommen …	Teruggenomen …
+Verlauf	Geschiedenis
+„{0}“ wieder auf „Im Inventar“ setzen?	‘{0}’ terugzetten op ‘In inventaris’?
+{0} Gerät verliehen	{0} apparaat uitgeleend
+{0} Geräte verliehen	{0} apparaten uitgeleend
+überfällig	te laat
+Wunsch „{0}“ wirklich löschen? Bilder, Notizen und gefundene Angebote werden entfernt.	Wens ‘{0}’ echt verwijderen? Afbeeldingen, notities en gevonden aanbiedingen worden verwijderd.
+„{0}“ gelöscht	‘{0}’ verwijderd
+Verleih (an wen, seit wann)	Uitlening (aan wie, sinds wanneer)
+Verliehene Geräte	Uitgeleende apparaten
+Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Vastleggen aan wie het apparaat is uitgeleend – met datum en terugbrengdatum
+Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Wens verwijderen (met afbeeldingen, notities en gevonden aanbiedingen)

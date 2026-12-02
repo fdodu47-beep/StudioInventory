@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 02.12.2026 · Version 1.35.1 · English version: `FEATURES.en.md`
+Stand: 02.12.2026 · Version 1.36.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -9,19 +9,20 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 
 | Funktion | Kurzbeschreibung |
 |---|---|
-| **Übersicht** | Startseite mit zuletzt bearbeiteten Geräten, Wishlist-Highlights, Eurorack-Überblick und Datenstatus. Schmale Hinweisleisten für neue Rechnungen, neue Dateien, fällige Wartung und Abo-Verlängerungen. |
+| **Übersicht** | Startseite mit zuletzt bearbeiteten Geräten, Wishlist-Highlights, Eurorack-Überblick und Datenstatus. Schmale Hinweisleisten für neue Rechnungen, neue Dateien, fällige Wartung, Abo-Verlängerungen, verliehene Geräte und Preisalarm. |
 | **Gerätekatalog** | Alle Geräte mit Suche, Filter (Kategorie, Status), Sortierung (auch per Spaltenkopf), Favoriten; Listenansicht (Standard) oder Kacheln; Mehrfachauswahl mit Sammelaktionen (Status, Kategorie, Favorit, PDF, Löschen); Enter/F2/Entf. |
 | **Gerätedetails** | Bilder (Import, Ziehen aus dem Browser, Strg+V), Notizen mit Formatierung, technische Daten, Kauf & Garantie, Dokumente, Firmware mit Dateien, Software & Treiber, Sounds & Presets, Links, Wartung. Zurück-Link führt zur Herkunftsseite. |
 | **Neues Gerät aus einem Shop** | Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto aus der Produktseite eines eingetragenen Shops (Thomann, Music Store, eigene) übernehmen; ein kopierter Link wird automatisch erkannt, Favoriten-Shops bieten „Bei … suchen“. |
 | **Shops** | Shop-Liste in den Einstellungen (vorbelegt u. a. Thomann, Music Store, Just Music, Kirstein, Session, Musik Produktiv, Schneidersladen, Bax-Shop, Gear4music) mit Favoriten und Abruf-Test; Shops mit Bot-Schutz werden über die Edge-Engine (WebView2) gelesen; Preisvergleich in den Favoriten-Shops aus der Wishlist. |
 | **Bildergalerie** | Alle Gerätebilder als Kacheln mit Suche und Filtern; Klick öffnet das Gerät. |
 | **Seriennummer, Kauf & Garantie** | Seriennummer, Kaufdatum, Händler, Preis, Garantie (aus Kaufdatum berechenbar) und Kaufbelege je Gerät. |
-| **Wishlist** | Wunschgeräte mit Zielpreis und Händler-Link; mit einem Klick als gekauft ins Inventar übernehmen. |
+| **Wishlist** | Wunschgeräte mit Zielpreis und Händler-Link; mit einem Klick als gekauft ins Inventar übernehmen oder direkt löschen. |
 | **Preisalarm** | Prüft je Wunsch die Shop-Links, sucht in den Favoriten-Shops und liest kleinanzeigen.de (deutschlandweit); Alarm bei Preis unter Zielpreis, Preissenkung und neuen Anzeigen; günstigster Preis an jedem Wunsch, Fenster „Angebote“ mit Ausblenden, eigenem Suchbegriff und Preisverlauf; Hinweis in der Übersicht; Prüfung beim Start (1× täglich) oder per Knopf. |
 | **Eurorack** | Gehäuse in echter Breite (z. B. 2 × 140 HP), Module per Drag & Drop verschieben – auch zwischen Gehäusen und in das virtuelle Rack „Nicht eingebaut“. |
 | **Studio-Plan** | Verkabelung von Anschluss zu Anschluss: jedes Gerät hat eigene Audio-Ein-/Ausgänge, MIDI Out/Thru/In und USB, im Geräte-Editor angelegt und verbunden; pro Gerät ein-/ausblendbar (Eurorack-Module standardmäßig aus). Patchbay (Punkte mit oben Eingang, unten Ausgang, Frontansicht in zwei Reihen), Mischpult, Audio-Interface, MIDI-Router und USB-Hub mit nummerierten Anschlüssen; durchgehender Signalweg (z. B. Out 1 → PX3000 Punkt 1 → RX1202FX K1), „Wo hängt …?“, MIDI-Kanäle; alles als PDF. |
 | **Racks & Strom** | 19"-Racks mit Höheneinheiten und Steckdosenleisten (Position frei wählbar, belegte HE gesperrt); Geräte und Leisten per Klick in HE einsetzen und an Steckdosen hängen oder im Geräte-Editor zuordnen; Rack-Übersicht, offene Punkte und PDF. |
 | **Kabel** | Kabelbestand als Mengen je Typ (Stecker, Länge, Anzahl, Farbe, Lagerort); Abgleich mit dem Studio-Plan über die Buchsen der Anschlüsse: verwendet, frei, fehlt; fehlende Kabel per Klick auf die Wishlist; Kabeltyp je Verbindung fest zuweisbar; Netzkabel je Gerät; PDF. |
+| **Verliehen an** | Verleihen mit Person, Kontakt, Datum, Rückgabe bis und Notiz; Zurücknehmen mit Rückgabe-Vermerk und Wiederherstellung des Status; Verlauf je Gerät; „Verliehen an …“ im Katalog (überfällig in Rot), Hinweis in der Übersicht. |
 | **Wartung & Pflege** | Einträge wie Saitenwechsel, Setup oder Reinigung mit Kosten; Erinnerungen in Monaten pro Gerät, allgemeine Saitenwechsel-Erinnerung; Übersicht „Fällige Wartung“. |
 | **Verkaufsliste** | Geräte zum Verkauf mit Preisvorschlag (Reverb-Median), Anzeigentext für Kleinanzeigen (optional per KI formuliert), Verkauf mit Erlös und Datum, Historie. |
 

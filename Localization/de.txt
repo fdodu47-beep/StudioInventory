@@ -1969,3 +1969,43 @@ Angebote	Angebote
 Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf	Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf
 Angebote ansehen	Angebote ansehen
 Preisalarm (Wishlist)	Preisalarm (Wishlist)
+# --- Verleih, Wunsch löschen (1.36.0)
+An wen	An wen
+Kontakt (Telefon, E-Mail – optional)	Kontakt (Telefon, E-Mail – optional)
+Verliehen am	Verliehen am
+Rückgabe bis (optional)	Rückgabe bis (optional)
+Notiz (z. B. Zubehör, Zustand)	Notiz (z. B. Zubehör, Zustand)
+Zurückgegeben am	Zurückgegeben am
+Rückgabe-Vermerk	Rückgabe-Vermerk
+Bitte angeben, an wen das Gerät verliehen ist.	Bitte angeben, an wen das Gerät verliehen ist.
+Bitte ein gültiges Datum für „Verliehen am“ angeben.	Bitte ein gültiges Datum für „Verliehen am“ angeben.
+Bitte ein gültiges Datum für „Rückgabe bis“ angeben.	Bitte ein gültiges Datum für „Rückgabe bis“ angeben.
+Bitte ein gültiges Rückgabedatum angeben.	Bitte ein gültiges Rückgabedatum angeben.
+„{0}“ verleihen	„{0}“ verleihen
+Verleih bearbeiten	Verleih bearbeiten
+„{0}“ ist an {1} verliehen.	„{0}“ ist an {1} verliehen.
+Verleih	Verleih
+Verliehen an {0} seit {1}.	Verliehen an {0} seit {1}.
+Rückgabe-Vermerk (optional, z. B. „alles in Ordnung“ oder „Kratzer am Gehäuse“)	Rückgabe-Vermerk (optional, z. B. „alles in Ordnung“ oder „Kratzer am Gehäuse“)
+„{0}“ zurückgenommen	„{0}“ zurückgenommen
+Rückgabe von „{0}“ vermerkt.	Rückgabe von „{0}“ vermerkt.
+Zurücknehmen	Zurücknehmen
+Verleihen	Verleihen
+Verliehen an {0}	Verliehen an {0}
+Verliehen (ohne Angaben)	Verliehen (ohne Angaben)
+seit {0}	seit {0}
+an {0}	an {0}
+Rückgabe überfällig ({0})	Rückgabe überfällig ({0})
+zurück bis {0}	zurück bis {0}
+Zurückgenommen …	Zurückgenommen …
+Verlauf	Verlauf
+„{0}“ wieder auf „Im Inventar“ setzen?	„{0}“ wieder auf „Im Inventar“ setzen?
+{0} Gerät verliehen	{0} Gerät verliehen
+{0} Geräte verliehen	{0} Geräte verliehen
+überfällig	überfällig
+Wunsch „{0}“ wirklich löschen? Bilder, Notizen und gefundene Angebote werden entfernt.	Wunsch „{0}“ wirklich löschen? Bilder, Notizen und gefundene Angebote werden entfernt.
+„{0}“ gelöscht	„{0}“ gelöscht
+Verleih (an wen, seit wann)	Verleih (an wen, seit wann)
+Verliehene Geräte	Verliehene Geräte
+Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis
+Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)

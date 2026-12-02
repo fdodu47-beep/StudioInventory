@@ -69,6 +69,17 @@ Trouve la page produit, les manuels PDF, les téléchargements de logiciels et d
 
 Entrées comme changement de cordes, réglage ou nettoyage avec date et coût. Avec un rappel (en mois), l'appareil apparaît à temps sous « Entretien à faire » dans la vue d'ensemble.
 
+### Prêts {#loans}
+
+Qui a quel appareil et depuis quand ?
+
+- **Prêter** (bouton dans les détails de l'appareil) : à qui (les noms connus sont proposés), contact facultatif, date, **retour avant le** et une note (p. ex. accessoires). L'appareil prend le statut « Prêté ».
+- **Marquage :** le catalogue indique « Prêté à … », les retours en retard sont en rouge. La recherche du catalogue trouve aussi le nom. Dans l'aperçu, une indication liste tous les appareils prêtés (en retard d'abord) ; « Appareils prêtés » ouvre le catalogue avec ce filtre, tout comme la commande de la recherche (Ctrl+K).
+- **Reprendre :** date et **note de retour** (p. ex. « tout va bien » ou « rayure sur le boîtier ») ; le statut d'avant le prêt est rétabli.
+- **Historique :** la carte « Prêt » des détails de l'appareil montre le prêt en cours et tous les précédents avec leur note ; chaque entrée est modifiable.
+- Si le statut passe de « Prêté » à un autre dans l'éditeur ou via la sélection multiple, le prêt est considéré comme rendu.
+- Dans la WebView, « Prêt (à qui, depuis quand) » peut être activé (désactivé au départ).
+
 ## Liste d'envies {#wishlist}
 
 Les appareils que tu as en vue – avec prix cible et lien vers le revendeur.
@@ -76,6 +87,7 @@ Les appareils que tu as en vue – avec prix cible et lien vers le revendeur.
 - **Nouvelle envie** fonctionne comme « Nouvel appareil », y compris la reprise depuis un lien de boutique.
 - **Boutique, Kleinanzeigen, Comparer les prix :** ouvre la page produit, la recherche sur kleinanzeigen.de ou la recherche dans tes boutiques favorites.
 - **Acheté** transfère l'envie dans l'inventaire en un clic.
+- **Supprimer** (corbeille de l'envie) supprime une envie après confirmation, avec images, notes et offres trouvées ; la sauvegarde « vor-loeschen » est créée auparavant.
 
 ### Alerte de prix {#pricealert}
 

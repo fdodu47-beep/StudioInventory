@@ -25,6 +25,7 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 | **Geräte** | Katalog mit Suche, Kategorie-/Statusfilter, Sortierung, Kachel- und Listenansicht, Favoriten, Detailpanel |
 | **Gerätedetail** | Bildergalerie (Drag & Drop), formatierte Notizen (Auto-Speichern), technische Daten, Dokumente, Firmware-Stände, Links, PDF-Datenblatt |
 | **Wishlist** | Wünsche mit Zielpreis, Shop-Link, Gesamtsumme, „Gekauft“ übernimmt ins Inventar (neue Inventar-ID) |
+| **Verliehen an** | Wer hat was seit wann, Rückgabe bis, Rückgabe-Vermerk, Verlauf, Hinweis in der Übersicht |
 | **Preisalarm** | Shop-Preise und Kleinanzeigen je Wunsch, Alarm unter Zielpreis, bei Preissenkung und neuen Anzeigen |
 | **Eurorack** | Module nach Gehäuse gruppiert, Rack-Ansicht nach HP-Breite, Summen |
 | **Dokumente · Firmware** | Alle Handbücher/Belege und Firmware-Stände geräteübergreifend, durchsuchbar |

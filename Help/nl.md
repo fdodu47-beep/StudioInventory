@@ -69,6 +69,17 @@ Vindt de productpagina, handleidingen als pdf, downloads van software en firmwar
 
 Items zoals snaren vervangen, afstellen of schoonmaken met datum en kosten. Met een herinnering (in maanden) verschijnt het apparaat op tijd onder „Onderhoud nodig” in het overzicht.
 
+### Uitlenen {#loans}
+
+Wie heeft welk apparaat en sinds wanneer?
+
+- **Uitlenen** (knop in de apparaatdetails): aan wie (bekende namen worden voorgesteld), optioneel contact, datum, **terug uiterlijk** en een notitie (bijv. accessoires). Het apparaat krijgt de status ‘Uitgeleend’.
+- **Markering:** in de apparaatcatalogus staat ‘Uitgeleend aan …’, te late teruggaven zijn rood. De zoekfunctie van de catalogus vindt ook de naam. In het overzicht toont een melding alle uitgeleende apparaten (te late eerst); ‘Uitgeleende apparaten’ opent de catalogus met dit filter, net als de opdracht in de zoekfunctie (Ctrl+K).
+- **Terugnemen:** datum en **retouropmerking** (bijv. ‘alles in orde’ of ‘kras op de behuizing’); de status van vóór het uitlenen wordt hersteld.
+- **Geschiedenis:** de kaart ‘Uitlening’ in de apparaatdetails toont de huidige uitlening en alle eerdere met opmerking; elke regel is te bewerken.
+- Wordt de status in de apparaateditor of via meervoudige selectie van ‘Uitgeleend’ gewijzigd, dan geldt de uitlening als teruggegeven.
+- In de WebView kan ‘Uitlening (aan wie, sinds wanneer)’ worden ingeschakeld (eerst uit).
+
 ## Verlanglijst {#wishlist}
 
 Apparaten die je op het oog hebt – met streefprijs en link naar de verkoper.
@@ -76,6 +87,7 @@ Apparaten die je op het oog hebt – met streefprijs en link naar de verkoper.
 - **Nieuwe wens** werkt zoals „Nieuw apparaat”, ook met overname uit een winkellink.
 - **Winkel, Kleinanzeigen, Prijsvergelijking:** opent de productpagina, de zoekfunctie op kleinanzeigen.de of de zoekfunctie in je favoriete winkels.
 - **Gekocht** zet de wens met één klik in de inventaris.
+- **Verwijderen** (prullenbak bij de wens) verwijdert na bevestiging een wens met afbeeldingen, notities en gevonden aanbiedingen; vooraf wordt de back-up ‘vor-loeschen’ gemaakt.
 
 ### Prijsalarm {#pricealert}
 

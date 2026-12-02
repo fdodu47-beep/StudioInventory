@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 02.12.2026 · version 1.35.1 · German version: `FEATURES.md`
+As of 02.12.2026 · version 1.36.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -9,19 +9,20 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 
 | Feature | Short description |
 |---|---|
-| **Overview** | Start page with recently edited devices, wishlist highlights, Eurorack overview and data status. Slim notice bars for new invoices, new files, maintenance due and subscription renewals. |
+| **Overview** | Start page with recently edited devices, wishlist highlights, Eurorack overview and data status. Slim notice bars for new invoices, new files, maintenance due, subscription renewals, lent devices and price alerts. |
 | **Device catalog** | All devices with search, filters (category, status), sorting (also by column header), favourites; list view (default) or tiles; multi-select with bulk actions (status, category, favourite, PDF, delete); Enter/F2/Del. |
 | **Device details** | Images (import, drag from the browser, Ctrl+V), formatted notes, specifications, purchase & warranty, documents, firmware with files, software & drivers, sounds & presets, links, maintenance. The back link returns to the page you came from. |
 | **New device from a shop** | Take over name, manufacturer, category, price, description, specifications and product photo from the product page of a registered shop (Thomann, Music Store, your own); a copied link is recognised automatically, favourite shops offer "Search at …". |
 | **Shops** | Shop list in the settings (pre-filled with Thomann, Music Store, Just Music, Kirstein, Session, Musik Produktiv, Schneidersladen, Bax-Shop, Gear4music and others) with favourites and a fetch test; shops with bot protection are read via the Edge engine (WebView2); price comparison in the favourite shops from the wishlist. |
 | **Image gallery** | All device images as tiles with search and filters; a click opens the device. |
 | **Serial number, purchase & warranty** | Serial number, purchase date, dealer, price, warranty (can be calculated from the purchase date) and receipts per device. |
-| **Wishlist** | Wanted devices with target price and dealer link; move to the inventory as bought with one click. |
+| **Wishlist** | Wanted devices with target price and dealer link; move to the inventory as bought with one click or delete directly. |
 | **Price alert** | Checks the shop links of every wish, searches the favourite shops and reads kleinanzeigen.de (all of Germany); alert for prices below the target price, price drops and new ads; cheapest price on every wish, "Offers" window with hiding, own search term and price history; notice in the overview; check at start-up (once a day) or by button. |
 | **Eurorack** | Cases at their real width (e.g. 2 × 140 HP); move modules by drag & drop – also between cases and into the virtual rack "Not installed". |
 | **Studio plan** | Wiring from connection to connection: every device has its own audio inputs/outputs, MIDI Out/Thru/In and USB, created and connected in the device editor; can be shown or hidden per device (Eurorack modules hidden by default). Patchbay (points with input at the top, output at the bottom, front view in two rows), mixer, audio interface, MIDI router and USB hub with numbered connections; complete signal path (e.g. Out 1 → PX3000 point 1 → RX1202FX K1), "Where is …?", MIDI channels; everything as PDF. |
 | **Racks & power** | 19" racks with rack units and power strips (position freely selectable, used units blocked); insert devices and strips into a U and plug them into sockets with a click, or assign them in the device editor; rack overview, open items and PDF. |
 | **Cables** | Cable stock as quantities per type (plugs, length, quantity, colour, storage place); comparison with the studio plan via the sockets of the connections: used, free, missing; missing cables onto the wishlist with a click; cable type assignable per connection; power cable per device; PDF. |
+| **Lent to** | Lend with person, contact, date, return-by date and note; take back with a return note and restored status; history per device; "Lent to …" in the catalog (overdue in red), notice in the overview. |
 | **Maintenance & care** | Entries such as string change, setup or cleaning with costs; reminders in months per device, general string change reminder; "Maintenance due" overview. |
 | **Sales list** | Devices for sale with price suggestion (Reverb median), ad text for Kleinanzeigen (optionally rephrased by AI), sale with revenue and date, history. |
 

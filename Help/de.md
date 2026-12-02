@@ -69,6 +69,17 @@ Findet Produktseite, Handbuch-PDFs, Software- und Firmware-Downloads sowie YouTu
 
 Einträge wie Saitenwechsel, Setup oder Reinigung mit Datum und Kosten. Mit einer Erinnerung (in Monaten) erscheint das Gerät rechtzeitig unter „Fällige Wartung“ in der Übersicht.
 
+### Verleih {#loans}
+
+Wer hat welches Gerät seit wann?
+
+- **Verleihen** (Knopf in den Gerätedetails): an wen (bekannte Namen stehen zur Auswahl), optional Kontakt, Datum, **Rückgabe bis** und eine Notiz (z. B. Zubehör). Das Gerät bekommt den Status „Verliehen“.
+- **Kennzeichnung:** Im Gerätekatalog steht „Verliehen an …“, überfällige Rückgaben sind rot. Die Suche im Katalog findet auch den Namen. In der Übersicht zeigt ein Hinweis alle verliehenen Geräte (überfällige zuerst); „Verliehene Geräte“ öffnet den Katalog mit diesem Filter, ebenso der Befehl in der Suche (Strg+K).
+- **Zurücknehmen:** Datum und **Rückgabe-Vermerk** (z. B. „alles in Ordnung“ oder „Kratzer am Gehäuse“); der Status von vor dem Verleih wird wiederhergestellt.
+- **Verlauf:** Die Karte „Verleih“ in den Gerätedetails zeigt den aktuellen Verleih und alle früheren mit Vermerk; jeder Eintrag lässt sich bearbeiten.
+- Wird der Status im Geräte-Editor oder per Mehrfachauswahl von „Verliehen“ weggeändert, gilt der Verleih als zurückgegeben.
+- In der WebView kann „Verleih (an wen, seit wann)“ eingeschaltet werden (anfangs aus).
+
 ## Wishlist {#wishlist}
 
 Geräte, die du im Blick hast – mit Zielpreis und Händler-Link.
@@ -76,6 +87,7 @@ Geräte, die du im Blick hast – mit Zielpreis und Händler-Link.
 - **Neuer Wunsch** funktioniert wie „Neues Gerät“, auch mit Übernahme aus einem Shop-Link.
 - **Shop, Kleinanzeigen, Preisvergleich:** öffnet die Produktseite, die Suche auf kleinanzeigen.de bzw. die Suche in deinen Favoriten-Shops.
 - **Gekauft** übernimmt den Wunsch mit einem Klick ins Inventar.
+- **Löschen** (Papierkorb am Wunsch) entfernt einen Wunsch nach Rückfrage samt Bildern, Notizen und gefundenen Angeboten; vorher wird die Sicherung „vor-loeschen“ angelegt.
 
 ### Preisalarm {#pricealert}
 

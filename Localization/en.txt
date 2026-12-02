@@ -1986,3 +1986,43 @@ Angebote	Offers
 Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf	Offers found in the shops and on Kleinanzeigen, search term and price history
 Angebote ansehen	View offers
 Preisalarm (Wishlist)	Price alert (wishlist)
+# --- Verleih, Wunsch löschen (1.36.0)
+An wen	To whom
+Kontakt (Telefon, E-Mail – optional)	Contact (phone, e-mail – optional)
+Verliehen am	Lent on
+Rückgabe bis (optional)	Return by (optional)
+Notiz (z. B. Zubehör, Zustand)	Note (e.g. accessories, condition)
+Zurückgegeben am	Returned on
+Rückgabe-Vermerk	Return note
+Bitte angeben, an wen das Gerät verliehen ist.	Please enter who the device is lent to.
+Bitte ein gültiges Datum für „Verliehen am“ angeben.	Please enter a valid date for "Lent on".
+Bitte ein gültiges Datum für „Rückgabe bis“ angeben.	Please enter a valid date for "Return by".
+Bitte ein gültiges Rückgabedatum angeben.	Please enter a valid return date.
+„{0}“ verleihen	Lend "{0}"
+Verleih bearbeiten	Edit loan
+„{0}“ ist an {1} verliehen.	"{0}" is lent to {1}.
+Verleih	Loan
+Verliehen an {0} seit {1}.	Lent to {0} since {1}.
+Rückgabe-Vermerk (optional, z. B. „alles in Ordnung“ oder „Kratzer am Gehäuse“)	Return note (optional, e.g. "all fine" or "scratch on the case")
+„{0}“ zurückgenommen	"{0}" returned
+Rückgabe von „{0}“ vermerkt.	Return of "{0}" recorded.
+Zurücknehmen	Take back
+Verleihen	Lend
+Verliehen an {0}	Lent to {0}
+Verliehen (ohne Angaben)	Lent (no details)
+seit {0}	since {0}
+an {0}	to {0}
+Rückgabe überfällig ({0})	Return overdue ({0})
+zurück bis {0}	due back {0}
+Zurückgenommen …	Returned …
+Verlauf	History
+„{0}“ wieder auf „Im Inventar“ setzen?	Set "{0}" back to "In inventory"?
+{0} Gerät verliehen	{0} device lent
+{0} Geräte verliehen	{0} devices lent
+überfällig	overdue
+Wunsch „{0}“ wirklich löschen? Bilder, Notizen und gefundene Angebote werden entfernt.	Really delete the wish "{0}"? Images, notes and offers found will be removed.
+„{0}“ gelöscht	"{0}" deleted
+Verleih (an wen, seit wann)	Loan (to whom, since when)
+Verliehene Geräte	Lent devices
+Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Record who the device is lent to – with date and return date
+Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Delete wish (with images, notes and offers found)

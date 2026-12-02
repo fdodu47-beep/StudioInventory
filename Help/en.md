@@ -69,6 +69,17 @@ Finds the product page, manual PDFs, software and firmware downloads and YouTube
 
 Entries such as string change, setup or cleaning with date and cost. With a reminder (in months), the device appears in time under "Maintenance due" on the overview.
 
+### Loans {#loans}
+
+Who has which device and since when?
+
+- **Lend** (button in the device details): to whom (known names are offered), optional contact, date, **return by** and a note (e.g. accessories). The device gets the status "Lent".
+- **Marking:** the device catalog shows "Lent to …", overdue returns are red. The catalog search also finds the name. In the overview a notice lists all lent devices (overdue first); "Lent devices" opens the catalog with this filter, as does the command in the search (Ctrl+K).
+- **Take back:** date and **return note** (e.g. "all fine" or "scratch on the case"); the status from before the loan is restored.
+- **History:** the "Loan" card in the device details shows the current loan and all earlier ones with their note; every entry can be edited.
+- If the status is changed away from "Lent" in the device editor or via multi-select, the loan counts as returned.
+- In the WebView, "Loan (to whom, since when)" can be switched on (off at first).
+
 ## Wishlist {#wishlist}
 
 Devices you have your eye on – with target price and dealer link.
@@ -76,6 +87,7 @@ Devices you have your eye on – with target price and dealer link.
 - **New wish** works like "New device", including taking over data from a shop link.
 - **Shop, Kleinanzeigen, Price comparison:** opens the product page, the search on kleinanzeigen.de or the search in your favourite shops.
 - **Bought** moves the wish into the inventory with one click.
+- **Delete** (bin icon on the wish) removes a wish after confirmation, including images, notes and offers found; the backup "vor-loeschen" is created beforehand.
 
 ### Price alert {#pricealert}
 

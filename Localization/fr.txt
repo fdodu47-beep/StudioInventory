@@ -1931,3 +1931,43 @@ Angebote	Offres
 Gefundene Angebote in den Shops und bei Kleinanzeigen, Suchbegriff und Preisverlauf	Offres trouvées dans les boutiques et sur Kleinanzeigen, terme de recherche et historique des prix
 Angebote ansehen	Voir les offres
 Preisalarm (Wishlist)	Alerte de prix (liste d'envies)
+# --- Verleih, Wunsch löschen (1.36.0)
+An wen	À qui
+Kontakt (Telefon, E-Mail – optional)	Contact (téléphone, e-mail – facultatif)
+Verliehen am	Prêté le
+Rückgabe bis (optional)	Retour avant le (facultatif)
+Notiz (z. B. Zubehör, Zustand)	Note (p. ex. accessoires, état)
+Zurückgegeben am	Rendu le
+Rückgabe-Vermerk	Note de retour
+Bitte angeben, an wen das Gerät verliehen ist.	Indique à qui l'appareil est prêté.
+Bitte ein gültiges Datum für „Verliehen am“ angeben.	Indique une date valide pour « Prêté le ».
+Bitte ein gültiges Datum für „Rückgabe bis“ angeben.	Indique une date valide pour « Retour avant le ».
+Bitte ein gültiges Rückgabedatum angeben.	Indique une date de retour valide.
+„{0}“ verleihen	Prêter « {0} »
+Verleih bearbeiten	Modifier le prêt
+„{0}“ ist an {1} verliehen.	« {0} » est prêté à {1}.
+Verleih	Prêt
+Verliehen an {0} seit {1}.	Prêté à {0} depuis le {1}.
+Rückgabe-Vermerk (optional, z. B. „alles in Ordnung“ oder „Kratzer am Gehäuse“)	Note de retour (facultatif, p. ex. « tout va bien » ou « rayure sur le boîtier »)
+„{0}“ zurückgenommen	« {0} » rendu
+Rückgabe von „{0}“ vermerkt.	Retour de « {0} » enregistré.
+Zurücknehmen	Reprendre
+Verleihen	Prêter
+Verliehen an {0}	Prêté à {0}
+Verliehen (ohne Angaben)	Prêté (sans détails)
+seit {0}	depuis le {0}
+an {0}	à {0}
+Rückgabe überfällig ({0})	Retour en retard ({0})
+zurück bis {0}	retour avant le {0}
+Zurückgenommen …	Rendu …
+Verlauf	Historique
+„{0}“ wieder auf „Im Inventar“ setzen?	Remettre « {0} » sur « En inventaire » ?
+{0} Gerät verliehen	{0} appareil prêté
+{0} Geräte verliehen	{0} appareils prêtés
+überfällig	en retard
+Wunsch „{0}“ wirklich löschen? Bilder, Notizen und gefundene Angebote werden entfernt.	Vraiment supprimer l'envie « {0} » ? Les images, notes et offres trouvées seront supprimées.
+„{0}“ gelöscht	« {0} » supprimé
+Verleih (an wen, seit wann)	Prêt (à qui, depuis quand)
+Verliehene Geräte	Appareils prêtés
+Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Noter à qui l'appareil est prêté – avec date et date de retour
+Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Supprimer l'envie (avec images, notes et offres trouvées)

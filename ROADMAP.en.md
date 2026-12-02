@@ -1,14 +1,11 @@
 # Roadmap – FU Studio Inventar
 
-As of 02.12.2026 · current version: 1.35.1 · German version: `ROADMAP.md`
+As of 02.12.2026 · current version: 1.36.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
 
 ## Priority 1 – next
-
-- [ ] **Lent to**
-  Who has what since when; marked in overview and catalog, return note.
 
 ## Priority 2 – everyday use & setup
 
@@ -59,6 +56,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
+- [x] Lent to: lend and take back with date, return-by date and return note, history per device, marking in catalog and overview; delete wishes directly (1.36.0)
 - [x] Wishlist with price alert: shop links, search in the favourite shops and Kleinanzeigen; alert below the target price, on price drops and new ads; "Offers" window, price history; WebView output folder changeable (1.35.0)
 - [x] WebView: read-only phone view as a static web page in the "WebView" folder, sections and details selectable in the settings, update on exit, works offline (1.34.0)
 - [x] Cable inventory: stock as quantities per type, socket per connection, comparison with the studio plan ("What do I need?"), missing cables onto the wishlist, power cable per device (1.33.0)

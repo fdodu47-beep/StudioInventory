@@ -2,6 +2,21 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.36.0 – 02.12.2026
+- **Verliehen an:**
+  - **Verleihen** in den Gerätedetails: an wen (bekannte Namen zur Auswahl), Kontakt, Datum, Rückgabe bis und Notiz;
+    das Gerät bekommt den Status „Verliehen“.
+  - **Zurücknehmen** mit Datum und Rückgabe-Vermerk (z. B. „Kratzer am Gehäuse“); der Status von vorher wird
+    wiederhergestellt.
+  - **Karte „Verleih“** in den Gerätedetails mit aktuellem Verleih und Verlauf, alle Einträge bearbeitbar.
+  - **Katalog:** Status „Verliehen an …“, überfällige Rückgabe in Rot; die Suche findet auch den Namen.
+  - **Übersicht:** Hinweis mit allen verliehenen Geräten (überfällige zuerst) und Sprung zum gefilterten Katalog;
+    Befehl „Verliehene Geräte“ in der Suche (Strg+K).
+  - Wird der Status von Hand von „Verliehen“ weggeändert, gilt der Verleih als zurückgegeben.
+  - **WebView:** neue Angabe „Verleih (an wen, seit wann)“, anfangs aus.
+- **Wishlist:** Wünsche lassen sich direkt löschen (Papierkorb am Wunsch, mit Rückfrage und Sicherung „vor-loeschen“);
+  gefundene Angebote und Preisverlauf werden mit entfernt.
+
 ## 1.35.1 – 02.12.2026
 - **Preisalarm – Kleinanzeigen:** Die Ergebnisseite von kleinanzeigen.de hat einen neuen Aufbau; die Anzeigen wurden
   deshalb nicht erkannt („0 Anzeigen“ im Protokoll). Gelesen werden jetzt der neue und der bisherige Aufbau: Titel,
