@@ -67,6 +67,7 @@ public partial class SettingsView : UserControl
         BuildPhonePanel();
         BuildPricePanel();
         BuildTelegramPanel();
+        BuildSectionLinks();
         _ready = true;
     }
 

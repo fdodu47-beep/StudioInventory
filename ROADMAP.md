@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 03.12.2026 · aktuelle Version: 1.38.0 · English version: `ROADMAP.en.md`
+Stand: 03.12.2026 · aktuelle Version: 1.38.1 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -19,8 +19,8 @@ Oberfläche nach den Gestaltungsregeln in `DESIGN.md` angleichen (Prüfung vom 0
 - [ ] **Paket B – Wishlist und Übersicht:** je Wunsch nur „Gekauft“ als Hauptknopf, Shop/Kleinanzeigen/Angebote/
   Preisvergleich unter „Recherche ▾“, Stift statt „Bearbeiten“; Hinweisknöpfe oben und in der Übersicht nicht mehr als
   Hauptknöpfe.
-- [ ] **Paket C – Einstellungen neu ordnen:** Gruppen (Aussehen, Online-Dienste, Daten & Sicherung, Dateien) und
-  Sprungleiste statt 16 Abschnitten untereinander.
+- [ ] **Paket C – Einstellungen neu ordnen:** Gruppen (Aussehen, Online-Dienste, Daten & Sicherung, Dateien);
+  die Sprungleiste gibt es seit 1.38.1.
 - [ ] **Paket D – Rückgängig statt Rückfrage:** umkehrbare Aktionen (Bild/Dokument entfernen, Stecker ziehen, aus dem
   Rack nehmen, Shop entfernen …) sofort ausführen, Kurzmeldung mit „Rückgängig“.
 - [ ] **Paket E – Schriftstufen:** feste Stufen 12/13/14/16/20/28, nichts Lesbares unter 12 (v. a. Studio-Plan und Racks).

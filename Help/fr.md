@@ -199,6 +199,8 @@ Les fichiers se trouvent dans des dossiers à côté du dossier de données : **
 
 ## Paramètres {#settings}
 
+En haut se trouvent des liens vers toutes les sections ; en faisant défiler, une barre avec les mêmes liens et « Vers le haut » reste visible.
+
 - **Apparence :** choisir un thème (Studio Teal, Clair, Vintage Amp, Synthwave, Aluminium) – valable pour cet ordinateur.
 - **Langue et « Date et nombres » :** effet immédiat, sans redémarrage (voir « Langue et traductions »).
 - **Recherche IA :** saisir et tester ta propre clé API Claude ; la clé est enregistrée de façon chiffrée.

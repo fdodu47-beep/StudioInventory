@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 03.12.2026 · current version: 1.38.0 · German version: `ROADMAP.md`
+As of 03.12.2026 · current version: 1.38.1 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -19,8 +19,8 @@ Align the interface with the design rules in `DESIGN.md` (review of 02.12.2026):
 - [ ] **Package B – wishlist and overview:** per wish only "Bought" as the main button, shop/Kleinanzeigen/offers/
   price comparison under "Research ▾", pencil instead of "Edit"; notice buttons at the top and in the overview no
   longer as main buttons.
-- [ ] **Package C – reorganise settings:** groups (appearance, online services, data & backup, files) and a jump bar
-  instead of 16 sections one below the other.
+- [ ] **Package C – reorganise settings:** groups (appearance, online services, data & backup, files);
+  the jump bar exists since 1.38.1.
 - [ ] **Package D – undo instead of confirmation:** reversible actions (remove image/document, unplug, take out of the
   rack, remove shop …) happen immediately, short message with "Undo".
 - [ ] **Package E – type scale:** fixed sizes 12/13/14/16/20/28, nothing readable below 12 (mainly studio plan and racks).

@@ -199,6 +199,8 @@ Bestanden staan in mappen naast de gegevensmap: **Rechnungen (facturen), Manuals
 
 ## Instellingen {#settings}
 
+Bovenaan staan links naar alle onderdelen; bij het scrollen blijft een balk met dezelfde links en ‘Naar boven’ zichtbaar.
+
 - **Weergave:** kies een skin (Studio Teal, Licht, Vintage Amp, Synthwave, Aluminium) – geldt voor deze computer.
 - **Taal en „Datum en getallen”:** direct actief, zonder herstart (zie „Taal en vertalingen”).
 - **AI-onderzoek:** eigen Claude-API-sleutel invoeren en testen; de sleutel wordt versleuteld opgeslagen.

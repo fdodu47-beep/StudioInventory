@@ -2,6 +2,10 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.38.1 – 03.12.2026
+- **Einstellungen:** Links zu allen Abschnitten oben auf der Seite; beim Scrollen bleibt eine Leiste mit denselben
+  Links und „Nach oben“ sichtbar (wie in den Gerätedetails). Neue Abschnitte erscheinen dort automatisch.
+
 ## 1.38.0 – 03.12.2026
 - **Handy-Kopie für die Android-App (optional):** Die Daten bleiben lokal. Unter **Einstellungen → Android-App
   (Handy-Kopie)** schreibt die App beim Beenden oder mit „Jetzt aktualisieren“ die Datei `FUStudioInventar-Handy.zip` in

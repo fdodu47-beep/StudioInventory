@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 03.12.2026 · version 1.38.0 · German version: `FEATURES.md`
+As of 03.12.2026 · version 1.38.1 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -74,7 +74,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Automatic backup** | Backup on exit into `Data\Backups` (only after changes), number to keep adjustable, restore via the settings. |
 | **Skins** | Studio Teal, Light, Vintage Amp, Synthwave, Aluminium, High contrast – switchable live, per computer; own skins as files (Skins folder) with skin editor and live preview; accent colour (skin, Windows, own); automatic light/dark like Windows or by time; decoration (knobs, tubes, grid, faders, off) and font selectable. |
 | **Studio & logo** | Studio name, subtitle, initials and own logo in the sidebar, the manual cover and PDF reports; PDF colours default or skin accent. |
-| **Operation** | Grouped, collapsible sidebar; global search (Ctrl+K) across devices, software, files, notes and commands; short messages; display size Compact to Very large; Ctrl+N creates something new on every page; Esc/Ctrl+W closes dialogs, visible keyboard focus; pencil, bin and ⋯ work the same everywhere (rules in `DESIGN.md`). |
+| **Operation** | Grouped, collapsible sidebar; global search (Ctrl+K) across devices, software, files, notes and commands; short messages; display size Compact to Very large; Ctrl+N creates something new on every page; jump bars in device details and settings; Esc/Ctrl+W closes dialogs, visible keyboard focus; pencil, bin and ⋯ work the same everywhere (rules in `DESIGN.md`). |
 | **Help & manual** | Menu item "Help" with table of contents and search, F1 opens the help in a separate window at the section for the current page; "Manual as PDF" creates the complete manual with cover page and table of contents in the selected language. Own help: `Localization/help-xx.md`. |
 | **Language & region** | German, English, French or Dutch and the format for dates, numbers and prices (Germany, UK, USA, France, Netherlands), per computer, switchable without a restart. Interface, messages, PDF reports and ad texts are translated, with singular/plural; stored values are language-neutral. Language files: `Localization/<language>.txt` (`de.txt` = template). |
 | **Own translations** | The `Localization` folder in the project folder contains all language files (de/en/fr/nl.txt) and the help (help-xx.md) for editing; your changes are kept with new versions, new texts are added automatically; new files (e.g. `it.txt`) are new languages; missing translations in `fehlend-xx.txt`; "Reload translations" without a restart. |

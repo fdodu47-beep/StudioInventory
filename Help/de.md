@@ -198,6 +198,8 @@ Dateien liegen in Ordnern neben dem Datenordner: **Rechnungen, Manuals, Software
 
 ## Einstellungen {#settings}
 
+Oben stehen Links zu allen Abschnitten; beim Scrollen bleibt eine Leiste mit denselben Links und „Nach oben“ sichtbar.
+
 - **Erscheinungsbild:** Skin wählen (Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium) – gilt für diesen Rechner.
 - **Sprache und „Datum & Zahlen“:** wirken sofort, ohne Neustart (siehe „Sprache & Übersetzungen“).
 - **KI-Recherche:** eigenen Claude-API-Key eintragen und testen; der Schlüssel wird verschlüsselt gespeichert.
