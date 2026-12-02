@@ -16,10 +16,9 @@ Windows-App (lokal, Hauptdaten)
    │  schreibt beim Beenden / auf Knopfdruck
    ▼
 Google Drive/FUStudioInventar-Handy/
-   inventar.db          Kopie der Daten für das Handy (ohne Geheimes)
-   bilder/…             verkleinerte Gerätebilder
-   stand.json           Zeitpunkt, Version, Rechner
-   vom-handy/…          Änderungen vom Handy, je Änderung eine kleine Datei
+   FUStudioInventar-Handy.zip   Kopie für das Handy (Ansicht wie WebView, Daten ohne Geheimes,
+                                verkleinerte Bilder, stand.json mit Zeitpunkt, Version, Rechner)
+   vom-handy/…                  Änderungen vom Handy, je Änderung eine kleine Datei
    ▲
    │  liest die Kopie, schreibt nur nach „vom-handy“
 Android-App
@@ -40,8 +39,8 @@ Android-App
 | Handy-Kopie an/aus | Standard: aus. Ohne Kopie ändert sich nichts gegenüber heute. |
 | Ordner | Ordner von „Google Drive für Windows“, z. B. `G:\Meine Ablage\FUStudioInventar-Handy` (Modus „Dateien spiegeln“ oder „Streamen“ – die Kopie ist klein) |
 | Inhalt | Bereiche wählbar wie bei der WebView: Geräte, Wishlist, Software (ohne Schlüssel), Kabel, Racks, Verleih, Notizen |
-| Bilder | nur Hauptbild oder alle, verkleinert (z. B. 1280 px) |
-| Änderungen vom Handy | „nachfragen“ (Standard) oder „automatisch übernehmen“ |
+| Bilder | 1.38.0: Hauptbild, verkleinert auf 640 px (wie WebView); geplant: alle Bilder |
+| Änderungen vom Handy | 1.38.0: neue Wünsche landen in „Wünsche vom Handy“ zum Übernehmen/Verwerfen; geplant: weitere Arten, wahlweise automatisch |
 | Jetzt aktualisieren | Kopie sofort schreiben |
 
 ## Nie in der Kopie
