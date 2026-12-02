@@ -199,7 +199,7 @@ Files are kept in folders next to the data folder: **Rechnungen (invoices), Manu
 
 ## Settings {#settings}
 
-At the top there are links to all sections; while scrolling, a bar with the same links and "To the top" stays visible.
+At the top there are links to all sections; while scrolling, a bar with the same links and "Back to top" stays visible.
 
 - **Appearance:** choose a skin (Studio Teal, Light, Vintage Amp, Synthwave, Aluminium) – applies to this computer.
 - **Language and "Date & numbers":** take effect immediately, without a restart (see "Language & translations").
