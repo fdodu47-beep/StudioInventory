@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 01.12.2026 · aktuelle Version: 1.32.0 · English version: `ROADMAP.en.md`
+Stand: 01.12.2026 · aktuelle Version: 1.33.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -57,13 +57,13 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 - [ ] **Garantie-Ablauf-Hinweis:** Übersicht zeigt Geräte, deren Garantie in den nächsten 2–3 Monaten endet.
 - [ ] **Volltextsuche in Handbüchern:** z. B. „Clock Divider“ oder „SysEx Dump“ über alle Manuals suchen.
 - [ ] **Netzteile:** welches Netzteil gehört zu welchem Gerät (Volt, Ampere, Polarität). (Steckdosenplan: erledigt in 1.30.0)
-- [ ] **Kabel-Inventar:** Anzahl, Typ und Länge; Abgleich mit dem Studio-Plan („Was brauche ich für dieses Setup?“).
 - [ ] **Setups speichern:** Patchbay-/Routing-Zustände unter Namen sichern und wieder abrufen.
 - [ ] **QR-Etiketten:** Aufkleber pro Gerät drucken; Scan öffnet das Datenblatt.
 - [ ] **Nur-Lese-Ansicht fürs Handy:** Inventar als Webseite auf der Synology („Hab ich das schon?“).
 
 ## Erledigt
 
+- [x] Kabel-Inventar: Bestand als Mengen je Typ, Buchse je Anschluss, Abgleich mit dem Studio-Plan („Was brauche ich?“), fehlende Kabel auf die Wishlist, Netzkabel je Gerät (1.33.0)
 - [x] Windows-Installer (alle Benutzer oder nur der angemeldete Benutzer) mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation; Daten je Benutzer im AppData-Ordner; Update-Prüfung beim Start mit direkter Installation (1.32.0)
 - [x] PDF / Drucken auf allen Übersichtsseiten: neu Eurorack, Software-Liste, Verkaufsliste, Dateien und Statistik; Menüpunkt „Statistik“ (1.31.0)
 - [x] Anschlüsse je Gerät (Audio, MIDI, USB) mit Verbindungen von Anschluss zu Anschluss, „Im Studio-Plan anzeigen“, Funktion USB-Hub, neue Patchbay-Darstellung (oben Eingänge, unten Ausgänge) mit Anschlussnummern in Ansicht und PDF; Racks & Strom: 19"-Racks, Steckdosenleisten, Rack-Übersicht (1.30.0); Leisten frei platzierbar (1.30.1)

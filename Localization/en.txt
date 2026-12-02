@@ -1795,3 +1795,75 @@ Jetzt nach Updates suchen	Check for updates now
 Das Release enthält keine Prüfsummen (SHA256SUMS.txt) – das Update wird aus Sicherheitsgründen nicht installiert.	The release contains no checksums (SHA256SUMS.txt) – for safety the update is not installed.
 Für „{0}“ steht keine Prüfsumme im Release.	There is no checksum for "{0}" in the release.
 Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.	The checksum (SHA-256) of the downloaded file does not match – the file was deleted and not installed.
+# --- 1.33.0 Kabel-Inventar
+Kabel	Cables
+Kabelbestand und Abgleich mit dem Studio-Plan – was steckt, was ist frei, was fehlt.	Cable stock and comparison with the studio plan – what is plugged in, what is free, what is missing.
+Kabelbestand, Fehlliste und Kabel im Studio-Plan als PDF speichern oder drucken	Save or print cable stock, shortage list and cables in the studio plan as PDF
+Kabeltyp hinzufügen	Add cable type
+Kabeltyp bearbeiten	Edit cable type
+Kabel im Bestand	Cables in stock
+im Studio-Plan verwendet	used in the studio plan
+fehlen	missing
+Bestand	Stock
+Alle Stecker	All plugs
+Länge	Length
+Vorhanden	Available
+im Studio-Plan	in studio plan
+Noch keine Kabel erfasst. Mit „Kabeltyp hinzufügen“ legst du z. B. „Klinke 6,3 mono, 1 m, 12 Stück“ an.	No cables entered yet. With "Add cable type" you create e.g. "jack 6.3 mono, 1 m, 12 pieces".
+Eins weniger	One less
+Eins mehr	One more
+{0} (zu wenig)	{0} (too few)
+Mehr Verbindungen fest zugewiesen als vorhanden	More connections assigned than available
+Kabeltyp „{0}“ löschen? Zuordnungen im Studio-Plan fallen auf „automatisch“ zurück.	Delete cable type "{0}"? Assignments in the studio plan fall back to "automatic".
+Keine Kabel für diesen Filter.	No cables for this filter.
+Alle fehlenden auf die Wishlist	Put all missing on the wishlist
+Was brauche ich?	What do I need?
+Im Studio-Plan sind noch keine Verbindungen eingetragen.	No connections have been entered in the studio plan yet.
+Für alle Verbindungen mit bekannter Buchse ist ein passendes Kabel vorhanden.	A matching cable is available for every connection with a known socket.
+fehlt {0}	{0} missing
+Auf die Wishlist	Onto the wishlist
+{0} Verbindungen ohne Buchsenangabe – dafür kann kein Kabel ermittelt werden. Die Buchse trägst du im Geräte-Editor unter „Anschlüsse & Studio-Plan“ ein (bei Patchbay, Mischpult usw. für alle Anschlüsse auf einmal).	{0} connections without a socket – no cable can be determined for them. Enter the socket in the device editor under "Connections & studio plan" (for patchbay, mixer etc. for all connections at once).
+Für den Studio-Plan benötigt: {0} Stück.	Needed for the studio plan: {0} pieces.
+{0} Eintrag auf die Wishlist gesetzt.	{0} entry put on the wishlist.
+{0} Einträge auf die Wishlist gesetzt.	{0} entries put on the wishlist.
+nur offene	only open
+Kabel im Studio-Plan	Cables in the studio plan
+Ohne Auswahl nimmt das Programm automatisch einen passenden, freien Kabeltyp. Eine feste Auswahl gilt immer – auch wenn der Typ gerade knapp ist.	Without a choice the program automatically takes a matching, free cable type. A fixed choice always applies – even if the type is short.
+Verbindung	Connection
+Stecker	Plugs
+Buchse fehlt	socket missing
+automatisch: {0}	automatic: {0}
+automatisch	automatic
+kein Netzkabel	no power cable
+passt nicht	does not fit
+zugewiesen	assigned
+vorhanden	available
+fehlt	missing
+Keine offenen Verbindungen.	No open connections.
+Netzkabel: Im Geräte-Editor unter „Rack & Strom“ wählst du das Netzkabel eines Geräts aus dem Bestand (bei Steckernetzteilen „kein Netzkabel“).	Power cables: in the device editor under "Rack & power" you choose a device's power cable from the stock ("no power cable" for wall-wart supplies).
+leer = aus Steckern und Länge	empty = from plugs and length
+Stecker A	Plug A
+Stecker B	Plug B
+Länge in m (z. B. 0,5 oder 3)	Length in m (e.g. 0.5 or 3)
+Anzahl vorhanden	Quantity available
+Farbe	Colour
+Lagerort / Fach	Storage place / compartment
+Name (optional)	Name (optional)
+Bitte beide Stecker angeben.	Please enter both plugs.
+Länge bitte in Metern angeben, z. B. 0,5 oder 3.	Please enter the length in metres, e.g. 0.5 or 3.
+Anzahl bitte als Zahl angeben.	Please enter the quantity as a number.
+Netzkabel: {0}	Power cable: {0}
+Art des Signals	Type of signal
+Buchse (für den Kabelabgleich)	Socket (for the cable comparison)
+Buchsen	Sockets
+– wie bisher –	– unchanged –
+Gilt für alle nummerierten Anschlüsse dieses Geräts	Applies to all numbered connections of this device
+Netzkabel	Power cable
+kein Netzkabel (z. B. Steckernetzteil)	no power cable (e.g. wall-wart supply)
+Kabeltypen legst du auf der Seite „Kabel“ an.	You create cable types on the "Cables" page.
+Zurück zu den Kabeln	Back to the cables
+Es fehlen ({0})	Missing ({0})
+Bestand ({0})	Stock ({0})
+Steckerpaar	Plug pair
+verwendet	used
+Lagerort	Storage place

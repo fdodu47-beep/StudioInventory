@@ -107,6 +107,17 @@ Die Verkabelung deines Studios – Audio, MIDI, USB und Strom:
 - Jeder Reiter lässt sich **als PDF** exportieren (Patchbay mit Frontansicht, Racks & Strom mit HE- und Steckdosenbelegung).
 - Beim ersten Start von 1.30.0 wird die bisherige Belegung übernommen; fehlende Anschlussnummern werden aus Punkt bzw. Kanal abgeleitet.
 
+## Kabel {#cables}
+
+Der Kabelbestand als **Mengen je Kabeltyp** und der Abgleich mit dem Studio-Plan:
+
+- **Bestand:** Mit „Kabeltyp hinzufügen“ legst du z. B. „Klinke 6,3 mono – Klinke 6,3 mono, 1 m, 12 Stück“ an – mit Stecker A und B, Länge, Anzahl, Farbe, Lagerort und Notiz. Die Anzahl änderst du direkt mit − und +. „im Studio-Plan“ zeigt, wie viele davon verwendet werden, „frei“ den Rest.
+- **Buchsen:** Damit das Programm weiß, welches Kabel eine Verbindung braucht, trägst du im Geräte-Editor unter „Anschlüsse & Studio-Plan“ zu jedem Audio-Anschluss die **Buchse** ein (Klinke 6,3 mono/TRS, XLR, XLR/Klinke-Kombi, Miniklinke, Cinch …). Bei Patchbay, Mischpult, Interface, MIDI-Router und USB-Hub gilt die Auswahl „Buchsen“ für alle nummerierten Anschlüsse auf einmal. Bei MIDI und USB ist die Buchse schon die Auswahl „Buchse“.
+- **Was brauche ich?** Für jede Verbindung im Studio-Plan sucht das Programm einen passenden, freien Kabeltyp aus dem Bestand (eine Kombi-Buchse passt zu XLR und Klinke). Was fehlt, steht nach Steckerpaar zusammengefasst da – per Klick einzeln oder alle **auf die Wishlist**. Verbindungen ohne Buchsenangabe werden mit den betroffenen Geräten aufgeführt.
+- **Kabel im Studio-Plan:** Jede Verbindung mit Steckern, Kabel und Status (vorhanden, zugewiesen, fehlt, Buchse fehlt). Statt „automatisch“ kannst du einen Kabeltyp fest zuweisen, z. B. das 5-m-Kabel für den weiten Weg. „nur offene“ zeigt nur, was noch fehlt.
+- **Netzkabel:** Im Geräte-Editor unter „Rack & Strom“ wählst du das Netzkabel eines Geräts aus dem Bestand (Steckernetzteile: „kein Netzkabel“); es zählt dann ebenfalls mit.
+- **PDF / Drucken:** Bestand, Fehlliste und Kabel im Studio-Plan.
+
 ## Software {#software}
 
 Alles, was auf deinen Rechnern läuft: DAW, Plugins, Sample-Libraries, Editoren, Treiber und Utilities.

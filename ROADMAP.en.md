@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 01.12.2026 · current version: 1.32.0 · German version: `ROADMAP.md`
+As of 01.12.2026 · current version: 1.33.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -56,13 +56,13 @@ Completed items are ticked off and marked with the version in which they were im
 - [ ] **Warranty expiry notice:** the overview shows devices whose warranty ends in the next 2–3 months.
 - [ ] **Full-text search in manuals:** e.g. search "Clock Divider" or "SysEx Dump" across all manuals.
 - [ ] **Power supplies:** which power supply belongs to which device (volts, amps, polarity). (Socket plan: done in 1.30.0)
-- [ ] **Cable inventory:** number, type and length; matched against the studio plan ("What do I need for this setup?").
 - [ ] **Save setups:** save patchbay/routing states under a name and recall them.
 - [ ] **QR labels:** print a sticker per device; scanning opens the data sheet.
 - [ ] **Read-only view for the phone:** inventory as a web page on the Synology ("Do I already have this?").
 
 ## Done
 
+- [x] Cable inventory: stock as quantities per type, socket per connection, comparison with the studio plan ("What do I need?"), missing cables onto the wishlist, power cable per device (1.33.0)
 - [x] Windows installer (all users or only the signed-in user) with Start menu entry, desktop shortcut, update and uninstall; data per user in the AppData folder; update check at start-up with direct installation (1.32.0)
 - [x] PDF / print on all overview pages: new for Eurorack, software list, sales list, files and statistics; menu item "Statistics" (1.31.0)
 - [x] Connections per device (audio, MIDI, USB) wired from connection to connection, "Show in studio plan", USB hub function, new patchbay view (inputs at the top, outputs at the bottom) with connection numbers in the view and PDF; racks & power: 19" racks, power strips, rack overview (1.30.0); strips freely placeable (1.30.1)

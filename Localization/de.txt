@@ -1778,3 +1778,75 @@ Jetzt nach Updates suchen	Jetzt nach Updates suchen
 Das Release enthält keine Prüfsummen (SHA256SUMS.txt) – das Update wird aus Sicherheitsgründen nicht installiert.	Das Release enthält keine Prüfsummen (SHA256SUMS.txt) – das Update wird aus Sicherheitsgründen nicht installiert.
 Für „{0}“ steht keine Prüfsumme im Release.	Für „{0}“ steht keine Prüfsumme im Release.
 Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.	Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.
+# --- 1.33.0 Kabel-Inventar
+Kabel	Kabel
+Kabelbestand und Abgleich mit dem Studio-Plan – was steckt, was ist frei, was fehlt.	Kabelbestand und Abgleich mit dem Studio-Plan – was steckt, was ist frei, was fehlt.
+Kabelbestand, Fehlliste und Kabel im Studio-Plan als PDF speichern oder drucken	Kabelbestand, Fehlliste und Kabel im Studio-Plan als PDF speichern oder drucken
+Kabeltyp hinzufügen	Kabeltyp hinzufügen
+Kabeltyp bearbeiten	Kabeltyp bearbeiten
+Kabel im Bestand	Kabel im Bestand
+im Studio-Plan verwendet	im Studio-Plan verwendet
+fehlen	fehlen
+Bestand	Bestand
+Alle Stecker	Alle Stecker
+Länge	Länge
+Vorhanden	Vorhanden
+im Studio-Plan	im Studio-Plan
+Noch keine Kabel erfasst. Mit „Kabeltyp hinzufügen“ legst du z. B. „Klinke 6,3 mono, 1 m, 12 Stück“ an.	Noch keine Kabel erfasst. Mit „Kabeltyp hinzufügen“ legst du z. B. „Klinke 6,3 mono, 1 m, 12 Stück“ an.
+Eins weniger	Eins weniger
+Eins mehr	Eins mehr
+{0} (zu wenig)	{0} (zu wenig)
+Mehr Verbindungen fest zugewiesen als vorhanden	Mehr Verbindungen fest zugewiesen als vorhanden
+Kabeltyp „{0}“ löschen? Zuordnungen im Studio-Plan fallen auf „automatisch“ zurück.	Kabeltyp „{0}“ löschen? Zuordnungen im Studio-Plan fallen auf „automatisch“ zurück.
+Keine Kabel für diesen Filter.	Keine Kabel für diesen Filter.
+Alle fehlenden auf die Wishlist	Alle fehlenden auf die Wishlist
+Was brauche ich?	Was brauche ich?
+Im Studio-Plan sind noch keine Verbindungen eingetragen.	Im Studio-Plan sind noch keine Verbindungen eingetragen.
+Für alle Verbindungen mit bekannter Buchse ist ein passendes Kabel vorhanden.	Für alle Verbindungen mit bekannter Buchse ist ein passendes Kabel vorhanden.
+fehlt {0}	fehlt {0}
+Auf die Wishlist	Auf die Wishlist
+{0} Verbindungen ohne Buchsenangabe – dafür kann kein Kabel ermittelt werden. Die Buchse trägst du im Geräte-Editor unter „Anschlüsse & Studio-Plan“ ein (bei Patchbay, Mischpult usw. für alle Anschlüsse auf einmal).	{0} Verbindungen ohne Buchsenangabe – dafür kann kein Kabel ermittelt werden. Die Buchse trägst du im Geräte-Editor unter „Anschlüsse & Studio-Plan“ ein (bei Patchbay, Mischpult usw. für alle Anschlüsse auf einmal).
+Für den Studio-Plan benötigt: {0} Stück.	Für den Studio-Plan benötigt: {0} Stück.
+{0} Eintrag auf die Wishlist gesetzt.	{0} Eintrag auf die Wishlist gesetzt.
+{0} Einträge auf die Wishlist gesetzt.	{0} Einträge auf die Wishlist gesetzt.
+nur offene	nur offene
+Kabel im Studio-Plan	Kabel im Studio-Plan
+Ohne Auswahl nimmt das Programm automatisch einen passenden, freien Kabeltyp. Eine feste Auswahl gilt immer – auch wenn der Typ gerade knapp ist.	Ohne Auswahl nimmt das Programm automatisch einen passenden, freien Kabeltyp. Eine feste Auswahl gilt immer – auch wenn der Typ gerade knapp ist.
+Verbindung	Verbindung
+Stecker	Stecker
+Buchse fehlt	Buchse fehlt
+automatisch: {0}	automatisch: {0}
+automatisch	automatisch
+kein Netzkabel	kein Netzkabel
+passt nicht	passt nicht
+zugewiesen	zugewiesen
+vorhanden	vorhanden
+fehlt	fehlt
+Keine offenen Verbindungen.	Keine offenen Verbindungen.
+Netzkabel: Im Geräte-Editor unter „Rack & Strom“ wählst du das Netzkabel eines Geräts aus dem Bestand (bei Steckernetzteilen „kein Netzkabel“).	Netzkabel: Im Geräte-Editor unter „Rack & Strom“ wählst du das Netzkabel eines Geräts aus dem Bestand (bei Steckernetzteilen „kein Netzkabel“).
+leer = aus Steckern und Länge	leer = aus Steckern und Länge
+Stecker A	Stecker A
+Stecker B	Stecker B
+Länge in m (z. B. 0,5 oder 3)	Länge in m (z. B. 0,5 oder 3)
+Anzahl vorhanden	Anzahl vorhanden
+Farbe	Farbe
+Lagerort / Fach	Lagerort / Fach
+Name (optional)	Name (optional)
+Bitte beide Stecker angeben.	Bitte beide Stecker angeben.
+Länge bitte in Metern angeben, z. B. 0,5 oder 3.	Länge bitte in Metern angeben, z. B. 0,5 oder 3.
+Anzahl bitte als Zahl angeben.	Anzahl bitte als Zahl angeben.
+Netzkabel: {0}	Netzkabel: {0}
+Art des Signals	Art des Signals
+Buchse (für den Kabelabgleich)	Buchse (für den Kabelabgleich)
+Buchsen	Buchsen
+– wie bisher –	– wie bisher –
+Gilt für alle nummerierten Anschlüsse dieses Geräts	Gilt für alle nummerierten Anschlüsse dieses Geräts
+Netzkabel	Netzkabel
+kein Netzkabel (z. B. Steckernetzteil)	kein Netzkabel (z. B. Steckernetzteil)
+Kabeltypen legst du auf der Seite „Kabel“ an.	Kabeltypen legst du auf der Seite „Kabel“ an.
+Zurück zu den Kabeln	Zurück zu den Kabeln
+Es fehlen ({0})	Es fehlen ({0})
+Bestand ({0})	Bestand ({0})
+Steckerpaar	Steckerpaar
+verwendet	verwendet
+Lagerort	Lagerort

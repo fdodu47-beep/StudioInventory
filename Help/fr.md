@@ -107,6 +107,17 @@ Le câblage de ton studio – audio, MIDI, USB et alimentation :
 - Chaque onglet peut être exporté **en PDF** (patchbay avec face avant, racks & alimentation avec affectation des U et des prises).
 - Au premier démarrage de 1.30.0, l'affectation existante est reprise ; les numéros de connexion manquants sont déduits du point ou du canal.
 
+## Câbles {#cables}
+
+Le stock de câbles en **quantités par type de câble** et la comparaison avec le plan du studio :
+
+- **Stock :** avec « Ajouter un type de câble », tu crées p. ex. « jack 6,3 mono – jack 6,3 mono, 1 m, 12 pièces » – avec fiche A et B, longueur, quantité, couleur, emplacement et note. Tu modifies la quantité directement avec − et +. « dans le plan du studio » indique combien sont utilisés, « libre » le reste.
+- **Prises :** pour que le programme sache quel câble une connexion nécessite, saisis la **prise** de chaque connexion audio dans l'éditeur d'appareil sous « Connexions & plan du studio » (jack 6,3 mono/TRS, XLR, combo XLR/jack, mini-jack, RCA …). Pour la patchbay, la console, l'interface, le routeur MIDI et le hub USB, le choix « Prises » s'applique à toutes les connexions numérotées à la fois. Pour MIDI et USB, la prise est déjà le choix « Prise ».
+- **De quoi ai-je besoin ?** Pour chaque connexion du plan du studio, le programme cherche un type de câble adapté et libre dans le stock (une prise combo convient à XLR et jack). Ce qui manque est regroupé par paire de fiches – à mettre **sur la liste d'envies** un par un ou tous en un clic. Les connexions sans prise sont listées avec les appareils concernés.
+- **Câbles dans le plan du studio :** chaque connexion avec fiches, câble et statut (disponible, attribué, manquant, prise manquante). Au lieu de « automatique », tu peux attribuer un type de câble, p. ex. le câble de 5 m pour la longue distance. « seulement ouverts » n'affiche que ce qui manque.
+- **Câbles d'alimentation :** dans l'éditeur d'appareil, sous « Rack & alimentation », tu choisis le câble d'alimentation d'un appareil dans le stock (blocs secteur : « pas de câble d'alimentation ») ; il est alors aussi compté.
+- **PDF / Imprimer :** stock, liste des manquants et câbles dans le plan du studio.
+
 ## Logiciels {#software}
 
 Tout ce qui tourne sur tes ordinateurs : DAW, plugins, banques de sons, éditeurs, pilotes et utilitaires.

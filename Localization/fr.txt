@@ -1740,3 +1740,75 @@ Jetzt nach Updates suchen	Rechercher des mises à jour maintenant
 Das Release enthält keine Prüfsummen (SHA256SUMS.txt) – das Update wird aus Sicherheitsgründen nicht installiert.	La version ne contient pas de sommes de contrôle (SHA256SUMS.txt) – par sécurité, la mise à jour n'est pas installée.
 Für „{0}“ steht keine Prüfsumme im Release.	Aucune somme de contrôle pour « {0} » dans la version.
 Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.	La somme de contrôle (SHA-256) du fichier téléchargé ne correspond pas – le fichier a été supprimé et n'a pas été installé.
+# --- 1.33.0 Kabel-Inventar
+Kabel	Câbles
+Kabelbestand und Abgleich mit dem Studio-Plan – was steckt, was ist frei, was fehlt.	Stock de câbles et comparaison avec le plan du studio – ce qui est branché, libre ou manquant.
+Kabelbestand, Fehlliste und Kabel im Studio-Plan als PDF speichern oder drucken	Enregistrer ou imprimer le stock, la liste des manquants et les câbles du plan en PDF
+Kabeltyp hinzufügen	Ajouter un type de câble
+Kabeltyp bearbeiten	Modifier le type de câble
+Kabel im Bestand	Câbles en stock
+im Studio-Plan verwendet	utilisés dans le plan du studio
+fehlen	manquants
+Bestand	Stock
+Alle Stecker	Toutes les fiches
+Länge	Longueur
+Vorhanden	Disponible
+im Studio-Plan	dans le plan du studio
+Noch keine Kabel erfasst. Mit „Kabeltyp hinzufügen“ legst du z. B. „Klinke 6,3 mono, 1 m, 12 Stück“ an.	Aucun câble saisi. Avec « Ajouter un type de câble », tu crées p. ex. « jack 6,3 mono, 1 m, 12 pièces ».
+Eins weniger	Un de moins
+Eins mehr	Un de plus
+{0} (zu wenig)	{0} (pas assez)
+Mehr Verbindungen fest zugewiesen als vorhanden	Plus de connexions attribuées que disponibles
+Kabeltyp „{0}“ löschen? Zuordnungen im Studio-Plan fallen auf „automatisch“ zurück.	Supprimer le type de câble « {0} » ? Les attributions du plan reviennent à « automatique ».
+Keine Kabel für diesen Filter.	Aucun câble pour ce filtre.
+Alle fehlenden auf die Wishlist	Mettre tous les manquants sur la liste d'envies
+Was brauche ich?	De quoi ai-je besoin ?
+Im Studio-Plan sind noch keine Verbindungen eingetragen.	Aucune connexion n'est encore saisie dans le plan du studio.
+Für alle Verbindungen mit bekannter Buchse ist ein passendes Kabel vorhanden.	Un câble adapté est disponible pour chaque connexion dont la prise est connue.
+fehlt {0}	il manque {0}
+Auf die Wishlist	Sur la liste d'envies
+{0} Verbindungen ohne Buchsenangabe – dafür kann kein Kabel ermittelt werden. Die Buchse trägst du im Geräte-Editor unter „Anschlüsse & Studio-Plan“ ein (bei Patchbay, Mischpult usw. für alle Anschlüsse auf einmal).	{0} connexions sans prise – aucun câble ne peut être déterminé. Saisis la prise dans l'éditeur d'appareil sous « Connexions & plan du studio » (pour patchbay, console etc. pour toutes les connexions à la fois).
+Für den Studio-Plan benötigt: {0} Stück.	Nécessaire pour le plan du studio : {0} pièces.
+{0} Eintrag auf die Wishlist gesetzt.	{0} entrée mise sur la liste d'envies.
+{0} Einträge auf die Wishlist gesetzt.	{0} entrées mises sur la liste d'envies.
+nur offene	seulement ouverts
+Kabel im Studio-Plan	Câbles dans le plan du studio
+Ohne Auswahl nimmt das Programm automatisch einen passenden, freien Kabeltyp. Eine feste Auswahl gilt immer – auch wenn der Typ gerade knapp ist.	Sans choix, le programme prend automatiquement un type de câble adapté et libre. Un choix fixe s'applique toujours – même si le type manque.
+Verbindung	Connexion
+Stecker	Fiches
+Buchse fehlt	prise manquante
+automatisch: {0}	automatique : {0}
+automatisch	automatique
+kein Netzkabel	pas de câble d'alimentation
+passt nicht	ne convient pas
+zugewiesen	attribué
+vorhanden	disponible
+fehlt	manquant
+Keine offenen Verbindungen.	Aucune connexion ouverte.
+Netzkabel: Im Geräte-Editor unter „Rack & Strom“ wählst du das Netzkabel eines Geräts aus dem Bestand (bei Steckernetzteilen „kein Netzkabel“).	Câbles d'alimentation : dans l'éditeur d'appareil, sous « Rack & alimentation », tu choisis le câble d'alimentation dans le stock (« pas de câble d'alimentation » pour les blocs secteur).
+leer = aus Steckern und Länge	vide = d'après fiches et longueur
+Stecker A	Fiche A
+Stecker B	Fiche B
+Länge in m (z. B. 0,5 oder 3)	Longueur en m (p. ex. 0,5 ou 3)
+Anzahl vorhanden	Quantité disponible
+Farbe	Couleur
+Lagerort / Fach	Emplacement / casier
+Name (optional)	Nom (facultatif)
+Bitte beide Stecker angeben.	Indique les deux fiches.
+Länge bitte in Metern angeben, z. B. 0,5 oder 3.	Indique la longueur en mètres, p. ex. 0,5 ou 3.
+Anzahl bitte als Zahl angeben.	Indique la quantité en chiffres.
+Netzkabel: {0}	Câble d'alimentation : {0}
+Art des Signals	Type de signal
+Buchse (für den Kabelabgleich)	Prise (pour la comparaison des câbles)
+Buchsen	Prises
+– wie bisher –	– inchangé –
+Gilt für alle nummerierten Anschlüsse dieses Geräts	S'applique à toutes les connexions numérotées de cet appareil
+Netzkabel	Câble d'alimentation
+kein Netzkabel (z. B. Steckernetzteil)	pas de câble d'alimentation (p. ex. bloc secteur)
+Kabeltypen legst du auf der Seite „Kabel“ an.	Tu crées les types de câbles sur la page « Câbles ».
+Zurück zu den Kabeln	Retour aux câbles
+Es fehlen ({0})	Manquants ({0})
+Bestand ({0})	Stock ({0})
+Steckerpaar	Paire de fiches
+verwendet	utilisés
+Lagerort	Emplacement

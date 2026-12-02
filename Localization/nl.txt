@@ -1740,3 +1740,75 @@ Jetzt nach Updates suchen	Nu naar updates zoeken
 Das Release enthält keine Prüfsummen (SHA256SUMS.txt) – das Update wird aus Sicherheitsgründen nicht installiert.	De release bevat geen controlesommen (SHA256SUMS.txt) – om veiligheidsredenen wordt de update niet geïnstalleerd.
 Für „{0}“ steht keine Prüfsumme im Release.	Voor ‘{0}’ staat geen controlesom in de release.
 Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.	De controlesom (SHA-256) van het gedownloade bestand klopt niet – het bestand is verwijderd en niet geïnstalleerd.
+# --- 1.33.0 Kabel-Inventar
+Kabel	Kabels
+Kabelbestand und Abgleich mit dem Studio-Plan – was steckt, was ist frei, was fehlt.	Kabelvoorraad en vergelijking met het studioplan – wat zit erin, wat is vrij, wat ontbreekt.
+Kabelbestand, Fehlliste und Kabel im Studio-Plan als PDF speichern oder drucken	Kabelvoorraad, tekortlijst en kabels in het studioplan als pdf opslaan of afdrukken
+Kabeltyp hinzufügen	Kabeltype toevoegen
+Kabeltyp bearbeiten	Kabeltype bewerken
+Kabel im Bestand	Kabels in voorraad
+im Studio-Plan verwendet	gebruikt in het studioplan
+fehlen	ontbreken
+Bestand	Voorraad
+Alle Stecker	Alle stekkers
+Länge	Lengte
+Vorhanden	Aanwezig
+im Studio-Plan	in studioplan
+Noch keine Kabel erfasst. Mit „Kabeltyp hinzufügen“ legst du z. B. „Klinke 6,3 mono, 1 m, 12 Stück“ an.	Nog geen kabels ingevoerd. Met ‘Kabeltype toevoegen’ leg je bijv. ‘jack 6,3 mono, 1 m, 12 stuks’ aan.
+Eins weniger	Eén minder
+Eins mehr	Eén meer
+{0} (zu wenig)	{0} (te weinig)
+Mehr Verbindungen fest zugewiesen als vorhanden	Meer verbindingen toegewezen dan aanwezig
+Kabeltyp „{0}“ löschen? Zuordnungen im Studio-Plan fallen auf „automatisch“ zurück.	Kabeltype ‘{0}’ verwijderen? Toewijzingen in het studioplan vallen terug op ‘automatisch’.
+Keine Kabel für diesen Filter.	Geen kabels voor dit filter.
+Alle fehlenden auf die Wishlist	Alle ontbrekende op de verlanglijst
+Was brauche ich?	Wat heb ik nodig?
+Im Studio-Plan sind noch keine Verbindungen eingetragen.	In het studioplan zijn nog geen verbindingen ingevoerd.
+Für alle Verbindungen mit bekannter Buchse ist ein passendes Kabel vorhanden.	Voor alle verbindingen met bekende bus is een passende kabel aanwezig.
+fehlt {0}	{0} ontbreken
+Auf die Wishlist	Op de verlanglijst
+{0} Verbindungen ohne Buchsenangabe – dafür kann kein Kabel ermittelt werden. Die Buchse trägst du im Geräte-Editor unter „Anschlüsse & Studio-Plan“ ein (bei Patchbay, Mischpult usw. für alle Anschlüsse auf einmal).	{0} verbindingen zonder bus – daarvoor kan geen kabel worden bepaald. Voer de bus in de apparaat-editor in onder ‘Aansluitingen & studioplan’ (bij patchbay, mengpaneel enz. voor alle aansluitingen tegelijk).
+Für den Studio-Plan benötigt: {0} Stück.	Nodig voor het studioplan: {0} stuks.
+{0} Eintrag auf die Wishlist gesetzt.	{0} item op de verlanglijst gezet.
+{0} Einträge auf die Wishlist gesetzt.	{0} items op de verlanglijst gezet.
+nur offene	alleen open
+Kabel im Studio-Plan	Kabels in het studioplan
+Ohne Auswahl nimmt das Programm automatisch einen passenden, freien Kabeltyp. Eine feste Auswahl gilt immer – auch wenn der Typ gerade knapp ist.	Zonder keuze neemt het programma automatisch een passend, vrij kabeltype. Een vaste keuze geldt altijd – ook als het type krap is.
+Verbindung	Verbinding
+Stecker	Stekkers
+Buchse fehlt	bus ontbreekt
+automatisch: {0}	automatisch: {0}
+automatisch	automatisch
+kein Netzkabel	geen netsnoer
+passt nicht	past niet
+zugewiesen	toegewezen
+vorhanden	aanwezig
+fehlt	ontbreekt
+Keine offenen Verbindungen.	Geen open verbindingen.
+Netzkabel: Im Geräte-Editor unter „Rack & Strom“ wählst du das Netzkabel eines Geräts aus dem Bestand (bei Steckernetzteilen „kein Netzkabel“).	Netsnoeren: in de apparaat-editor onder ‘Rack & stroom’ kies je het netsnoer van een apparaat uit de voorraad (‘geen netsnoer’ bij stekkervoedingen).
+leer = aus Steckern und Länge	leeg = uit stekkers en lengte
+Stecker A	Stekker A
+Stecker B	Stekker B
+Länge in m (z. B. 0,5 oder 3)	Lengte in m (bijv. 0,5 of 3)
+Anzahl vorhanden	Aantal aanwezig
+Farbe	Kleur
+Lagerort / Fach	Opslagplaats / vak
+Name (optional)	Naam (optioneel)
+Bitte beide Stecker angeben.	Geef beide stekkers op.
+Länge bitte in Metern angeben, z. B. 0,5 oder 3.	Geef de lengte in meters op, bijv. 0,5 of 3.
+Anzahl bitte als Zahl angeben.	Geef het aantal als getal op.
+Netzkabel: {0}	Netsnoer: {0}
+Art des Signals	Soort signaal
+Buchse (für den Kabelabgleich)	Bus (voor de kabelvergelijking)
+Buchsen	Bussen
+– wie bisher –	– ongewijzigd –
+Gilt für alle nummerierten Anschlüsse dieses Geräts	Geldt voor alle genummerde aansluitingen van dit apparaat
+Netzkabel	Netsnoer
+kein Netzkabel (z. B. Steckernetzteil)	geen netsnoer (bijv. stekkervoeding)
+Kabeltypen legst du auf der Seite „Kabel“ an.	Kabeltypes leg je aan op de pagina ‘Kabels’.
+Zurück zu den Kabeln	Terug naar de kabels
+Es fehlen ({0})	Ontbrekend ({0})
+Bestand ({0})	Voorraad ({0})
+Steckerpaar	Stekkerpaar
+verwendet	gebruikt
+Lagerort	Opslagplaats

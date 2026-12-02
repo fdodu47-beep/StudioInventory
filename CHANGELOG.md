@@ -2,6 +2,20 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.33.0 – 02.12.2026
+- **Kabel-Inventar (neue Seite „Kabel“ unter Studio):**
+  - **Bestand** als Mengen je Kabeltyp mit Stecker A/B, Länge, Anzahl (− / + direkt in der Liste), Farbe, Lagerort und
+    Notiz; Suche und Filter nach Stecker; „im Studio-Plan“ und „frei“ werden berechnet.
+  - **Was brauche ich?** Jede Verbindung im Studio-Plan bekommt automatisch einen passenden, freien Kabeltyp (Kombi-Buchse
+    passt zu XLR und Klinke); was fehlt, steht nach Steckerpaar zusammengefasst da und kommt per Klick einzeln oder komplett
+    **auf die Wishlist**. Verbindungen ohne Buchsenangabe werden mit den betroffenen Geräten aufgeführt.
+  - **Kabel im Studio-Plan:** jede Verbindung mit Steckern, Kabel und Status; Kabeltyp fest zuweisbar, Filter „nur offene“.
+  - **PDF / Drucken:** Bestand, Fehlliste und Kabel im Studio-Plan.
+- **Buchse je Anschluss:** Im Geräte-Editor haben Audio-Anschlüsse neben der Art des Signals jetzt eine Buchse (Klinke 6,3
+  mono/TRS, XLR, XLR/Klinke-Kombi, Miniklinke, Cinch, Speakon, Toslink, S/PDIF); bei Patchbay, Mischpult, Interface,
+  MIDI-Router und USB-Hub für alle nummerierten Anschlüsse auf einmal („Buchsen“).
+- **Netzkabel je Gerät** unter „Rack & Strom“ aus dem Kabelbestand (oder „kein Netzkabel“ bei Steckernetzteilen).
+
 ## 1.32.0 – 02.12.2026
 - **Windows-Installer** (FUStudioInventar_Setup_vX.exe, wird bei jedem Release mitgebaut): fragt beim Start, ob für
   **alle Benutzer** (Programme, Administratorrechte) oder **nur für den angemeldeten Benutzer** (ohne Administratorrechte)

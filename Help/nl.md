@@ -107,6 +107,17 @@ De bekabeling van je studio – audio, MIDI, USB en stroom:
 - Elk tabblad kan **als pdf** worden geëxporteerd (patchbay met frontaanzicht, racks & stroom met HE- en stopcontactbezetting).
 - Bij de eerste start van 1.30.0 wordt de bestaande bezetting overgenomen; ontbrekende aansluitnummers worden afgeleid uit punt of kanaal.
 
+## Kabels {#cables}
+
+De kabelvoorraad als **aantallen per kabeltype** en de vergelijking met het studioplan:
+
+- **Voorraad:** met ‘Kabeltype toevoegen’ leg je bijv. ‘jack 6,3 mono – jack 6,3 mono, 1 m, 12 stuks’ aan – met stekker A en B, lengte, aantal, kleur, opslagplaats en notitie. Het aantal wijzig je direct met − en +. ‘in studioplan’ toont hoeveel er gebruikt worden, ‘vrij’ de rest.
+- **Bussen:** zodat het programma weet welke kabel een verbinding nodig heeft, voer je in de apparaat-editor onder ‘Aansluitingen & studioplan’ bij elke audio-aansluiting de **bus** in (jack 6,3 mono/TRS, XLR, XLR/jack-combo, mini-jack, cinch …). Bij patchbay, mengpaneel, interface, MIDI-router en USB-hub geldt de keuze ‘Bussen’ voor alle genummerde aansluitingen tegelijk. Bij MIDI en USB is de bus al de keuze ‘Bus’.
+- **Wat heb ik nodig?** Voor elke verbinding in het studioplan zoekt het programma een passend, vrij kabeltype in de voorraad (een combobus past bij XLR en jack). Wat ontbreekt, staat per stekkerpaar samengevat – per klik afzonderlijk of allemaal **op de verlanglijst**. Verbindingen zonder bus worden met de betreffende apparaten vermeld.
+- **Kabels in het studioplan:** elke verbinding met stekkers, kabel en status (aanwezig, toegewezen, ontbreekt, bus ontbreekt). In plaats van ‘automatisch’ kun je een kabeltype vast toewijzen, bijv. de kabel van 5 m voor de lange weg. ‘alleen open’ toont alleen wat nog ontbreekt.
+- **Netsnoeren:** in de apparaat-editor onder ‘Rack & stroom’ kies je het netsnoer van een apparaat uit de voorraad (stekkervoedingen: ‘geen netsnoer’); het telt dan ook mee.
+- **Pdf / Afdrukken:** voorraad, tekortlijst en kabels in het studioplan.
+
 ## Software {#software}
 
 Alles wat op je computers draait: DAW, plug-ins, samplebibliotheken, editors, drivers en hulpprogramma's.
