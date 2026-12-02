@@ -113,6 +113,17 @@ Onderweg iets gezien? Stuur het naar je eigen Telegram-bot – de app haalt het 
 - **Overnemen:** op de verlanglijst verschijnt ‘x wensen van de telefoon’, in het overzicht een melding. ‘Overnemen’ opent ‘Nieuwe wens’ met naam, streefprijs en – bij een winkellink – de gegevens van de productpagina; ‘Verwerpen’ verwijdert de regel. Daarna geldt automatisch het prijsalarm.
 - Alleen berichten uit de verbonden chat worden aangenomen. Telegram bewaart ongelezen berichten ongeveer 24 uur – was de app langer uit, dan gaan oudere berichten verloren.
 
+### Android-app (telefoonkopie) {#android}
+
+Je gegevens blijven lokaal in de Windows-app. Desgewenst zet die een **kopie voor de Android-app** in Google Drive.
+
+- **Instellen (Windows):** ‘Google Drive voor Windows’ installeren en aanmelden. Onder **Instellingen → Android-app (telefoonkopie)** ‘Telefoonkopie op deze computer maken’ inschakelen en een map in Google Drive kiezen, bijv. ‘FUStudioInventar-Handy’ in ‘Mijn Drive’. De kopie wordt bij het afsluiten geschreven of met ‘Nu bijwerken’.
+- **Inhoud:** dezelfde onderdelen en gegevens als de WebView (Instellingen → WebView). Licentiesleutels, inloggegevens, facturen en handleidingen komen nooit in de kopie.
+- **Android-app installeren:** het bestand `FUStudioInventar_Android_v….apk` op de telefoon zetten en openen; Android vraagt eenmalig of apps uit deze bron geïnstalleerd mogen worden.
+- **Eerste start:** ‘Handy-Kopie in Google Drive wählen’ en het bestand `FUStudioInventar-Handy.zip` aantikken. De app onthoudt het bestand, haalt bij het starten de nieuwste stand op en toont die ook offline. ‘Aktualisieren’ bovenaan laadt opnieuw.
+- **Nieuwe wens op de telefoon:** ‘Neuer Wunsch …’ – naam, doelprijs, link, notitie – ‘Weiter’ en als opslaglocatie de map **vom-handy** naast de telefoonkopie kiezen. De Windows-app haalt de wens bij het starten en elke 5 minuten op in **Wensen van de telefoon** op de verlanglijst; daar neem je hem over of verwerp je hem.
+- De eerste versie van de Android-app is alleen in het Duits.
+
 ## Verkoop {#sale}
 
 Apparaten met de status „te koop”.

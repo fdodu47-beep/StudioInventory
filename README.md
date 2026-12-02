@@ -34,6 +34,7 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 | **Einstellungen** | Reverb-Token und Claude-API-Key (verschlüsselt), Modell, Websuche, Verbindungstests |
 | **Statistik** | Gesamtwert, Verteilung nach Kategorie/Hersteller/Status (auch als PDF), CSV-Export (Excel), Datenbank-Sicherung |
 | **Kabel** | Kabelbestand je Typ, Abgleich mit dem Studio-Plan, passende Kabeltypen je Verbindung, fehlende Kabel auf die Wishlist |
+| **Android-App** | Optional: Handy-Kopie in Google Drive, Android-App zum Nachschauen und für neue Wünsche (Ordner `android`, APK im Release) |
 | **WebView** | Nur lesende Handy-Ansicht im Ordner `WebView` (änderbar) für den eigenen Webserver, Angaben in den Einstellungen wählbar |
 | **PDF / Drucken** | Auf jeder Übersichtsseite: Geräte (mit Versicherungsliste), Wishlist, Verkauf, Eurorack, Studio-Plan, Software, Dateien, Statistik |
 | **Gestaltung** | Regeln für die Oberfläche in `DESIGN.md` (Hauptaktion, Stift/Papierkorb/⋯, Kontrast, Schriftstufen, Tastatur) |

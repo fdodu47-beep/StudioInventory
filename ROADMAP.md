@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 02.12.2026 · aktuelle Version: 1.37.0 · English version: `ROADMAP.en.md`
+Stand: 03.12.2026 · aktuelle Version: 1.38.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -10,8 +10,9 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 - [ ] **Handy-Kopie über Google Drive und Android-App (Konzept: `SYNC.md`)**
   Die Daten bleiben lokal; optional schreibt die Windows-App eine Kopie (ohne Lizenzschlüssel und Zugangsdaten) in
   Google Drive. Die Android-App liest diese Kopie; ihre Änderungen kommen als eigene Dateien zurück und erscheinen in
-  der Windows-App im Eingang „Vom Handy“. Schritt 1 (1.38.0): Handy-Kopie und Eingang. Schritt 2: Android-App mit Suche,
-  Gerätedetails, Wishlist, Verleih, Notizen und Kamera.
+  der Windows-App im Eingang „Wünsche vom Handy“. Erledigt (1.38.0): Handy-Kopie, Eingang und erste Android-App
+  (Ansicht offline, neue Wünsche). Als Nächstes: Zugriff auf Google Drive direkt aus der App (ohne Dateiauswahl,
+  eigenes Google-Cloud-Projekt nötig), Verleih, Notizen und Fotos mit der Kamera, App-Texte in allen Sprachen.
 
 Oberfläche nach den Gestaltungsregeln in `DESIGN.md` angleichen (Prüfung vom 02.12.2026):
 
@@ -74,6 +75,7 @@ Oberfläche nach den Gestaltungsregeln in `DESIGN.md` angleichen (Prüfung vom 0
 
 ## Erledigt
 
+- [x] Handy-Kopie in Google Drive (optional, pro Rechner), Wünsche aus der Android-App im Eingang, erste Android-App mit Offline-Ansicht und neuen Wünschen (1.38.0)
 - [x] Gestaltungsregeln `DESIGN.md`; Paket A: Stift und Papierkorb überall, Kontrast ≥ 4,5 : 1 in allen Skins, einheitliche Begriffe, Strg+N, Tooltips für ⋯, Titelleiste „Version …“ (1.37.0); Gerätedetails mit Stift je Karte, Knopfleiste „Recherche ▾ · Verleihen · Verkaufen · Mehr“, nur passende Kabeltypen zur Auswahl (1.36.1)
 - [x] Verliehen an: Verleihen und Zurücknehmen mit Datum, Rückgabe bis und Rückgabe-Vermerk, Verlauf je Gerät, Kennzeichnung in Katalog und Übersicht; Wünsche per Telegram vom Handy; Wünsche direkt löschen (1.36.0)
 - [x] Wishlist mit Preisalarm: Shop-Links, Suche in den Favoriten-Shops und Kleinanzeigen; Alarm unter Zielpreis, bei Preissenkung und neuen Anzeigen; Fenster „Angebote“, Preisverlauf; WebView-Ausgabeordner änderbar (1.35.0)

@@ -113,6 +113,17 @@ Spotted something on the go? Send it to your own Telegram bot – the app picks 
 - **Take over:** the wishlist shows "x wishes from the phone", the overview a notice. "Take over" opens "New wish" with name, target price and – for a shop link – the data from the product page; "Discard" deletes the entry. Afterwards the price alert applies to the wish automatically.
 - Only messages from the connected chat are accepted. Telegram keeps unread messages for about 24 hours – if the app was off longer, older messages are lost.
 
+### Android app (phone copy) {#android}
+
+Your data stays local in the Windows app. If you like, it puts a **copy for the Android app** into Google Drive.
+
+- **Set-up (Windows):** install and sign in to "Google Drive for Windows". Under **Settings → Android app (phone copy)** switch on "Create the phone copy on this computer" and choose a folder in Google Drive, e.g. "FUStudioInventar-Handy" in "My Drive". The copy is written when the app closes or with "Update now".
+- **Content:** the same sections and details as the WebView (Settings → WebView). Licence keys, credentials, invoices and manuals never go into the copy.
+- **Install the Android app:** load the file `FUStudioInventar_Android_v….apk` onto the phone and open it; Android asks once whether apps from this source may be installed.
+- **First start:** "Choose the phone copy in Google Drive" (button text in German) and tap the file `FUStudioInventar-Handy.zip`. The app remembers the file, fetches the latest state at start-up and also shows it offline. "Aktualisieren" at the top reloads it.
+- **New wish on the phone:** "Neuer Wunsch …" – name, target price, link, note – "Weiter" and choose the folder **vom-handy** next to the phone copy as the location. The Windows app fetches the wish at start-up and every 5 minutes into **Wishes from the phone** on the wishlist, where you take it over or discard it.
+- The first version of the Android app is in German only.
+
 ## Sales {#sale}
 
 Devices with the status "for sale".

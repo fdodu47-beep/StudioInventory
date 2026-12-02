@@ -2102,3 +2102,18 @@ Rack löschen	Delete rack
 Steckdosenleiste löschen	Delete power strip
 Weitere Aktionen	More actions
 Version {0}	Version {0}
+Deine Daten bleiben lokal. Auf Wunsch legt die App beim Beenden eine Kopie für die Android-App in einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne Lizenzschlüssel, Zugangsdaten und Dateien. Neue Wünsche aus der Android-App erscheinen unter „Wünsche vom Handy“.	Your data stays local. If you like, the app puts a copy for the Android app into a "Google Drive for Windows" folder when it closes – with the same sections and details as the WebView, without licence keys, credentials and files. New wishes from the Android app appear under "Wishes from the phone".
+Handy-Kopie auf diesem Rechner erstellen	Create the phone copy on this computer
+Ordner in Google Drive	Folder in Google Drive
+Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive.	No folder chosen yet – e.g. a folder "FUStudioInventar-Handy" in "My Drive" of Google Drive.
+Ordner wählen …	Choose folder …
+Die Bereiche und Angaben stellst du unter „WebView (Handy-Ansicht)“ ein. Google Drive für Windows muss laufen; der Modus „Streamen“ oder „Spiegeln“ ist egal, die Kopie ist klein.	You set the sections and details under "WebView (phone view)". Google Drive for Windows must be running; "Stream" or "Mirror" mode does not matter, the copy is small.
+Handy-Kopie aktualisiert ({0} Eintrag).	Phone copy updated ({0} entry).
+Handy-Kopie aktualisiert ({0} Einträge).	Phone copy updated ({0} entries).
+Die Handy-Kopie konnte nicht geschrieben werden:	The phone copy could not be written:
+Ordner für die Handy-Kopie wählen (in Google Drive)	Choose the folder for the phone copy (in Google Drive)
+Android-App (Handy-Kopie)	Android app (phone copy)
+Kein Ordner für die Handy-Kopie gewählt.	No folder chosen for the phone copy.
+{0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} new wish from the Android app – see wishlist.
+{0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} new wishes from the Android app – see wishlist.
+Android-App	Android app

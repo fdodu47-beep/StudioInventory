@@ -2047,3 +2047,18 @@ Rack löschen	Supprimer le rack
 Steckdosenleiste löschen	Supprimer la multiprise
 Weitere Aktionen	Autres actions
 Version {0}	Version {0}
+Deine Daten bleiben lokal. Auf Wunsch legt die App beim Beenden eine Kopie für die Android-App in einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne Lizenzschlüssel, Zugangsdaten und Dateien. Neue Wünsche aus der Android-App erscheinen unter „Wünsche vom Handy“.	Tes données restent locales. Si tu le souhaites, l'application dépose à la fermeture une copie pour l'application Android dans un dossier de « Google Drive pour Windows » – avec les mêmes sections et données que la WebView, sans clés de licence, identifiants ni fichiers. Les nouvelles envies de l'application Android apparaissent sous « Envies depuis le téléphone ».
+Handy-Kopie auf diesem Rechner erstellen	Créer la copie pour téléphone sur cet ordinateur
+Ordner in Google Drive	Dossier dans Google Drive
+Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive.	Aucun dossier choisi – p. ex. un dossier « FUStudioInventar-Handy » dans « Mon Drive » de Google Drive.
+Ordner wählen …	Choisir le dossier …
+Die Bereiche und Angaben stellst du unter „WebView (Handy-Ansicht)“ ein. Google Drive für Windows muss laufen; der Modus „Streamen“ oder „Spiegeln“ ist egal, die Kopie ist klein.	Les sections et données se règlent sous « WebView (vue téléphone) ». Google Drive pour Windows doit être lancé ; le mode « Streaming » ou « Mise en miroir » n'a pas d'importance, la copie est petite.
+Handy-Kopie aktualisiert ({0} Eintrag).	Copie pour téléphone mise à jour ({0} entrée).
+Handy-Kopie aktualisiert ({0} Einträge).	Copie pour téléphone mise à jour ({0} entrées).
+Die Handy-Kopie konnte nicht geschrieben werden:	La copie pour téléphone n'a pas pu être écrite :
+Ordner für die Handy-Kopie wählen (in Google Drive)	Choisir le dossier de la copie pour téléphone (dans Google Drive)
+Android-App (Handy-Kopie)	Application Android (copie pour téléphone)
+Kein Ordner für die Handy-Kopie gewählt.	Aucun dossier choisi pour la copie pour téléphone.
+{0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} nouvelle envie de l'application Android – voir la liste d'envies.
+{0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} nouvelles envies de l'application Android – voir la liste d'envies.
+Android-App	Application Android

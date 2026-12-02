@@ -26,7 +26,7 @@ public partial class SettingsView
         var row = new WrapPanel { Margin = new Thickness(0, 0, 0, 12) };
         var path = new TextBlock
         {
-            Text = PhoneCopy.Folder.Length > 0 ? PhoneCopy.Folder : Loc.T("Noch kein Ordner gewählt – z. B. „G:\\Meine Ablage\\FUStudioInventar-Handy“."),
+            Text = PhoneCopy.Folder.Length > 0 ? PhoneCopy.Folder : Loc.T("Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive."),
             FontSize = 12.5, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0)
         };
         Loc.SetSkip(path, PhoneCopy.Folder.Length > 0);

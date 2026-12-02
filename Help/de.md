@@ -113,6 +113,16 @@ Unterwegs etwas entdeckt? Schick es deinem eigenen Telegram-Bot – die App holt
 - **Übernehmen:** Auf der Wishlist erscheint „x Wünsche vom Handy“, in der Übersicht ein Hinweis. „Übernehmen“ öffnet „Neuer Wunsch“ mit Name, Zielpreis und – bei einem Shop-Link – den Daten von der Produktseite; „Verwerfen“ löscht den Eintrag. Danach gilt für den Wunsch automatisch der Preisalarm.
 - Angenommen werden nur Nachrichten aus dem verbundenen Chat. Telegram hält ungelesene Nachrichten etwa 24 Stunden bereit – war die App länger aus, gehen ältere Nachrichten verloren.
 
+### Android-App (Handy-Kopie) {#android}
+
+Deine Daten bleiben lokal in der Windows-App. Auf Wunsch legt sie eine **Kopie für die Android-App** in Google Drive ab.
+
+- **Einrichten (Windows):** „Google Drive für Windows“ installieren und anmelden. Unter **Einstellungen → Android-App (Handy-Kopie)** „Handy-Kopie auf diesem Rechner erstellen“ einschalten und einen Ordner in Google Drive wählen, z. B. „FUStudioInventar-Handy“ in „Meine Ablage“. Die Kopie wird beim Beenden geschrieben oder mit „Jetzt aktualisieren“.
+- **Inhalt:** dieselben Bereiche und Angaben wie bei der WebView (Einstellungen → WebView). Lizenzschlüssel, Zugangsdaten, Rechnungen und Handbücher kommen nie in die Kopie.
+- **Android-App installieren:** die Datei `FUStudioInventar_Android_v….apk` auf das Handy laden und öffnen; Android fragt einmalig, ob Apps aus dieser Quelle installiert werden dürfen.
+- **Erster Start:** „Handy-Kopie in Google Drive wählen“ und die Datei `FUStudioInventar-Handy.zip` antippen. Die App merkt sich die Datei, holt beim Start den neuesten Stand und zeigt ihn auch offline. „Aktualisieren“ oben lädt den Stand neu.
+- **Neuer Wunsch am Handy:** „Neuer Wunsch …“ – Name, Zielpreis, Link, Notiz – „Weiter“ und als Speicherort den Ordner **vom-handy** neben der Handy-Kopie wählen. Die Windows-App holt den Wunsch beim Start und alle 5 Minuten in **Wünsche vom Handy** auf der Wishlist; dort übernimmst oder verwirfst du ihn.
+
 ## Verkauf {#sale}
 
 Geräte mit dem Status „Zu verkaufen“.

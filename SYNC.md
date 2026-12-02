@@ -1,6 +1,6 @@
 # Handy-Kopie über Google Drive – Konzept
 
-Stand: 02.12.2026 · Entwurf für die Versionen ab 1.38.0
+Stand: 03.12.2026 · umgesetzt ab 1.38.0
 
 ## Ziel
 
@@ -57,6 +57,16 @@ nicht kopiert (nur Titel); auf Wunsch später einzeln.
 - Funktionen der ersten Version: Suche „Hab ich das schon?“, Gerätedetails mit Bildern, Wishlist (anlegen, ändern),
   Verleih, Notizen, Foto mit der Kamera zu einem Gerät, offline lesbar (letzter Stand).
 - Die Android-App wird wie die Windows-App über GitHub gebaut und als APK-Datei ausgeliefert (kein Play Store nötig).
+
+## Erste Android-Version (1.38.0)
+
+- Ohne eigenes Google-Cloud-Projekt: Die App wählt `FUStudioInventar-Handy.zip` über die Android-Dateiauswahl
+  (Google Drive erscheint dort als Speicherort) und merkt sich die Datei; beim Start wird der neueste Stand geholt.
+- Neue Wünsche: „Neuer Wunsch …“ speichert `wunsch-JJJJMMTT-HHMMSS.json` über den Android-Speichern-Dialog; als Ort
+  den Ordner `vom-handy` wählen (Android merkt sich meist den letzten Ordner).
+- Anzeige: dieselbe Webseite wie die WebView, offline aus dem App-Speicher; Links öffnen im Browser.
+- Gebaut über GitHub Actions (Job „android“ in `build.yml`), Projekt im Ordner `android`, fester Testschlüssel
+  (`android/debug.keystore`), damit Updates über die alte Version installiert werden können.
 
 ## Schritte
 

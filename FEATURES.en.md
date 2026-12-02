@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 02.12.2026 · version 1.37.0 · German version: `FEATURES.md`
+As of 03.12.2026 · version 1.38.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -66,6 +66,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 |---|---|
 | **Installation** | Windows installer for all users or only the signed-in user (with Start menu entry, desktop shortcut, update and uninstall) or a single EXE without installation; data per user in `%APPDATA%\FUStudioInventar`. |
 | **Updates** | Check at start-up against the GitHub releases, notice with changes and "Install now" (silent setup or EXE replacement, restart, SHA-256 check beforehand); skip, can be switched off per computer, GitHub access token for the private repository. |
+| **Android app & phone copy** | Optional per computer: a copy (without licence keys, credentials and files) as `FUStudioInventar-Handy.zip` in Google Drive; the Android app shows it offline and sends new wishes back via the `vom-handy` folder, which appear in "Wishes from the phone"; the main data stays local. |
 | **WebView (phone view)** | Read-only web page of the inventory for the phone in the `WebView` folder of the project folder (output folder changeable) (for your own web server, e.g. Synology Web Station): search "Do I already have this?", device details, wishlist, software, cables, racks; sections and details selectable in the settings; update on exit; as an app on the home screen, usable offline via https; licence keys and credentials are never exported. |
 | **Synchronisation** | Data folder freely selectable (default: `%APPDATA%\FUStudioInventar\Data`, e.g. also in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
 | **Second backup target** | Additional copy per computer, e.g. on an external drive: database on exit (30 versions), images and storage folders in the background; nothing is ever deleted in the target, changed files go to `_Ersetzt`; notice after 14 days without a backup. |

@@ -113,6 +113,17 @@ Tu as repéré quelque chose en déplacement ? Envoie-le à ton propre bot Teleg
 - **Reprendre :** la liste d'envies affiche « x envies depuis le téléphone », l'aperçu une indication. « Reprendre » ouvre « Nouvelle envie » avec nom, prix cible et – pour un lien de boutique – les données de la page produit ; « Ignorer » supprime l'entrée. Ensuite, l'alerte de prix s'applique automatiquement.
 - Seuls les messages du chat connecté sont acceptés. Telegram conserve les messages non lus environ 24 heures – si l'application est restée fermée plus longtemps, les messages plus anciens sont perdus.
 
+### Application Android (copie pour téléphone) {#android}
+
+Tes données restent locales dans l'application Windows. Si tu le souhaites, elle dépose une **copie pour l'application Android** dans Google Drive.
+
+- **Configuration (Windows) :** installer « Google Drive pour Windows » et s'y connecter. Sous **Paramètres → Application Android (copie pour téléphone)**, activer « Créer la copie pour téléphone sur cet ordinateur » et choisir un dossier dans Google Drive, p. ex. « FUStudioInventar-Handy » dans « Mon Drive ». La copie est écrite à la fermeture ou avec « Mettre à jour maintenant ».
+- **Contenu :** les mêmes sections et données que la WebView (Paramètres → WebView). Clés de licence, identifiants, factures et manuels ne vont jamais dans la copie.
+- **Installer l'application Android :** charger le fichier `FUStudioInventar_Android_v….apk` sur le téléphone et l'ouvrir ; Android demande une fois si les applications de cette source peuvent être installées.
+- **Premier démarrage :** « Handy-Kopie in Google Drive wählen » et toucher le fichier `FUStudioInventar-Handy.zip`. L'application mémorise le fichier, récupère le dernier état au démarrage et l'affiche aussi hors ligne. « Aktualisieren » en haut recharge l'état.
+- **Nouvelle envie sur le téléphone :** « Neuer Wunsch … » – nom, prix cible, lien, note – « Weiter » et choisir comme emplacement le dossier **vom-handy** à côté de la copie. L'application Windows récupère l'envie au démarrage et toutes les 5 minutes dans **Envies depuis le téléphone** sur la liste d'envies ; tu l'y acceptes ou la rejettes.
+- La première version de l'application Android est uniquement en allemand.
+
 ## Vente {#sale}
 
 Les appareils avec le statut « à vendre ».

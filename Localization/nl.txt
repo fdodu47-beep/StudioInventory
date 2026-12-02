@@ -2047,3 +2047,18 @@ Rack löschen	Rack verwijderen
 Steckdosenleiste löschen	Stekkerdoos verwijderen
 Weitere Aktionen	Meer acties
 Version {0}	Versie {0}
+Deine Daten bleiben lokal. Auf Wunsch legt die App beim Beenden eine Kopie für die Android-App in einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne Lizenzschlüssel, Zugangsdaten und Dateien. Neue Wünsche aus der Android-App erscheinen unter „Wünsche vom Handy“.	Je gegevens blijven lokaal. Desgewenst zet de app bij het afsluiten een kopie voor de Android-app in een map van ‘Google Drive voor Windows’ – met dezelfde onderdelen en gegevens als de WebView, zonder licentiesleutels, inloggegevens en bestanden. Nieuwe wensen uit de Android-app verschijnen onder ‘Wensen van de telefoon’.
+Handy-Kopie auf diesem Rechner erstellen	Telefoonkopie op deze computer maken
+Ordner in Google Drive	Map in Google Drive
+Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive.	Nog geen map gekozen – bijv. een map ‘FUStudioInventar-Handy’ in ‘Mijn Drive’ van Google Drive.
+Ordner wählen …	Map kiezen …
+Die Bereiche und Angaben stellst du unter „WebView (Handy-Ansicht)“ ein. Google Drive für Windows muss laufen; der Modus „Streamen“ oder „Spiegeln“ ist egal, die Kopie ist klein.	De onderdelen en gegevens stel je in onder ‘WebView (telefoonweergave)’. Google Drive voor Windows moet draaien; de modus ‘Streamen’ of ‘Spiegelen’ maakt niet uit, de kopie is klein.
+Handy-Kopie aktualisiert ({0} Eintrag).	Telefoonkopie bijgewerkt ({0} item).
+Handy-Kopie aktualisiert ({0} Einträge).	Telefoonkopie bijgewerkt ({0} items).
+Die Handy-Kopie konnte nicht geschrieben werden:	De telefoonkopie kon niet worden geschreven:
+Ordner für die Handy-Kopie wählen (in Google Drive)	Map voor de telefoonkopie kiezen (in Google Drive)
+Android-App (Handy-Kopie)	Android-app (telefoonkopie)
+Kein Ordner für die Handy-Kopie gewählt.	Geen map gekozen voor de telefoonkopie.
+{0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} nieuwe wens uit de Android-app – zie verlanglijst.
+{0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} nieuwe wensen uit de Android-app – zie verlanglijst.
+Android-App	Android-app

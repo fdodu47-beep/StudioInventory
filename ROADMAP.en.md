@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 02.12.2026 · current version: 1.37.0 · German version: `ROADMAP.md`
+As of 03.12.2026 · current version: 1.38.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -10,8 +10,9 @@ Completed items are ticked off and marked with the version in which they were im
 - [ ] **Phone copy via Google Drive and Android app (concept: `SYNC.md`, German)**
   The data stays local; optionally the Windows app writes a copy (without licence keys and credentials) to Google
   Drive. The Android app reads this copy; its changes come back as separate files and appear in the Windows app in the
-  inbox "From the phone". Step 1 (1.38.0): phone copy and inbox. Step 2: Android app with search, device details,
-  wishlist, loans, notes and camera.
+  inbox "Wishes from the phone". Done (1.38.0): phone copy, inbox and a first Android app (offline view, new wishes).
+  Next: Google Drive access directly from the app (no file picker, own Google Cloud project needed), loans, notes and
+  photos with the camera, app texts in all languages.
 
 Align the interface with the design rules in `DESIGN.md` (review of 02.12.2026):
 
@@ -73,6 +74,7 @@ Align the interface with the design rules in `DESIGN.md` (review of 02.12.2026):
 
 ## Done
 
+- [x] Phone copy in Google Drive (optional, per computer), wishes from the Android app in the inbox, first Android app with offline view and new wishes (1.38.0)
 - [x] Design rules `DESIGN.md`; package A: pencil and bin everywhere, contrast ≥ 4.5 : 1 in all skins, consistent terms, Ctrl+N, tooltips for ⋯, title bar "Version …" (1.37.0); device details with a pencil per card, button bar "Research ▾ · Lend · Sell · More", only matching cable types offered (1.36.1)
 - [x] Lent to: lend and take back with date, return-by date and return note, history per device, marking in catalog and overview; wishes from the phone via Telegram; delete wishes directly (1.36.0)
 - [x] Wishlist with price alert: shop links, search in the favourite shops and Kleinanzeigen; alert below the target price, on price drops and new ads; "Offers" window, price history; WebView output folder changeable (1.35.0)

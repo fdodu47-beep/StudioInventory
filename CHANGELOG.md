@@ -2,6 +2,18 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.38.0 – 03.12.2026
+- **Handy-Kopie für die Android-App (optional):** Die Daten bleiben lokal. Unter **Einstellungen → Android-App
+  (Handy-Kopie)** schreibt die App beim Beenden oder mit „Jetzt aktualisieren“ die Datei `FUStudioInventar-Handy.zip` in
+  einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne
+  Lizenzschlüssel, Zugangsdaten und Dateien. Ein- und Ausschalten sowie der Ordner gelten pro Rechner.
+- **Wünsche aus der Android-App:** Dateien im Unterordner `vom-handy` werden beim Start und alle 5 Minuten in
+  **Wünsche vom Handy** übernommen (wie Telegram-Wünsche, mit Hinweis „Android-App“); „Jetzt abholen“ prüft beide Wege.
+- **Neu: Android-App (erste Version, Deutsch):** zeigt die Handy-Kopie offline an (Suche „Hab ich das schon?“,
+  Geräte, Wishlist, Software, Kabel, Racks – wie die WebView), holt beim Start den neuesten Stand und legt neue Wünsche
+  als Datei im Ordner `vom-handy` ab. Installation über die APK-Datei aus dem Release (ohne Play Store).
+- Konzept und nächste Schritte in `SYNC.md`.
+
 ## 1.37.0 – 02.12.2026
 - **Oberfläche nach den neuen Gestaltungsregeln (`DESIGN.md`), Paket A:**
   - **Bearbeiten überall gleich:** Kabeltypen, Verleih, Racks und Steckdosenleisten haben Stift und Papierkorb statt der
