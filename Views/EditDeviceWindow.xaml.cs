@@ -20,6 +20,8 @@ public partial class EditDeviceWindow : Window
     private bool _ready;
 
     public long SavedId { get; private set; }
+    /// <summary>Zielpreis aus einer Telegram-Nachricht – wird nicht durch den Shop-Preis ersetzt.</summary>
+    private double? _presetPrice;
     public bool Deleted { get; private set; }
     public bool StartLookup { get; private set; }
 
@@ -27,7 +29,8 @@ public partial class EditDeviceWindow : Window
     private bool _thomannBusy;
     private bool _fromClipboard;
 
-    public EditDeviceWindow(DeviceDetails existing, string presetStatus = null, string presetCategory = null, string thomannUrl = null)
+    public EditDeviceWindow(DeviceDetails existing, string presetStatus = null, string presetCategory = null, string thomannUrl = null,
+        string presetName = null, double? presetPrice = null)
     {
         InitializeComponent();
         _existing = existing;
@@ -69,8 +72,13 @@ public partial class EditDeviceWindow : Window
             ThomannPanel.Visibility = Visibility.Visible;
             BuildShopSearch();
             // Liegt ein Shop-Link in der Zwischenablage, wird er automatisch übernommen und abgerufen
+            // Wunsch vom Handy (Telegram, ab 1.36.0): Name und Zielpreis vorbelegen, Zwischenablage nicht auswerten
+            if (!string.IsNullOrWhiteSpace(presetName)) NameBox.Text = presetName;
+            if (presetPrice.HasValue) PriceBox.Text = presetPrice.Value.ToString("N2", Fmt.UI);
+            _presetPrice = presetPrice;
+            bool fromPhone = presetName != null || presetPrice.HasValue;
             var fromClipboard = false;
-            if (string.IsNullOrWhiteSpace(thomannUrl))
+            if (string.IsNullOrWhiteSpace(thomannUrl) && !fromPhone)
             {
                 thomannUrl = ShopClipboard.Url();
                 fromClipboard = thomannUrl.Length > 0;
@@ -311,7 +319,7 @@ public partial class EditDeviceWindow : Window
     {
         if (!string.IsNullOrWhiteSpace(p.Name)) NameBox.Text = p.Name;
         if (!string.IsNullOrWhiteSpace(p.Manufacturer)) ManufacturerBox.Text = p.Manufacturer;
-        if (p.Price.HasValue) PriceBox.Text = p.Price.Value.ToString("N2", Fmt.UI);
+        if (p.Price.HasValue && !_presetPrice.HasValue) PriceBox.Text = p.Price.Value.ToString("N2", Fmt.UI);
 
         if (!string.IsNullOrWhiteSpace(p.Category))
         {

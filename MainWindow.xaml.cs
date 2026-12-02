@@ -41,6 +41,7 @@ public partial class MainWindow : Window
         // Update-Prüfung gegen die GitHub-Releases (ab 1.32.0)
         Loaded += (_, _) => UpdateWindow.CheckOnStartup(this);
         Loaded += (_, _) => PriceWatch.CheckOnStartup();
+        Loaded += (_, _) => TelegramInbox.StartPolling();
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == System.Windows.Input.Key.K && (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Control) != 0)

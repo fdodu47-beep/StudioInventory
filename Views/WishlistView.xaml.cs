@@ -14,7 +14,8 @@ public partial class WishlistView : UserControl
         InitializeComponent();
         Load();
         PriceWatch.Changed += OnPriceWatchChanged;
-        Unloaded += (_, _) => PriceWatch.Changed -= OnPriceWatchChanged;
+        TelegramInbox.Changed += OnPriceWatchChanged;
+        Unloaded += (_, _) => { PriceWatch.Changed -= OnPriceWatchChanged; TelegramInbox.Changed -= OnPriceWatchChanged; };
     }
 
     private void OnPriceWatchChanged() { if (IsLoaded) Load(); }
@@ -52,6 +53,9 @@ public partial class WishlistView : UserControl
         }
         AlarmButton.Content = Loc.N(alarms, "{0} neues Angebot", "{0} neue Angebote");
         AlarmButton.Visibility = alarms > 0 ? Visibility.Visible : Visibility.Collapsed;
+        var inbox = App.Db.WishInboxCount();
+        InboxButton.Content = Loc.N(inbox, "{0} Wunsch vom Handy", "{0} Wünsche vom Handy");
+        InboxButton.Visibility = inbox > 0 ? Visibility.Visible : Visibility.Collapsed;
         CheckButton.IsEnabled = !PriceWatch.Running;
         CheckButton.Content = Loc.T(PriceWatch.Running ? "Preise werden geprüft …" : "Preise prüfen");
     }
@@ -60,6 +64,8 @@ public partial class WishlistView : UserControl
     {
         if (Of(sender) is { } d) PriceOffersWindow.ShowFor(Window.GetWindow(this), d);
     }
+
+    private void Inbox_Click(object sender, RoutedEventArgs e) { WishInboxWindow.Open(Window.GetWindow(this)); Load(); }
 
     private void Alarms_Click(object sender, RoutedEventArgs e) => PriceOffersWindow.ShowFor(Window.GetWindow(this), null);
 

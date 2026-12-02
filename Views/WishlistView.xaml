@@ -16,6 +16,8 @@
                     <TextBlock Style="{StaticResource Subtitle}" Text="Geräte, die du im Blick hast – mit Zielpreis und Händler-Link." />
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button x:Name="InboxButton" Style="{StaticResource PrimaryButton}" Tag="&#xE8BD;" Content="0 Wünsche vom Handy" Margin="0,0,12,0" Click="Inbox_Click"
+                            Visibility="Collapsed" ToolTip="Per Telegram geschickte Wünsche übernehmen oder verwerfen" />
                     <Button x:Name="AlarmButton" Style="{StaticResource PrimaryButton}" Tag="&#xEA8F;" Content="0 neue Angebote" Margin="0,0,12,0" Click="Alarms_Click"
                             Visibility="Collapsed" ToolTip="Neue Angebote, gesunkene Preise und Preise unter dem Zielpreis" />
                     <Button x:Name="CheckButton" Style="{StaticResource SecondaryButton}" Tag="&#xE72C;" Content="Preise prüfen" Margin="0,0,12,0" Click="CheckPrices_Click"

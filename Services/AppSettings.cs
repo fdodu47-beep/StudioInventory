@@ -75,6 +75,13 @@ public static class AppSettings
         set => WriteSecret("github_token", value);
     }
 
+    /// <summary>Zugangsschlüssel des eigenen Telegram-Bots für Wünsche vom Handy (ab 1.36.0, verschlüsselt pro Rechner).</summary>
+    public static string TelegramToken
+    {
+        get => ReadSecret("telegram_token");
+        set => WriteSecret("telegram_token", value);
+    }
+
     /// <summary>Beim Start nach Updates suchen (pro Rechner, Standard: ja).</summary>
     public static bool UpdateCheck
     {

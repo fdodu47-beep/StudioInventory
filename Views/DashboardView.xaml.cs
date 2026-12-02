@@ -23,12 +23,14 @@ public partial class DashboardView : UserControl
         InitializeComponent();
         Load();
         PriceWatch.Changed += OnPriceWatchChanged;
-        Unloaded += (_, _) => PriceWatch.Changed -= OnPriceWatchChanged;
+        TelegramInbox.Changed += OnPriceWatchChanged;
+        Unloaded += (_, _) => { PriceWatch.Changed -= OnPriceWatchChanged; TelegramInbox.Changed -= OnPriceWatchChanged; };
     }
 
     private void OnPriceWatchChanged()
     {
         if (!IsLoaded) return;
+        ShowInbox();
         ShowPriceAlarms();
         UpdateNotices();
     }
@@ -62,6 +64,18 @@ public partial class DashboardView : UserControl
         LoanSummary.Text = string.Join("  ·  ", lent.Select(d => d.Name + (string.IsNullOrEmpty(d.LoanTo) ? "" : " → " + d.LoanTo)
             + (d.LoanOverdue ? " (" + Loc.T("überfällig") + ")" : "")));
     }
+
+    /// <summary>Wünsche vom Handy (Telegram).</summary>
+    private void ShowInbox()
+    {
+        var items = App.Db.GetWishInbox();
+        InboxPanel.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (items.Count == 0) return;
+        InboxTitle.Text = Loc.N(items.Count, "{0} Wunsch vom Handy", "{0} Wünsche vom Handy");
+        InboxSummary.Text = string.Join("  ·  ", items.Select(i => i.Name.Length > 0 ? i.Name : Shops.Host(i.Url) ?? i.Url));
+    }
+
+    private void InboxOpen_Click(object sender, RoutedEventArgs e) => WishInboxWindow.Open(Window.GetWindow(this));
 
     private void LoanOpen_Click(object sender, RoutedEventArgs e) => MainWindow.Instance?.OpenCatalog(0, Catalog.StatusLent);
 
@@ -121,6 +135,7 @@ public partial class DashboardView : UserControl
         };
         ShowBackup2();
         ShowLoans(all);
+        ShowInbox();
         ShowPriceAlarms();
         UpdateNotices();
     }
@@ -131,7 +146,7 @@ public partial class DashboardView : UserControl
         var panels = new (FrameworkElement Panel, string Name)[]
         {
             (InvoicePanel, "Rechnungen"), (Backup2Panel, "Zweite Sicherung"), (FilesPanel, "Neue Dateien"),
-            (SwPanel, "Software"), (LoanPanel, "Verliehen"), (PricePanel, "Preisalarm"), (DuePanel, "Fällige Wartung")
+            (SwPanel, "Software"), (LoanPanel, "Verliehen"), (InboxPanel, "Wünsche vom Handy"), (PricePanel, "Preisalarm"), (DuePanel, "Fällige Wartung")
         };
         var visible = panels.Where(p => p.Panel.Visibility == Visibility.Visible).ToList();
         NoticesCard.Visibility = visible.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
