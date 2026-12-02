@@ -1,11 +1,22 @@
 # Roadmap – FU Studio Inventar
 
-Stand: 02.12.2026 · aktuelle Version: 1.36.1 · English version: `ROADMAP.en.md`
+Stand: 02.12.2026 · aktuelle Version: 1.37.0 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
 
 ## Priorität 1 – als Nächstes
+
+Oberfläche nach den Gestaltungsregeln in `DESIGN.md` angleichen (Prüfung vom 02.12.2026):
+
+- [ ] **Paket B – Wishlist und Übersicht:** je Wunsch nur „Gekauft“ als Hauptknopf, Shop/Kleinanzeigen/Angebote/
+  Preisvergleich unter „Recherche ▾“, Stift statt „Bearbeiten“; Hinweisknöpfe oben und in der Übersicht nicht mehr als
+  Hauptknöpfe.
+- [ ] **Paket C – Einstellungen neu ordnen:** Gruppen (Aussehen, Online-Dienste, Daten & Sicherung, Dateien) und
+  Sprungleiste statt 16 Abschnitten untereinander.
+- [ ] **Paket D – Rückgängig statt Rückfrage:** umkehrbare Aktionen (Bild/Dokument entfernen, Stecker ziehen, aus dem
+  Rack nehmen, Shop entfernen …) sofort ausführen, Kurzmeldung mit „Rückgängig“.
+- [ ] **Paket E – Schriftstufen:** feste Stufen 12/13/14/16/20/28, nichts Lesbares unter 12 (v. a. Studio-Plan und Racks).
 
 ## Priorität 2 – Alltag & Setup
 
@@ -57,6 +68,7 @@ Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgese
 
 ## Erledigt
 
+- [x] Gestaltungsregeln `DESIGN.md`; Paket A: Stift und Papierkorb überall, Kontrast ≥ 4,5 : 1 in allen Skins, einheitliche Begriffe, Strg+N, Tooltips für ⋯, Titelleiste „Version …“ (1.37.0); Gerätedetails mit Stift je Karte, Knopfleiste „Recherche ▾ · Verleihen · Verkaufen · Mehr“, nur passende Kabeltypen zur Auswahl (1.36.1)
 - [x] Verliehen an: Verleihen und Zurücknehmen mit Datum, Rückgabe bis und Rückgabe-Vermerk, Verlauf je Gerät, Kennzeichnung in Katalog und Übersicht; Wünsche per Telegram vom Handy; Wünsche direkt löschen (1.36.0)
 - [x] Wishlist mit Preisalarm: Shop-Links, Suche in den Favoriten-Shops und Kleinanzeigen; Alarm unter Zielpreis, bei Preissenkung und neuen Anzeigen; Fenster „Angebote“, Preisverlauf; WebView-Ausgabeordner änderbar (1.35.0)
 - [x] WebView: nur lesende Handy-Ansicht als statische Webseite im Ordner „WebView“, Bereiche und Angaben in den Einstellungen wählbar, Aktualisierung beim Beenden, offline-fähig (1.34.0)

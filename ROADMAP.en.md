@@ -1,11 +1,22 @@
 # Roadmap – FU Studio Inventar
 
-As of 02.12.2026 · current version: 1.36.1 · German version: `ROADMAP.md`
+As of 02.12.2026 · current version: 1.37.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
 
 ## Priority 1 – next
+
+Align the interface with the design rules in `DESIGN.md` (review of 02.12.2026):
+
+- [ ] **Package B – wishlist and overview:** per wish only "Bought" as the main button, shop/Kleinanzeigen/offers/
+  price comparison under "Research ▾", pencil instead of "Edit"; notice buttons at the top and in the overview no
+  longer as main buttons.
+- [ ] **Package C – reorganise settings:** groups (appearance, online services, data & backup, files) and a jump bar
+  instead of 16 sections one below the other.
+- [ ] **Package D – undo instead of confirmation:** reversible actions (remove image/document, unplug, take out of the
+  rack, remove shop …) happen immediately, short message with "Undo".
+- [ ] **Package E – type scale:** fixed sizes 12/13/14/16/20/28, nothing readable below 12 (mainly studio plan and racks).
 
 ## Priority 2 – everyday use & setup
 
@@ -56,6 +67,7 @@ Completed items are ticked off and marked with the version in which they were im
 
 ## Done
 
+- [x] Design rules `DESIGN.md`; package A: pencil and bin everywhere, contrast ≥ 4.5 : 1 in all skins, consistent terms, Ctrl+N, tooltips for ⋯, title bar "Version …" (1.37.0); device details with a pencil per card, button bar "Research ▾ · Lend · Sell · More", only matching cable types offered (1.36.1)
 - [x] Lent to: lend and take back with date, return-by date and return note, history per device, marking in catalog and overview; wishes from the phone via Telegram; delete wishes directly (1.36.0)
 - [x] Wishlist with price alert: shop links, search in the favourite shops and Kleinanzeigen; alert below the target price, on price drops and new ads; "Offers" window, price history; WebView output folder changeable (1.35.0)
 - [x] WebView: read-only phone view as a static web page in the "WebView" folder, sections and details selectable in the settings, update on exit, works offline (1.34.0)

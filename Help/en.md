@@ -32,7 +32,7 @@ The start page shows your studio at a glance:
 The device catalog contains all devices of your inventory.
 
 - **Search** by manufacturer, model, category or inventory ID; **filter** by category and status; **sort** e.g. by "Recently edited".
-- Switch between **list and tile view**. On the right, a preview shows the selected device with "Open details" and "Edit".
+- Switch between **list and tile view**. On the right, a preview shows the selected device with "Open details" and "Edit everything … (F2)".
 - **New device:** enter name, manufacturer, category, status, price, purchase date, warranty, serial number and more.
 - **Take over from a shop:** in the "New device" dialog, paste the link of a product page (e.g. Thomann, Music Store) and click "Fetch data" – name, manufacturer, category, price, description, specifications and product photo are taken over. A copied link is recognised automatically. "Search at …" opens the search of your favourite shops.
 - **Status:** in inventory, lent, in repair, for sale, sold or wishlist.
@@ -267,6 +267,9 @@ The WebView is a **read-only web page** of your inventory for the phone – e.g.
 
 - **F1:** help for the current page in a separate window (stays open next to the program; Esc closes it).
 - **Ctrl+K:** global search for devices, software, files, notes and commands.
+- **Ctrl+N:** create something new on the current page – new device, new wish, new software, new module, add device …
+- **F2:** edit the device (in the catalog and in the device details); **Del** deletes the selection in the catalog.
+- **Icons:** the pencil edits, the bin deletes, ⋯ opens more actions – the same everywhere.
 - **Ctrl+V** in the device details: paste an image from the clipboard.
 - Drag **images from the browser** straight onto a device's image area.
 - Date fields also accept short forms such as "04/2025" or "2025"; the calendar icon opens the date picker.

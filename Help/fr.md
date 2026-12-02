@@ -32,7 +32,7 @@ La page d'accueil montre ton studio d'un coup d'œil :
 Le catalogue contient tous les appareils de ton inventaire.
 
 - **Recherche** par fabricant, modèle, catégorie ou n° d'inventaire ; **filtres** par catégorie et statut ; **tri** p. ex. par « Modifié récemment ».
-- Basculer entre **liste et vignettes**. À droite, un aperçu montre l'appareil choisi avec « Ouvrir les détails » et « Modifier ».
+- Basculer entre **liste et vignettes**. À droite, un aperçu montre l'appareil choisi avec « Ouvrir les détails » et « Tout modifier … (F2) ».
 - **Nouvel appareil :** nom, fabricant, catégorie, statut, prix, date d'achat, garantie, numéro de série, etc.
 - **Reprendre depuis une boutique :** dans « Nouvel appareil », colle le lien d'une page produit (p. ex. Thomann, Music Store) et clique sur « Récupérer les données » – nom, fabricant, catégorie, prix, description, caractéristiques et photo sont repris. Un lien copié est reconnu automatiquement. « Rechercher chez … » ouvre la recherche de tes boutiques favorites.
 - **Statut :** en inventaire, prêté, en réparation, à vendre, vendu ou liste d'envies.
@@ -267,6 +267,9 @@ La WebView est une **page web en lecture seule** de ton inventaire pour le tél�
 
 - **F1 :** aide pour la page actuelle dans une fenêtre séparée (reste ouverte à côté du programme ; Échap la ferme).
 - **Ctrl+K :** recherche globale d'appareils, logiciels, fichiers, notes et commandes.
+- **Ctrl+N :** créer un nouvel élément sur la page actuelle – nouvel appareil, nouvelle envie, nouveau logiciel, nouveau module, ajouter un appareil …
+- **F2 :** modifier l'appareil (dans le catalogue et les détails) ; **Suppr** supprime la sélection dans le catalogue.
+- **Symboles :** le crayon modifie, la corbeille supprime, ⋯ ouvre d'autres actions – partout pareil.
 - **Ctrl+V** dans les détails d'un appareil : coller une image du presse-papiers.
 - Glisse des **images depuis le navigateur** directement sur la zone d'images d'un appareil.
 - Les champs de date acceptent aussi des formes courtes comme « 04/2025 » ou « 2025 » ; l'icône calendrier ouvre le sélecteur de date.

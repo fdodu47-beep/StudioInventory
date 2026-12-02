@@ -32,7 +32,7 @@ De startpagina toont je studio in één oogopslag:
 De apparatencatalogus bevat alle apparaten van je inventaris.
 
 - **Zoeken** op fabrikant, model, categorie of inventarisnummer; **filteren** op categorie en status; **sorteren** bijv. op „Recent bewerkt”.
-- Wisselen tussen **lijst- en tegelweergave**. Rechts toont een voorbeeld het gekozen apparaat met „Details openen” en „Bewerken”.
+- Wisselen tussen **lijst- en tegelweergave**. Rechts toont een voorbeeld het gekozen apparaat met „Details openen” en „Alles bewerken … (F2)”.
 - **Nieuw apparaat:** naam, fabrikant, categorie, status, prijs, aankoopdatum, garantie, serienummer en meer invullen.
 - **Overnemen uit een webwinkel:** plak in „Nieuw apparaat” de link van een productpagina (bijv. Thomann, Music Store) en klik op „Gegevens ophalen” – naam, fabrikant, categorie, prijs, beschrijving, specificaties en productfoto worden overgenomen. Een gekopieerde link wordt automatisch herkend. „Zoeken bij …” opent de zoekfunctie van je favoriete winkels.
 - **Status:** in inventaris, uitgeleend, in reparatie, te koop, verkocht of verlanglijst.
@@ -267,6 +267,9 @@ De WebView is een **alleen-lezen webpagina** van je inventaris voor de telefoon 
 
 - **F1:** hulp bij de huidige pagina in een apart venster (blijft naast het programma open; Esc sluit het).
 - **Ctrl+K:** globaal zoeken naar apparaten, software, bestanden, notities en opdrachten.
+- **Ctrl+N:** iets nieuws aanmaken op de huidige pagina – nieuw apparaat, nieuwe wens, nieuwe software, nieuwe module, apparaat toevoegen …
+- **F2:** apparaat bewerken (in de catalogus en de apparaatdetails); **Del** verwijdert in de catalogus de selectie.
+- **Symbolen:** het potlood bewerkt, de prullenbak verwijdert, ⋯ opent meer acties – overal hetzelfde.
 - **Ctrl+V** in de apparaatdetails: afbeelding uit het klembord plakken.
 - Sleep **afbeeldingen uit de browser** direct op het afbeeldingsvlak van een apparaat.
 - Datumvelden accepteren ook korte vormen zoals „04-2025” of „2025”; het kalendersymbool opent de datumkiezer.

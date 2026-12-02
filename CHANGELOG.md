@@ -2,6 +2,20 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.37.0 – 02.12.2026
+- **Oberfläche nach den neuen Gestaltungsregeln (`DESIGN.md`), Paket A:**
+  - **Bearbeiten überall gleich:** Kabeltypen, Verleih, Racks und Steckdosenleisten haben Stift und Papierkorb statt der
+    Text-Links „Bearbeiten“/„Löschen“. Die Vorschau im Katalog zeigt „Details öffnen“ und „Alles bearbeiten … (F2)“.
+  - **Besser lesbar:** Platzhaltertexte und blasse Hinweise erreichen in allen Skins mindestens 4,5 : 1 Kontrast; im
+    Skin Aluminium und Hell ist die Akzentfarbe als Text etwas dunkler. „frei x HP“ im Eurorack ist heller, die Balken
+    „Geräte nach Hersteller“ in der Statistik nutzen die Skin-Farbe.
+  - **Einheitliche Begriffe:** „Als PDF exportieren“ für die Auswahl im Katalog, „PDF / Drucken“ in „Datenqualität
+    prüfen“, „Gerät hinzufügen …“ im Studio-Plan; Hinweise zum Firmware-Stand verweisen auf den Stift statt auf
+    „Bearbeiten“.
+  - **Tastatur:** **Strg+N** legt auf jeder Seite Neues an (Neues Gerät, Neuer Wunsch, Neue Software, Neues Modul …);
+    die ⋯-Knöpfe haben den Tooltip „Weitere Aktionen“.
+  - **Titelleiste:** „Version 1.37.0“ statt „NATIVE … · SQLITE“.
+
 ## 1.36.1 – 02.12.2026
 - **Gerätedetails aufgeräumt:**
   - **Stift je Karte:** Übersicht, Technische Daten, Kauf & Garantie, Firmware-Stand und Links werden direkt in der Karte

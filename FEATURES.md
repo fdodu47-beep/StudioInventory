@@ -1,6 +1,6 @@
 # Funktionen – FU Studio Inventar
 
-Stand: 02.12.2026 · Version 1.36.1 · English version: `FEATURES.en.md`
+Stand: 02.12.2026 · Version 1.37.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -73,7 +73,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Automatische Sicherung** | Sicherung beim Beenden in `Data\Backups` (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
 | **Skins** | Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium, Hoher Kontrast – live umschaltbar, pro Rechner; eigene Skins als Datei (Ordner Skins) mit Skin-Editor und Live-Vorschau; Akzentfarbe (Skin, Windows, eigene); automatisch hell/dunkel wie Windows oder nach Uhrzeit; Dekor (Regler, Röhren, Raster, Fader, aus) und Schrift wählbar. |
 | **Studio & Logo** | Studioname, Untertitel, Kürzel und eigenes Logo in Seitenleiste, Handbuch-Deckblatt und PDF-Berichten; PDF-Farben Standard oder Skin-Akzent. |
-| **Bedienung** | Gruppierte, einklappbare Seitenleiste; globale Suche (Strg+K) über Geräte, Software, Dateien, Notizen und Befehle; Kurzmeldungen; Darstellungsgröße Kompakt bis Sehr groß; Esc/Strg+W schließt Dialoge, sichtbarer Tastaturfokus. |
+| **Bedienung** | Gruppierte, einklappbare Seitenleiste; globale Suche (Strg+K) über Geräte, Software, Dateien, Notizen und Befehle; Kurzmeldungen; Darstellungsgröße Kompakt bis Sehr groß; Strg+N legt auf jeder Seite Neues an; Esc/Strg+W schließt Dialoge, sichtbarer Tastaturfokus; Stift, Papierkorb und ⋯ überall gleich (Regeln in `DESIGN.md`). |
 | **Hilfe & Handbuch** | Menüpunkt „Hilfe“ mit Inhaltsverzeichnis und Suche, F1 öffnet die Hilfe in einem eigenen Fenster beim Abschnitt zur aktuellen Seite; „Handbuch als PDF“ erzeugt das komplette Handbuch mit Deckblatt und Inhaltsverzeichnis in der gewählten Sprache. Eigene Hilfe: `Localization/help-xx.md`. |
 | **Sprache & Region** | Deutsch, Englisch, Französisch oder Niederländisch und Format für Datum, Zahlen und Preise (Deutschland, UK, USA, Frankreich, Niederlande), pro Rechner, umschaltbar ohne Neustart. Übersetzt werden Oberfläche, Meldungen, PDF-Berichte und Anzeigentexte, mit Einzahl/Mehrzahl; gespeicherte Werte sind sprachneutral. Sprachdateien: `Localization/<Sprache>.txt` (`de.txt` = Vorlage). |
 | **Eigene Übersetzungen** | Ordner `Localization` im Projektordner enthält alle Sprachdateien (de/en/fr/nl.txt) und die Hilfe (help-xx.md) zum Bearbeiten; eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu; neue Dateien (z. B. `it.txt`) sind neue Sprachen; fehlende Übersetzungen in `fehlend-xx.txt`; „Übersetzungen neu laden“ ohne Neustart. |

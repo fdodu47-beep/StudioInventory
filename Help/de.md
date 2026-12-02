@@ -32,7 +32,7 @@ Die Startseite zeigt dein Studio auf einen Blick:
 Der Gerätekatalog enthält alle Geräte deines Inventars.
 
 - **Suche** nach Hersteller, Modell, Kategorie oder Inventar-Nr.; **Filter** nach Kategorie und Status; **Sortierung** z. B. nach „Zuletzt bearbeitet“.
-- Umschalten zwischen **Listen- und Kachelansicht**. Rechts zeigt eine Vorschau das gewählte Gerät mit „Details öffnen“ und „Bearbeiten“.
+- Umschalten zwischen **Listen- und Kachelansicht**. Rechts zeigt eine Vorschau das gewählte Gerät mit „Details öffnen“ und „Alles bearbeiten … (F2)“.
 - **Neues Gerät:** Name, Hersteller, Kategorie, Status, Preis, Kaufdatum, Garantie, Seriennummer und mehr eintragen.
 - **Aus einem Shop übernehmen:** Füge im Dialog „Neues Gerät“ den Link einer Produktseite (z. B. Thomann, Music Store) ein und klicke „Daten abrufen“ – Name, Hersteller, Kategorie, Preis, Beschreibung, technische Daten und Produktfoto werden übernommen. Ein kopierter Link wird automatisch erkannt. „Bei … suchen“ öffnet die Suche deiner Favoriten-Shops.
 - **Status:** Im Inventar, Verliehen, In Reparatur, Zu verkaufen, Verkauft oder Wishlist.
@@ -267,6 +267,9 @@ Die WebView ist eine **nur lesende Webseite** deines Inventars fürs Handy – z
 
 - **F1:** Hilfe zur aktuellen Seite in einem eigenen Fenster (bleibt neben dem Programm offen; Esc schließt es).
 - **Strg+K:** globale Suche nach Geräten, Software, Dateien, Notizen und Befehlen.
+- **Strg+N:** Neues auf der aktuellen Seite anlegen – Neues Gerät, Neuer Wunsch, Neue Software, Neues Modul, Gerät hinzufügen …
+- **F2:** Gerät bearbeiten (im Katalog und in den Gerätedetails); **Entf** löscht im Katalog die Auswahl.
+- **Symbole:** Der Stift bearbeitet, der Papierkorb löscht, ⋯ öffnet weitere Aktionen – überall gleich.
 - **Strg+V** in den Gerätedetails: Bild aus der Zwischenablage einfügen.
 - **Bilder aus dem Browser** direkt auf die Bildfläche eines Geräts ziehen.
 - Datumsfelder akzeptieren auch Kurzformen wie „04.2025“ oder „2025“; das Kalendersymbol öffnet die Datumsauswahl.

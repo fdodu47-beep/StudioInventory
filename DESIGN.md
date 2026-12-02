@@ -26,7 +26,7 @@ hier am häufigsten tut (z. B. „Neues Gerät“, „Speichern“, „Gekauft�
 |---|---|
 | Karte bearbeiten | Stift (`IconButton`, Symbol E70F, Tooltip „… bearbeiten“) oben rechts; die Karte wird zum Formular mit „Abbrechen“ / „Speichern“, Esc / Enter |
 | Etwas hinzufügen | `LinkButton` mit „+“ oben rechts in der Karte: „Dokument hinzufügen“ |
-| Zeile bearbeiten oder entfernen | Klick auf die Zeile öffnet sie; ⋯ rechts für weitere Aktionen |
+| Zeile bearbeiten oder löschen | Stift und Papierkorb (`IconButton` E70F / E74D, mit Tooltip) rechts in der Zeile; bei mehr als zwei Aktionen ⋯ („Weitere Aktionen“) |
 | Alles auf einmal | großes Bearbeiten-Fenster nur für neue Einträge und „Mehr → Alles bearbeiten“ (F2) |
 
 ## 4. Dialoge
@@ -94,7 +94,7 @@ Lesbarer Text ist nie kleiner als 12. Abstände folgen dem 4er-Raster: 4, 8, 12,
 
 - Alles ist per Tastatur erreichbar, der Fokus ist sichtbar.
 - Reine Symbolknöpfe haben einen Tooltip (auch ⋯: „Weitere Aktionen“).
-- Feste Kürzel: Strg+K Suche · F1 Hilfe · F2 Bearbeiten · Entf Löschen · Enter / Esc in Dialogen und Formularen.
+- Feste Kürzel: Strg+K Suche · Strg+N Neu (der „+“-Hauptknopf der Seite) · F1 Hilfe · F2 Bearbeiten · Entf Löschen · Enter / Esc in Dialogen und Formularen.
 
 ## 12. Sprache
 

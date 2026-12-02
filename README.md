@@ -36,6 +36,7 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 | **Kabel** | Kabelbestand je Typ, Abgleich mit dem Studio-Plan, passende Kabeltypen je Verbindung, fehlende Kabel auf die Wishlist |
 | **WebView** | Nur lesende Handy-Ansicht im Ordner `WebView` (änderbar) für den eigenen Webserver, Angaben in den Einstellungen wählbar |
 | **PDF / Drucken** | Auf jeder Übersichtsseite: Geräte (mit Versicherungsliste), Wishlist, Verkauf, Eurorack, Studio-Plan, Software, Dateien, Statistik |
+| **Gestaltung** | Regeln für die Oberfläche in `DESIGN.md` (Hauptaktion, Stift/Papierkorb/⋯, Kontrast, Schriftstufen, Tastatur) |
 
 Inventar-IDs werden automatisch nach Kategorie vorgeschlagen (`ST-` Synths/Drums, `EU-` Eurorack,
 `AU-` Audio, `FX-` Effekte, `CT-` Controller, `WL-` Wishlist …) und sind frei änderbar.
