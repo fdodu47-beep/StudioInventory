@@ -52,19 +52,14 @@
                     </StackPanel>
                 </Grid>
                 <WrapPanel Margin="26,18,0,0">
-                    <Button Style="{StaticResource PrimaryButton}" Tag="&#xE70F;" Content="Bearbeiten" Margin="0,0,12,8" Click="Edit_Click" />
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE774;" Content="Online-Recherche" Margin="0,0,12,8" Click="Lookup_Click"
-                            ToolTip="Bilder, Beschreibung, technische Daten und Preise online suchen" />
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8F1;" Content="Hersteller-Recherche" Margin="0,0,12,8" Click="ManufacturerResearch_Click"
-                            ToolTip="Herstellerseite, Handbücher (PDF), Software-/Firmware-Downloads und YouTube-Videos finden" />
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Kleinanzeigen" Margin="0,0,12,8" Click="Kleinanzeigen_Click"
-                            ToolTip="Angebote bei kleinanzeigen.de suchen (deutschlandweit) – z. B. für Gebrauchtpreise" />
+                    <Button x:Name="ResearchButton" Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Recherche" Margin="0,0,12,8" Click="ResearchMenu_Click"
+                            ToolTip="Online-Recherche, Hersteller-Recherche und Kleinanzeigen" />
                     <Button x:Name="LendButton" Style="{StaticResource SecondaryButton}" Tag="&#xE716;" Content="Verleihen" Margin="0,0,12,8" Click="Lend_Click"
                             ToolTip="Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis" />
                     <Button x:Name="SellButton" Style="{StaticResource SecondaryButton}" Tag="&#xE8C7;" Content="Verkaufen" Margin="0,0,12,8" Click="Sell_Click"
                             ToolTip="Auf die Verkaufsliste setzen – mit Preisvorschlag und Anzeigentext" />
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8B9;" Content="Bild importieren" Margin="0,0,12,8" Click="ImportImage_Click" />
-                    <Button Style="{StaticResource SecondaryButton}" Tag="&#xEA90;" Content="Als PDF exportieren" Margin="0,0,12,8" Click="Pdf_Click" />
+                    <Button x:Name="MoreButton" Style="{StaticResource SecondaryButton}" Tag="&#xE712;" Content="Mehr" Margin="0,0,12,8" Click="MoreMenu_Click"
+                            ToolTip="Als PDF exportieren, alles bearbeiten, Gerät löschen" />
                 </WrapPanel>
             </StackPanel>
 
@@ -85,8 +80,7 @@
                                     <ContextMenu>
                                         <MenuItem Header="Bild aus Zwischenablage einfügen (Strg+V)" Click="PasteImage_Click" />
                                         <MenuItem Header="Bilder importieren …" Click="ImportImage_Click" />
-                                        <MenuItem Header="Online-Recherche …" Click="Lookup_Click" />
-                                        <MenuItem Header="Bei Kleinanzeigen suchen" Click="Kleinanzeigen_Click" />
+                                        <MenuItem Header="Bilder online suchen …" Click="Lookup_Click" />
                                     </ContextMenu>
                                 </Border.ContextMenu>
                                 <Grid>
@@ -105,6 +99,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <Button Style="{StaticResource IconButton}" Content="&#xE76B;" Click="PrevImage_Click" ToolTip="Vorheriges Bild" />
@@ -143,6 +138,8 @@
                                     </ItemsControl>
                                 </ScrollViewer>
                                 <Button Grid.Column="2" Style="{StaticResource IconButton}" Content="&#xE76C;" Click="NextImage_Click" ToolTip="Nächstes Bild" />
+                                <Button Grid.Column="3" Style="{StaticResource IconButton}" Content="&#xE710;" Click="AddImageMenu_Click" Margin="6,0,0,0"
+                                        ToolTip="Bild hinzufügen – auch per Strg+V oder Ziehen auf das Bild" />
                             </Grid>
                         </StackPanel>
                     </Border>
@@ -201,13 +198,19 @@
                                     <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE81E;" />
                                     <TextBlock Style="{StaticResource H2}" Text="Übersicht" />
                                 </StackPanel>
-                                <Border HorizontalAlignment="Right" CornerRadius="14" Padding="12,5" Background="{DynamicResource OkPillBgBrush}" BorderBrush="{DynamicResource OkPillBorderBrush}" BorderThickness="1">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse Width="10" Height="10" Fill="{Binding Device.DisplayStatusBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                        <TextBlock Text="{Binding Device.DisplayStatus}" FontSize="14" Foreground="{DynamicResource OkPillTextBrush}" />
-                                    </StackPanel>
-                                </Border>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Border CornerRadius="14" Padding="12,5" Background="{DynamicResource OkPillBgBrush}" BorderBrush="{DynamicResource OkPillBorderBrush}" BorderThickness="1" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="10" Height="10" Fill="{Binding Device.DisplayStatusBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding Device.DisplayStatus}" FontSize="14" Foreground="{DynamicResource OkPillTextBrush}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Button x:Name="OverviewPen" Style="{StaticResource IconButton}" Content="&#xE70F;" Tag="overview" Click="EditCard_Click" Margin="8,0,0,0"
+                                            ToolTip="Übersicht bearbeiten" />
+                                </StackPanel>
                             </Grid>
+                            <StackPanel x:Name="OverviewEdit" Visibility="Collapsed" />
+                            <StackPanel x:Name="OverviewView">
                             <TextBlock Text="{Binding Device.DisplayDescription}" TextWrapping="Wrap" FontSize="14.5" Foreground="{DynamicResource TextSoftBrush}" LineHeight="22" />
                             <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,14" />
                             <Grid>
@@ -254,17 +257,24 @@
                                     </StackPanel>
                                 </DockPanel>
                             </Grid>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
 
                     <Border x:Name="JumpSpecs" Style="{StaticResource Card}" Padding="22,16,22,16" Margin="0,18,0,0">
                         <StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE713;" />
-                                <TextBlock Style="{StaticResource H2}" Text="Technische Daten" />
-                            </StackPanel>
+                            <Grid Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE713;" />
+                                    <TextBlock Style="{StaticResource H2}" Text="Technische Daten" />
+                                </StackPanel>
+                                <Button x:Name="SpecsPen" Style="{StaticResource IconButton}" Content="&#xE70F;" Tag="specs" Click="EditCard_Click" HorizontalAlignment="Right"
+                                        ToolTip="Technische Daten bearbeiten" />
+                            </Grid>
                             <Border Height="1" Background="{DynamicResource DividerBrush}" />
-                            <TextBlock x:Name="SpecsEmpty" Text="Noch keine technischen Daten – über „Bearbeiten“ ergänzen." Style="{StaticResource Muted}"
+                            <StackPanel x:Name="SpecsEdit" Visibility="Collapsed" Margin="0,10,0,0" />
+                            <StackPanel x:Name="SpecsView">
+                            <TextBlock x:Name="SpecsEmpty" Text="Noch keine technischen Daten – mit dem Stift oben rechts ergänzen." Style="{StaticResource Muted}"
                                        Margin="12,14,0,4" Visibility="Collapsed" />
                             <ItemsControl ItemsSource="{Binding Specs}">
                                 <ItemsControl.ItemTemplate>
@@ -283,6 +293,7 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
 
@@ -294,11 +305,17 @@
                                     <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE7BF;" />
                                     <TextBlock Style="{StaticResource H2}" Text="Kauf &amp; Garantie" />
                                 </StackPanel>
-                                <Button Style="{StaticResource LinkButton}" Tag="&#xE723;" Content="Beleg anhängen …" HorizontalAlignment="Right"
-                                        FontSize="13" Click="AddReceipt_Click" ToolTip="Rechnung oder Garantiebeleg (PDF, Foto …) zu diesem Gerät hinzufügen" />
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Style="{StaticResource LinkButton}" Tag="&#xE723;" Content="Beleg anhängen …" VerticalAlignment="Center"
+                                            FontSize="13" Click="AddReceipt_Click" ToolTip="Rechnung oder Garantiebeleg (PDF, Foto …) zu diesem Gerät hinzufügen" />
+                                    <Button x:Name="PurchasePen" Style="{StaticResource IconButton}" Content="&#xE70F;" Tag="purchase" Click="EditCard_Click" Margin="8,0,0,0"
+                                            ToolTip="Kauf &amp; Garantie bearbeiten" />
+                                </StackPanel>
                             </Grid>
                             <Border Height="1" Background="{DynamicResource DividerBrush}" />
-                            <TextBlock x:Name="PurchaseEmpty" Text="Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie über „Bearbeiten“ ergänzen."
+                            <StackPanel x:Name="PurchaseEdit" Visibility="Collapsed" Margin="0,10,0,0" />
+                            <StackPanel x:Name="PurchaseView">
+                            <TextBlock x:Name="PurchaseEmpty" Text="Noch keine Kaufdaten – Seriennummer, Kaufdatum, Händler und Garantie mit dem Stift oben rechts ergänzen."
                                        Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="12,14,0,4" Visibility="Collapsed" />
                             <Grid x:Name="PurchaseGrid" Margin="0,12,0,0">
                                 <Grid.ColumnDefinitions>
@@ -333,6 +350,7 @@
                                 </StackPanel>
                             </Grid>
                             <TextBlock x:Name="ReceiptInfo" Style="{StaticResource Muted}" FontSize="12.5" Margin="12,12,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
                         </StackPanel>
                     </Border>
 
@@ -435,25 +453,42 @@
                                 <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE950;" />
                                 <TextBlock Style="{StaticResource H2}" Text="Firmware" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
-                            <Button Grid.Column="1" Style="{StaticResource LinkButton}" Content="Auf Updates prüfen  &#x27F3;" HorizontalAlignment="Right" FontSize="13" Margin="10,0,0,0"
-                                    Click="CheckUpdates_Click" ToolTip="Öffnet die Download-Seite des Herstellers" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource LinkButton}" Content="Auf Updates prüfen  &#x27F3;" FontSize="13" Margin="10,0,0,0" VerticalAlignment="Center"
+                                        Click="CheckUpdates_Click" ToolTip="Öffnet die Download-Seite des Herstellers" />
+                                <Button x:Name="FirmwarePen" Style="{StaticResource IconButton}" Content="&#xE70F;" Tag="firmware" Click="EditCard_Click" Margin="8,0,0,0"
+                                        ToolTip="Firmware-Stand bearbeiten" />
+                            </StackPanel>
                         </Grid>
-                        <TextBlock x:Name="FirmwareEmpty" Text="Firmware-Stand über „Bearbeiten“ eintragen; Update-Dateien und Changelogs hier hinzufügen." Style="{StaticResource Muted}"
+                        <StackPanel x:Name="FirmwareEdit" Visibility="Collapsed" Margin="0,6,0,0" />
+                        <StackPanel x:Name="FirmwareView">
+                        <TextBlock x:Name="FirmwareEmpty" Text="Firmware-Stand mit dem Stift eintragen; Update-Dateien und Changelogs hier hinzufügen." Style="{StaticResource Muted}"
                                    TextWrapping="Wrap" Margin="2,8,0,8" Visibility="Collapsed" />
                         <StackPanel x:Name="FwList" />
                         <Button Style="{StaticResource LinkButton}" Tag="&#xE710;" Content="Firmware-Datei hinzufügen" HorizontalAlignment="Left" FontSize="13"
                                 Margin="2,10,0,2" Click="AddFirmwareFile_Click" ToolTip="Update-Datei, Changelog oder Update-Programm – wird im Ordner Firmware abgelegt" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 
                 <!-- Links -->
                 <Border x:Name="JumpLinks" Grid.Column="4" Style="{StaticResource Card}" Padding="18,14,18,12">
                     <StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE71B;" />
-                            <TextBlock Style="{StaticResource H2}" Text="Hersteller &amp; Ressourcen" />
-                        </StackPanel>
-                        <TextBlock x:Name="LinksEmpty" Text="Herstellerseite, Handbuch-Download oder Shop über „Bearbeiten“ verlinken." Style="{StaticResource Muted}"
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource SectionIcon}" Text="&#xE71B;" />
+                                <TextBlock Style="{StaticResource H2}" Text="Hersteller &amp; Ressourcen" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button x:Name="LinksPen" Grid.Column="1" Style="{StaticResource IconButton}" Content="&#xE70F;" Tag="links" Click="EditCard_Click" Margin="8,0,0,0"
+                                    ToolTip="Links bearbeiten" />
+                        </Grid>
+                        <StackPanel x:Name="LinksEdit" Visibility="Collapsed" />
+                        <StackPanel x:Name="LinksView">
+                        <TextBlock x:Name="LinksEmpty" Text="Herstellerseite, Handbuch-Download oder Shop mit dem Stift verlinken – oder über „Recherche“ → „Hersteller-Recherche“ finden." Style="{StaticResource Muted}"
                                    TextWrapping="Wrap" Margin="2,4,0,8" Visibility="Collapsed" />
                         <ItemsControl ItemsSource="{Binding Links}">
                             <ItemsControl.ItemTemplate>
@@ -475,6 +510,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                        </StackPanel>
                     </StackPanel>
                 </Border>
             </Grid>

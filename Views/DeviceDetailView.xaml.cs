@@ -33,6 +33,8 @@ public partial class DeviceDetailView : UserControl
         _id = id;
         _origin = origin;
         BackButton.Content = MainWindow.BackLabel(origin);
+        ResearchButton.Content = Loc.T("Recherche") + "  ▾";
+        Loc.SetSkip(ResearchButton, true);
         Unloaded += (_, _) => SaveNotesIfDirty();
         Load();
         if (startLookup)
@@ -282,6 +284,13 @@ public partial class DeviceDetailView : UserControl
 
     private async void View_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        // F2 → alles bearbeiten (wie im Katalog)
+        if (e.Key == Key.F2 && Keyboard.Modifiers == ModifierKeys.None)
+        {
+            e.Handled = true;
+            Edit_Click(this, new RoutedEventArgs());
+            return;
+        }
         // Strg+V außerhalb der Notizen → Bild einfügen
         if (e.Key == Key.V && Keyboard.Modifiers == ModifierKeys.Control && !NotesBox.IsKeyboardFocusWithin
             && Keyboard.FocusedElement is not TextBox)
@@ -454,6 +463,7 @@ public partial class DeviceDetailView : UserControl
 
     private void Back_Click(object sender, RoutedEventArgs e)
     {
+        if (!ConfirmDiscardEdits()) return;
         SaveNotesIfDirty();
         if (_origin == MainWindow.Page.Devices) MainWindow.Instance.OpenCatalog(_id);
         else MainWindow.Instance.Navigate(_origin);
@@ -466,6 +476,7 @@ public partial class DeviceDetailView : UserControl
 
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
+        if (!ConfirmDiscardEdits()) return;
         SaveNotesIfDirty();
         var det = App.Db.GetDetails(_id);
         if (det == null) return;
