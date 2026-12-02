@@ -2,6 +2,14 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.35.1 – 02.12.2026
+- **Preisalarm – Kleinanzeigen:** Die Ergebnisseite von kleinanzeigen.de hat einen neuen Aufbau; die Anzeigen wurden
+  deshalb nicht erkannt („0 Anzeigen“ im Protokoll). Gelesen werden jetzt der neue und der bisherige Aufbau: Titel,
+  Preis mit VB, durchgestrichener alter Preis, Ort, Datum und „Versand möglich“.
+- Zubehörwörter wie „Decksaver“, „Tasche“ oder „Netzteil“ schließen eine Anzeige nicht mehr aus – „Hydrasynth mit
+  Decksaver“ ist das Gerät selbst. Zubehör wird über die Preisgrenze (unter 30 % des Zielpreises) aussortiert; fest
+  ausgeschlossen bleiben Gesuche, defekte Geräte und Bastlerware.
+
 ## 1.35.0 – 02.12.2026
 - **Preisalarm für die Wishlist:**
   - **Quellen:** Shop-Links am Wunsch, automatische Suche in den Favoriten-Shops mit Such-Adresse (bester passender

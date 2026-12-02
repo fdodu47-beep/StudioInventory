@@ -46,11 +46,11 @@ public static class PriceWatch
 
     public static string LastRun => App.Db.GetMeta("pw_last_run") ?? "";
 
-    /// <summary>Wörter, die eine Kleinanzeige ausschließen (Gesuche, Tausch, Zubehör).</summary>
+    /// <summary>Wörter im Titel, die eine Kleinanzeige ausschließen (Gesuche, defekte Geräte). Zubehör wird über die
+    /// Preisgrenze erkannt – „mit Decksaver“ oder „inkl. Netzteil“ gehört oft zum Gerät.</summary>
     public static readonly string[] DefaultExclude =
     {
-        "suche", "gesucht", "tausche", "tausch gegen", "decksaver", "staubschutz", "abdeckhaube", "softcase", "gigbag", "tasche",
-        "netzteil", "ersatzteil", "defekt", "bastler"
+        "suche", "gesucht", "ersatzteil", "defekt", "bastler"
     };
 
     public static bool Running { get; private set; }
@@ -320,7 +320,8 @@ public static class PriceWatch
             if (html == null || status == 404) continue;
             var ads = ParseKleinanzeigen(html);
             OnlineLog.Write($"Preisalarm Kleinanzeigen: {url} → HTTP {status}, {ads.Count} Anzeigen");
-            if (ads.Count > 0 || html.Contains("srchrslt", StringComparison.OrdinalIgnoreCase) || html.Contains("aditem", StringComparison.OrdinalIgnoreCase))
+            if (ads.Count > 0 || html.Contains("data-adid", StringComparison.OrdinalIgnoreCase) || html.Contains("srchrslt", StringComparison.OrdinalIgnoreCase)
+                || html.Contains("aditem", StringComparison.OrdinalIgnoreCase))
                 return (ads, true);
         }
         return (new List<PriceOffer>(), false);
@@ -334,19 +335,45 @@ public static class PriceWatch
         return Uri.EscapeDataString(s);
     }
 
-    /// <summary>Anzeigen aus der Ergebnisliste (article.aditem).</summary>
+    /// <summary>
+    /// Anzeigen aus der Ergebnisliste. Versteht den neuen Seitenaufbau (article mit data-adid, Titel in h3,
+    /// Ort und Datum als span, Preis als eigener Absatz, alter Preis durchgestrichen) und den früheren (article.aditem).
+    /// </summary>
     public static List<PriceOffer> ParseKleinanzeigen(string html)
     {
         var list = new List<PriceOffer>();
-        foreach (Match m in Regex.Matches(html, @"<article\b[^>]*class=""[^""]*\baditem\b[^""]*""[^>]*>.*?</article>", RegexOptions.Singleline | RegexOptions.IgnoreCase))
+        var seen = new HashSet<string>();
+        foreach (Match m in Regex.Matches(html, @"<article\b[^>]*(?:data-adid=|class=""[^""]*\baditem\b)[^>]*>.*?</article>", RegexOptions.Singleline | RegexOptions.IgnoreCase))
         {
-            var block = m.Value;
+            var block = Regex.Replace(m.Value, @"<(svg|script|style)\b.*?</\1>", "", RegexOptions.Singleline | RegexOptions.IgnoreCase);
             var href = Group(block, @"data-href=""([^""]+)""") ?? Group(block, @"href=""(/s-anzeige/[^""]+)""");
-            if (string.IsNullOrEmpty(href)) continue;
-            var title = Text(Group(block, @"<h2[^>]*>(.*?)</h2>") ?? Group(block, @"<a[^>]*class=""[^""]*ellipsis[^""]*""[^>]*>(.*?)</a>"));
+            if (string.IsNullOrEmpty(href) || !seen.Add(href)) continue;
+            var titleMatch = Regex.Match(block, @"<h[23][^>]*>(.*?)</h[23]>", RegexOptions.Singleline | RegexOptions.IgnoreCase);
+            var title = titleMatch.Success ? Text(titleMatch.Groups[1].Value) : Text(Group(block, @"<a[^>]*class=""[^""]*ellipsis[^""]*""[^>]*>(.*?)</a>"));
             if (string.IsNullOrWhiteSpace(title)) continue;
-            var priceText = Text(Group(block, @"class=""[^""]*price-shipping--price[^""]*""[^>]*>(.*?)</p>"));
-            var oldPriceText = Text(Group(block, @"class=""[^""]*price-shipping--old-price[^""]*""[^>]*>(.*?)</p>"));
+
+            // Ort und Datum: alter Aufbau mit eigenen Klassen, neuer Aufbau als die ersten beiden span vor dem Titel
+            var location = Text(Group(block, @"aditem-main--top--left[^""]*""[^>]*>(.*?)</div>"));
+            var posted = Text(Group(block, @"aditem-main--top--right[^""]*""[^>]*>(.*?)</div>"));
+            if (string.IsNullOrEmpty(location) && titleMatch.Success)
+            {
+                var spans = Regex.Matches(block[..titleMatch.Index], @"<span[^>]*>(.*?)</span>", RegexOptions.Singleline | RegexOptions.IgnoreCase)
+                    .Select(x => Text(x.Groups[1].Value)).Where(x => x.Length > 0).ToList();
+                if (spans.Count > 0) location = spans[0];
+                if (spans.Count > 1) posted = spans[1];
+            }
+
+            // Preis: Absätze, die nur aus einem Preis bestehen; durchgestrichen bzw. der zweite = vorheriger Preis
+            string priceText = "", oldText = "";
+            var rest = titleMatch.Success ? block[(titleMatch.Index + titleMatch.Length)..] : block;
+            foreach (Match pm in Regex.Matches(rest, @"<p\b([^>]*)>(.*?)</p>", RegexOptions.Singleline | RegexOptions.IgnoreCase))
+            {
+                var t = Text(pm.Groups[2].Value);
+                if (!IsPriceText(t)) continue;
+                bool old = Regex.IsMatch(pm.Groups[1].Value, "line-through|old-price", RegexOptions.IgnoreCase);
+                if (!old && priceText.Length == 0) priceText = t;
+                else if (oldText.Length == 0) oldText = t;
+            }
             list.Add(new PriceOffer
             {
                 Source = PriceOffer.SourceKleinanzeigen,
@@ -355,14 +382,18 @@ public static class PriceWatch
                 Title = title,
                 PriceText = priceText,
                 Price = ParseEuro(priceText),
-                PrevPrice = ParseEuro(oldPriceText),
-                Location = Text(Group(block, @"aditem-main--top--left[^""]*""[^>]*>(.*?)</div>")),
-                Posted = Text(Group(block, @"aditem-main--top--right[^""]*""[^>]*>(.*?)</div>")),
+                PrevPrice = ParseEuro(oldText),
+                Location = location,
+                Posted = posted,
                 Shipping = block.Contains("Versand möglich", StringComparison.OrdinalIgnoreCase),
             });
         }
         return list;
     }
+
+    /// <summary>„480 €“, „1.600 € VB“, „VB“, „Zu verschenken“.</summary>
+    private static bool IsPriceText(string t) =>
+        Regex.IsMatch(t ?? "", @"^\s*((\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?\s*€(\s*VB)?|VB|Zu verschenken)\s*$", RegexOptions.IgnoreCase);
 
     // ------------------------------------------------------------ Shop-Suche
 

@@ -86,7 +86,7 @@ De app houdt de prijzen van je wensen in de gaten en meldt zich als er iets vera
 - **Wanneer:** automatisch op de achtergrond bij het starten, hooguit eenmaal per dag, en altijd met **Prijzen controleren** op de verlanglijst.
 - **Weergave:** op de verlanglijst staat bij elke wens de laagste winkelprijs en het aantal Kleinanzeigen-advertenties met de laagste prijs, plus een label bij nieuwe alarmen; bovenaan verschijnt ‘x nieuwe aanbiedingen’. Het overzicht toont een melding ‘Prijsalarm’.
 - **Aanbiedingen** (knop bij de wens) toont alle gevonden aanbiedingen met prijs, vorige prijs, plaats, datum en ‘Verzending mogelijk’; ‘Openen’ toont de aanbieding in de browser, ‘Verbergen’ verbergt een ongeschikte advertentie blijvend. Daar stel je ook een **eigen zoekterm** en **uitsluitingswoorden** in, zet je het prijsalarm voor de wens uit en zie je het **prijsverloop** van de winkels. Bij het sluiten gelden de alarmen als gezien.
-- **Weggefilterd** worden zoekertjes, ruil, accessoires (bijv. Decksaver, tas, voeding), defecte apparaten en advertenties onder 30 % van de streefprijs (instelbaar).
+- **Weggefilterd** worden zoekertjes, defecte apparaten en knutselwaar (op woorden in de titel) en accessoires en lokaanbiedingen via de prijsgrens: advertenties onder 30 % van de streefprijs (instelbaar). Een ‘Hydrasynth met Decksaver’ blijft dus staan.
 - **Instellingen → Prijsalarm:** automatische controle, Kleinanzeigen en winkelzoekfunctie aan/uit, grens voor accessoires, ‘Prijzen nu controleren’ en het logboek van de opvragingen (online.log).
 
 ## Verkoop {#sale}

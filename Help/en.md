@@ -86,7 +86,7 @@ The app watches the prices of your wishes and tells you when something happens.
 - **When:** automatically in the background at start-up, at most once a day, and any time with **Check prices** on the wishlist.
 - **Display:** on the wishlist each wish shows the cheapest shop price and the number of Kleinanzeigen ads with the cheapest price, plus a badge for new alerts; at the top "x new offers" appears. The overview shows a "Price alert" notice.
 - **Offers** (button on the wish) lists all offers found with price, previous price, location, date and "Shipping possible"; "Open" shows the offer in the browser, "Hide" permanently hides an unsuitable ad. There you also set an **own search term** and **exclusion words**, switch the price alert off for the wish and see the **price history** of the shops. Closing the window marks the alerts as seen.
-- **Filtered out** are wanted ads, swaps, accessories (e.g. Decksaver, bag, power supply), defective devices and ads below 30 % of the target price (adjustable).
+- **Filtered out** are wanted ads, defective devices and items for tinkerers (by words in the title), plus accessories and bait offers via the price limit: ads below 30 % of the target price (adjustable). A "Hydrasynth with Decksaver" therefore stays in.
 - **Settings → Price alert:** automatic check, Kleinanzeigen and shop search on/off, limit for accessories, "Check prices now" and the log of the requests (online.log).
 
 ## Sales {#sale}

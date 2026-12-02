@@ -86,7 +86,7 @@ L'application surveille les prix de tes envies et te prévient quand quelque cho
 - **Quand :** automatiquement en arrière-plan au démarrage, au plus une fois par jour, et à tout moment avec **Vérifier les prix** sur la liste d'envies.
 - **Affichage :** sur la liste d'envies, chaque envie indique le prix en boutique le plus bas et le nombre d'annonces Kleinanzeigen avec le prix le plus bas, ainsi qu'un badge pour les nouvelles alertes ; en haut apparaît « x nouvelles offres ». L'aperçu affiche une indication « Alerte de prix ».
 - **Offres** (bouton de l'envie) affiche toutes les offres trouvées avec prix, prix précédent, lieu, date et « Envoi possible » ; « Ouvrir » affiche l'offre dans le navigateur, « Masquer » masque définitivement une annonce inadaptée. Tu y règles aussi un **terme de recherche propre** et des **mots à exclure**, désactives l'alerte pour l'envie et vois l'**historique des prix** des boutiques. À la fermeture, les alertes sont considérées comme vues.
-- **Écartées :** recherches, échanges, accessoires (p. ex. Decksaver, housse, bloc d'alimentation), appareils défectueux et annonces sous 30 % du prix cible (réglable).
+- **Écartées :** les recherches, les appareils défectueux et pour bricoleurs (d'après les mots du titre), ainsi que les accessoires et offres d'appel via le seuil de prix : annonces sous 30 % du prix cible (réglable). Un « Hydrasynth avec Decksaver » reste donc dans la liste.
 - **Paramètres → Alerte de prix :** vérification automatique, Kleinanzeigen et recherche en boutique activées/désactivées, seuil pour les accessoires, « Vérifier les prix maintenant » et journal des requêtes (online.log).
 
 ## Vente {#sale}

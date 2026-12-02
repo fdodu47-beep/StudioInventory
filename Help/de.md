@@ -86,7 +86,7 @@ Die App beobachtet die Preise deiner Wünsche und meldet sich, wenn sich etwas t
 - **Wann:** beim Start automatisch im Hintergrund, höchstens einmal täglich, und jederzeit mit **Preise prüfen** auf der Wishlist.
 - **Anzeige:** Auf der Wishlist steht unter jedem Wunsch der günstigste Shop-Preis und die Zahl der Kleinanzeigen mit dem günstigsten Preis, dazu ein Hinweis bei neuen Alarmen; oben erscheint „x neue Angebote“. In der Übersicht steht ein Hinweis „Preisalarm“.
 - **Angebote** (Knopf am Wunsch) zeigt alle gefundenen Angebote mit Preis, vorherigem Preis, Ort, Datum und „Versand möglich“; „Öffnen“ zeigt das Angebot im Browser, „Ausblenden“ blendet eine unpassende Anzeige dauerhaft aus. Dort stellst du auch einen **eigenen Suchbegriff** und **Ausschlusswörter** ein, schaltest den Preisalarm für den Wunsch ab und siehst den **Preisverlauf** der Shops. Beim Schließen gelten die Alarme als gesehen.
-- **Aussortiert** werden Gesuche, Tausch, Zubehör (z. B. Decksaver, Tasche, Netzteil), defekte Geräte und Anzeigen unter 30 % des Zielpreises (einstellbar).
+- **Aussortiert** werden Gesuche, defekte Geräte und Bastlerware (nach Wörtern im Titel) sowie Zubehör und Lockangebote über die Preisgrenze: Anzeigen unter 30 % des Zielpreises (einstellbar). Ein „Hydrasynth mit Decksaver“ bleibt also drin.
 - **Einstellungen → Preisalarm:** automatische Prüfung, Kleinanzeigen und Shop-Suche ein/aus, Grenze für Zubehör, „Preise jetzt prüfen“ und das Protokoll der Abrufe (online.log).
 
 ## Verkauf {#sale}
