@@ -74,6 +74,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1   # Zwischenablage nur kurz – die Dateien liegen im Release (spart Actions-Speicher)
           name: build-log_v${{ steps.ver.outputs.version }}
           path: build.log
           if-no-files-found: ignore
@@ -81,12 +82,14 @@ jobs:
       - name: EXE bereitstellen
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1   # Zwischenablage nur kurz – die Dateien liegen im Release (spart Actions-Speicher)
           name: FUStudioInventar_v${{ steps.ver.outputs.version }}
           path: publish/FUStudioInventar_v${{ steps.ver.outputs.version }}.exe
 
       - name: Installer bereitstellen
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1   # Zwischenablage nur kurz – die Dateien liegen im Release (spart Actions-Speicher)
           name: FUStudioInventar_Setup_v${{ steps.ver.outputs.version }}
           path: publish/FUStudioInventar_Setup_v${{ steps.ver.outputs.version }}.exe
 
@@ -159,6 +162,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1   # Zwischenablage nur kurz – die Dateien liegen im Release (spart Actions-Speicher)
           name: android-build-log
           path: android-build.log
           if-no-files-found: ignore
@@ -166,6 +170,7 @@ jobs:
       - name: APK bereitstellen
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1   # Zwischenablage nur kurz – die Dateien liegen im Release (spart Actions-Speicher)
           name: FUStudioInventar_Android_v${{ env.VERSION }}
           path: FUStudioInventar_Android_v${{ env.VERSION }}.apk
 
