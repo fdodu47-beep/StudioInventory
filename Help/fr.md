@@ -275,7 +275,7 @@ La WebView est une **page web en lecture seule** de ton inventaire pour le tél�
 - **Changer automatiquement :** comme Windows (clair/sombre) ou selon l'heure ; choisir un thème clair et un thème sombre.
 - **Décor :** le motif en haut à droite – assorti au thème (potentiomètres, lampes, grille et soleil, faders) ou désactivé. **Police :** par défaut ou une autre police.
 - **Thèmes personnels :** « Créer un thème personnel … » ouvre l'éditeur avec aperçu en direct ; un clic droit sur un thème le prend comme modèle. Les thèmes personnels sont des fichiers texte dans le dossier **Skins** du dossier du projet (valables sur tous les ordinateurs, mode d'emploi dans LIESMICH.txt) et peuvent aussi y être modifiés.
-- **Studio et logo :** nom du studio, sous-titre, sigle et logo personnel pour la barre latérale, la couverture du manuel et les rapports PDF. **Couleurs PDF :** par défaut (sarcelle) ou la couleur d'accent du thème.
+- **Studio et logo :** nom du studio, sous-titre, sigle et logo personnel pour la barre latérale, la couverture du manuel et les rapports PDF. Sans logo personnel et avec le sigle « FU », la barre latérale affiche le symbole FUlabs ; un autre sigle apparaît en texte. **Couleurs PDF :** par défaut (sarcelle) ou la couleur d'accent du thème.
 
 ## Astuces et raccourcis {#tips}
 

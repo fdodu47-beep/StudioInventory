@@ -275,7 +275,7 @@ The WebView is a **read-only web page** of your inventory for the phone – e.g.
 - **Switch automatically:** like Windows (light/dark) or by time of day; choose a light and a dark skin for it.
 - **Decoration:** the motif at the top right – matching the skin (knobs, tubes, grid with sun, faders) or switched off. **Font:** default or another font.
 - **Own skins:** "Create own skin …" opens the skin editor with live preview; right-clicking a skin uses it as a template. Own skins are stored as text files in the **Skins** folder of the project folder (applies to all computers, instructions in LIESMICH.txt) and can be edited there too.
-- **Studio & logo:** studio name, subtitle, initials and your own logo for the sidebar, the manual cover and PDF reports. **PDF colours:** default (teal) or the skin's accent colour.
+- **Studio & logo:** studio name, subtitle, initials and your own logo for the sidebar, the manual cover and PDF reports. Without your own logo and with the initials "FU", the sidebar shows the FUlabs icon; other initials appear as text. **PDF colours:** default (teal) or the skin's accent colour.
 
 ## Tips & shortcuts {#tips}
 

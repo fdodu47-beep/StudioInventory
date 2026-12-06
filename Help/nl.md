@@ -275,7 +275,7 @@ De WebView is een **alleen-lezen webpagina** van je inventaris voor de telefoon 
 - **Automatisch wisselen:** zoals Windows (licht/donker) of op tijd; kies daarvoor een lichte en een donkere skin.
 - **Decoratie:** het motief rechtsboven – passend bij de skin (knoppen, buizen, raster met zon, faders) of uit. **Lettertype:** standaard of een ander lettertype.
 - **Eigen skins:** ‘Eigen skin maken …’ opent de skin-editor met live voorbeeld; rechtsklikken op een skin gebruikt hem als sjabloon. Eigen skins staan als tekstbestand in de map **Skins** in de projectmap (geldt op alle computers, handleiding in LIESMICH.txt) en kunnen daar ook worden bewerkt.
-- **Studio en logo:** studionaam, ondertitel, afkorting en een eigen logo voor de zijbalk, het voorblad van de handleiding en pdf-rapporten. **Pdf-kleuren:** standaard (teal) of de accentkleur van de skin.
+- **Studio en logo:** studionaam, ondertitel, afkorting en een eigen logo voor de zijbalk, het voorblad van de handleiding en pdf-rapporten. Zonder eigen logo en met de afkorting ‘FU’ toont de zijbalk het FUlabs-symbool; een andere afkorting verschijnt als tekst. **Pdf-kleuren:** standaard (teal) of de accentkleur van de skin.
 
 ## Tips en sneltoetsen {#tips}
 

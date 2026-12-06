@@ -1,6 +1,6 @@
 # Features – FU Studio Inventar
 
-As of 06.12.2026 · version 1.39.0 · German version: `FEATURES.md`
+As of 06.12.2026 · version 1.39.1 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -73,7 +73,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Check data quality** | Report: devices without serial number, receipt, purchase data or image, missing files, possible duplicates; filter, "Open", hide permanently, as PDF. |
 | **Automatic backup** | Backup on exit into `Data\Backups` (only after changes), number to keep adjustable, restore via the settings. |
 | **Skins** | Studio Teal, Light, Vintage Amp, Synthwave, Aluminium, High contrast – switchable live, per computer; own skins as files (Skins folder) with skin editor and live preview; accent colour (skin, Windows, own); automatic light/dark like Windows or by time; decoration (knobs, tubes, grid, faders, off) and font selectable. |
-| **Program logo FUlabs** | App icon (window, taskbar, installer, WebView, Android app) and the "FUlabs" wordmark under Settings → About; source files as SVG in `Assets/Brand`. |
+| **Program logo FUlabs** | App icon (sidebar, window, taskbar, installer, WebView, Android app) and the "FUlabs" wordmark under Settings → About; source files as SVG in `Assets/Brand`. |
 | **Studio & logo** | Studio name, subtitle, initials and own logo in the sidebar, the manual cover and PDF reports; PDF colours default or skin accent. |
 | **Operation** | Grouped, collapsible sidebar; global search (Ctrl+K) across devices, software, files, notes and commands; short messages; display size Compact to Very large; Ctrl+N creates something new on every page; jump bars in device details and settings; Esc/Ctrl+W closes dialogs, visible keyboard focus; pencil, bin and ⋯ work the same everywhere (rules in `DESIGN.md`). |
 | **Help & manual** | Menu item "Help" with table of contents and search, F1 opens the help in a separate window at the section for the current page; "Manual as PDF" creates the complete manual with cover page and table of contents in the selected language. Own help: `Localization/help-xx.md`. |

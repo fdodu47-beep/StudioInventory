@@ -98,7 +98,7 @@
                                 <Grid>
                                     <TextBlock x:Name="LogoShort" Text="FU" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource OnAccentBrush}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    <Image x:Name="LogoImage" Stretch="UniformToFill" Visibility="Collapsed" />
+                                    <Image x:Name="LogoImage" Stretch="UniformToFill" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality" />
                                 </Grid>
                             </Border>
                             <StackPanel x:Name="LogoText" Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">

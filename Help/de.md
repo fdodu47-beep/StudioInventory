@@ -274,7 +274,7 @@ Die WebView ist eine **nur lesende Webseite** deines Inventars fürs Handy – z
 - **Automatisch wechseln:** wie Windows (hell/dunkel) oder nach Uhrzeit; dazu je einen hellen und einen dunklen Skin wählen.
 - **Dekor:** das Motiv oben rechts – passend zum Skin (Regler, Röhren, Raster mit Sonne, Fader) oder ausgeschaltet. **Schrift:** Standard oder eine andere Schriftart.
 - **Eigene Skins:** „Eigenen Skin erstellen …“ öffnet den Skin-Editor mit Live-Vorschau; Rechtsklick auf einen Skin nimmt ihn als Vorlage. Eigene Skins liegen als Textdatei im Ordner **Skins** im Projektordner (gilt auf allen Rechnern, Anleitung in LIESMICH.txt) und lassen sich auch dort bearbeiten.
-- **Studio & Logo:** Studioname, Untertitel, Kürzel und ein eigenes Logo für Seitenleiste, Handbuch-Deckblatt und PDF-Berichte. **PDF-Farben:** Standard (Teal) oder die Akzentfarbe des Skins.
+- **Studio & Logo:** Studioname, Untertitel, Kürzel und ein eigenes Logo für Seitenleiste, Handbuch-Deckblatt und PDF-Berichte. Ohne eigenes Logo und mit dem Kürzel „FU“ zeigt die Seitenleiste das FUlabs-Symbol; ein anderes Kürzel erscheint als Schrift. **PDF-Farben:** Standard (Teal) oder die Akzentfarbe des Skins.
 
 ## Tipps & Tastenkürzel {#tips}
 

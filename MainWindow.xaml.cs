@@ -132,12 +132,23 @@ public partial class MainWindow : Window
                 bmp.DecodePixelWidth = 128;
                 bmp.EndInit();
                 LogoImage.Source = bmp;
+                LogoBox.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, "LogoBrush");
                 LogoImage.Visibility = Visibility.Visible;
                 LogoShort.Visibility = Visibility.Collapsed;
                 return;
             }
             catch { }
         }
+        // Ohne eigenes Logo und mit dem Standard-Kürzel „FU“ zeigt die Seitenleiste das FUlabs-Symbol.
+        if (string.Equals(SkinManager.BrandShort.Trim(), "FU", StringComparison.OrdinalIgnoreCase))
+        {
+            LogoImage.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/app.png"));
+            LogoImage.Visibility = Visibility.Visible;
+            LogoShort.Visibility = Visibility.Collapsed;
+            LogoBox.Background = System.Windows.Media.Brushes.Transparent;
+            return;
+        }
+        LogoBox.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, "LogoBrush");
         LogoImage.Source = null;
         LogoImage.Visibility = Visibility.Collapsed;
         LogoShort.Visibility = Visibility.Visible;

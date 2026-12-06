@@ -2,6 +2,11 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.39.1 – 06.12.2026
+- **FUlabs-Symbol in der Seitenleiste:** Ohne eigenes Logo und mit dem Kürzel „FU“ steht oben links jetzt das
+  FUlabs-Symbol statt der Buchstaben. Ein eigenes Logo oder ein anderes Kürzel (Einstellungen → Studio & Logo) hat
+  weiterhin Vorrang.
+
 ## 1.39.0 – 06.12.2026
 - **Neues Programm-Logo FUlabs:** neues App-Symbol in Fenster, Taskleiste, Startmenü, Installer, WebView-App und
   Android-App (als Vektorgrafik nachgebaut, gestochen scharf von 16 bis 512 Pixel). Unter **Einstellungen → Über**
