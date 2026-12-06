@@ -210,6 +210,7 @@ Oben stehen Links zu allen Abschnitten; beim Scrollen bleibt eine Leiste mit den
 - **Preisalarm:** automatische Prüfung, Quellen und Zubehör-Grenze (siehe „Preisalarm“ unter Wishlist).
 - **Wünsche per Telegram:** eigenen Bot verbinden (siehe „Wünsche vom Handy“ unter Wishlist).
 - **WebView (Handy-Ansicht):** Webseite des Inventars fürs Handy erstellen und festlegen, was sie zeigt (siehe „WebView“).
+- **Über:** Versionsnummer und Herkunft der Online-Daten; FU Studio Inventar ist ein Programm von **FUlabs** (Logo oben in der Karte).
 
 ## WebView (Handy-Ansicht) {#webview}
 

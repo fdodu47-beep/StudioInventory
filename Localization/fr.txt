@@ -2062,3 +2062,4 @@ Kein Ordner für die Handy-Kopie gewählt.	Aucun dossier choisi pour la copie po
 {0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} nouvelle envie de l'application Android – voir la liste d'envies.
 {0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} nouvelles envies de l'application Android – voir la liste d'envies.
 Android-App	Application Android
+FUlabs	FUlabs

@@ -211,6 +211,7 @@ At the top there are links to all sections; while scrolling, a bar with the same
 - **Price alert:** automatic check, sources and accessory limit (see "Price alert" under Wishlist).
 - **Wishes via Telegram:** connect your own bot (see "Wishes from the phone" under Wishlist).
 - **WebView (phone view):** create a web page of the inventory for your phone and choose what it shows (see "WebView").
+- **About:** version number and where online data comes from; FU Studio Inventar is a program by **FUlabs** (logo at the top of the card).
 
 ## WebView (phone view) {#webview}
 

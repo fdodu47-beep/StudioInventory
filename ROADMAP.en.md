@@ -1,6 +1,6 @@
 # Roadmap – FU Studio Inventar
 
-As of 03.12.2026 · current version: 1.38.1 · German version: `ROADMAP.md`
+As of 06.12.2026 · current version: 1.39.0 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -74,6 +74,7 @@ Align the interface with the design rules in `DESIGN.md` (review of 02.12.2026):
 
 ## Done
 
+- [x] New program logo FUlabs: app icon everywhere (also installer and Android app), wordmark under "About" (1.39.0); jump links in the settings (1.38.1)
 - [x] Phone copy in Google Drive (optional, per computer), wishes from the Android app in the inbox, first Android app with offline view and new wishes (1.38.0)
 - [x] Design rules `DESIGN.md`; package A: pencil and bin everywhere, contrast ≥ 4.5 : 1 in all skins, consistent terms, Ctrl+N, tooltips for ⋯, title bar "Version …" (1.37.0); device details with a pencil per card, button bar "Research ▾ · Lend · Sell · More", only matching cable types offered (1.36.1)
 - [x] Lent to: lend and take back with date, return-by date and return note, history per device, marking in catalog and overview; wishes from the phone via Telegram; delete wishes directly (1.36.0)

@@ -1,7 +1,7 @@
 # FU Studio Inventar
 
 Native Windows-Anwendung (WPF, .NET 8) zur Verwaltung deines Musik-Homestudios.
-Alle Daten liegen lokal in einer SQLite-Datenbank.
+Alle Daten liegen lokal in einer SQLite-Datenbank. Ein Programm von **FUlabs** (Logo-Vorlagen als SVG in `Assets/Brand`).
 
 ## Starten / Bauen
 

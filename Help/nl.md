@@ -211,6 +211,7 @@ Bovenaan staan links naar alle onderdelen; bij het scrollen blijft een balk met 
 - **Prijsalarm:** automatische controle, bronnen en grens voor accessoires (zie ‘Prijsalarm’ onder Verlanglijst).
 - **Wensen via Telegram:** je eigen bot verbinden (zie ‘Wensen van de telefoon’ onder Verlanglijst).
 - **WebView (telefoonweergave):** een webpagina van de inventaris voor je telefoon maken en kiezen wat erop staat (zie ‘WebView’).
+- **Over:** versienummer en herkomst van de online gegevens; FU Studio Inventar is een programma van **FUlabs** (logo bovenaan de kaart).
 
 ## WebView (telefoonweergave) {#webview}
 

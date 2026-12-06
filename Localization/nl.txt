@@ -2062,3 +2062,4 @@ Kein Ordner für die Handy-Kopie gewählt.	Geen map gekozen voor de telefoonkopi
 {0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} nieuwe wens uit de Android-app – zie verlanglijst.
 {0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} nieuwe wensen uit de Android-app – zie verlanglijst.
 Android-App	Android-app
+FUlabs	FUlabs

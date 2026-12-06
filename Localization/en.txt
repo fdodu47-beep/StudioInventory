@@ -2117,3 +2117,4 @@ Kein Ordner für die Handy-Kopie gewählt.	No folder chosen for the phone copy.
 {0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} new wish from the Android app – see wishlist.
 {0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} new wishes from the Android app – see wishlist.
 Android-App	Android app
+FUlabs	FUlabs

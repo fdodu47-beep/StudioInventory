@@ -353,6 +353,9 @@
                         <TextBlock Style="{StaticResource Icon}" Text="&#xE946;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
                         <TextBlock Style="{StaticResource H2}" Text="Über" />
                     </StackPanel>
+                    <Border HorizontalAlignment="Left" Background="#111216" CornerRadius="10" Padding="16,12" Margin="0,0,0,14" ToolTip="FUlabs">
+                        <Image Source="pack://application:,,,/Assets/Brand/fulabs-wordmark-dark.png" Height="40" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
                     <TextBlock x:Name="AboutText" Style="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" />
                 </StackPanel>
             </Border>

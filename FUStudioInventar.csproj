@@ -38,6 +38,7 @@
     <EmbeddedResource Include="Assets\app.png" LogicalName="FUStudioInventar.WebView.icon.png" />
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\app.png" />
+    <Resource Include="Assets\Brand\fulabs-wordmark-dark.png" />
   </ItemGroup>
 
 </Project>

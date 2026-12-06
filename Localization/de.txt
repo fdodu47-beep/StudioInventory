@@ -2100,3 +2100,4 @@ Kein Ordner für die Handy-Kopie gewählt.	Kein Ordner für die Handy-Kopie gew�
 {0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} neuer Wunsch aus der Android-App – siehe Wishlist.
 {0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} neue Wünsche aus der Android-App – siehe Wishlist.
 Android-App	Android-App
+FUlabs	FUlabs

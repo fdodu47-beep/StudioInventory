@@ -211,6 +211,7 @@ En haut se trouvent des liens vers toutes les sections ; en faisant défiler, un
 - **Alerte de prix :** vérification automatique, sources et seuil pour les accessoires (voir « Alerte de prix » sous Liste d'envies).
 - **Envies par Telegram :** connecter ton propre bot (voir « Envies depuis le téléphone » sous Liste d'envies).
 - **WebView (vue mobile) :** créer une page web de l'inventaire pour le téléphone et choisir ce qu'elle affiche (voir « WebView »).
+- **À propos :** numéro de version et provenance des données en ligne ; FU Studio Inventar est un programme de **FUlabs** (logo en haut de la carte).
 
 ## WebView (vue mobile) {#webview}
 
