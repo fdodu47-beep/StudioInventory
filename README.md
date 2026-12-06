@@ -14,8 +14,10 @@ Alle Daten liegen lokal in einer SQLite-Datenbank. Ein Programm von **FUlabs** (
 
 Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in Visual Studio 2022 öffnen.
 
-> Windows SmartScreen kann beim ersten Start warnen, weil die EXE nicht signiert ist
-> („Weitere Informationen“ → „Trotzdem ausführen“).
+> EXE und Setup werden beim Build mit dem eigenen Zertifikat „FUlabs“ signiert (Secrets `FULABS_SIGN_PFX` und
+> `FULABS_SIGN_PASSWORD`). Damit Windows FUlabs als bestätigten Herausgeber zeigt, einmal je Rechner
+> `installer/FUlabs-Zertifikat-installieren.cmd` als Administrator ausführen. Auf fremden Rechnern kann SmartScreen
+> beim ersten Start weiter warnen („Weitere Informationen“ → „Trotzdem ausführen“).
 
 ## Funktionen
 

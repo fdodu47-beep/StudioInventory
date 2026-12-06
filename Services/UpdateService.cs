@@ -192,9 +192,31 @@ public static class UpdateService
         string actual;
         await using (var fs = File.OpenRead(file))
             actual = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(fs, ct).ConfigureAwait(false)).ToLowerInvariant();
-        if (actual == expected) return null;
+        if (actual != expected)
+        {
+            try { File.Delete(file); } catch { }
+            return Loc.T("Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.");
+        }
+        // Ist das laufende Programm digital signiert, muss das Update mit demselben Zertifikat signiert sein.
+        var own = SignerThumbprint(Environment.ProcessPath);
+        if (own == null) return null;
+        var other = SignerThumbprint(file);
+        if (string.Equals(own, other, StringComparison.OrdinalIgnoreCase)) return null;
         try { File.Delete(file); } catch { }
-        return Loc.T("Die Prüfsumme (SHA-256) der geladenen Datei stimmt nicht – die Datei wurde gelöscht und nicht installiert.");
+        return Loc.T("Das Update ist nicht mit dem Zertifikat dieses Programms signiert – die Datei wurde gelöscht und nicht installiert.");
+    }
+
+    /// <summary>Fingerabdruck des Zertifikats, mit dem eine Datei signiert ist, oder null (nicht signiert).</summary>
+    public static string SignerThumbprint(string path)
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
+            using var c = new System.Security.Cryptography.X509Certificates.X509Certificate2(
+                System.Security.Cryptography.X509Certificates.X509Certificate.CreateFromSignedFile(path));
+            return c.Thumbprint;
+        }
+        catch { return null; }
     }
 
     /// <summary>Installiert das heruntergeladene Update und beendet das Programm. Gibt eine Fehlermeldung zurück oder null.</summary>

@@ -2063,3 +2063,4 @@ Kein Ordner für die Handy-Kopie gewählt.	Geen map gekozen voor de telefoonkopi
 {0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} nieuwe wensen uit de Android-app – zie verlanglijst.
 Android-App	Android-app
 FUlabs	FUlabs
+Das Update ist nicht mit dem Zertifikat dieses Programms signiert – die Datei wurde gelöscht und nicht installiert.	De update is niet ondertekend met het certificaat van dit programma – het bestand is verwijderd en niet geïnstalleerd.

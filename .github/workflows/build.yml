@@ -17,6 +17,11 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      # Code-Signatur (ab 1.39.1): Zertifikat „FUlabs“ als PFX (Base64) und Passwort als Repository-Secrets.
+      # Fehlen die Secrets, wird unsigniert gebaut.
+      SIGN_PFX: ${{ secrets.FULABS_SIGN_PFX }}
+      SIGN_PASSWORD: ${{ secrets.FULABS_SIGN_PASSWORD }}
     steps:
       - name: Quellcode holen
         uses: actions/checkout@v4
@@ -46,6 +51,18 @@ jobs:
           -p:DebugType=none -o publish
           "-flp:logfile=build.log;verbosity=normal;encoding=utf-8"
 
+      - name: EXE signieren
+        if: env.SIGN_PFX != ''
+        shell: pwsh
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP 'fulabs.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:SIGN_PFX))
+          $st = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          "SIGNTOOL=$($st.FullName)" >> $env:GITHUB_ENV
+          "SIGN_FILE=$pfx" >> $env:GITHUB_ENV
+          & $st.FullName sign /fd SHA256 /f $pfx /p $env:SIGN_PASSWORD /tr http://timestamp.digicert.com /td SHA256 /d "FU Studio Inventar" publish/FUStudioInventar.exe
+          if ($LASTEXITCODE -ne 0) { throw "Signieren der EXE fehlgeschlagen." }
+
       - name: EXE umbenennen
         shell: pwsh
         run: Copy-Item publish/FUStudioInventar.exe "publish/FUStudioInventar_v${{ steps.ver.outputs.version }}.exe"
@@ -60,6 +77,14 @@ jobs:
           if (-not (Test-Path $iscc)) { throw "Inno Setup (ISCC.exe) nicht gefunden." }
           & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer\FUStudioInventar.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup fehlgeschlagen ($LASTEXITCODE)." }
+
+      - name: Installer signieren
+        if: env.SIGN_PFX != ''
+        shell: pwsh
+        run: |
+          & $env:SIGNTOOL sign /fd SHA256 /f $env:SIGN_FILE /p $env:SIGN_PASSWORD /tr http://timestamp.digicert.com /td SHA256 /d "FU Studio Inventar Setup" "publish/FUStudioInventar_Setup_v${{ steps.ver.outputs.version }}.exe"
+          if ($LASTEXITCODE -ne 0) { throw "Signieren des Installers fehlgeschlagen." }
+          Remove-Item $env:SIGN_FILE -Force
 
       - name: SHA-256-Prüfsummen
         shell: pwsh
