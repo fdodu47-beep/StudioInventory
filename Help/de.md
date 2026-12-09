@@ -1,17 +1,17 @@
-# FU Studio Inventar – Handbuch
+# StudioInventory – Handbuch
 
-FU Studio Inventar verwaltet dein Homestudio: Geräte, Software, Dateien, Verkabelung und Werte. Dieses Handbuch erklärt alle Bereiche des Programms. Im Programm öffnet **F1** die Hilfe in einem eigenen Fenster beim Abschnitt zur Seite, auf der du gerade bist.
+StudioInventory verwaltet dein Homestudio: Geräte, Software, Dateien, Verkabelung und Werte. Dieses Handbuch erklärt alle Bereiche des Programms. Im Programm öffnet **F1** die Hilfe in einem eigenen Fenster beim Abschnitt zur Seite, auf der du gerade bist.
 
 ## Erste Schritte {#start}
 
 Es gibt zwei Wege:
 
-- **Installer** (FUStudioInventar_Setup_vX.exe): Das Setup fragt, ob für **alle Benutzer** (unter „Programme“, mit Administratorrechten) oder **nur für dich** (ohne Administratorrechte) installiert wird, und legt einen Eintrag im Startmenü sowie auf Wunsch eine Desktop-Verknüpfung an. Ein neues Setup aktualisiert die vorhandene Installation; „Apps & Features“ deinstalliert sie – die Daten bleiben dabei erhalten.
-- **Einzelne Datei** (FUStudioInventar.exe): ohne Installation, z. B. direkt aus einem Synology-Drive-Ordner starten.
+- **Installer** (StudioInventory_Setup_vX.exe): Das Setup fragt, ob für **alle Benutzer** (unter „Programme“, mit Administratorrechten) oder **nur für dich** (ohne Administratorrechte) installiert wird, und legt einen Eintrag im Startmenü sowie auf Wunsch eine Desktop-Verknüpfung an. Ein neues Setup aktualisiert die vorhandene Installation; „Apps & Features“ deinstalliert sie – die Daten bleiben dabei erhalten.
+- **Einzelne Datei** (StudioInventory.exe): ohne Installation, z. B. direkt aus einem Synology-Drive-Ordner starten.
 
-**Updates:** Beim Start fragt das Programm im Hintergrund bei GitHub nach einer neuen Version. Gibt es eine, zeigt es die Änderungen an; **Jetzt installieren** lädt bei einer Installation das neue Setup und aktualisiert still (im selben Modus, alle Benutzer bzw. nur du), bei der einzelnen Programmdatei wird die EXE nach dem Beenden ausgetauscht – danach startet das Programm neu. Vorher wird die geladene Datei mit der SHA-256-Prüfsumme aus dem Release (SHA256SUMS.txt) verglichen; stimmt sie nicht, wird nichts installiert. Ist das Programm digital signiert (Herausgeber „FUlabs“), muss auch das Update mit demselben Zertifikat signiert sein. Damit Windows FUlabs als bestätigten Herausgeber anzeigt, einmal je Rechner `FUlabs-Zertifikat-installieren.cmd` aus dem Programmordner mit Rechtsklick „Als Administrator ausführen“ starten. „Später“ fragt beim nächsten Start wieder, „Diese Version überspringen“ erst bei der übernächsten Version. Unter Einstellungen → **Updates** schaltest du die Prüfung pro Rechner ab, suchst sofort nach Updates und trägst – solange das Repository privat ist – ein GitHub-Zugriffstoken ein (fine-grained, nur Lesezugriff auf „Contents“).
+**Updates:** Beim Start fragt das Programm im Hintergrund bei GitHub nach einer neuen Version. Gibt es eine, zeigt es die Änderungen an; **Jetzt installieren** lädt bei einer Installation das neue Setup und aktualisiert still (im selben Modus, alle Benutzer bzw. nur du), bei der einzelnen Programmdatei wird die EXE nach dem Beenden ausgetauscht – danach startet das Programm neu. Vorher wird die geladene Datei mit der SHA-256-Prüfsumme aus dem Release (SHA256SUMS.txt) verglichen; stimmt sie nicht, wird nichts installiert. Ist das Programm digital signiert (Herausgeber „DoeKlong“), muss auch das Update mit demselben Zertifikat signiert sein. Damit Windows DoeKlong als bestätigten Herausgeber anzeigt, einmal je Rechner `DoeKlong-Zertifikat-installieren.cmd` aus dem Programmordner mit Rechtsklick „Als Administrator ausführen“ starten. „Später“ fragt beim nächsten Start wieder, „Diese Version überspringen“ erst bei der übernächsten Version. Unter Einstellungen → **Updates** schaltest du die Prüfung pro Rechner ab, suchst sofort nach Updates und trägst – solange das Repository privat ist – ein GitHub-Zugriffstoken ein (fine-grained, nur Lesezugriff auf „Contents“).
 
-Die Daten legt das Programm für jeden Benutzer in dessen AppData-Ordner ab: **%APPDATA%\FUStudioInventar** mit dem Ordner **Data** (Datenbank, Bilder, Sicherungen) und daneben den Ablageordnern (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In den Einstellungen kannst du stattdessen einen anderen Datenordner wählen – liegt er in einem synchronisierten Ordner wie Synology Drive, arbeitest du auf mehreren Rechnern mit denselben Daten.
+Die Daten legt das Programm für jeden Benutzer in dessen AppData-Ordner ab: **%APPDATA%\StudioInventory** mit dem Ordner **Data** (Datenbank, Bilder, Sicherungen) und daneben den Ablageordnern (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In den Einstellungen kannst du stattdessen einen anderen Datenordner wählen – liegt er in einem synchronisierten Ordner wie Synology Drive, arbeitest du auf mehreren Rechnern mit denselben Daten.
 
 - Links findest du die Navigation, rechts den Inhalt der gewählten Seite.
 - Fast alle Listen lassen sich durchsuchen und filtern; ein Klick auf einen Eintrag öffnet die Details.
@@ -117,10 +117,10 @@ Unterwegs etwas entdeckt? Schick es deinem eigenen Telegram-Bot – die App holt
 
 Deine Daten bleiben lokal in der Windows-App. Auf Wunsch legt sie eine **Kopie für die Android-App** in Google Drive ab.
 
-- **Einrichten (Windows):** „Google Drive für Windows“ installieren und anmelden. Unter **Einstellungen → Android-App (Handy-Kopie)** „Handy-Kopie auf diesem Rechner erstellen“ einschalten und einen Ordner in Google Drive wählen, z. B. „FUStudioInventar-Handy“ in „Meine Ablage“. Die Kopie wird beim Beenden geschrieben oder mit „Jetzt aktualisieren“.
+- **Einrichten (Windows):** „Google Drive für Windows“ installieren und anmelden. Unter **Einstellungen → Android-App (Handy-Kopie)** „Handy-Kopie auf diesem Rechner erstellen“ einschalten und einen Ordner in Google Drive wählen, z. B. „StudioInventory-Handy“ in „Meine Ablage“. Die Kopie wird beim Beenden geschrieben oder mit „Jetzt aktualisieren“.
 - **Inhalt:** dieselben Bereiche und Angaben wie bei der WebView (Einstellungen → WebView). Lizenzschlüssel, Zugangsdaten, Rechnungen und Handbücher kommen nie in die Kopie.
-- **Android-App installieren:** die Datei `FUStudioInventar_Android_v….apk` auf das Handy laden und öffnen; Android fragt einmalig, ob Apps aus dieser Quelle installiert werden dürfen.
-- **Erster Start:** „Handy-Kopie in Google Drive wählen“ und die Datei `FUStudioInventar-Handy.zip` antippen. Die App merkt sich die Datei, holt beim Start den neuesten Stand und zeigt ihn auch offline. „Aktualisieren“ oben lädt den Stand neu.
+- **Android-App installieren:** die Datei `StudioInventory_Android_v….apk` auf das Handy laden und öffnen; Android fragt einmalig, ob Apps aus dieser Quelle installiert werden dürfen.
+- **Erster Start:** „Handy-Kopie in Google Drive wählen“ und die Datei `StudioInventory-Handy.zip` antippen. Die App merkt sich die Datei, holt beim Start den neuesten Stand und zeigt ihn auch offline. „Aktualisieren“ oben lädt den Stand neu.
 - **Neuer Wunsch am Handy:** „Neuer Wunsch …“ – Name, Zielpreis, Link, Notiz – „Weiter“ und als Speicherort den Ordner **vom-handy** neben der Handy-Kopie wählen. Die Windows-App holt den Wunsch beim Start und alle 5 Minuten in **Wünsche vom Handy** auf der Wishlist; dort übernimmst oder verwirfst du ihn.
 
 ## Verkauf {#sale}
@@ -210,7 +210,7 @@ Oben stehen Links zu allen Abschnitten; beim Scrollen bleibt eine Leiste mit den
 - **Preisalarm:** automatische Prüfung, Quellen und Zubehör-Grenze (siehe „Preisalarm“ unter Wishlist).
 - **Wünsche per Telegram:** eigenen Bot verbinden (siehe „Wünsche vom Handy“ unter Wishlist).
 - **WebView (Handy-Ansicht):** Webseite des Inventars fürs Handy erstellen und festlegen, was sie zeigt (siehe „WebView“).
-- **Über:** Versionsnummer und Herkunft der Online-Daten; FU Studio Inventar ist ein Programm von **FUlabs** (Logo oben in der Karte).
+- **Über:** Versionsnummer und Herkunft der Online-Daten; StudioInventory ist ein Programm von **DoeKlong** (Logo oben in der Karte).
 
 ## WebView (Handy-Ansicht) {#webview}
 
@@ -238,7 +238,7 @@ Die WebView ist eine **nur lesende Webseite** deines Inventars fürs Handy – z
 - Unter Einstellungen → **Zweites Sicherungsziel** wählst du einen Ordner außerhalb des Projektordners, z. B. auf einer externen Platte. Das Ziel gilt nur für diesen Rechner.
 - Die Datenbank wird beim Beenden dorthin gesichert (aktueller Stand und 30 datierte Stände). Bilder und Ablageordner werden etwa eine Minute nach dem Start im Hintergrund abgeglichen; „Jetzt sichern“ startet den Abgleich sofort.
 - Im Ziel wird **nie etwas gelöscht**. Verschwindet im Projektordner eine Datei – z. B. durch einen Synchronisationsfehler –, bleibt die Kopie erhalten. Eine geänderte Datei ersetzt die alte erst, nachdem diese nach **_Ersetzt\Datum** verschoben wurde.
-- Der Ordner **FUStudioInventar-Sicherung** hat denselben Aufbau wie der Projektordner und lässt sich im Notfall direkt als Datenordner öffnen (Einstellungen → Datenordner ändern → Ordner Data darin).
+- Der Ordner **StudioInventory-Sicherung** hat denselben Aufbau wie der Projektordner und lässt sich im Notfall direkt als Datenordner öffnen (Einstellungen → Datenordner ändern → Ordner Data darin).
 - Ist das Laufwerk nicht angeschlossen, wird die Sicherung übersprungen; nach 14 Tagen ohne Sicherung erscheint ein Hinweis in der Übersicht.
 
 ### Datenqualität prüfen
@@ -274,7 +274,7 @@ Die WebView ist eine **nur lesende Webseite** deines Inventars fürs Handy – z
 - **Automatisch wechseln:** wie Windows (hell/dunkel) oder nach Uhrzeit; dazu je einen hellen und einen dunklen Skin wählen.
 - **Dekor:** das Motiv oben rechts – passend zum Skin (Regler, Röhren, Raster mit Sonne, Fader) oder ausgeschaltet. **Schrift:** Standard oder eine andere Schriftart.
 - **Eigene Skins:** „Eigenen Skin erstellen …“ öffnet den Skin-Editor mit Live-Vorschau; Rechtsklick auf einen Skin nimmt ihn als Vorlage. Eigene Skins liegen als Textdatei im Ordner **Skins** im Projektordner (gilt auf allen Rechnern, Anleitung in LIESMICH.txt) und lassen sich auch dort bearbeiten.
-- **Studio & Logo:** Studioname, Untertitel, Kürzel und ein eigenes Logo für Seitenleiste, Handbuch-Deckblatt und PDF-Berichte. Ohne eigenes Logo und mit dem Kürzel „FU“ zeigt die Seitenleiste das FUlabs-Symbol; ein anderes Kürzel erscheint als Schrift. **PDF-Farben:** Standard (Teal) oder die Akzentfarbe des Skins.
+- **Studio & Logo:** Studioname, Untertitel, Kürzel und ein eigenes Logo für Seitenleiste, Handbuch-Deckblatt und PDF-Berichte. Ohne eigenes Logo und ohne Kürzel zeigt die Seitenleiste das DoeKlong-Symbol; ein anderes Kürzel erscheint als Schrift. **PDF-Farben:** Standard (Teal) oder die Akzentfarbe des Skins.
 
 ## Tipps & Tastenkürzel {#tips}
 

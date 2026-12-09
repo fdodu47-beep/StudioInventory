@@ -3,12 +3,12 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
 
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Ein Gehäuse (oder das virtuelle Rack „Nicht eingebaut“) mit seinen Reihen.</summary>
 public class RackCase
@@ -85,7 +85,7 @@ public partial class EurorackView : UserControl
     private List<RackCase> _cases = new();
     private Point _dragStart;
     private Device _dragDevice;
-    private const string DragFormat = "FUStudioInventar.EurorackModule";
+    private const string DragFormat = "StudioInventory.EurorackModule";
 
     public EurorackView()
     {

@@ -2,9 +2,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shell;
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Kleiner Eingabedialog für eine Textzeile (z. B. Notiz zu einem Preset).</summary>
 public static class TextPrompt

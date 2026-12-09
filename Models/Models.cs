@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Media;
 
-namespace FUStudioInventar.Models;
+namespace StudioInventory.Models;
 
 public abstract class Observable : INotifyPropertyChanged
 {

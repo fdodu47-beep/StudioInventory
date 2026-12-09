@@ -1,8 +1,8 @@
 using System.Globalization;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>
 /// 19"-Racks und Steckdosenleisten (ab 1.30.0). Geräte werden einem Rack mit oberster Höheneinheit und Höhe zugeordnet,

@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Rack &amp; Strom im Geräte-Editor (ab 1.30.0): Platz im 19"-Rack und Steckdose einer Steckdosenleiste.</summary>
 public partial class EditDeviceWindow

@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Verleih (ab 1.36.0): Gerät verleihen, Rückgabe vermerken, Verleih bearbeiten.</summary>
 public static class LoanDialog

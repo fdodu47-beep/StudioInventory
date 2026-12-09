@@ -1,7 +1,7 @@
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>
 /// Mehrere Installer je Software (ab 1.27.0), z. B. Windows und macOS. Die Spalte software.installer_path enthält

@@ -1,4 +1,4 @@
-# FU Studio Inventar – English UI texts
+# StudioInventory – English UI texts
 # Format: German<TAB>English. {0}, {1} … are placeholders. \n = line break. Lines starting with # are comments.
 # --- Navigation / main window
 Übersicht	Overview
@@ -1002,10 +1002,10 @@ Zeitüberschreitung beim Laden der Seite.	Timeout while loading the page.
 # --- App start
 Es ist ein Fehler aufgetreten:\n\n{0}	An error occurred:\n\n{0}
 Die Datenbank konnte nicht geöffnet werden:\n\n{0}	The database could not be opened:\n\n{0}
-FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	FU Studio Inventar is already open on this computer.\n\nOpen a second window anyway?
-FU Studio Inventar – bereits geöffnet	FU Studio Inventar – already open
-FU Studio Inventar – Datenordner	FU Studio Inventar – data folder
-FU Studio Inventar – Synchronisationskonflikt	FU Studio Inventar – sync conflict
+StudioInventory ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	StudioInventory is already open on this computer.\n\nOpen a second window anyway?
+StudioInventory – bereits geöffnet	StudioInventory – already open
+StudioInventory – Datenordner	StudioInventory – data folder
+StudioInventory – Synchronisationskonflikt	StudioInventory – sync conflict
 Der Datenordner wurde nicht gefunden:	The data folder was not found:
 Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Perhaps Synology Drive (or the network drive) is not connected yet.
 Ja = erneut versuchen	Yes = try again
@@ -1025,7 +1025,7 @@ oder umbenennen.\n\nDatenordner jetzt öffnen?	or rename it.\n\nOpen the data fo
 oder umbenennen.	or rename it.
 Datenordner jetzt öffnen?	Open the data folder now?
 # --- PDF reports
-FU Studio Inventar  ·  erstellt am {0}	FU Studio Inventar  ·  created on {0}
+StudioInventory  ·  erstellt am {0}	StudioInventory  ·  created on {0}
 Gerätedatenblatt – {0}	Device data sheet – {0}
 Gesamtwert: {0}	Total value: {0}
 Alle Geräte	All devices
@@ -1132,7 +1132,7 @@ Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.	The folder co
 Im Zielordner liegt bereits eine inventar.db.	The target folder already contains an inventar.db.
 Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner	This folder can be synced e.g. via Synology Drive. Please only have the app open on one computer
 gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	at a time and wait for the sync before starting it on the other computer.
-FU Studio Inventar {0}.{1}.{2}	FU Studio Inventar {0}.{1}.{2}
+StudioInventory {0}.{1}.{2}	StudioInventory {0}.{1}.{2}
 Wünsche (0)	Wishes (0)
 Wünsche ({0})	Wishes ({0})
 „{0}“ als gekauft markieren und ins Inventar übernehmen?	Mark "{0}" as bought and move it to the inventory?
@@ -1396,7 +1396,7 @@ Installer	Installer
 Inhalt	Contents
 Inventarverwaltung für das Homestudio	Inventory management for the home studio
 Geräte · Software · Dateien · Studio-Plan · Werte	Devices · Software · Files · Studio plan · Values
-Hilfe – FU Studio Inventar	Help – FU Studio Inventar
+Hilfe – StudioInventory	Help – StudioInventory
 # --- 1.28.0 Datenqualität, zweites Sicherungsziel
 Ohne Seriennummer	Without serial number
 Ohne Kaufbeleg	Without receipt
@@ -1493,7 +1493,7 @@ Nach Uhrzeit (hell {0}–{1} Uhr)	By time of day (light {0}–{1} h)
 Nach oben	Back to top
 Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.	Name and logo of your studio in the sidebar, on the manual cover and in the PDF reports. Applies to all computers.
 Neues Gerät …	New device …
-Ohne Logo zeigt die Seitenleiste das Kürzel.	Without a logo the sidebar shows the initials.
+Ohne Logo zeigt die Seitenleiste das Kürzel, ohne Kürzel das DoeKlong-Symbol.	Without a logo the sidebar shows the initials, without initials the DoeKlong icon.
 Ordner Skins öffnen	Open Skins folder
 PDF-Farben	PDF colours
 Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.	Right-click a skin: use as template or edit.
@@ -2028,7 +2028,7 @@ Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Recor
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Delete wish (with images, notes and offers found)
 Gitarre	Guitar
 # --- Wünsche per Telegram (1.36.0)
-Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Connected to FU Studio Inventar. Send me a shop link or a device name – e.g. "Moog Labyrinth up to 650 €" – and it lands in the wishlist inbox.
+Verbunden mit StudioInventory. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Connected to StudioInventory. Send me a shop link or a device name – e.g. "Moog Labyrinth up to 650 €" – and it lands in the wishlist inbox.
 Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.	Send a shop link (e.g. from Thomann) or a device name, optionally with a target price: "Moog Labyrinth up to 650 €". The app fetches messages at start-up and every 15 minutes.
 Im Eingang der Wishlist: {0}	In the wishlist inbox: {0}
 Zielpreis {0}	target price {0}
@@ -2105,7 +2105,7 @@ Version {0}	Version {0}
 Deine Daten bleiben lokal. Auf Wunsch legt die App beim Beenden eine Kopie für die Android-App in einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne Lizenzschlüssel, Zugangsdaten und Dateien. Neue Wünsche aus der Android-App erscheinen unter „Wünsche vom Handy“.	Your data stays local. If you like, the app puts a copy for the Android app into a "Google Drive for Windows" folder when it closes – with the same sections and details as the WebView, without licence keys, credentials and files. New wishes from the Android app appear under "Wishes from the phone".
 Handy-Kopie auf diesem Rechner erstellen	Create the phone copy on this computer
 Ordner in Google Drive	Folder in Google Drive
-Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive.	No folder chosen yet – e.g. a folder "FUStudioInventar-Handy" in "My Drive" of Google Drive.
+Noch kein Ordner gewählt – z. B. ein Ordner „StudioInventory-Handy“ in „Meine Ablage“ von Google Drive.	No folder chosen yet – e.g. a folder "StudioInventory-Handy" in "My Drive" of Google Drive.
 Ordner wählen …	Choose folder …
 Die Bereiche und Angaben stellst du unter „WebView (Handy-Ansicht)“ ein. Google Drive für Windows muss laufen; der Modus „Streamen“ oder „Spiegeln“ ist egal, die Kopie ist klein.	You set the sections and details under "WebView (phone view)". Google Drive for Windows must be running; "Stream" or "Mirror" mode does not matter, the copy is small.
 Handy-Kopie aktualisiert ({0} Eintrag).	Phone copy updated ({0} entry).
@@ -2117,5 +2117,5 @@ Kein Ordner für die Handy-Kopie gewählt.	No folder chosen for the phone copy.
 {0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} new wish from the Android app – see wishlist.
 {0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} new wishes from the Android app – see wishlist.
 Android-App	Android app
-FUlabs	FUlabs
+DoeKlong	DoeKlong
 Das Update ist nicht mit dem Zertifikat dieses Programms signiert – die Datei wurde gelöscht und nicht installiert.	The update is not signed with this program's certificate – the file was deleted and not installed.

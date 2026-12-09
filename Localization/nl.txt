@@ -1,5 +1,5 @@
 # Sprache: Nederlands
-# FU Studio Inventar – Nederlands. Format: deutscher Text<TAB>Übersetzung. {0}, {1} … sind Platzhalter, \n = Zeilenumbruch.
+# StudioInventory – Nederlands. Format: deutscher Text<TAB>Übersetzung. {0}, {1} … sind Platzhalter, \n = Zeilenumbruch.
 Übersicht	Overzicht
 Geräte	Apparaten
 Wishlist	Verlanglijst
@@ -968,10 +968,10 @@ Thomann hat mit {0} {1} geantwortet.	Thomann antwoordde met {0} {1}.
 Zeitüberschreitung beim Laden der Seite.	Time-out bij het laden van de pagina.
 Es ist ein Fehler aufgetreten:\n\n{0}	Er is een fout opgetreden:\n\n{0}
 Die Datenbank konnte nicht geöffnet werden:\n\n{0}	De database kon niet worden geopend:\n\n{0}
-FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	FU Studio Inventar is al geopend op deze computer.\n\nToch een tweede venster openen?
-FU Studio Inventar – bereits geöffnet	FU Studio Inventar – al geopend
-FU Studio Inventar – Datenordner	FU Studio Inventar – gegevensmap
-FU Studio Inventar – Synchronisationskonflikt	FU Studio Inventar – synchronisatieconflict
+StudioInventory ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	StudioInventory is al geopend op deze computer.\n\nToch een tweede venster openen?
+StudioInventory – bereits geöffnet	StudioInventory – al geopend
+StudioInventory – Datenordner	StudioInventory – gegevensmap
+StudioInventory – Synchronisationskonflikt	StudioInventory – synchronisatieconflict
 Der Datenordner wurde nicht gefunden:	De gegevensmap is niet gevonden:
 Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Misschien is Synology Drive (of de netwerkschijf) nog niet verbonden.
 Ja = erneut versuchen	Ja = opnieuw proberen
@@ -990,7 +990,7 @@ Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App ver
 oder umbenennen.\n\nDatenordner jetzt öffnen?	of geef haar een andere naam.\n\nNu de gegevensmap openen?
 oder umbenennen.	of geef haar een andere naam.
 Datenordner jetzt öffnen?	Nu de gegevensmap openen?
-FU Studio Inventar  ·  erstellt am {0}	FU Studio Inventar  ·  gemaakt op {0}
+StudioInventory  ·  erstellt am {0}	StudioInventory  ·  gemaakt op {0}
 Gerätedatenblatt – {0}	Apparaatgegevensblad – {0}
 Gesamtwert: {0}	Totale waarde: {0}
 Alle Geräte	Alle apparaten
@@ -1090,7 +1090,7 @@ Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.	De map bevat 
 Im Zielordner liegt bereits eine inventar.db.	De doelmap bevat al een inventar.db.
 Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner	Deze map kan bijv. via Synology Drive worden gesynchroniseerd. Open de app steeds maar op één computer
 gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	tegelijk en wacht op de synchronisatie voordat je hem op de andere computer start.
-FU Studio Inventar {0}.{1}.{2}	FU Studio Inventar {0}.{1}.{2}
+StudioInventory {0}.{1}.{2}	StudioInventory {0}.{1}.{2}
 Wünsche (0)	Wensen (0)
 Wünsche ({0})	Wensen ({0})
 „{0}“ als gekauft markieren und ins Inventar übernehmen?	„{0}” als gekocht markeren en naar de inventaris verplaatsen?
@@ -1341,7 +1341,7 @@ Installer	Installatiebestand
 Inhalt	Inhoud
 Inventarverwaltung für das Homestudio	Inventarisbeheer voor de thuisstudio
 Geräte · Software · Dateien · Studio-Plan · Werte	Apparaten · Software · Bestanden · Studioplan · Waarden
-Hilfe – FU Studio Inventar	Help – FU Studio Inventar
+Hilfe – StudioInventory	Help – StudioInventory
 # --- 1.28.0 Datenqualität, zweites Sicherungsziel
 Ohne Seriennummer	Zonder serienummer
 Ohne Kaufbeleg	Zonder aankoopbewijs
@@ -1438,7 +1438,7 @@ Nach Uhrzeit (hell {0}–{1} Uhr)	Op tijd (licht {0}–{1} uur)
 Nach oben	Naar boven
 Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.	Naam en logo van je studio in de zijbalk, op het voorblad van de handleiding en in de pdf-rapporten. Geldt op alle computers.
 Neues Gerät …	Nieuw apparaat …
-Ohne Logo zeigt die Seitenleiste das Kürzel.	Zonder logo toont de zijbalk de afkorting.
+Ohne Logo zeigt die Seitenleiste das Kürzel, ohne Kürzel das DoeKlong-Symbol.	Zonder logo toont de zijbalk de afkorting, zonder afkorting het DoeKlong-symbool.
 Ordner Skins öffnen	Map Skins openen
 PDF-Farben	Pdf-kleuren
 Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.	Rechtsklik op een skin: als sjabloon gebruiken of bewerken.
@@ -1973,7 +1973,7 @@ Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Vastl
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Wens verwijderen (met afbeeldingen, notities en gevonden aanbiedingen)
 Gitarre	Gitaar
 # --- Wünsche per Telegram (1.36.0)
-Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Verbonden met FU Studio Inventar. Stuur me een winkellink of apparaatnaam – bijv. ‘Moog Labyrinth tot 650 €’ – en hij komt in de inbox van de verlanglijst.
+Verbunden mit StudioInventory. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Verbonden met StudioInventory. Stuur me een winkellink of apparaatnaam – bijv. ‘Moog Labyrinth tot 650 €’ – en hij komt in de inbox van de verlanglijst.
 Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.	Stuur een winkellink (bijv. van Thomann) of apparaatnaam, eventueel met streefprijs: ‘Moog Labyrinth tot 650 €’. De app haalt de berichten op bij het starten en elke 15 minuten.
 Im Eingang der Wishlist: {0}	In de inbox van de verlanglijst: {0}
 Zielpreis {0}	streefprijs {0}
@@ -2050,7 +2050,7 @@ Version {0}	Versie {0}
 Deine Daten bleiben lokal. Auf Wunsch legt die App beim Beenden eine Kopie für die Android-App in einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne Lizenzschlüssel, Zugangsdaten und Dateien. Neue Wünsche aus der Android-App erscheinen unter „Wünsche vom Handy“.	Je gegevens blijven lokaal. Desgewenst zet de app bij het afsluiten een kopie voor de Android-app in een map van ‘Google Drive voor Windows’ – met dezelfde onderdelen en gegevens als de WebView, zonder licentiesleutels, inloggegevens en bestanden. Nieuwe wensen uit de Android-app verschijnen onder ‘Wensen van de telefoon’.
 Handy-Kopie auf diesem Rechner erstellen	Telefoonkopie op deze computer maken
 Ordner in Google Drive	Map in Google Drive
-Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive.	Nog geen map gekozen – bijv. een map ‘FUStudioInventar-Handy’ in ‘Mijn Drive’ van Google Drive.
+Noch kein Ordner gewählt – z. B. ein Ordner „StudioInventory-Handy“ in „Meine Ablage“ von Google Drive.	Nog geen map gekozen – bijv. een map ‘StudioInventory-Handy’ in ‘Mijn Drive’ van Google Drive.
 Ordner wählen …	Map kiezen …
 Die Bereiche und Angaben stellst du unter „WebView (Handy-Ansicht)“ ein. Google Drive für Windows muss laufen; der Modus „Streamen“ oder „Spiegeln“ ist egal, die Kopie ist klein.	De onderdelen en gegevens stel je in onder ‘WebView (telefoonweergave)’. Google Drive voor Windows moet draaien; de modus ‘Streamen’ of ‘Spiegelen’ maakt niet uit, de kopie is klein.
 Handy-Kopie aktualisiert ({0} Eintrag).	Telefoonkopie bijgewerkt ({0} item).
@@ -2062,5 +2062,5 @@ Kein Ordner für die Handy-Kopie gewählt.	Geen map gekozen voor de telefoonkopi
 {0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} nieuwe wens uit de Android-app – zie verlanglijst.
 {0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} nieuwe wensen uit de Android-app – zie verlanglijst.
 Android-App	Android-app
-FUlabs	FUlabs
+DoeKlong	DoeKlong
 Das Update ist nicht mit dem Zertifikat dieses Programms signiert – die Datei wurde gelöscht und nicht installiert.	De update is niet ondertekend met het certificaat van dit programma – het bestand is verwijderd en niet geïnstalleerd.

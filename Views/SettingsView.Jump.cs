@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>
 /// Einstellungen (ab 1.38.1): Links zu allen Abschnitten oben auf der Seite und als schwebende Leiste beim Scrollen.

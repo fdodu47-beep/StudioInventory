@@ -1,17 +1,17 @@
-# FU Studio Inventar – User manual
+# StudioInventory – User manual
 
-FU Studio Inventar manages your home studio: devices, software, files, wiring and values. This manual explains every part of the program. In the program, **F1** opens the help in a separate window at the section for the page you are on.
+StudioInventory manages your home studio: devices, software, files, wiring and values. This manual explains every part of the program. In the program, **F1** opens the help in a separate window at the section for the page you are on.
 
 ## Getting started {#start}
 
 There are two ways:
 
-- **Installer** (FUStudioInventar_Setup_vX.exe): the setup asks whether to install for **all users** (under "Program Files", with administrator rights) or **only for you** (without administrator rights) and creates a Start menu entry and, if you like, a desktop shortcut. A newer setup updates the existing installation; "Apps & features" uninstalls it – the data is kept.
-- **Single file** (FUStudioInventar.exe): no installation, e.g. start it directly from a Synology Drive folder.
+- **Installer** (StudioInventory_Setup_vX.exe): the setup asks whether to install for **all users** (under "Program Files", with administrator rights) or **only for you** (without administrator rights) and creates a Start menu entry and, if you like, a desktop shortcut. A newer setup updates the existing installation; "Apps & features" uninstalls it – the data is kept.
+- **Single file** (StudioInventory.exe): no installation, e.g. start it directly from a Synology Drive folder.
 
-**Updates:** at start-up the program asks GitHub in the background for a new version. If there is one, it shows the changes; **Install now** downloads the new setup for an installation and updates silently (in the same mode, all users or only you), for the single program file the EXE is replaced after closing – then the program restarts. Beforehand the downloaded file is compared with the SHA-256 checksum from the release (SHA256SUMS.txt); if it does not match, nothing is installed. If the program is digitally signed (publisher "FUlabs"), the update must be signed with the same certificate. So that Windows shows FUlabs as a verified publisher, run `FUlabs-Zertifikat-installieren.cmd` from the program folder once per computer via right-click "Run as administrator". "Later" asks again at the next start, "Skip this version" only for the version after. Under Settings → **Updates** you switch the check off per computer, search for updates immediately and – as long as the repository is private – enter a GitHub access token (fine-grained, read access to "Contents" only).
+**Updates:** at start-up the program asks GitHub in the background for a new version. If there is one, it shows the changes; **Install now** downloads the new setup for an installation and updates silently (in the same mode, all users or only you), for the single program file the EXE is replaced after closing – then the program restarts. Beforehand the downloaded file is compared with the SHA-256 checksum from the release (SHA256SUMS.txt); if it does not match, nothing is installed. If the program is digitally signed (publisher "DoeKlong"), the update must be signed with the same certificate. So that Windows shows DoeKlong as a verified publisher, run `DoeKlong-Zertifikat-installieren.cmd` from the program folder once per computer via right-click "Run as administrator". "Later" asks again at the next start, "Skip this version" only for the version after. Under Settings → **Updates** you switch the check off per computer, search for updates immediately and – as long as the repository is private – enter a GitHub access token (fine-grained, read access to "Contents" only).
 
-The program stores the data for each user in that user's AppData folder: **%APPDATA%\FUStudioInventar** with the **Data** folder (database, images, backups) and next to it the storage folders (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In the settings you can choose a different data folder instead – if it is inside a synchronised folder such as Synology Drive, you work with the same data on several computers.
+The program stores the data for each user in that user's AppData folder: **%APPDATA%\StudioInventory** with the **Data** folder (database, images, backups) and next to it the storage folders (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In the settings you can choose a different data folder instead – if it is inside a synchronised folder such as Synology Drive, you work with the same data on several computers.
 
 - The navigation is on the left, the content of the selected page on the right.
 - Almost every list can be searched and filtered; clicking an entry opens its details.
@@ -117,10 +117,10 @@ Spotted something on the go? Send it to your own Telegram bot – the app picks 
 
 Your data stays local in the Windows app. If you like, it puts a **copy for the Android app** into Google Drive.
 
-- **Set-up (Windows):** install and sign in to "Google Drive for Windows". Under **Settings → Android app (phone copy)** switch on "Create the phone copy on this computer" and choose a folder in Google Drive, e.g. "FUStudioInventar-Handy" in "My Drive". The copy is written when the app closes or with "Update now".
+- **Set-up (Windows):** install and sign in to "Google Drive for Windows". Under **Settings → Android app (phone copy)** switch on "Create the phone copy on this computer" and choose a folder in Google Drive, e.g. "StudioInventory-Handy" in "My Drive". The copy is written when the app closes or with "Update now".
 - **Content:** the same sections and details as the WebView (Settings → WebView). Licence keys, credentials, invoices and manuals never go into the copy.
-- **Install the Android app:** load the file `FUStudioInventar_Android_v….apk` onto the phone and open it; Android asks once whether apps from this source may be installed.
-- **First start:** "Choose the phone copy in Google Drive" (button text in German) and tap the file `FUStudioInventar-Handy.zip`. The app remembers the file, fetches the latest state at start-up and also shows it offline. "Aktualisieren" at the top reloads it.
+- **Install the Android app:** load the file `StudioInventory_Android_v….apk` onto the phone and open it; Android asks once whether apps from this source may be installed.
+- **First start:** "Choose the phone copy in Google Drive" (button text in German) and tap the file `StudioInventory-Handy.zip`. The app remembers the file, fetches the latest state at start-up and also shows it offline. "Aktualisieren" at the top reloads it.
 - **New wish on the phone:** "Neuer Wunsch …" – name, target price, link, note – "Weiter" and choose the folder **vom-handy** next to the phone copy as the location. The Windows app fetches the wish at start-up and every 5 minutes into **Wishes from the phone** on the wishlist, where you take it over or discard it.
 - The first version of the Android app is in German only.
 
@@ -211,7 +211,7 @@ At the top there are links to all sections; while scrolling, a bar with the same
 - **Price alert:** automatic check, sources and accessory limit (see "Price alert" under Wishlist).
 - **Wishes via Telegram:** connect your own bot (see "Wishes from the phone" under Wishlist).
 - **WebView (phone view):** create a web page of the inventory for your phone and choose what it shows (see "WebView").
-- **About:** version number and where online data comes from; FU Studio Inventar is a program by **FUlabs** (logo at the top of the card).
+- **About:** version number and where online data comes from; StudioInventory is a program by **DoeKlong** (logo at the top of the card).
 
 ## WebView (phone view) {#webview}
 
@@ -239,7 +239,7 @@ The WebView is a **read-only web page** of your inventory for the phone – e.g.
 - Under Settings → **Second backup target** you choose a folder outside the project folder, e.g. on an external drive. The target applies to this computer only.
 - The database is backed up there on exit (current version and 30 dated versions). Images and storage folders are synchronised in the background about a minute after start; "Back up now" starts it immediately.
 - **Nothing is ever deleted** in the target. If a file disappears from the project folder – e.g. through a synchronisation error – the copy is kept. A changed file only replaces the old one after the old one has been moved to **_Ersetzt\date**.
-- The folder **FUStudioInventar-Sicherung** has the same structure as the project folder and can be opened directly as data folder in an emergency (Settings → Change data folder → the Data folder inside it).
+- The folder **StudioInventory-Sicherung** has the same structure as the project folder and can be opened directly as data folder in an emergency (Settings → Change data folder → the Data folder inside it).
 - If the drive is not connected, the backup is skipped; after 14 days without a backup a notice appears in the overview.
 
 ### Check data quality
@@ -275,7 +275,7 @@ The WebView is a **read-only web page** of your inventory for the phone – e.g.
 - **Switch automatically:** like Windows (light/dark) or by time of day; choose a light and a dark skin for it.
 - **Decoration:** the motif at the top right – matching the skin (knobs, tubes, grid with sun, faders) or switched off. **Font:** default or another font.
 - **Own skins:** "Create own skin …" opens the skin editor with live preview; right-clicking a skin uses it as a template. Own skins are stored as text files in the **Skins** folder of the project folder (applies to all computers, instructions in LIESMICH.txt) and can be edited there too.
-- **Studio & logo:** studio name, subtitle, initials and your own logo for the sidebar, the manual cover and PDF reports. Without your own logo and with the initials "FU", the sidebar shows the FUlabs icon; other initials appear as text. **PDF colours:** default (teal) or the skin's accent colour.
+- **Studio & logo:** studio name, subtitle, initials and your own logo for the sidebar, the manual cover and PDF reports. Without your own logo and without initials, the sidebar shows the DoeKlong icon; other initials appear as text. **PDF colours:** default (teal) or the skin's accent colour.
 
 ## Tips & shortcuts {#tips}
 

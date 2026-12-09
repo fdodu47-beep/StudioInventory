@@ -1,4 +1,4 @@
-# Git & GitHub für FU Studio Inventar
+# Git & GitHub für StudioInventory
 
 Dieser Ordner („Source“) ist die Arbeitskopie des Projekts. Er enthält **nur Programmcode** –
 die Inventardaten (Datenbank, Bilder, Backups) liegen getrennt in `Data`
@@ -9,12 +9,12 @@ und werden durch `.gitignore` zusätzlich ausgeschlossen.
 1. Kostenloses Konto auf https://github.com anlegen (falls noch nicht vorhanden).
 2. **GitHub Desktop** installieren: https://desktop.github.com – beim ersten Start mit dem GitHub-Konto anmelden.
 3. In GitHub Desktop: **File → Add local repository …** → diesen Ordner wählen
-   (`SynologyDrive\Mucke\FUStudioInventar\Source`).
+   (`SynologyDrive\Mucke\StudioInventory\Source`).
    Es erscheint „This directory does not appear to be a Git repository“ → **create a repository** anklicken →
-   Name `FUStudioInventar`, sonst alles lassen → **Create repository**.
+   Name `StudioInventory`, sonst alles lassen → **Create repository**.
 4. Oben **Publish repository** → Häkchen bei **Keep this code private** lassen → **Publish repository**.
 5. In claude.ai unter **Einstellungen → Konnektoren** GitHub verbinden und dem Claude-GitHub-App Zugriff
-   auf das Repository `FUStudioInventar` geben. Danach kann Claude Änderungen direkt ins Repository schreiben.
+   auf das Repository `StudioInventory` geben. Danach kann Claude Änderungen direkt ins Repository schreiben.
 
 ## Automatischer Build & Releases (GitHub Actions)
 
@@ -22,7 +22,7 @@ Der Workflow `.github/workflows/build.yml` baut die EXE bei jedem Push auf `main
 (Download unter **Actions → Lauf → Artifacts**).
 
 Steht in der Datei `VERSION` eine Nummer, für die es noch kein Release gibt, legt der Build automatisch den
-Tag (z. B. `v1.6.0`) und das **Release** an – mit `FUStudioInventar_v1.6.0.exe`, `build.log` und den Änderungen
+Tag (z. B. `v1.6.0`) und das **Release** an – mit `StudioInventory_v1.6.0.exe`, `build.log` und den Änderungen
 aus `CHANGELOG.md`. Bleibt die Nummer gleich (z. B. reine Doku-Änderung), entsteht kein neues Release.
 
 ## So läuft eine neue Version

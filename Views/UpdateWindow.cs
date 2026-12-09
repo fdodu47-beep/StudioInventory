@@ -2,9 +2,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shell;
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Hinweis auf eine neue Version mit Änderungen und „Jetzt installieren“ (ab 1.32.0).</summary>
 public sealed class UpdateWindow : Window

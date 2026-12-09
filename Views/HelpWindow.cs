@@ -3,9 +3,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shell;
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Hilfe in einem eigenen Fenster (F1, ab 1.28.0): bleibt neben dem Programm offen; ein weiteres F1 springt
 /// im selben Fenster zum Abschnitt der aktuellen Seite.</summary>
@@ -37,7 +37,7 @@ public class HelpWindow : Window
         Brush R(string key) => (Brush)app.FindResource(key);
         Style St(string key) => (Style)app.FindResource(key);
 
-        Title = Loc.T("Hilfe – FU Studio Inventar");
+        Title = Loc.T("Hilfe – StudioInventory");
         Background = R("BgBrush");
         Foreground = R("TextBrush");
         FontFamily = (FontFamily)app.FindResource("UiFont");
@@ -73,7 +73,7 @@ public class HelpWindow : Window
         head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var ht = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(20, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
         ht.Children.Add(new Border { Width = 4, Height = 20, CornerRadius = new CornerRadius(2), Background = R("AccentBarBrush"), Margin = new Thickness(0, 0, 12, 0) });
-        ht.Children.Add(new TextBlock { Text = "FU Studio Inventar  ·  " + Loc.T("Hilfe"), FontSize = 14, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
+        ht.Children.Add(new TextBlock { Text = "StudioInventory  ·  " + Loc.T("Hilfe"), FontSize = 14, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
         head.Children.Add(ht);
         var caps = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         var min = new Button { Style = St("CaptionButton"), Content = "", ToolTip = Loc.T("Minimieren"), Height = 44 };

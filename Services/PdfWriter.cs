@@ -5,7 +5,7 @@ using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Erzeugt aus einem FlowDocument direkt eine PDF-Datei (A4), ohne Druckertreiber.
@@ -79,7 +79,7 @@ public static class PdfWriter
 
         Obj(); W("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
         Obj(); W("2 0 obj\n<< /Type /Pages /Kids [" + string.Join(" ", Enumerable.Range(0, n).Select(i => $"{First(i)} 0 R")) + $"] /Count {n} >>\nendobj\n");
-        Obj(); W("3 0 obj\n<< /Title " + PdfString(title) + " /Producer (FU Studio Inventar) /CreationDate (D:" + DateTime.Now.ToString("yyyyMMddHHmmss", inv) + ") >>\nendobj\n");
+        Obj(); W("3 0 obj\n<< /Title " + PdfString(title) + " /Producer (StudioInventory) /CreationDate (D:" + DateTime.Now.ToString("yyyyMMddHHmmss", inv) + ") >>\nendobj\n");
 
         for (int i = 0; i < n; i++)
         {

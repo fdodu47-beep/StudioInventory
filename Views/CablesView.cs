@@ -4,10 +4,10 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>
 /// Kabel-Inventar (ab 1.33.0): Bestand als Mengen je Kabeltyp, Abgleich mit dem Studio-Plan („Was brauche ich?“),

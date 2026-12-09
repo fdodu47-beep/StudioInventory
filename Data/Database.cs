@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
-/// <summary>SQLite-Datenzugriff. Datei: &lt;Datenordner&gt;\inventar.db (Standard: %LOCALAPPDATA%\FUStudioInventar).
+/// <summary>SQLite-Datenzugriff. Datei: &lt;Datenordner&gt;\inventar.db (Standard: %LOCALAPPDATA%\StudioInventory).
 /// Pfade zu Bildern und Dokumenten im Datenordner werden relativ gespeichert, damit der Ordner
 /// (z. B. per Synology Drive) zwischen mehreren Rechnern synchronisiert werden kann.</summary>
 public partial class Database

@@ -1,8 +1,8 @@
 using System.Globalization;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>
 /// Verleih (ab 1.36.0): wer hat welches Gerät seit wann, Rückgabe bis, Rückgabe-Vermerk und Verlauf je Gerät.

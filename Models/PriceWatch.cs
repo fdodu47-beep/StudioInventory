@@ -1,4 +1,4 @@
-namespace FUStudioInventar.Models;
+namespace StudioInventory.Models;
 
 /// <summary>Gefundenes Angebot zu einem Wunsch (Shop oder Kleinanzeigen).</summary>
 public class PriceOffer

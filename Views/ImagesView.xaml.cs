@@ -3,10 +3,10 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Bildergalerie: Kacheln mit allen Gerätebildern, Klick öffnet das Gerät.</summary>
 public partial class ImagesView : UserControl

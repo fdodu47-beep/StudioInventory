@@ -4,9 +4,9 @@ using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>Daten eines Artikels, gelesen aus der Produktseite eines Shops.</summary>
 public class ShopProduct

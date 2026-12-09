@@ -1,4 +1,4 @@
-// Android-App von FU Studio Inventar (ab 1.38.0): zeigt die Handy-Kopie aus Google Drive an
+// Android-App von StudioInventory (ab 1.38.0): zeigt die Handy-Kopie aus Google Drive an
 // und schickt neue Wünsche als kleine Dateien zurück (Ordner „vom-handy“). Konzept: SYNC.md.
 plugins {
     id("com.android.application")
@@ -11,11 +11,11 @@ val parts = appVersion.split(".").map { it.toIntOrNull() ?: 0 } + listOf(0, 0, 0
 val code = parts[0] * 10000 + parts[1] * 100 + parts[2]
 
 android {
-    namespace = "de.fu.studioinventar"
+    namespace = "de.doeklong.studioinventory"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "de.fu.studioinventar"
+        applicationId = "de.doeklong.studioinventory"
         minSdk = 26
         targetSdk = 34
         versionCode = code

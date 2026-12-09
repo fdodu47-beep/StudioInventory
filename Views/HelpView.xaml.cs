@@ -2,9 +2,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Eingebaute Hilfe (ab 1.26.0): Inhaltsverzeichnis, Suche, Text in der gewählten Sprache, PDF-Handbuch.</summary>
 public partial class HelpView : UserControl

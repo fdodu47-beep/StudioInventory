@@ -3,11 +3,11 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shell;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>
 /// Preisalarm (ab 1.35.0): Angebote zu einem Wunsch (Shops und Kleinanzeigen) oder alle neuen Alarme.

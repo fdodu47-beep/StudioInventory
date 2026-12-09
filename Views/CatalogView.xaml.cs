@@ -1,12 +1,12 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
 
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 public partial class CatalogView : UserControl
 {

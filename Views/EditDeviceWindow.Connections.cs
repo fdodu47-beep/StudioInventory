@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>
 /// Anschlüsse &amp; Studio-Plan im Geräte-Editor (ab 1.30.0): ob das Gerät im Studio-Plan erscheint, seine Funktion

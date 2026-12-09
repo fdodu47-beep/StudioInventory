@@ -4,10 +4,10 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows;
-using FUStudioInventar.Models;
-using FUStudioInventar.Views;
+using StudioInventory.Models;
+using StudioInventory.Views;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Wünsche vom Handy per Telegram (ab 1.36.0).
@@ -132,7 +132,7 @@ public static class TelegramInbox
                 if (chat == 0 || !text.TrimStart().StartsWith("/start", StringComparison.OrdinalIgnoreCase)) continue;
                 App.Db.SetMeta("tg_chat", chat.ToString(CultureInfo.InvariantCulture));
                 App.Db.SetMeta("tg_chat_name", name);
-                await SendAsync(chat, Loc.T("Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist."), ct);
+                await SendAsync(chat, Loc.T("Verbunden mit StudioInventory. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist."), ct);
                 Notify();
                 return true;
             }

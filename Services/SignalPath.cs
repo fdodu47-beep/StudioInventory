@@ -1,6 +1,6 @@
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Momentaufnahme der Verkabelung (ab 1.30.0): Geräte, ihre Anschlüsse und die Kabel dazwischen. Liefert die Texte

@@ -9,7 +9,7 @@ using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Windows.Media.Imaging;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 // ============================================================ Ergebnis-Typen
 
@@ -75,7 +75,7 @@ public static class Http
         var handler = new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All, AllowAutoRedirect = true };
         var c = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) };
         var v = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0";
-        c.DefaultRequestHeaders.UserAgent.ParseAdd($"FUStudioInventar/{v} (private Windows desktop app)");
+        c.DefaultRequestHeaders.UserAgent.ParseAdd($"StudioInventory/{v} (private Windows desktop app)");
         return c;
     }
 }
@@ -460,7 +460,7 @@ public static class ClaudeResearch
     private static string BuildPrompt(string manufacturer, string name, string category, bool web)
     {
         var device = $"{manufacturer} {name}".Trim();
-        var categories = string.Join(", ", FUStudioInventar.Models.Catalog.Categories);
+        var categories = string.Join(", ", StudioInventory.Models.Catalog.Categories);
         var sourceHint = web
             ? "Nutze die Websuche gezielt in dieser Reihenfolge:\n" +
               "1. Offizielle Herstellerseite (technische Daten, Handbuch, Downloads, aktuelle Firmware).\n" +

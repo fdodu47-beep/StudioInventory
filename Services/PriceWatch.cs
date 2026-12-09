@@ -4,10 +4,10 @@ using System.Net.Http;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows;
-using FUStudioInventar.Models;
-using FUStudioInventar.Views;
+using StudioInventory.Models;
+using StudioInventory.Views;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Preisalarm für die Wishlist (ab 1.35.0).

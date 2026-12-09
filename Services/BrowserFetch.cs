@@ -3,7 +3,7 @@ using System.Windows;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Lädt eine Seite mit der Edge-Engine (WebView2) in einem unsichtbaren Fenster.
@@ -12,7 +12,7 @@ namespace FUStudioInventar.Services;
 public static class BrowserFetch
 {
     private static string UserDataFolder => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FUStudioInventar", "WebView2");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "StudioInventory", "WebView2");
 
     /// <summary>Ist die WebView2-Laufzeit (in Windows 11 enthalten) installiert?</summary>
     public static bool Available
@@ -48,7 +48,7 @@ public static class BrowserFetch
                 ShowActivated = false,
                 Focusable = false,
                 Content = view,
-                Title = "FUStudioInventar-Abruf"
+                Title = "StudioInventory-Abruf"
             };
             host.Show();
 

@@ -1,7 +1,7 @@
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>
 /// Dateien nach Art (ab 1.23.0): Firmware-Dateien je Firmware-Eintrag, Sounds &amp; Presets,

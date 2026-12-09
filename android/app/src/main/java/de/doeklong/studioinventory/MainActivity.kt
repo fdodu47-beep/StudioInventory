@@ -1,4 +1,4 @@
-package de.fu.studioinventar
+package de.doeklong.studioinventory
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -25,9 +25,9 @@ import java.util.Locale
 import java.util.zip.ZipInputStream
 
 /**
- * FU Studio Inventar für Android (erste Version, ab 1.38.0).
+ * StudioInventory für Android (erste Version, ab 1.38.0).
  *
- * - Liest die Handy-Kopie „FUStudioInventar-Handy.zip“, die die Windows-App in Google Drive ablegt
+ * - Liest die Handy-Kopie „StudioInventory-Handy.zip“, die die Windows-App in Google Drive ablegt
  *   (Auswahl über die Android-Dateiauswahl, der Zugriff wird gemerkt), entpackt sie ins App-Verzeichnis
  *   und zeigt sie offline an – dieselbe Ansicht wie die WebView.
  * - „Neuer Wunsch“ speichert eine kleine JSON-Datei; als Ort den Ordner „vom-handy“ neben der Kopie wählen.
@@ -136,7 +136,7 @@ class MainActivity : Activity() {
                         out.outputStream().use { zip.copyTo(it) }
                     }
                 }
-                if (!File(tmp, "index.html").exists()) throw IllegalStateException("Das ist keine Handy-Kopie von FU Studio Inventar.")
+                if (!File(tmp, "index.html").exists()) throw IllegalStateException("Das ist keine Handy-Kopie von StudioInventory.")
                 copyDir.deleteRecursively()
                 if (!tmp.renameTo(copyDir)) throw IllegalStateException("Kopie konnte nicht gespeichert werden.")
                 lastError = ""
@@ -239,7 +239,7 @@ class MainActivity : Activity() {
             MENU_WISH -> newWish()
             MENU_PICK -> pickZip()
             MENU_INFO -> AlertDialog.Builder(this)
-                .setTitle("FU Studio Inventar")
+                .setTitle("StudioInventory")
                 .setMessage("Version " + packageManager.getPackageInfo(packageName, 0).versionName +
                         "\n\nZeigt die Handy-Kopie aus Google Drive. Deine Hauptdaten bleiben in der Windows-App.")
                 .setPositiveButton("OK", null).show()

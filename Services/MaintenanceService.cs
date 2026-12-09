@@ -1,7 +1,7 @@
 using System.Globalization;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>Berechnet fällige Wartungen aus Einträgen und Erinnerungen.</summary>
 public static class MaintenanceService

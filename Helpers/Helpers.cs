@@ -5,11 +5,11 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Media.Imaging;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Helpers;
+namespace StudioInventory.Helpers;
 
 public static class ImageLoader
 {
@@ -92,7 +92,7 @@ public static class Shell
         }
         catch (Exception ex)
         {
-            Dlg.Show("Konnte nicht geöffnet werden:\n" + target + "\n\n" + ex.Message, "FU Studio Inventar",
+            Dlg.Show("Konnte nicht geöffnet werden:\n" + target + "\n\n" + ex.Message, "StudioInventory",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }

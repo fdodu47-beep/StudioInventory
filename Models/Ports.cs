@@ -1,4 +1,4 @@
-namespace FUStudioInventar.Models;
+namespace StudioInventory.Models;
 
 // ------------------------------------------------------------ Anschlüsse und Verbindungen (ab 1.30.0)
 

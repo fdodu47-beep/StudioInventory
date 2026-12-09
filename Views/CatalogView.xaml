@@ -1,7 +1,7 @@
-<UserControl x:Class="FUStudioInventar.Views.CatalogView"
+<UserControl x:Class="StudioInventory.Views.CatalogView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:v="clr-namespace:FUStudioInventar.Views"
+             xmlns:v="clr-namespace:StudioInventory.Views"
              >
     <UserControl.Resources>
         <ItemsPanelTemplate x:Key="WrapPanelTemplate">

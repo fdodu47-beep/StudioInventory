@@ -1,6 +1,6 @@
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>Sammelaktionen für mehrere Geräte (ab 1.28.0, Mehrfachauswahl im Gerätekatalog).</summary>
 public partial class Database

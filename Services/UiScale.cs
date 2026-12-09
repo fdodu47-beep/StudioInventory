@@ -2,11 +2,11 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Darstellungsgröße der Oberfläche (ab 1.28.0): Kompakt, Normal, Groß, Sehr groß – pro Rechner
-/// (%LOCALAPPDATA%\FUStudioInventar\ui-scale.txt), wirkt sofort auf alle offenen Fenster.
+/// (%LOCALAPPDATA%\StudioInventory\ui-scale.txt), wirkt sofort auf alle offenen Fenster.
 /// </summary>
 public static class UiScale
 {
@@ -18,7 +18,7 @@ public static class UiScale
         ("xlarge", 1.25, "Sehr groß (125 %)"),
     };
 
-    private static string File_ => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FUStudioInventar", "ui-scale.txt");
+    private static string File_ => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "StudioInventory", "ui-scale.txt");
 
     private static double? _factor;
 

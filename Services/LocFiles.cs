@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Sprach- und Hilfedateien im Ordner Localization (ab 1.28.0): Die eingebauten Dateien (de/en/fr/nl.txt und

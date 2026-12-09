@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Automatische Sicherung der Datenbank: beim Beenden wird eine datierte Kopie in

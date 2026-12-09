@@ -3,11 +3,11 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 public class ThumbItem
 {

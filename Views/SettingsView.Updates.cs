@@ -1,8 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Einstellungen → Updates (ab 1.32.0): Prüfung beim Start, GitHub-Zugriffstoken, „Jetzt suchen“.</summary>
 public partial class SettingsView

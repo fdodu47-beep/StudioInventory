@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Einstellungen → Preisalarm (ab 1.35.0): Quellen, automatische Prüfung, Zubehör-Grenze.</summary>
 public partial class SettingsView

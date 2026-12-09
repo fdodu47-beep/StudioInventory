@@ -1,6 +1,6 @@
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Abgleich Kabelbestand ↔ Studio-Plan (ab 1.33.0). Jede Verbindung im Studio-Plan braucht ein Kabel: fest zugewiesen

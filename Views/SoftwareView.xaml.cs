@@ -4,11 +4,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Software-Übersicht: DAW, Plugins, Libraries, Editoren mit Lizenzen, Abos und Installationen.</summary>
 public partial class SoftwareView : UserControl

@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>Einstellungen (in der SQLite-Tabelle meta). Der API-Key wird mit Windows-DPAPI verschlüsselt.</summary>
 public static class AppSettings
@@ -14,18 +14,18 @@ public static class AppSettings
         ("claude-opus-5-5", "Claude Opus 5.5 – besonders gründlich"),
     };
 
-    private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("FUStudioInventar.ApiKey.v1");
+    private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("StudioInventory.ApiKey.v1");
 
     // Secrets sind mit DPAPI an Windows-Benutzer und Rechner gebunden. Damit die Datenbank zwischen mehreren
     // Rechnern synchronisiert werden kann, wird pro Rechner ein eigener Eintrag gespeichert (key@RECHNERNAME).
     private static string MachineKey(string key) => key + "@" + Environment.MachineName.ToUpperInvariant();
 
-    private static string Decrypt(string enc)
+    private static string Decrypt(string enc, byte[] entropy = null)
     {
         if (string.IsNullOrEmpty(enc)) return "";
         try
         {
-            var bytes = ProtectedData.Unprotect(Convert.FromBase64String(enc), Entropy, DataProtectionScope.CurrentUser);
+            var bytes = ProtectedData.Unprotect(Convert.FromBase64String(enc), entropy ?? Entropy, DataProtectionScope.CurrentUser);
             return Encoding.UTF8.GetString(bytes);
         }
         catch { return ""; }
@@ -33,10 +33,15 @@ public static class AppSettings
 
     private static string ReadSecret(string key)
     {
-        var v = Decrypt(App.Db.GetMeta(MachineKey(key)));
+        var enc = App.Db.GetMeta(MachineKey(key));
+        var v = Decrypt(enc);
         if (v.Length > 0) return v;
+        // Übernahme aus Versionen vor 1.40.0 (anderer Schlüsselzusatz): einmal neu verschlüsseln
+        v = Decrypt(enc, LegacyNames.OldEntropy);
+        if (v.Length > 0) { WriteSecret(key, v); return v; }
         // Übernahme aus Versionen vor 1.3.0 (ein Eintrag ohne Rechnername)
         v = Decrypt(App.Db.GetMeta(key));
+        if (v.Length == 0) v = Decrypt(App.Db.GetMeta(key), LegacyNames.OldEntropy);
         if (v.Length > 0)
         {
             WriteSecret(key, v);

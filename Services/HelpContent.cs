@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>Abschnitt der Hilfe (## Überschrift {#id}).</summary>
 public sealed class HelpSection
@@ -42,7 +42,7 @@ public static class HelpContent
             }
             catch { }
         }
-        return "# FU Studio Inventar\n";
+        return "# StudioInventory\n";
     }
 
     /// <summary>Eingebaute Hilfe einer Sprache (oder null).</summary>
@@ -59,7 +59,7 @@ public static class HelpContent
     /// <summary>Titel und Abschnitte.</summary>
     public static (string Title, string Intro, List<HelpSection> Sections) Parse(string md)
     {
-        string title = "FU Studio Inventar";
+        string title = "StudioInventory";
         var intro = new List<string>();
         var sections = new List<HelpSection>();
         HelpSection cur = null;

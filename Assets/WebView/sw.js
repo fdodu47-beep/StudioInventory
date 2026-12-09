@@ -1,4 +1,4 @@
-// FU Studio Inventar – WebView: zuerst das Netz, ohne Verbindung der zuletzt gespeicherte Stand.
+// StudioInventory – WebView: zuerst das Netz, ohne Verbindung der zuletzt gespeicherte Stand.
 var CACHE = "fusi-webview-1";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });

@@ -4,9 +4,9 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows.Media.Imaging;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// WebView (ab 1.34.0): nur lesende Ansicht des Inventars fürs Handy.
@@ -60,7 +60,7 @@ public static class WebViewExporter
 
     public static string Title
     {
-        get { var t = App.Db.GetMeta("webview_title"); return string.IsNullOrWhiteSpace(t) ? "FU Studio Inventar" : t; }
+        get { var t = App.Db.GetMeta("webview_title"); return string.IsNullOrWhiteSpace(t) ? "StudioInventory" : t; }
         set => App.Db.SetMeta("webview_title", (value ?? "").Trim());
     }
 
@@ -321,7 +321,7 @@ public static class WebViewExporter
         WriteAtomic(Path.Combine(dir, "data.js"), "window.FUSI = " + json + ";\n");
 
         foreach (var file in new[] { "index.html", "sw.js", "icon.png" })
-            CopyResource("FUStudioInventar.WebView." + file, Path.Combine(dir, file));
+            CopyResource("StudioInventory.WebView." + file, Path.Combine(dir, file));
         var manifest = JsonSerializer.Serialize(new Dictionary<string, object>
         {
             ["name"] = Title,

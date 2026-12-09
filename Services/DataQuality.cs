@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>Ein Hinweis der Datenqualitäts-Prüfung.</summary>
 public sealed class QualityIssue

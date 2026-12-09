@@ -1,11 +1,11 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Seite „Dateien“ mit vier Reitern: Dokumente · Firmware · Software &amp; Treiber · Sounds &amp; Presets.</summary>
 public partial class DocumentsView : UserControl

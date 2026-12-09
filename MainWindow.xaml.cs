@@ -3,10 +3,10 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using FUStudioInventar.Services;
-using FUStudioInventar.Views;
+using StudioInventory.Services;
+using StudioInventory.Views;
 
-namespace FUStudioInventar;
+namespace StudioInventory;
 
 public partial class MainWindow : Window
 {
@@ -139,8 +139,8 @@ public partial class MainWindow : Window
             }
             catch { }
         }
-        // Ohne eigenes Logo und mit dem Standard-Kürzel „FU“ zeigt die Seitenleiste das FUlabs-Symbol.
-        if (string.Equals(SkinManager.BrandShort.Trim(), "FU", StringComparison.OrdinalIgnoreCase))
+        // Ohne eigenes Logo und ohne Kürzel zeigt die Seitenleiste das DoeKlong-Symbol.
+        if (string.IsNullOrWhiteSpace(SkinManager.BrandShort))
         {
             LogoImage.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/app.png"));
             LogoImage.Visibility = Visibility.Visible;

@@ -1,10 +1,10 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Gerät als Patchbay / Mischpult / Audio-Interface / MIDI-Router einrichten oder die Anzahl der Anschlüsse ändern.</summary>
 public partial class RoutingSetupWindow : Window

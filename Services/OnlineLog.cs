@@ -1,8 +1,8 @@
 using System.Globalization;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
-/// <summary>Einfaches Protokoll für Online-Abfragen: %LOCALAPPDATA%\FUStudioInventar\online.log</summary>
+/// <summary>Einfaches Protokoll für Online-Abfragen: %LOCALAPPDATA%\StudioInventory\online.log</summary>
 public static class OnlineLog
 {
     private static readonly object Gate = new();

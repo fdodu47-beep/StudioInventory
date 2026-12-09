@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Windows;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 public partial class SoldWindow : Window
 {

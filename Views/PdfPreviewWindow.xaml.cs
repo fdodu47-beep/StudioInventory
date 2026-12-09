@@ -6,10 +6,10 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Vorschau eines Berichts mit direktem PDF-Export (ohne Druckertreiber) und optionalem Drucken.</summary>
 public partial class PdfPreviewWindow : Window

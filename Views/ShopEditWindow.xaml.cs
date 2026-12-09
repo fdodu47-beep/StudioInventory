@@ -2,9 +2,9 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Shop anlegen/bearbeiten – mit Abruf-Test an einem Beispiel-Produktlink.</summary>
 public partial class ShopEditWindow : Window
