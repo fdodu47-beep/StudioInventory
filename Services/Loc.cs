@@ -37,6 +37,28 @@ public static class Loc
     /// </summary>
     public static string ExternalDir { get; private set; }
 
+    /// <summary>
+    /// Ab 1.40.2: Sprach- und Hilfedateien, die das Setup im Programmordner ablegt (Localization neben der EXE), oder null.
+    /// Reihenfolge: eingebaut → Programmordner → Nutzerverzeichnis (<see cref="ExternalDir"/>) – das Nutzerverzeichnis hat Vorrang.
+    /// </summary>
+    public static string ProgramDir { get; private set; }
+
+    /// <summary>Sprachordner zum Öffnen/Bearbeiten: das Nutzerverzeichnis, wenn es existiert, sonst der Programmordner.</summary>
+    public static string EditDir =>
+        ExternalDir != null && Directory.Exists(ExternalDir) ? ExternalDir : ProgramDir ?? ExternalDir;
+
+    /// <summary>Datei einer Sprache bzw. Hilfe: zuerst im Nutzerverzeichnis, dann im Programmordner (oder null).</summary>
+    public static string FindFile(string name)
+    {
+        foreach (var d in new[] { ExternalDir, ProgramDir })
+        {
+            if (d == null) continue;
+            var f = Path.Combine(d, name);
+            if (File.Exists(f)) return f;
+        }
+        return null;
+    }
+
     private static readonly Regex LangFile = new(@"^[a-z]{2}(-[A-Z]{2})?$");
 
     /// <summary>Verfügbare Sprachen (Code, Anzeigename in der eigenen Sprache): eingebaute plus eigene Sprachdateien.</summary>
@@ -47,8 +69,9 @@ public static class Loc
             var list = BuiltIn.ToList();
             try
             {
-                if (ExternalDir != null && Directory.Exists(ExternalDir))
-                    foreach (var f in Directory.GetFiles(ExternalDir, "*.txt"))
+                foreach (var dir in new[] { ExternalDir, ProgramDir })
+                    if (dir != null && Directory.Exists(dir))
+                    foreach (var f in Directory.GetFiles(dir, "*.txt"))
                     {
                         var code = Path.GetFileNameWithoutExtension(f);
                         if (!LangFile.IsMatch(code) || list.Any(l => l.Code == code)) continue;
@@ -77,9 +100,15 @@ public static class Loc
     }
 
     /// <summary>Sprachordner festlegen, Vorlage/Anleitung dort ablegen und Sprache neu laden (nach dem Öffnen der Datenbank).</summary>
-    public static void UseFolder(string dir)
+    public static void UseFolder(string dir, string programDir = null)
     {
         ExternalDir = dir;
+        ProgramDir = programDir != null && Directory.Exists(programDir) ? programDir : null;
+        // Installiert: die Dateien liegen im Programmordner; das Nutzerverzeichnis enthält nur eigene Änderungen
+        // und wird nicht mehr mit vollständigen Kopien befüllt.
+        // Ältere Versionen haben dort vollständige Kopien (mit _original) angelegt: diese weiter abgleichen, damit
+        // nur echte eigene Änderungen Vorrang vor dem Programmstand haben.
+        if (ProgramDir != null && !Directory.Exists(Path.Combine(dir, LocFiles.OriginalDir))) { Reload(); return; }
         try
         {
             Directory.CreateDirectory(dir);
@@ -262,14 +291,18 @@ Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ 
         OwnEntries = 0;
         var builtIn = ReadEmbedded(lang);
         if (builtIn != null) { ResourceFound = true; Parse(builtIn, false); }
-        var own = ExternalDir == null ? null : Path.Combine(ExternalDir, lang + ".txt");
-        if (own != null && File.Exists(own))
+        bool any = builtIn != null;
+        // erst der Programmordner, dann das Nutzerverzeichnis – später eingelesene Einträge haben Vorrang
+        foreach (var dir in new[] { ProgramDir, ExternalDir })
         {
+            var own = dir == null ? null : Path.Combine(dir, lang + ".txt");
+            if (own == null || !File.Exists(own)) continue;
+            any = true;
             // Die Datei im Ordner enthält ab 1.28.0 alle Texte – nur Abweichungen vom Programmstand zählen als eigene Einträge
-            try { OwnEntries = Parse(File.ReadAllText(own), true, builtIn == null ? null : LocFiles.Entries(builtIn)); }
+            try { OwnEntries += Parse(File.ReadAllText(own), true, builtIn == null ? null : LocFiles.Entries(builtIn)); }
             catch (Exception ex) { LastError = "Eigene Sprachdatei: " + ex.Message; }
         }
-        else if (builtIn == null) LastError = "Keine Sprachdatei für „" + lang + "“";
+        if (!any) LastError = "Keine Sprachdatei für „" + lang + "“";
     }
 
     private static int Parse(string content, bool own, Dictionary<string, string> same = null)

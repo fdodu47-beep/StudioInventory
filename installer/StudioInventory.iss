@@ -5,6 +5,8 @@
 ; - Die Daten legt das Programm je Benutzer im AppData-Ordner ab: %APPDATA%\StudioInventory
 ;   (Data, Ablageordner, Localization, Skins). Ein in den Einstellungen gewählter Datenordner
 ;   (z. B. Synology Drive) bleibt davon unberührt.
+; - Setup (ab 1.40.2): installiert Localization (Sprach- und Hilfedateien) in den Programmordner und legt die
+;   Demo-Daten im Anwendungsordner an, sofern dort noch keine Daten liegen.
 ; - Deinstallation (ab 1.40.2): entfernt das Programm und fragt, ob auch die Anwendungsdaten in AppData
 ;   (%LOCALAPPDATA%\StudioInventory und %APPDATA%\StudioInventory) gelöscht werden sollen – Standard ist „Nein“.
 ;   Liegt dort eine Inventar-Datenbank, folgt eine zweite, deutliche Rückfrage. Ein in den Einstellungen
@@ -85,6 +87,12 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "..\publish\StudioInventory.exe"; DestDir: "{app}"; Flags: ignoreversion
+; ab 1.40.2: Sprach- und Hilfedateien im Programmordner (eigene Dateien im Nutzerverzeichnis haben Vorrang)
+Source: "..\Localization\*.txt"; DestDir: "{app}\Localization"; Flags: ignoreversion
+Source: "..\Help\de.md"; DestDir: "{app}\Localization"; DestName: "help-de.md"; Flags: ignoreversion
+Source: "..\Help\en.md"; DestDir: "{app}\Localization"; DestName: "help-en.md"; Flags: ignoreversion
+Source: "..\Help\fr.md"; DestDir: "{app}\Localization"; DestName: "help-fr.md"; Flags: ignoreversion
+Source: "..\Help\nl.md"; DestDir: "{app}\Localization"; DestName: "help-nl.md"; Flags: ignoreversion
 #if FileExists(AddBackslash(SourcePath) + "DoeKlong-Codesigning.cer")
 ; Zertifikat und Skript, um DoeKlong einmal je Rechner als bestätigten Herausgeber einzutragen
 Source: "DoeKlong-Codesigning.cer"; DestDir: "{app}"; Flags: ignoreversion
@@ -95,7 +103,14 @@ Source: "DoeKlong-Zertifikat-installieren.cmd"; DestDir: "{app}"; Flags: ignorev
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: desktopicon
 
+[UninstallDelete]
+; Localization gehört zum Programm und wird mit ihm entfernt (auch vom Programm dort angelegte Dateien)
+Type: filesandordirs; Name: "{app}\Localization"
+
 [Run]
+; ab 1.40.2: Demo-Daten im Anwendungsordner (%APPDATA%\StudioInventory\Data) anlegen – nur wenn dort noch keine
+; Daten liegen und kein eigener Datenordner gewählt ist; bei einem Update bleibt alles unverändert
+Filename: "{app}\{#MyAppExe}"; Parameters: "--demo-daten"; Flags: runhidden waituntilterminated runasoriginaluser
 Filename: "{app}\{#MyAppExe}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent runasoriginaluser
 ; nach einem stillen Update aus dem Programm heraus: wieder starten
 Filename: "{app}\{#MyAppExe}"; Flags: nowait runasoriginaluser; Check: WizardSilent

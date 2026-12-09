@@ -688,7 +688,7 @@ public partial class SettingsView : UserControl
     private void OpenLanguageFolder_Click(object sender, RoutedEventArgs e)
     {
         Loc.FlushMissing();
-        var dir = Loc.ExternalDir ?? System.IO.Path.Combine(FileLibrary.ProjectRoot, "Localization");
+        var dir = Loc.EditDir ?? App.UserLocalizationFolder;
         System.IO.Directory.CreateDirectory(dir);
         Shell.Open(dir);
     }

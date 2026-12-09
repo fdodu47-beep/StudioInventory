@@ -61,7 +61,7 @@
                         <TextBlock x:Name="MissingInfo" Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center" />
                     </WrapPanel>
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" FontSize="13"
-                               Text="Alle Sprach- und Hilfedateien liegen im Ordner Localization (Projektordner) und dürfen bearbeitet werden – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu. Eine neue Datei wie „es.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-xx.txt“. Anleitung: LIESMICH.txt im selben Ordner." />
+                               Text="Alle Sprach- und Hilfedateien liegen im Ordner Localization (im Programmordner, ohne Installation im Projektordner) und dürfen bearbeitet werden – eine Zeile pro Text: deutscher Text, Tabulator, Übersetzung. Eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu. Eine neue Datei wie „es.txt“ ist eine neue Sprache. Texte ohne Übersetzung notiert das Programm in „fehlend-xx.txt“. Anleitung: LIESMICH.txt im selben Ordner." />
                     <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="13"
                                Text="Sprache der Oberfläche und Format für Datum, Zahlen und Preise. Die Wahl gilt für diesen Rechner und wirkt sofort. Gespeicherte Daten (Kategorien, Status …) sind sprachneutral und werden in der gewählten Sprache angezeigt." />
                 </StackPanel>

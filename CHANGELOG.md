@@ -11,6 +11,13 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
 - Ein in den Einstellungen gewählter Datenordner außerhalb von AppData, z. B. der Projektordner in Synology Drive mit
   Data, Backups, Rechnungen und Manuals, wird nie gelöscht; die Frage nennt ihn ausdrücklich.
 - Eine stille Deinstallation (z. B. per Skript) löscht keine Daten.
+- **Localization im Programmordner:** Das Setup installiert die Sprach- und Hilfedateien (de/en/fr/nl.txt,
+  help-xx.md) in `Localization` neben der EXE; die Deinstallation entfernt den Ordner mit dem Programm. Dateien im
+  Ordner `Localization` des Projektordners (Nutzerverzeichnis) haben Vorrang – dort genügen eigene Änderungen, vollständige
+  Kopien legt die App dort nicht mehr neu an. Ohne Installation (einzelne EXE) gilt wie bisher nur der Projektordner.
+- **Demo-Daten beim Installieren:** Das Setup legt die Demo-Daten im Anwendungsordner (`%APPDATA%\StudioInventory\Data`)
+  an – nur wenn dort noch keine Daten liegen und kein eigener Datenordner gewählt ist. Ein Update ändert vorhandene
+  Daten nie.
 - **Einstellungen ohne alte Ordner:** Zeigen Ablageordner (Rechnungen, Manuals, Software, Presets, Samples, Firmware,
   Treiber), der WebView-Ausgabeordner oder der zuletzt genutzte PDF-Ordner noch auf einen alten Ort – unter dem alten
   Namen `FUStudioInventar`, einen nicht mehr vorhandenen Ordner oder ausdrücklich auf den Standardordner –, stellt die

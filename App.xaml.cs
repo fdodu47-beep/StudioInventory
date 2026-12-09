@@ -20,6 +20,14 @@ public partial class App : Application
     {
         // Ab 1.40.0: Einstellungen und Daten unter dem neuen Namen weiterführen (einmalig)
         LegacyNames.Migrate();
+        // ab 1.40.2: Aufruf aus dem Setup – Demo-Daten im Anwendungsordner anlegen, sofern dort noch keine Daten liegen
+        if (e.Args.Any(x => string.Equals(x, DemoArg, StringComparison.OrdinalIgnoreCase)))
+        {
+            CreateDemoData();
+            StartupUri = null;
+            Shutdown(0);
+            return;
+        }
         // Sprache und Region (Datum/Zahlen) dieses Rechners laden – setzt auch die Kultur des Programms
         Loc.Init();
         FrameworkElement.LanguageProperty.OverrideMetadata(
@@ -54,7 +62,9 @@ public partial class App : Application
         try
         {
             Loc.DataTexts = Db.GetDataTexts;
-            Loc.UseFolder(System.IO.Path.Combine(FileLibrary.ProjectRoot, "Localization"));
+            // ab 1.40.2: Sprach- und Hilfedateien primär im Programmordner (vom Setup installiert);
+            // Dateien im Nutzerverzeichnis (Projektordner\Localization) haben Vorrang. Ohne Installation wie bisher nur dort.
+            Loc.UseFolder(UserLocalizationFolder, ProgramLocalizationFolder);
             // eigene Skins (Projektordner\Skins), automatischer Wechsel hell/dunkel
             try { Services.SkinManager.Init(); } catch { }
             var flush = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(2) };
@@ -86,6 +96,34 @@ public partial class App : Application
         InstanceLock.Release();
         SqliteConnection.ClearAllPools();
         base.OnExit(e);
+    }
+
+    /// <summary>Kommandozeilen-Schalter, mit dem das Setup die Demo-Daten anlegt.</summary>
+    public const string DemoArg = "--demo-daten";
+
+    /// <summary>Ordner Localization neben der EXE (vom Setup installiert).</summary>
+    public static string ProgramLocalizationFolder => System.IO.Path.Combine(AppContext.BaseDirectory, "Localization");
+
+    /// <summary>Ordner Localization im Nutzerverzeichnis (Projektordner) – eigene Sprachdateien, haben Vorrang.</summary>
+    public static string UserLocalizationFolder => System.IO.Path.Combine(FileLibrary.ProjectRoot, "Localization");
+
+    /// <summary>
+    /// Vom Setup aufgerufen (nach Installation und Update): legt im Standard-Datenordner
+    /// (%APPDATA%\StudioInventory\Data) die Demo-Daten an – nur wenn dort noch keine Datenbank liegt und kein
+    /// eigener Datenordner (z. B. Synology Drive) gewählt ist. Vorhandene Daten werden nie verändert.
+    /// </summary>
+    private static void CreateDemoData()
+    {
+        try
+        {
+            DataLocation.MigrateOldDefault();
+            if (DataLocation.Configured != null) return;
+            var dir = DataLocation.DefaultDir;
+            if (System.IO.File.Exists(System.IO.Path.Combine(dir, Database.DbFileName))) return;
+            Db = new Database(dir);   // neue Datenbank: legt die Beispieldaten an
+        }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Demo-Daten: " + ex.Message); }
+        finally { SqliteConnection.ClearAllPools(); }
     }
 
     /// <summary>Datenordner ermitteln; ist ein gewählter Ordner (z. B. Synology Drive) nicht erreichbar, nachfragen.</summary>

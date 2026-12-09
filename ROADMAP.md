@@ -75,6 +75,7 @@ Oberfläche nach den Gestaltungsregeln in `DESIGN.md` angleichen (Prüfung vom 0
 
 ## Erledigt
 
+- [x] Setup installiert Localization in den Programmordner (Nutzerverzeichnis hat Vorrang) und legt Demo-Daten an, sofern noch keine Daten vorhanden sind (1.40.2)
 - [x] Einstellungen ohne Verweise auf alte/bisherige Ordner (Ablageordner, WebView, PDF-Export); beim Wechsel des Datenordners „vorhandene Daten nutzen oder überschreiben“ (1.40.2)
 - [x] Deinstallation fragt, ob die Anwendungsdaten in AppData gelöscht werden sollen (Standard: nein, bei Inventar zweite Rückfrage; Datenordner außerhalb, z. B. Synology Drive, bleibt immer erhalten) (1.40.2)
 - [x] Neuer Name StudioInventory und neue Marke DoeKlong mit Logo; Übernahme von Einstellungen, Datenordner-Verweis, Zugangsdaten und Sicherungen; neues Signatur-Zertifikat, Android-App mit neuer Kennung (1.40.0)

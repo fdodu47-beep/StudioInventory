@@ -74,6 +74,7 @@ Align the interface with the design rules in `DESIGN.md` (review of 02.12.2026):
 
 ## Done
 
+- [x] Setup installs Localization into the program folder (user directory takes precedence) and creates demo data if no data exists yet (1.40.2)
 - [x] Settings without references to old/previous folders (storage folders, WebView, PDF export); when changing the data folder, "use or overwrite existing data" (1.40.2)
 - [x] Uninstalling asks whether the application data in AppData should be deleted (default: no, a second confirmation if an inventory is stored there; a data folder outside, e.g. Synology Drive, is always kept) (1.40.2)
 - [x] New name StudioInventory and new brand DoeKlong with logo; settings, data folder link, credentials and backups carried over; new signing certificate, Android app with a new ID (1.40.0)
