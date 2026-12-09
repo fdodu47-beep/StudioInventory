@@ -2,6 +2,12 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.40.1 – 09.12.2026
+- **Datenordner wird wiedergefunden, wenn der Projektordner verschoben wurde:** Zeigt der gespeicherte Datenordner noch
+  auf den alten Ort (z. B. `…\SynologyDrive\Mucke\FUStudioInventar\Data`) und liegt der Projektordner jetzt
+  woanders (z. B. `…\SynologyDrive\Claude\StudioInventory`), sucht die App beim Start in der Nähe des alten Pfads
+  nach dem Datenordner und stellt den Verweis automatisch um – statt nur die Meldung „Datenordner nicht gefunden“.
+
 ## 1.40.0 – 09.12.2026
 - **Neuer Name StudioInventory, neue Marke DoeKlong:** Programm, EXE, Setup, Titelleiste, Handbuch, WebView und
   Android-App heißen jetzt StudioInventory; Herausgeber ist DoeKlong, mit neuem Logo (App-Symbol, Seitenleiste,
