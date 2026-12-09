@@ -7,6 +7,8 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
   auf den alten Ort (z. B. `…\SynologyDrive\Mucke\FUStudioInventar\Data`) und liegt der Projektordner jetzt
   woanders (z. B. `…\SynologyDrive\Claude\StudioInventory`), sucht die App beim Start in der Nähe des alten Pfads
   nach dem Datenordner und stellt den Verweis automatisch um – statt nur die Meldung „Datenordner nicht gefunden“.
+- **Programm-Symbol mit transparentem Hintergrund:** Desktop, Taskleiste und Startmenü zeigen nur noch die Balken
+  (grau und orange) ohne Feld, damit passt das Symbol zu hellen und dunklen Hintergründen.
 
 ## 1.40.0 – 09.12.2026
 - **Neuer Name StudioInventory, neue Marke DoeKlong:** Programm, EXE, Setup, Titelleiste, Handbuch, WebView und
