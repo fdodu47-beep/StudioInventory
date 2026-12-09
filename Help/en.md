@@ -205,7 +205,8 @@ At the top there are links to all sections; while scrolling, a bar with the same
 - **Language and "Date & numbers":** take effect immediately, without a restart (see "Language & translations").
 - **Storage folders:** change the locations of the seven folders.
 - **Shops:** add your own shops with a search address, choose favourites and test the data fetch.
-- **Data & backup:** choose the data folder, view and restore backups, set the number of backups to keep, "Check data quality …".
+- **Data & backup:** choose the data folder (if the new folder already contains data, the program asks whether to **use** it or **overwrite** it with the current inventory – before overwriting, the existing database is saved in the Backups subfolder of the target folder), view and restore backups, set the number of backups to keep, "Check data quality …".
+- **Storage folders:** if a storage folder still points to an old or no longer existing location (e.g. after moving the project folder), the program resets it to the default at start-up; deliberately chosen, existing folders are kept.
 - **Second backup target:** an additional copy on an external drive (see "Data, synchronisation & backup").
 - **Price alert:** automatic check, sources and accessory limit (see "Price alert" under Wishlist).
 - **Wishes via Telegram:** connect your own bot (see "Wishes from the phone" under Wishlist).

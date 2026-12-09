@@ -11,6 +11,16 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
 - Ein in den Einstellungen gewählter Datenordner außerhalb von AppData, z. B. der Projektordner in Synology Drive mit
   Data, Backups, Rechnungen und Manuals, wird nie gelöscht; die Frage nennt ihn ausdrücklich.
 - Eine stille Deinstallation (z. B. per Skript) löscht keine Daten.
+- **Einstellungen ohne alte Ordner:** Zeigen Ablageordner (Rechnungen, Manuals, Software, Presets, Samples, Firmware,
+  Treiber), der WebView-Ausgabeordner oder der zuletzt genutzte PDF-Ordner noch auf einen alten Ort – unter dem alten
+  Namen `FUStudioInventar`, einen nicht mehr vorhandenen Ordner oder ausdrücklich auf den Standardordner –, stellt die
+  App sie beim Start auf den Standard zurück. Bewusst gewählte, vorhandene Ordner bleiben; ein gerade nicht verbundenes
+  Netzlaufwerk ebenfalls.
+- **Datenordner ändern – vorhandene Daten nutzen oder überschreiben:** Liegt im gewählten Ordner schon ein Inventar,
+  fragt die App: **Ja** nutzt die vorhandenen Daten, **Nein** überschreibt sie mit dem aktuellen Inventar (nach einer
+  zweiten Rückfrage; die vorhandene Datenbank wird vorher als `Backups\inventar_vor-ueberschreiben_….db` im
+  Zielordner gesichert), **Abbrechen** ändert nichts. Ist das Inventar dort auf einem anderen Rechner geöffnet, wird
+  nicht überschrieben.
 
 ## 1.40.1 – 09.12.2026
 - **Projektordner frei verschiebbar:** Zeigt der gespeicherte Datenordner noch auf den alten Ort (z. B.

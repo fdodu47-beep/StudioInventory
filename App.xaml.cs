@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Windows;
 using System.Windows.Markup;
 using System.Windows.Threading;
@@ -64,6 +64,8 @@ public partial class App : Application
         catch { /* Übersetzung bleibt bei den eingebauten Texten */ }
         BackupService.MigrateFolder();
         WarnAboutConflicts(Db.DataDir);
+        // ab 1.40.2: keine Verweise auf alte/bisherige Ordner in den Einstellungen, nur Standard oder bewusst gewählte Ordner
+        try { FolderCleanup.Run(); } catch { }
         InitFileLibrary();
         // Zweites Sicherungsziel: Dateien im Hintergrund abgleichen, wenn das Programm in Ruhe gestartet ist
         try { _ = SecondBackup.RunInBackground(TimeSpan.FromSeconds(45)); } catch { }

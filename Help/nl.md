@@ -205,7 +205,8 @@ Bovenaan staan links naar alle onderdelen; bij het scrollen blijft een balk met 
 - **Taal en „Datum en getallen”:** direct actief, zonder herstart (zie „Taal en vertalingen”).
 - **Opslagmappen:** de locatie van de zeven mappen wijzigen.
 - **Winkels:** eigen winkels met zoekadres toevoegen, favorieten kiezen en het ophalen van gegevens testen.
-- **Gegevens en back-up:** gegevensmap kiezen, back-ups bekijken en terugzetten, het aantal te bewaren back-ups instellen, ‘Gegevenskwaliteit controleren …’.
+- **Gegevens en back-up:** gegevensmap kiezen (staan er in de nieuwe map al gegevens, dan vraagt het programma of het die moet **gebruiken** of met de huidige inventaris **overschrijven** – vóór het overschrijven wordt de bestaande database bewaard in de submap Backups van de doelmap), back-ups bekijken en terugzetten, het aantal te bewaren back-ups instellen, ‘Gegevenskwaliteit controleren …’.
+- **Opslagmappen:** wijst een opslagmap nog naar een oude of niet meer bestaande locatie (bijv. na het verplaatsen van de projectmap), dan zet het programma haar bij het starten terug op de standaard; bewust gekozen, bestaande mappen blijven.
 - **Tweede back-updoel:** extra kopie op een externe schijf (zie ‘Gegevens, synchronisatie en back-up’).
 - **Prijsalarm:** automatische controle, bronnen en grens voor accessoires (zie ‘Prijsalarm’ onder Verlanglijst).
 - **Wensen via Telegram:** je eigen bot verbinden (zie ‘Wensen van de telefoon’ onder Verlanglijst).
