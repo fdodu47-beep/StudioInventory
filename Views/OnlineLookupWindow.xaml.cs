@@ -52,7 +52,6 @@ public partial class OnlineLookupWindow : Window
     private readonly string _defaultQuery;
 
     private CancellationTokenSource _cts;
-    private ResearchResult _ai;
     private double? _marketValue;
     private bool _settingDescription;
     private bool _descriptionEdited;
@@ -86,12 +85,7 @@ public partial class OnlineLookupWindow : Window
         SourcesList.ItemsSource = _sources;
         ReverbList.ItemsSource = _reverbItems;
 
-        AiButton.ToolTip = AppSettings.HasApiKey
-            ? $"Technische Daten, Preise und Links per Claude ({AppSettings.Model}){(AppSettings.WebSearch ? " mit Websuche" : "")} – kostenpflichtig über deinen API-Key"
-            : "Benötigt einen Claude-API-Key (Einstellungen)";
-        CostText.Text = AppSettings.HasApiKey
-            ? "KI-Recherche: Kosten laufen über deinen Claude-API-Key (typisch wenige Cent pro Abfrage)."
-            : "Tipp: Mit einem Claude-API-Key (Einstellungen) liefert die KI-Recherche auch technische Daten und aktuelle Preise.";
+        CostText.Text = "";
 
         UpdateEmptyStates();
         Loaded += async (_, _) => { if (_autoStart) await RunFreeSearchAsync(); };
@@ -144,7 +138,6 @@ public partial class OnlineLookupWindow : Window
             }
 
             notes.Insert(0, Loc.N(_images.Count, "{0} Bild", "{0} Bilder"));
-            if (AppSettings.HasApiKey) notes.Add("Technische Daten & Neupreise: „KI-Recherche“");
             SetStatus(string.Join(" · ", notes));
         }
         catch (OperationCanceledException) { SetStatus("Suche abgebrochen."); }
@@ -230,9 +223,7 @@ public partial class OnlineLookupWindow : Window
         bool reverbEur = _reverb?.UsedMedian != null && _reverb.Currency == "EUR";
 
         if (reverbEur && _reverb.UsedCount >= 3) { value = _reverb.UsedMedian; source = $"Median von {_reverb.UsedCount} Reverb-Gebrauchtangeboten"; }
-        else if (_ai?.UsedPriceMin != null) { value = Math.Round(((_ai.UsedPriceMin ?? 0) + (_ai.UsedPriceMax ?? _ai.UsedPriceMin ?? 0)) / 2); source = "Mittel der Gebrauchtpreise laut KI-Recherche"; }
         else if (reverbEur) { value = _reverb.UsedMedian; source = Loc.N(_reverb.UsedCount, "Reverb, nur {0} Angebot", "Reverb, nur {0} Angebote"); }
-        else if (_ai?.NewPriceEur != null) { value = _ai.NewPriceEur; source = "Neupreis laut KI-Recherche"; }
 
         _marketValue = value;
         if (value.HasValue && !dev.IsWishlist)
@@ -245,8 +236,7 @@ public partial class OnlineLookupWindow : Window
 
         string newSource = null;
         _newPrice = null;
-        if (_ai?.NewPriceEur != null) { _newPrice = _ai.NewPriceEur; newSource = "laut KI-Recherche"; }
-        else if (_reverb?.NewLowest != null && _reverb.Currency == "EUR") { _newPrice = _reverb.NewLowest; newSource = "günstigstes Neu-Angebot auf Reverb"; }
+        if (_reverb?.NewLowest != null && _reverb.Currency == "EUR") { _newPrice = _reverb.NewLowest; newSource = "günstigstes Neu-Angebot auf Reverb"; }
 
         if (_newPrice.HasValue && (dev.IsWishlist || !dev.Price.HasValue))
         {
@@ -264,121 +254,6 @@ public partial class OnlineLookupWindow : Window
     private void ReverbAll_Click(object sender, RoutedEventArgs e)
     {
         if (_reverb != null) Shell.Open(_reverb.SearchUrl);
-    }
-
-    // ------------------------------------------------------------ Suche: KI
-
-    private async void AiSearch_Click(object sender, RoutedEventArgs e)
-    {
-        if (!AppSettings.HasApiKey)
-        {
-            var r = Dlg.Show(
-                "Für die KI-Recherche (technische Daten, aktuelle Preise, Links) wird ein eigener Claude-API-Key benötigt.\n\n" +
-                "Einen Key erhältst du in der Claude Console (console.anthropic.com). Die Kosten werden pro Abfrage über deinen Key abgerechnet.\n\n" +
-                "Jetzt die Einstellungen öffnen?", "KI-Recherche", MessageBoxButton.YesNo, MessageBoxImage.Information);
-            if (r == MessageBoxResult.Yes)
-            {
-                DialogResult = false;
-                MainWindow.Instance.Navigate(MainWindow.Page.Settings);
-            }
-            return;
-        }
-
-        var (manufacturer, name) = SearchTerms();
-
-        var ct = StartBusy("KI-Recherche läuft" + (AppSettings.WebSearch ? " (mit Websuche)" : "") + " – das dauert meist 20–90 Sekunden …");
-        try
-        {
-            var res = await ClaudeResearch.ResearchAsync(manufacturer, name, _det.Device.Category, ct);
-            _ai = res;
-            ShowAiResult(res);
-            CostText.Text = CostEstimate(res);
-            SetStatus("KI-Recherche abgeschlossen – bitte Angaben prüfen, bevor du sie übernimmst. Lade Produktfotos …");
-
-            var pages = res.ImagePageUrls.Concat(res.Links.Select(l => l.Url)).Concat(res.PriceSources.Select(p => p.Url))
-                           .Where(u => u.StartsWith("http", StringComparison.OrdinalIgnoreCase))
-                           .Distinct(StringComparer.OrdinalIgnoreCase).Take(8).ToList();
-            var tasks = pages.Select(p => AddImageFromPageAsync(p, ct)).ToList();
-            tasks.AddRange(res.ImageUrls.Take(6).Select(u => AddImageAsync(u, HostOf(u), ct)));
-            await Task.WhenAll(tasks);
-
-            SetStatus(Loc.T("KI-Recherche abgeschlossen") + " · " + Loc.N(_images.Count, "{0} Bild", "{0} Bilder") + " · " + Loc.T("bitte Angaben prüfen, bevor du sie übernimmst."));
-        }
-        catch (OperationCanceledException) { SetStatus("KI-Recherche abgebrochen."); }
-        catch (ClaudeException ex) { SetStatus(ex.Message, true); }
-        catch (HttpRequestException ex) { SetStatus("Keine Verbindung zur Claude-API: " + ex.Message, true); }
-        catch (Exception ex) { SetStatus("Fehler: " + ex.Message, true); }
-        finally { StopBusy(); }
-    }
-
-    private void ShowAiResult(ResearchResult r)
-    {
-        SetDescription(r.Description, "Quelle: KI-Recherche", onlyIfEmpty: false);
-
-        foreach (var (k, v) in r.Specs)
-            if (!_specs.Any(x => string.Equals(x.Title, k, StringComparison.OrdinalIgnoreCase)))
-                _specs.Add(new PickItem { Title = k, Detail = v, IsSelected = true });
-
-        foreach (var (t, u) in r.Links) AddLink(t, u, selected: true);
-
-        // Preise
-        _priceSources.Clear();
-        foreach (var (t, u, p) in r.PriceSources)
-            _priceSources.Add(new PickItem { Title = p.HasValue ? $"{t}: {Fmt.Price(p)}" : t, Url = u });
-
-        bool anyPrice = r.NewPriceEur.HasValue || r.UsedPriceMin.HasValue;
-        PricePanel.Visibility = anyPrice || _priceSources.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        NewPriceText.Text = "Neupreis: " + (r.NewPriceEur.HasValue ? Fmt.Price(r.NewPriceEur) : "nicht gefunden");
-        UsedPriceText.Text = "Gebraucht: " + (r.UsedPriceMin.HasValue
-            ? (r.UsedPriceMax.HasValue && r.UsedPriceMax != r.UsedPriceMin ? $"{Fmt.Price(r.UsedPriceMin)} – {Fmt.Price(r.UsedPriceMax)}" : Fmt.Price(r.UsedPriceMin))
-            : "nicht gefunden");
-
-        UpdatePriceChoices();
-
-        // Firmware
-        var installed = _det.Firmware.FirstOrDefault(f => f.Component.Contains("firmware", StringComparison.OrdinalIgnoreCase)
-                                                         && !string.IsNullOrWhiteSpace(f.Version));
-        if (!string.IsNullOrWhiteSpace(r.FirmwareLatest))
-        {
-            if (installed != null)
-            {
-                bool same = SameVersion(installed.Version, r.FirmwareLatest);
-                UseFirmware.Visibility = Visibility.Visible;
-                UseFirmware.Content = same
-                    ? $"Firmware {installed.Version} ist aktuell (laut Recherche {r.FirmwareLatest}) – Status auf „Aktuell“ setzen"
-                    : $"Installiert {installed.Version}, verfügbar {r.FirmwareLatest} – Status auf „Update verfügbar“ setzen";
-                UseFirmware.IsChecked = true;
-                FirmwareInfo.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                UseFirmware.Visibility = Visibility.Collapsed;
-                FirmwareInfo.Visibility = Visibility.Visible;
-                FirmwareInfo.Text = $"Aktuelle Firmware laut Recherche: {r.FirmwareLatest}. Trage deine installierte Version in den Gerätedetails unter „Firmware“ mit dem Stift ein, dann wird sie künftig abgeglichen.";
-            }
-        }
-
-        _sources.Clear();
-        foreach (var (t, u) in r.Sources.Take(20)) _sources.Add(new PickItem { Title = t, Url = u });
-        NotesText.Text = string.IsNullOrWhiteSpace(r.Notes) ? "" : "Hinweis: " + r.Notes;
-        SourcesCard.Visibility = _sources.Count > 0 || NotesText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-
-        UpdateEmptyStates();
-    }
-
-    private static bool SameVersion(string a, string b)
-    {
-        static string N(string s) => new string((s ?? "").ToLowerInvariant().Where(ch => char.IsDigit(ch) || ch == '.').ToArray()).Trim('.');
-        return N(a).Length > 0 && N(a) == N(b);
-    }
-
-    private static string CostEstimate(ResearchResult r)
-    {
-        var m = AppSettings.Model;
-        (double inP, double outP) = m.Contains("haiku") ? (0.10, 0.50) : m.Contains("opus") ? (4.0, 20.0) : (2.0, 10.0);
-        double usd = r.InputTokens / 1e6 * inP + r.OutputTokens / 1e6 * outP + r.SearchCount * 0.01;
-        return Loc.N(r.SearchCount, "Letzte KI-Abfrage: {0} Websuche, {1} Tokens ≈ {2} US-$ (Schätzung)", "Letzte KI-Abfrage: {0} Websuchen, {1} Tokens ≈ {2} US-$ (Schätzung)",
-            (r.InputTokens + r.OutputTokens).ToString("N0", Fmt.UI), usd.ToString("0.00", Fmt.UI));
     }
 
     // ------------------------------------------------------------ Bilder
@@ -542,8 +417,6 @@ public partial class OnlineLookupWindow : Window
                 d.Description = DescriptionBox.Text.Trim();
                 changes++;
             }
-            if (string.IsNullOrWhiteSpace(d.Manufacturer) && !string.IsNullOrWhiteSpace(_ai?.Manufacturer))
-                d.Manufacturer = _ai.Manufacturer;
 
             var specs = det.Specs.ToList();
             var chosenSpecs = _specs.Where(s => s.IsSelected && !string.IsNullOrWhiteSpace(s.Title)).ToList();
@@ -570,17 +443,6 @@ public partial class OnlineLookupWindow : Window
                 }
 
             var firmware = det.Firmware.ToList();
-            if (UseFirmware.Visibility == Visibility.Visible && UseFirmware.IsChecked == true && _ai?.FirmwareLatest != null)
-            {
-                var entry = firmware.FirstOrDefault(f => f.Component.Contains("firmware", StringComparison.OrdinalIgnoreCase)
-                                                        && !string.IsNullOrWhiteSpace(f.Version));
-                if (entry != null)
-                {
-                    entry.State = SameVersion(entry.Version, _ai.FirmwareLatest) ? "Aktuell" : "Update verfügbar";
-                    changes++;
-                }
-            }
-
             if (UseHp.Visibility == Visibility.Visible && UseHp.IsChecked == true && _mg?.Hp != null)
             {
                 d.Hp = _mg.Hp;
@@ -624,7 +486,7 @@ public partial class OnlineLookupWindow : Window
         _cts = new CancellationTokenSource();
         Busy.Visibility = Visibility.Visible;
         CancelSearchButton.Visibility = Visibility.Visible;
-        FreeButton.IsEnabled = AiButton.IsEnabled = ApplyButton.IsEnabled = false;
+        FreeButton.IsEnabled = ApplyButton.IsEnabled = false;
         SetStatus(status);
         return _cts.Token;
     }
@@ -633,7 +495,7 @@ public partial class OnlineLookupWindow : Window
     {
         Busy.Visibility = Visibility.Hidden;
         CancelSearchButton.Visibility = Visibility.Collapsed;
-        FreeButton.IsEnabled = AiButton.IsEnabled = ApplyButton.IsEnabled = true;
+        FreeButton.IsEnabled = ApplyButton.IsEnabled = true;
     }
 
     private void StopSearch_Click(object sender, RoutedEventArgs e) => _cts?.Cancel();

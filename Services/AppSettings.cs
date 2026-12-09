@@ -4,16 +4,9 @@ using System.Text;
 
 namespace StudioInventory.Services;
 
-/// <summary>Einstellungen (in der SQLite-Tabelle meta). Der API-Key wird mit Windows-DPAPI verschlüsselt.</summary>
+/// <summary>Einstellungen (in der SQLite-Tabelle meta). Zugangsdaten werden mit Windows-DPAPI verschlüsselt.</summary>
 public static class AppSettings
 {
-    public static readonly (string Id, string Label)[] Models =
-    {
-        ("claude-sonnet-5-5", "Claude Sonnet 5.5 – empfohlen"),
-        ("claude-haiku-5-5", "Claude Haiku 5.5 – günstig & schnell"),
-        ("claude-opus-5-5", "Claude Opus 5.5 – besonders gründlich"),
-    };
-
     private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("StudioInventory.ApiKey.v1");
 
     // Secrets sind mit DPAPI an Windows-Benutzer und Rechner gebunden. Damit die Datenbank zwischen mehreren
@@ -57,13 +50,6 @@ public static class AppSettings
         App.Db.SetMeta(MachineKey(key), Convert.ToBase64String(bytes));
     }
 
-    /// <summary>Claude-API-Key (verschlüsselt).</summary>
-    public static string ApiKey
-    {
-        get => ReadSecret("claude_api_key");
-        set => WriteSecret("claude_api_key", value);
-    }
-
     /// <summary>Reverb Personal Access Token (verschlüsselt).</summary>
     public static string ReverbToken
     {
@@ -72,13 +58,6 @@ public static class AppSettings
     }
 
     public static bool HasReverbToken => !string.IsNullOrWhiteSpace(ReverbToken);
-
-    /// <summary>GitHub-Zugriffstoken für die Update-Prüfung (nur nötig, solange das Repository privat ist; verschlüsselt).</summary>
-    public static string GitHubToken
-    {
-        get => ReadSecret("github_token");
-        set => WriteSecret("github_token", value);
-    }
 
     /// <summary>Zugangsschlüssel des eigenen Telegram-Bots für Wünsche vom Handy (ab 1.36.0, verschlüsselt pro Rechner).</summary>
     public static string TelegramToken
@@ -99,25 +78,5 @@ public static class AppSettings
     {
         get => App.Db.GetMeta(MachineKey("update_skip")) ?? "";
         set => App.Db.SetMeta(MachineKey("update_skip"), value ?? "");
-    }
-
-    public static bool HasApiKey => !string.IsNullOrWhiteSpace(ApiKey);
-
-    public static string Model
-    {
-        get { var m = App.Db.GetMeta("claude_model"); return string.IsNullOrWhiteSpace(m) ? Models[0].Id : m; }
-        set => App.Db.SetMeta("claude_model", value ?? Models[0].Id);
-    }
-
-    public static bool WebSearch
-    {
-        get => App.Db.GetMeta("claude_websearch") != "0";
-        set => App.Db.SetMeta("claude_websearch", value ? "1" : "0");
-    }
-
-    public static int MaxSearches
-    {
-        get => int.TryParse(App.Db.GetMeta("claude_max_searches"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var n) && n is >= 1 and <= 10 ? n : 5;
-        set => App.Db.SetMeta("claude_max_searches", Math.Clamp(value, 1, 10).ToString(CultureInfo.InvariantCulture));
     }
 }

@@ -16,7 +16,6 @@ namespace StudioInventory.Services;
 ///   (gleicher Modus: alle Benutzer bzw. nur dieser Benutzer); danach startet das Programm neu,</item>
 /// <item>einzelne EXE: neue EXE neben die alte laden, nach dem Beenden austauschen und neu starten.</item>
 /// </list>
-/// Solange das Repository privat ist, braucht die Abfrage ein GitHub-Zugriffstoken (Einstellungen → Updates).
 /// </summary>
 public static class UpdateService
 {
@@ -73,9 +72,6 @@ public static class UpdateService
     {
         var req = new HttpRequestMessage(HttpMethod.Get, url);
         req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(accept));
-        var token = "";
-        try { token = AppSettings.GitHubToken; } catch { }
-        if (!string.IsNullOrWhiteSpace(token)) req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.Trim());
         return req;
     }
 
@@ -123,9 +119,7 @@ public static class UpdateService
             if (resp.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
                 return new CheckResult
                 {
-                    Error = string.IsNullOrWhiteSpace(SafeToken())
-                        ? Loc.T("Das Repository ist nicht öffentlich erreichbar. Trage unter Einstellungen → Updates ein GitHub-Zugriffstoken ein.")
-                        : Loc.F("GitHub hat die Anfrage abgelehnt ({0}). Bitte das Zugriffstoken prüfen.", (int)resp.StatusCode)
+                    Error = Loc.F("Die Releases auf GitHub sind nicht erreichbar ({0}).", (int)resp.StatusCode)
                 };
             if (!resp.IsSuccessStatusCode) return new CheckResult { Error = Loc.F("GitHub antwortet mit Fehler {0}.", (int)resp.StatusCode) };
 
@@ -153,11 +147,6 @@ public static class UpdateService
         catch (OperationCanceledException) { return new CheckResult { Error = Loc.T("Zeitüberschreitung bei der Update-Prüfung.") }; }
         catch (HttpRequestException ex) { return new CheckResult { Error = Loc.F("Keine Verbindung zu GitHub: {0}", ex.Message) }; }
         catch (Exception ex) { return new CheckResult { Error = ex.Message }; }
-    }
-
-    private static string SafeToken()
-    {
-        try { return AppSettings.GitHubToken; } catch { return ""; }
     }
 
     /// <summary>Datei eines Releases herunterladen (mit Fortschritt 0…1).</summary>

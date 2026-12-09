@@ -83,8 +83,6 @@
                         <TextBlock Text="Beschreibung" Style="{StaticResource Muted}" FontSize="13" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button Style="{StaticResource LinkButton}" Tag="&#xE72C;" Content="Neu erzeugen" Margin="0,0,16,0" Click="Regenerate_Click" />
-                            <Button x:Name="AiButton" Style="{StaticResource LinkButton}" Tag="&#xE99A;" Content="Mit KI formulieren" Margin="0,0,16,0" Click="Ai_Click"
-                                    ToolTip="Claude formuliert den Text freundlicher und flüssiger (nur die Angaben aus dem Text, kostet wenige Cent)" />
                             <Button Style="{StaticResource LinkButton}" Tag="&#xE8C8;" Content="Text kopieren" Click="CopyBody_Click" />
                         </StackPanel>
                     </Grid>

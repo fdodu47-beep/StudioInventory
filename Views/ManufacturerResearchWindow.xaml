@@ -40,7 +40,7 @@
                 <Grid>
                     <TextBlock x:Name="CostText" Style="{StaticResource Muted}" FontSize="12.5" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,320,0" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <Button x:Name="SearchButton" Style="{StaticResource SecondaryButton}" Tag="&#xE72C;" Content="Neu suchen" Margin="0,0,12,0" Click="Search_Click" IsEnabled="False" />
+                        <Button x:Name="SearchButton" Style="{StaticResource SecondaryButton}" Tag="&#xE72C;" Content="Neu suchen" Margin="0,0,12,0" Click="Search_Click" IsEnabled="False" Visibility="Collapsed" />
                         <Button Style="{StaticResource SecondaryButton}" Content="Schließen" IsCancel="True" Click="Later_Click" />
                         <Button x:Name="ApplyButton" Style="{StaticResource PrimaryButton}" Tag="&#xE74E;" Content="Übernehmen" Margin="12,0,0,0"
                                 IsEnabled="False" Click="Apply_Click" />

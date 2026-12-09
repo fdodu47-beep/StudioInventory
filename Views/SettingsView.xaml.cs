@@ -31,13 +31,6 @@ public partial class SettingsView : UserControl
         MissingInfo.Text = Loc.IsTranslating && Loc.MissingCount > 0 ? Loc.N(Loc.MissingCount, "{0} Text ohne Übersetzung notiert", "{0} Texte ohne Übersetzung notiert") : "";
         _langReady = true;
 
-        ModelBox.ItemsSource = AppSettings.Models.Select(m => m.Label).ToList();
-        int idx = Array.FindIndex(AppSettings.Models, m => m.Id == AppSettings.Model);
-        ModelBox.SelectedIndex = idx >= 0 ? idx : 0;
-        SearchesBox.ItemsSource = Enumerable.Range(1, 10).Select(i => i.ToString()).ToList();
-        SearchesBox.SelectedIndex = AppSettings.MaxSearches - 1;
-        WebSearchBox.IsChecked = AppSettings.WebSearch;
-
         UpdateDataInfo();
         AutoBackupBox.IsChecked = BackupService.Enabled;
         var keeps = new[] { 3, 5, 10, 20, 30, 50 };
@@ -58,9 +51,8 @@ public partial class SettingsView : UserControl
         var v = Assembly.GetExecutingAssembly().GetName().Version;
         AboutText.Text = $"StudioInventory {v?.Major}.{v?.Minor}.{v?.Build}\n" +
                          "Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.\n" +
-                         "Online-Quellen: Reverb (Angebote/Fotos), ModularGrid (Eurorack), Produktseiten der Hersteller, Wikipedia/Wikimedia Commons als Rückfall, optional Claude API mit Websuche.";
+                         "Online-Quellen: Reverb (Angebote/Fotos), ModularGrid (Eurorack), Produktseiten der Hersteller, Wikipedia/Wikimedia Commons als Rückfall.";
 
-        UpdateKeyState();
         UpdateReverbState();
         BuildUpdatePanel();
         BuildWebViewPanel();
@@ -69,74 +61,6 @@ public partial class SettingsView : UserControl
         BuildTelegramPanel();
         BuildSectionLinks();
         _ready = true;
-    }
-
-    private void UpdateKeyState()
-    {
-        bool has = AppSettings.HasApiKey;
-        KeyStateText.Text = has ? "Key gespeichert" : "kein Key";
-        KeyStateText.Foreground = has ? Brushes2.Success : Brushes2.Grey;
-        KeyState.BorderBrush = has ? Brushes2.Success : Brushes2.Grey;
-        KeyBox.Password = "";
-        TestButton.IsEnabled = has;
-    }
-
-    private void SaveKey_Click(object sender, RoutedEventArgs e)
-    {
-        var key = KeyBox.Password.Trim();
-        if (key.Length == 0) { KeyMessage.Text = "Bitte den API-Key einfügen."; return; }
-        if (!key.StartsWith("sk-", StringComparison.Ordinal))
-        {
-            var r = Dlg.Show("Der Key beginnt nicht mit „sk-“. Trotzdem speichern?", "API-Key", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (r != MessageBoxResult.Yes) return;
-        }
-        AppSettings.ApiKey = key;
-        UpdateKeyState();
-        KeyMessage.Text = "Gespeichert. Tipp: „Verbindung testen“.";
-    }
-
-    private async void TestKey_Click(object sender, RoutedEventArgs e)
-    {
-        var key = KeyBox.Password.Trim().Length > 0 ? KeyBox.Password.Trim() : AppSettings.ApiKey;
-        if (string.IsNullOrWhiteSpace(key)) { KeyMessage.Text = "Kein Key vorhanden."; return; }
-        TestButton.IsEnabled = false;
-        KeyMessage.Text = "Teste Verbindung …";
-        try
-        {
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
-            await ClaudeResearch.TestKeyAsync(key, cts.Token);
-            KeyMessage.Text = "✓ Verbindung erfolgreich – der Key funktioniert.";
-        }
-        catch (ClaudeException ex) { KeyMessage.Text = "✗ " + ex.Message; }
-        catch (HttpRequestException ex) { KeyMessage.Text = "✗ Keine Verbindung: " + ex.Message; }
-        catch (OperationCanceledException) { KeyMessage.Text = "✗ Zeitüberschreitung."; }
-        finally { TestButton.IsEnabled = AppSettings.HasApiKey; }
-    }
-
-    private void RemoveKey_Click(object sender, RoutedEventArgs e)
-    {
-        if (!AppSettings.HasApiKey) return;
-        if (Dlg.Show("Gespeicherten API-Key entfernen?", "API-Key", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-        AppSettings.ApiKey = "";
-        UpdateKeyState();
-        KeyMessage.Text = "Key entfernt.";
-    }
-
-    private void Console_Click(object sender, RoutedEventArgs e) => Shell.Open("https://console.anthropic.com/");
-
-    private void Model_Changed(object sender, SelectionChangedEventArgs e)
-    {
-        if (_ready && ModelBox.SelectedIndex >= 0) AppSettings.Model = AppSettings.Models[ModelBox.SelectedIndex].Id;
-    }
-
-    private void Searches_Changed(object sender, SelectionChangedEventArgs e)
-    {
-        if (_ready && SearchesBox.SelectedIndex >= 0) AppSettings.MaxSearches = SearchesBox.SelectedIndex + 1;
-    }
-
-    private void WebSearch_Changed(object sender, RoutedEventArgs e)
-    {
-        if (_ready) AppSettings.WebSearch = WebSearchBox.IsChecked == true;
     }
 
     // ------------------------------------------------------------ Reverb
