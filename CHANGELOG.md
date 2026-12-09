@@ -2,6 +2,16 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.40.2 – 09.12.2026
+- **Deinstallation fragt nach den Anwendungsdaten:** Nach dem Entfernen des Programms fragt die Deinstallation, ob auch
+  die Anwendungsdaten dieses Benutzers in AppData gelöscht werden sollen (`%LOCALAPPDATA%\StudioInventory` mit
+  Einstellungen, Sprache, Skins und WebView-Zwischenspeicher sowie `%APPDATA%\StudioInventory` mit dem
+  Standard-Datenordner; auch Reste unter dem alten Namen). Standard ist „Nein“ – dann bleibt alles erhalten.
+- Liegt in diesen Ordnern ein Inventar (`inventar.db`), folgt eine zweite, deutliche Rückfrage, bevor etwas gelöscht wird.
+- Ein in den Einstellungen gewählter Datenordner außerhalb von AppData, z. B. der Projektordner in Synology Drive mit
+  Data, Backups, Rechnungen und Manuals, wird nie gelöscht; die Frage nennt ihn ausdrücklich.
+- Eine stille Deinstallation (z. B. per Skript) löscht keine Daten.
+
 ## 1.40.1 – 09.12.2026
 - **Projektordner frei verschiebbar:** Zeigt der gespeicherte Datenordner noch auf den alten Ort (z. B.
   `…\SynologyDrive\Mucke\FUStudioInventar\Data`) und liegt der Projektordner jetzt woanders (z. B.

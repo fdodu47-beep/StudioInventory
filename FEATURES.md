@@ -1,6 +1,6 @@
 # Funktionen – StudioInventory
 
-Stand: 09.12.2026 · Version 1.40.0 · English version: `FEATURES.en.md`
+Stand: 09.12.2026 · Version 1.40.2 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -64,7 +64,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 
 | Funktion | Kurzbeschreibung |
 |---|---|
-| **Installation** | Windows-Installer für alle Benutzer oder nur den angemeldeten Benutzer (mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation) oder einzelne EXE ohne Installation; Daten je Benutzer in `%APPDATA%\StudioInventory`. |
+| **Installation** | Windows-Installer für alle Benutzer oder nur den angemeldeten Benutzer (mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation) oder einzelne EXE ohne Installation; Daten je Benutzer in `%APPDATA%\StudioInventory`. Die Deinstallation fragt, ob die Anwendungsdaten in AppData mit gelöscht werden (Standard: nein, bei vorhandenem Inventar zweite Rückfrage); ein gewählter Datenordner außerhalb, z. B. in Synology Drive, bleibt immer erhalten. |
 | **Updates** | Prüfung beim Start gegen die GitHub-Releases, Hinweis mit Änderungen und „Jetzt installieren“ (Setup still bzw. EXE-Austausch, Neustart, vorher SHA-256-Prüfung, bei signiertem Programm auch Prüfung des Zertifikats); digitale Signatur mit eigenem Zertifikat „DoeKlong“; überspringen, pro Rechner abschaltbar; öffentliches Repository, kein Token nötig. |
 | **Android-App & Handy-Kopie** | Optional pro Rechner: Kopie (ohne Lizenzschlüssel, Zugangsdaten und Dateien) als `StudioInventory-Handy.zip` in Google Drive; Android-App zeigt sie offline an und schickt neue Wünsche über den Ordner `vom-handy` zurück, die in „Wünsche vom Handy“ erscheinen; die Hauptdaten bleiben lokal. |
 | **WebView (Handy-Ansicht)** | Nur lesende Webseite des Inventars fürs Handy im Ordner `WebView` im Projektordner (Ausgabeordner änderbar) (für den eigenen Webserver, z. B. Synology Web Station): Suche „Hab ich das schon?“, Gerätedetails, Wishlist, Software, Kabel, Racks; Bereiche und Angaben in den Einstellungen wählbar; Aktualisierung beim Beenden; als App auf dem Startbildschirm, über https offline nutzbar; Lizenzschlüssel und Zugangsdaten werden nie exportiert. |

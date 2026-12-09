@@ -1,6 +1,6 @@
 # Roadmap – StudioInventory
 
-Stand: 06.12.2026 · aktuelle Version: 1.39.1 · English version: `ROADMAP.en.md`
+Stand: 09.12.2026 · aktuelle Version: 1.40.2 · English version: `ROADMAP.en.md`
 
 Geplante Funktionen, gruppiert nach Nutzen. Die Reihenfolge innerhalb der Prioritäten ist ein Vorschlag.
 Erledigte Punkte werden abgehakt und mit der Version vermerkt, in der sie umgesetzt wurden.
@@ -75,6 +75,7 @@ Oberfläche nach den Gestaltungsregeln in `DESIGN.md` angleichen (Prüfung vom 0
 
 ## Erledigt
 
+- [x] Deinstallation fragt, ob die Anwendungsdaten in AppData gelöscht werden sollen (Standard: nein, bei Inventar zweite Rückfrage; Datenordner außerhalb, z. B. Synology Drive, bleibt immer erhalten) (1.40.2)
 - [x] Neuer Name StudioInventory und neue Marke DoeKlong mit Logo; Übernahme von Einstellungen, Datenordner-Verweis, Zugangsdaten und Sicherungen; neues Signatur-Zertifikat, Android-App mit neuer Kennung (1.40.0)
 - [x] Programm-Logo: App-Symbol überall (auch Installer und Android-App), Schriftzug unter „Über“ (1.39.0), Symbol in der Seitenleiste und digitale Signatur mit eigenem Zertifikat (1.39.1); Sprunglinks in den Einstellungen (1.38.1)
 - [x] Handy-Kopie in Google Drive (optional, pro Rechner), Wünsche aus der Android-App im Eingang, erste Android-App mit Offline-Ansicht und neuen Wünschen (1.38.0)
