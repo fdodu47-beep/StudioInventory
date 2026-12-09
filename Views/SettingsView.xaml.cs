@@ -404,6 +404,10 @@ public partial class SettingsView : UserControl
     {
         const string title = "Datenordner ändern";
         target = Path.GetFullPath(target).TrimEnd('\\');
+        // Projektordner gewählt (mit Unterordner Data)? Dann dessen Datenordner nehmen.
+        if (!File.Exists(Path.Combine(target, Data.Database.DbFileName)) &&
+            File.Exists(Path.Combine(target, DataLocation.DataFolderName, Data.Database.DbFileName)))
+            target = Path.Combine(target, DataLocation.DataFolderName);
         var current = Path.GetFullPath(App.Db.DataDir).TrimEnd('\\');
         if (string.Equals(target, current, StringComparison.OrdinalIgnoreCase))
         {
