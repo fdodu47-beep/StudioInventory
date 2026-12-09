@@ -98,17 +98,42 @@ public partial class App : Application
         }
         while (DataLocation.Configured != null && !Directory.Exists(dir))
         {
+            // Projektordner verschoben oder umbenannt? Erst selbst in der Nähe suchen.
+            LegacyNames.FixConfiguredPath();
+            if (DataLocation.Current is string found && Directory.Exists(found)) { dir = found; break; }
+
             var r = Dlg.Show(
                 "Der Datenordner wurde nicht gefunden:\n" + dir + "\n\n" +
-                "Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.\n\n" +
-                "Ja = erneut versuchen\n" +
-                "Nein = nur für diese Sitzung den lokalen Standardordner verwenden\n" +
+                "Wurde der Projektordner verschoben oder umbenannt, wähle ihn einfach neu aus. " +
+                "Ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden, versuche es gleich noch einmal.\n\n" +
+                "Ja = Ordner auswählen …\n" +
+                "Nein = erneut versuchen\n" +
                 "Abbrechen = App beenden",
                 "StudioInventory – Datenordner", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning);
-            if (r == MessageBoxResult.No) return DataLocation.DefaultDir;
-            if (r != MessageBoxResult.Yes) return null;
+            if (r == MessageBoxResult.Cancel || r == MessageBoxResult.None) return null;
+            if (r == MessageBoxResult.Yes && PickDataDir() is string picked)
+            {
+                DataLocation.Set(picked);
+                dir = picked;
+            }
         }
         return dir;
+    }
+
+    /// <summary>
+    /// Ordnerauswahl für einen verschobenen Datenordner. Akzeptiert den Datenordner selbst oder den Projektordner,
+    /// in dem er liegt (z. B. …\StudioInventory statt …\StudioInventory\Data). Liefert null, wenn nichts Passendes gewählt wurde.
+    /// </summary>
+    private static string PickDataDir()
+    {
+        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = "Projektordner oder Datenordner von StudioInventory wählen" };
+        if (dlg.ShowDialog() != true) return null;
+        var chosen = dlg.FolderName;
+        foreach (var cand in new[] { chosen, Path.Combine(chosen, DataLocation.DataFolderName), Path.Combine(chosen, LegacyNames.OldDataFolder) })
+            if (File.Exists(Path.Combine(cand, "inventar.db"))) return cand;
+        Dlg.Show("In diesem Ordner liegt keine Inventar-Datenbank (inventar.db).\n\nBitte den Projektordner (mit dem Unterordner „Data“) oder den Datenordner selbst wählen.",
+            "StudioInventory – Datenordner", MessageBoxButton.OK, MessageBoxImage.Information);
+        return null;
     }
 
     /// <summary>Warnt, wenn das Inventar gerade auf einem anderen Rechner (oder doppelt) geöffnet ist.</summary>

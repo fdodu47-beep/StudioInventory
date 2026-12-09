@@ -25,7 +25,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Cables** | Cable stock as quantities per type (plugs, length, quantity, colour, storage place); comparison with the studio plan via the sockets of the connections: used, free, missing; missing cables onto the wishlist with a click; cable type assignable per connection (only matching types offered); power cable per device; PDF. |
 | **Lent to** | Lend with person, contact, date, return-by date and note; take back with a return note and restored status; history per device; "Lent to …" in the catalog (overdue in red), notice in the overview. |
 | **Maintenance & care** | Entries such as string change, setup or cleaning with costs; reminders in months per device, general string change reminder; "Maintenance due" overview. |
-| **Sales list** | Devices for sale with price suggestion (Reverb median), ad text for Kleinanzeigen (optionally rephrased by AI), sale with revenue and date, history. |
+| **Sales list** | Devices for sale with price suggestion (Reverb median), ad text for Kleinanzeigen, sale with revenue and date, history. |
 
 ## Software
 
@@ -53,8 +53,8 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 
 | Feature | Short description |
 |---|---|
-| **Online research** | Images, description, used prices (Reverb), Eurorack data (ModularGrid) for free; with your own Claude API key also specifications, new prices, links and firmware via web search. |
-| **Manufacturer research** | Finds product page, manual PDFs, software/firmware downloads and YouTube videos; links are checked, manuals go straight into Manuals. |
+| **Online research** | Images, description, used prices (Reverb), Eurorack data (ModularGrid) for free. |
+| **Manufacturer research** | Ready-made browser searches for product page, manual PDFs, software/firmware downloads and YouTube videos; YouTube search can be saved as a link. |
 | **Kleinanzeigen search** | Germany-wide search on kleinanzeigen.de for wishlist, device details and sales. |
 | **Statistics** | Total value, estimated market value, value by category, devices by manufacturer. |
 | **PDF / print** | At the top of every overview page: devices (list shown) and insurance list (with photos, current values, subtotals), wishlist, sales list (for sale and sold with revenue), Eurorack (per case with rows, HP position and usage), studio plan, racks & power, MIDI channels, software list (without license keys) and reinstall checklist, files (current tab), statistics; plus the device data sheet – with preview, save directly as PDF or print. |
@@ -65,7 +65,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | Feature | Short description |
 |---|---|
 | **Installation** | Windows installer for all users or only the signed-in user (with Start menu entry, desktop shortcut, update and uninstall) or a single EXE without installation; data per user in `%APPDATA%\StudioInventory`. |
-| **Updates** | Check at start-up against the GitHub releases, notice with changes and "Install now" (silent setup or EXE replacement, restart, SHA-256 check beforehand, plus a certificate check for a signed program); digital signature with own certificate "DoeKlong"; skip, can be switched off per computer, GitHub access token for the private repository. |
+| **Updates** | Check at start-up against the GitHub releases, notice with changes and "Install now" (silent setup or EXE replacement, restart, SHA-256 check beforehand, plus a certificate check for a signed program); digital signature with own certificate "DoeKlong"; skip, can be switched off per computer; public repository, no token needed. |
 | **Android app & phone copy** | Optional per computer: a copy (without licence keys, credentials and files) as `StudioInventory-Handy.zip` in Google Drive; the Android app shows it offline and sends new wishes back via the `vom-handy` folder, which appear in "Wishes from the phone"; the main data stays local. |
 | **WebView (phone view)** | Read-only web page of the inventory for the phone in the `WebView` folder of the project folder (output folder changeable) (for your own web server, e.g. Synology Web Station): search "Do I already have this?", device details, wishlist, software, cables, racks; sections and details selectable in the settings; update on exit; as an app on the home screen, usable offline via https; licence keys and credentials are never exported. |
 | **Synchronisation** | Data folder freely selectable (default: `%APPDATA%\StudioInventory\Data`, e.g. also in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |

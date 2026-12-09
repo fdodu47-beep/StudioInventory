@@ -9,7 +9,7 @@ Il y a deux possibilités :
 - **Installateur** (StudioInventory_Setup_vX.exe) : l'installation demande si le programme doit être installé pour **tous les utilisateurs** (dans « Programmes », avec droits d'administrateur) ou **seulement pour toi** (sans droits d'administrateur) et crée une entrée dans le menu Démarrer et, si tu le souhaites, un raccourci sur le bureau. Une nouvelle version de l'installateur met à jour l'installation existante ; « Applications et fonctionnalités » la désinstalle – les données sont conservées.
 - **Fichier unique** (StudioInventory.exe) : sans installation, p. ex. à lancer directement depuis un dossier Synology Drive.
 
-**Mises à jour :** au démarrage, le programme demande en arrière-plan à GitHub s'il existe une nouvelle version. Si oui, il affiche les changements ; **Installer maintenant** télécharge le nouvel installateur pour une installation et met à jour en silence (dans le même mode, tous les utilisateurs ou seulement toi) ; pour le fichier unique, l'EXE est remplacé après la fermeture – ensuite le programme redémarre. Auparavant, le fichier téléchargé est comparé à la somme de contrôle SHA-256 de la version (SHA256SUMS.txt) ; si elle ne correspond pas, rien n'est installé. Si le programme est signé numériquement (éditeur « DoeKlong »), la mise à jour doit être signée avec le même certificat. Pour que Windows affiche DoeKlong comme éditeur vérifié, lancer une fois par ordinateur `DoeKlong-Zertifikat-installieren.cmd` du dossier du programme avec clic droit « Exécuter en tant qu'administrateur ». « Plus tard » redemande au prochain démarrage, « Ignorer cette version » seulement pour la version suivante. Sous Paramètres → **Mises à jour**, tu désactives la vérification par ordinateur, cherches tout de suite des mises à jour et saisis – tant que le dépôt est privé – un jeton d'accès GitHub (fine-grained, lecture seule sur « Contents »).
+**Mises à jour :** au démarrage, le programme demande en arrière-plan à GitHub s'il existe une nouvelle version. Si oui, il affiche les changements ; **Installer maintenant** télécharge le nouvel installateur pour une installation et met à jour en silence (dans le même mode, tous les utilisateurs ou seulement toi) ; pour le fichier unique, l'EXE est remplacé après la fermeture – ensuite le programme redémarre. Auparavant, le fichier téléchargé est comparé à la somme de contrôle SHA-256 de la version (SHA256SUMS.txt) ; si elle ne correspond pas, rien n'est installé. Si le programme est signé numériquement (éditeur « DoeKlong »), la mise à jour doit être signée avec le même certificat. Pour que Windows affiche DoeKlong comme éditeur vérifié, lancer une fois par ordinateur `DoeKlong-Zertifikat-installieren.cmd` du dossier du programme avec clic droit « Exécuter en tant qu'administrateur ». « Plus tard » redemande au prochain démarrage, « Ignorer cette version » seulement pour la version suivante. Sous Paramètres → **Mises à jour**, tu désactives la vérification par ordinateur et cherches tout de suite des mises à jour. Le dépôt est public, aucun jeton d'accès n'est nécessaire.
 
 Le programme enregistre les données de chaque utilisateur dans son dossier AppData : **%APPDATA%\StudioInventory** avec le dossier **Data** (base de données, images, sauvegardes) et, à côté, les dossiers de rangement (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). Dans les paramètres, tu peux choisir un autre dossier de données – s'il se trouve dans un dossier synchronisé comme Synology Drive, tu travailles avec les mêmes données sur plusieurs ordinateurs.
 
@@ -61,11 +61,11 @@ En haut, il ne reste que trois actions : **Recherche ▾** (recherche en ligne, 
 
 ### Recherche en ligne {#research}
 
-Trouve images, description et prix d'occasion (Reverb) ainsi que les données Eurorack (ModularGrid) – gratuitement. Avec ta propre clé API Claude (paramètres), s'ajoutent caractéristiques, prix neufs, liens et versions de firmware via une recherche web. Tu vérifies chaque proposition avant de l'appliquer.
+Trouve images, description et prix d'occasion (Reverb) ainsi que les données Eurorack (ModularGrid) – gratuitement. Tu vérifies chaque proposition avant de l'appliquer.
 
 ### Recherche fabricant
 
-Trouve la page produit, les manuels PDF, les téléchargements de logiciels et de firmware ainsi que des vidéos YouTube. Les manuels sont rangés directement dans le dossier Manuals.
+Recherches toutes prêtes dans le navigateur pour la page produit, les manuels PDF, les téléchargements de logiciels et de firmware ainsi que des vidéos YouTube ; la recherche YouTube peut être enregistrée comme lien sur l'appareil.
 
 ### Entretien et soin
 
@@ -129,7 +129,7 @@ Tes données restent locales dans l'application Windows. Si tu le souhaites, ell
 Les appareils avec le statut « à vendre ».
 
 - **Prix suggéré** à partir de la médiane des prix d'occasion Reverb.
-- **Texte d'annonce** pour Kleinanzeigen : choisis l'état, le contenu, l'expédition et le prix – le texte est créé automatiquement et peut être reformulé par IA. Il apparaît dans la langue choisie.
+- **Texte d'annonce** pour Kleinanzeigen : choisis l'état, le contenu, l'expédition et le prix – le texte est créé automatiquement. Il apparaît dans la langue choisie.
 - **Vendu :** saisis le montant et la date ; l'appareil passe dans l'historique des ventes.
 
 ## Eurorack {#eurorack}
@@ -203,7 +203,6 @@ En haut se trouvent des liens vers toutes les sections ; en faisant défiler, un
 
 - **Apparence :** choisir un thème (Studio Teal, Clair, Vintage Amp, Synthwave, Aluminium) – valable pour cet ordinateur.
 - **Langue et « Date et nombres » :** effet immédiat, sans redémarrage (voir « Langue et traductions »).
-- **Recherche IA :** saisir et tester ta propre clé API Claude ; la clé est enregistrée de façon chiffrée.
 - **Dossiers de rangement :** modifier l'emplacement des sept dossiers.
 - **Boutiques :** ajouter tes propres boutiques avec une adresse de recherche, choisir des favorites et tester la récupération des données.
 - **Données et sauvegarde :** choisir le dossier de données, afficher et restaurer les sauvegardes, définir le nombre de sauvegardes conservées, « Vérifier la qualité des données … ».
@@ -233,6 +232,7 @@ La WebView est une **page web en lecture seule** de ton inventaire pour le tél�
 - À la fermeture, une **sauvegarde** est créée dans Data\Backups (uniquement après des modifications). La restauration se fait via les paramètres.
 - Avant les conversions importantes, le programme crée en plus sa propre sauvegarde.
 - Si le programme détecte des copies de conflit de la synchronisation, il t'avertit au démarrage.
+- **Déplacer le dossier de projet :** tu peux déplacer ou renommer à tout moment tout le dossier de projet (avec Data, Rechnungen, Manuals …) – toutes les références sont enregistrées de façon relative. Au démarrage suivant, le programme le cherche près de l'ancien emplacement ; s'il ne le trouve pas, tu le sélectionnes à nouveau avec « Choisir le dossier … ».
 
 ### Deuxième destination de sauvegarde
 

@@ -32,8 +32,8 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 | **Preisalarm** | Shop-Preise und Kleinanzeigen je Wunsch, Alarm unter Zielpreis, bei Preissenkung und neuen Anzeigen |
 | **Eurorack** | Module nach Gehäuse gruppiert, Rack-Ansicht nach HP-Breite, Summen |
 | **Dokumente · Firmware** | Alle Handbücher/Belege und Firmware-Stände geräteübergreifend, durchsuchbar |
-| **Online-Recherche** | Kostenlos: Reverb (Gebrauchtpreis-Median & Spanne, Neu-Angebote, Fotos), ModularGrid (Eurorack: Frontplatte, HP, Stromaufnahme), Produktfotos von Herstellerseiten; Wikipedia nur als Rückfall. Optional KI-Recherche per Claude-API mit Websuche (Herstellerseite, Synthmania, Sequencer.de, Händler): technische Daten, Neupreis, Links, Firmware-Stand – alles mit Vorschau und Auswahl |
-| **Einstellungen** | Reverb-Token und Claude-API-Key (verschlüsselt), Modell, Websuche, Verbindungstests |
+| **Online-Recherche** | Kostenlos: Reverb (Gebrauchtpreis-Median & Spanne, Neu-Angebote, Fotos), ModularGrid (Eurorack: Frontplatte, HP, Stromaufnahme), Produktfotos von Herstellerseiten; Wikipedia nur als Rückfall. |
+| **Einstellungen** | Reverb-Token (verschlüsselt), Verbindungstest |
 | **Statistik** | Gesamtwert, Verteilung nach Kategorie/Hersteller/Status (auch als PDF), CSV-Export (Excel), Datenbank-Sicherung |
 | **Kabel** | Kabelbestand je Typ, Abgleich mit dem Studio-Plan, passende Kabeltypen je Verbindung, fehlende Kabel auf die Wishlist |
 | **Android-App** | Optional: Handy-Kopie in Google Drive, Android-App zum Nachschauen und für neue Wünsche (Ordner `android`, APK im Release) |
@@ -44,14 +44,11 @@ Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in
 Inventar-IDs werden automatisch nach Kategorie vorgeschlagen (`ST-` Synths/Drums, `EU-` Eurorack,
 `AU-` Audio, `FX-` Effekte, `CT-` Controller, `WL-` Wishlist …) und sind frei änderbar.
 
-## Online-Recherche & API-Key
+## Online-Recherche
 
 Die kostenlose Suche nutzt Reverb (aktuelle Angebote – Angebotspreise, keine Verkaufspreise),
 ModularGrid (Eurorack) und gespeicherte Herstellerseiten. Für Reverb einen kostenlosen
 Personal Access Token anlegen: reverb.com → My Profile → API & Integrations (Scope „public“).
-Für technische Daten und aktuelle Preise wird ein eigener Claude-API-Key benötigt
-(Claude Console → API Keys). Abgerechnet wird pro Abfrage über diesen Key; Websuchen kosten
-zusätzlich 0,01 US-$ je Suche. Die App zeigt nach jeder KI-Abfrage eine Kostenschätzung an.
 Alle Ergebnisse sind Vorschläge – bitte vor dem Übernehmen prüfen.
 
 ## Daten
@@ -88,9 +85,9 @@ Regeln:
   warnt die App beim Start.
 - Nach dem Schließen auf dem einen Rechner kurz warten, bis die Synchronisation durch ist.
 - Legt Synology trotzdem eine Konfliktkopie an (`inventar_…Conflict….db`), weist die App darauf hin.
-- Claude-API-Key und Reverb-Token sind pro Rechner verschlüsselt und müssen auf jedem Rechner einmal
+- Der Reverb-Token ist pro Rechner verschlüsselt und muss auf jedem Rechner einmal
   eingetragen werden.
-- Ist der Datenordner beim Start nicht erreichbar, fragt die App nach (erneut versuchen / lokal / beenden).
+- Wird der Projektordner verschoben oder umbenannt, sucht die App ihn beim Start in der Nähe des alten Orts; findet sie ihn nicht, wählst du ihn einfach neu aus (Ordner auswählen / erneut versuchen / beenden).
 
 Beim ersten Start werden einige Beispielgeräte angelegt (wie in den Entwürfen). Du kannst sie
 über „Bearbeiten → Gerät löschen“ entfernen.

@@ -9,7 +9,7 @@ Es gibt zwei Wege:
 - **Installer** (StudioInventory_Setup_vX.exe): Das Setup fragt, ob für **alle Benutzer** (unter „Programme“, mit Administratorrechten) oder **nur für dich** (ohne Administratorrechte) installiert wird, und legt einen Eintrag im Startmenü sowie auf Wunsch eine Desktop-Verknüpfung an. Ein neues Setup aktualisiert die vorhandene Installation; „Apps & Features“ deinstalliert sie – die Daten bleiben dabei erhalten.
 - **Einzelne Datei** (StudioInventory.exe): ohne Installation, z. B. direkt aus einem Synology-Drive-Ordner starten.
 
-**Updates:** Beim Start fragt das Programm im Hintergrund bei GitHub nach einer neuen Version. Gibt es eine, zeigt es die Änderungen an; **Jetzt installieren** lädt bei einer Installation das neue Setup und aktualisiert still (im selben Modus, alle Benutzer bzw. nur du), bei der einzelnen Programmdatei wird die EXE nach dem Beenden ausgetauscht – danach startet das Programm neu. Vorher wird die geladene Datei mit der SHA-256-Prüfsumme aus dem Release (SHA256SUMS.txt) verglichen; stimmt sie nicht, wird nichts installiert. Ist das Programm digital signiert (Herausgeber „DoeKlong“), muss auch das Update mit demselben Zertifikat signiert sein. Damit Windows DoeKlong als bestätigten Herausgeber anzeigt, einmal je Rechner `DoeKlong-Zertifikat-installieren.cmd` aus dem Programmordner mit Rechtsklick „Als Administrator ausführen“ starten. „Später“ fragt beim nächsten Start wieder, „Diese Version überspringen“ erst bei der übernächsten Version. Unter Einstellungen → **Updates** schaltest du die Prüfung pro Rechner ab, suchst sofort nach Updates und trägst – solange das Repository privat ist – ein GitHub-Zugriffstoken ein (fine-grained, nur Lesezugriff auf „Contents“).
+**Updates:** Beim Start fragt das Programm im Hintergrund bei GitHub nach einer neuen Version. Gibt es eine, zeigt es die Änderungen an; **Jetzt installieren** lädt bei einer Installation das neue Setup und aktualisiert still (im selben Modus, alle Benutzer bzw. nur du), bei der einzelnen Programmdatei wird die EXE nach dem Beenden ausgetauscht – danach startet das Programm neu. Vorher wird die geladene Datei mit der SHA-256-Prüfsumme aus dem Release (SHA256SUMS.txt) verglichen; stimmt sie nicht, wird nichts installiert. Ist das Programm digital signiert (Herausgeber „DoeKlong“), muss auch das Update mit demselben Zertifikat signiert sein. Damit Windows DoeKlong als bestätigten Herausgeber anzeigt, einmal je Rechner `DoeKlong-Zertifikat-installieren.cmd` aus dem Programmordner mit Rechtsklick „Als Administrator ausführen“ starten. „Später“ fragt beim nächsten Start wieder, „Diese Version überspringen“ erst bei der übernächsten Version. Unter Einstellungen → **Updates** schaltest du die Prüfung pro Rechner ab und suchst sofort nach Updates. Das Repository ist öffentlich, ein Zugriffstoken ist nicht nötig.
 
 Die Daten legt das Programm für jeden Benutzer in dessen AppData-Ordner ab: **%APPDATA%\StudioInventory** mit dem Ordner **Data** (Datenbank, Bilder, Sicherungen) und daneben den Ablageordnern (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In den Einstellungen kannst du stattdessen einen anderen Datenordner wählen – liegt er in einem synchronisierten Ordner wie Synology Drive, arbeitest du auf mehreren Rechnern mit denselben Daten.
 
@@ -61,11 +61,11 @@ Oben stehen nur noch drei Aktionen: **Recherche ▾** (Online-Recherche, Herstel
 
 ### Online-Recherche {#research}
 
-Sucht Bilder, Beschreibung und Gebrauchtpreise (Reverb) sowie Eurorack-Daten (ModularGrid) – kostenlos. Mit eigenem Claude-API-Key (Einstellungen) kommen technische Daten, Neupreise, Links und Firmware-Stände per Websuche hinzu. Alle Vorschläge prüfst du vor der Übernahme.
+Sucht Bilder, Beschreibung und Gebrauchtpreise (Reverb) sowie Eurorack-Daten (ModularGrid) – kostenlos. Alle Vorschläge prüfst du vor der Übernahme.
 
 ### Hersteller-Recherche
 
-Findet Produktseite, Handbuch-PDFs, Software- und Firmware-Downloads sowie YouTube-Videos. Handbücher werden direkt im Ordner Manuals abgelegt.
+Fertige Suchen im Browser für Produktseite, Handbuch-PDFs, Software- und Firmware-Downloads sowie YouTube-Videos; die YouTube-Suche lässt sich als Link am Gerät speichern.
 
 ### Wartung & Pflege
 
@@ -128,7 +128,7 @@ Deine Daten bleiben lokal in der Windows-App. Auf Wunsch legt sie eine **Kopie f
 Geräte mit dem Status „Zu verkaufen“.
 
 - **Preisvorschlag** aus dem Median der Reverb-Gebrauchtpreise.
-- **Anzeigentext** für Kleinanzeigen: Zustand, Lieferumfang, Versand und Preis wählen – der Text entsteht automatisch und lässt sich optional per KI umformulieren. Er erscheint in der gewählten Sprache.
+- **Anzeigentext** für Kleinanzeigen: Zustand, Lieferumfang, Versand und Preis wählen – der Text entsteht automatisch. Er erscheint in der gewählten Sprache.
 - **Verkauft:** Erlös und Datum eintragen; das Gerät wandert in die Verkaufs-Historie.
 
 ## Eurorack {#eurorack}
@@ -202,7 +202,6 @@ Oben stehen Links zu allen Abschnitten; beim Scrollen bleibt eine Leiste mit den
 
 - **Erscheinungsbild:** Skin wählen (Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium) – gilt für diesen Rechner.
 - **Sprache und „Datum & Zahlen“:** wirken sofort, ohne Neustart (siehe „Sprache & Übersetzungen“).
-- **KI-Recherche:** eigenen Claude-API-Key eintragen und testen; der Schlüssel wird verschlüsselt gespeichert.
 - **Ablageordner:** Speicherorte der sieben Ordner ändern.
 - **Shops:** eigene Shops mit Such-Adresse eintragen, Favoriten wählen und den Datenabruf testen.
 - **Daten & Sicherung:** Datenordner wählen, Sicherungen anzeigen und wiederherstellen, Anzahl der Sicherungen festlegen, „Datenqualität prüfen …“.
@@ -232,6 +231,7 @@ Die WebView ist eine **nur lesende Webseite** deines Inventars fürs Handy – z
 - Beim Beenden entsteht eine **Sicherung** in Data\Backups (nur nach Änderungen). Über die Einstellungen stellst du eine Sicherung wieder her.
 - Vor größeren Umstellungen legt das Programm zusätzlich eine eigene Sicherung an.
 - Erkennt das Programm Konfliktkopien der Synchronisation, warnt es beim Start.
+- **Projektordner verschieben:** Den ganzen Projektordner (mit Data, Rechnungen, Manuals …) kannst du jederzeit verschieben oder umbenennen – alle Verweise sind relativ gespeichert. Beim nächsten Start sucht das Programm ihn in der Nähe des alten Orts; findet es ihn nicht, wählst du ihn mit „Ordner auswählen …“ neu aus.
 
 ### Zweites Sicherungsziel
 

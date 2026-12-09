@@ -25,7 +25,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Kabel** | Kabelbestand als Mengen je Typ (Stecker, Länge, Anzahl, Farbe, Lagerort); Abgleich mit dem Studio-Plan über die Buchsen der Anschlüsse: verwendet, frei, fehlt; fehlende Kabel per Klick auf die Wishlist; Kabeltyp je Verbindung fest zuweisbar (nur passende Typen zur Auswahl); Netzkabel je Gerät; PDF. |
 | **Verliehen an** | Verleihen mit Person, Kontakt, Datum, Rückgabe bis und Notiz; Zurücknehmen mit Rückgabe-Vermerk und Wiederherstellung des Status; Verlauf je Gerät; „Verliehen an …“ im Katalog (überfällig in Rot), Hinweis in der Übersicht. |
 | **Wartung & Pflege** | Einträge wie Saitenwechsel, Setup oder Reinigung mit Kosten; Erinnerungen in Monaten pro Gerät, allgemeine Saitenwechsel-Erinnerung; Übersicht „Fällige Wartung“. |
-| **Verkaufsliste** | Geräte zum Verkauf mit Preisvorschlag (Reverb-Median), Anzeigentext für Kleinanzeigen (optional per KI formuliert), Verkauf mit Erlös und Datum, Historie. |
+| **Verkaufsliste** | Geräte zum Verkauf mit Preisvorschlag (Reverb-Median), Anzeigentext für Kleinanzeigen, Verkauf mit Erlös und Datum, Historie. |
 
 ## Software
 
@@ -53,8 +53,8 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 
 | Funktion | Kurzbeschreibung |
 |---|---|
-| **Online-Recherche** | Bilder, Beschreibung, Gebrauchtpreise (Reverb), Eurorack-Daten (ModularGrid) kostenlos; mit eigenem Claude-API-Key zusätzlich technische Daten, Neupreise, Links und Firmware per Websuche. |
-| **Hersteller-Recherche** | Findet Produktseite, Handbuch-PDFs, Software-/Firmware-Downloads und YouTube-Videos; Links werden geprüft, Handbücher landen direkt in Manuals. |
+| **Online-Recherche** | Bilder, Beschreibung, Gebrauchtpreise (Reverb), Eurorack-Daten (ModularGrid) kostenlos. |
+| **Hersteller-Recherche** | Fertige Browser-Suchen für Produktseite, Handbuch-PDFs, Software-/Firmware-Downloads und YouTube-Videos; YouTube-Suche als Link speicherbar. |
 | **Kleinanzeigen-Suche** | Deutschlandweite Suche auf kleinanzeigen.de für Wishlist, Gerätedetails und Verkauf. |
 | **Statistik** | Gesamtwert, geschätzter Marktwert, Wert nach Kategorie, Geräte nach Hersteller. |
 | **PDF / Drucken** | Auf jeder Übersichtsseite oben: Geräte (angezeigte Liste) und Versicherungsliste (mit Fotos, Zeitwerten, Zwischensummen), Wishlist, Verkaufsliste (zum Verkauf und verkauft mit Erlös), Eurorack (je Gehäuse mit Reihen, HP-Position und Belegung), Studio-Plan, Racks & Strom, MIDI-Kanäle, Software-Liste (ohne Lizenzschlüssel) und Checkliste Neuinstallation, Dateien (aktueller Reiter), Statistik; dazu Gerätedatenblatt – mit Vorschau, direkt als PDF speichern oder drucken. |
@@ -65,7 +65,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | Funktion | Kurzbeschreibung |
 |---|---|
 | **Installation** | Windows-Installer für alle Benutzer oder nur den angemeldeten Benutzer (mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation) oder einzelne EXE ohne Installation; Daten je Benutzer in `%APPDATA%\StudioInventory`. |
-| **Updates** | Prüfung beim Start gegen die GitHub-Releases, Hinweis mit Änderungen und „Jetzt installieren“ (Setup still bzw. EXE-Austausch, Neustart, vorher SHA-256-Prüfung, bei signiertem Programm auch Prüfung des Zertifikats); digitale Signatur mit eigenem Zertifikat „DoeKlong“; überspringen, pro Rechner abschaltbar, GitHub-Zugriffstoken für das private Repository. |
+| **Updates** | Prüfung beim Start gegen die GitHub-Releases, Hinweis mit Änderungen und „Jetzt installieren“ (Setup still bzw. EXE-Austausch, Neustart, vorher SHA-256-Prüfung, bei signiertem Programm auch Prüfung des Zertifikats); digitale Signatur mit eigenem Zertifikat „DoeKlong“; überspringen, pro Rechner abschaltbar; öffentliches Repository, kein Token nötig. |
 | **Android-App & Handy-Kopie** | Optional pro Rechner: Kopie (ohne Lizenzschlüssel, Zugangsdaten und Dateien) als `StudioInventory-Handy.zip` in Google Drive; Android-App zeigt sie offline an und schickt neue Wünsche über den Ordner `vom-handy` zurück, die in „Wünsche vom Handy“ erscheinen; die Hauptdaten bleiben lokal. |
 | **WebView (Handy-Ansicht)** | Nur lesende Webseite des Inventars fürs Handy im Ordner `WebView` im Projektordner (Ausgabeordner änderbar) (für den eigenen Webserver, z. B. Synology Web Station): Suche „Hab ich das schon?“, Gerätedetails, Wishlist, Software, Kabel, Racks; Bereiche und Angaben in den Einstellungen wählbar; Aktualisierung beim Beenden; als App auf dem Startbildschirm, über https offline nutzbar; Lizenzschlüssel und Zugangsdaten werden nie exportiert. |
 | **Synchronisation** | Datenordner frei wählbar (Standard: `%APPDATA%\StudioInventory\Data`, z. B. auch in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
