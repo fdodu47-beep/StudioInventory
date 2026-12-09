@@ -1,6 +1,6 @@
 # Features – StudioInventory
 
-As of 09.12.2026 · version 1.40.0 · German version: `FEATURES.md`
+As of 09.12.2026 · version 1.40.2 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -41,7 +41,7 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 
 | Feature | Short description |
 |---|---|
-| **File storage** | Invoices, manuals, software, presets, samples, firmware and drivers are stored in folders of the same name (Rechnungen, Manuals, Software, Presets, Samples, Firmware, Treiber) next to the data folder (subfolders allowed); the database only stores references. All seven folders can be changed in the settings under "Storage folders". |
+| **File storage** | Invoices, manuals, software, presets, samples, firmware and drivers are stored in folders of the same name (Rechnungen, Manuals, Software, Presets, Samples, Firmware, Treiber) next to the data folder (subfolders allowed); the database only stores references. All seven folders can be changed in the settings under "Storage folders"; references to old or no longer existing locations are reset to the default at start-up. |
 | **Start scan** | New files in the storage folders are detected at program start and automatically assigned to the matching device or software; unclear cases go to the dialog "Assign new files". |
 | **Assign invoices** | New PDF invoices (Thomann, Amazon, Gear4music and others) are read and their items assigned to devices; receipt, purchase date, dealer, price and warranty are taken over. |
 | **"Files" page** | Four searchable tabs: documents (manuals, quick start guides, receipts) · firmware · software & drivers · sounds & presets; menu with open, show in Explorer, remove; "Open folder". |
@@ -64,11 +64,11 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 
 | Feature | Short description |
 |---|---|
-| **Installation** | Windows installer for all users or only the signed-in user (with Start menu entry, desktop shortcut, update and uninstall) or a single EXE without installation; data per user in `%APPDATA%\StudioInventory`. |
+| **Installation** | Windows installer for all users or only the signed-in user (with Start menu entry, desktop shortcut, update and uninstall) or a single EXE without installation; data per user in `%APPDATA%\StudioInventory`. The setup creates the demo data if there is no data in the application folder yet. Uninstalling asks whether the application data in AppData should be deleted too (default: no, a second confirmation if an inventory is stored there); a chosen data folder outside, e.g. in Synology Drive, is always kept. |
 | **Updates** | Check at start-up against the GitHub releases, notice with changes and "Install now" (silent setup or EXE replacement, restart, SHA-256 check beforehand, plus a certificate check for a signed program); digital signature with own certificate "DoeKlong"; skip, can be switched off per computer; public repository, no token needed. |
 | **Android app & phone copy** | Optional per computer: a copy (without licence keys, credentials and files) as `StudioInventory-Handy.zip` in Google Drive; the Android app shows it offline and sends new wishes back via the `vom-handy` folder, which appear in "Wishes from the phone"; the main data stays local. |
 | **WebView (phone view)** | Read-only web page of the inventory for the phone in the `WebView` folder of the project folder (output folder changeable) (for your own web server, e.g. Synology Web Station): search "Do I already have this?", device details, wishlist, software, cables, racks; sections and details selectable in the settings; update on exit; as an app on the home screen, usable offline via https; licence keys and credentials are never exported. |
-| **Synchronisation** | Data folder freely selectable (default: `%APPDATA%\StudioInventory\Data`, e.g. also in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
+| **Synchronisation** | Data folder freely selectable (default: `%APPDATA%\StudioInventory\Data`, e.g. also in Synology Drive); a renamed data folder is found automatically; if the chosen folder already contains data, the app asks "use or overwrite" (saved to Backups first); notice when the inventory is open on another computer; warning about conflict copies. |
 | **Second backup target** | Additional copy per computer, e.g. on an external drive: database on exit (30 versions), images and storage folders in the background; nothing is ever deleted in the target, changed files go to `_Ersetzt`; notice after 14 days without a backup. |
 | **Check data quality** | Report: devices without serial number, receipt, purchase data or image, missing files, possible duplicates; filter, "Open", hide permanently, as PDF. |
 | **Automatic backup** | Backup on exit into `Data\Backups` (only after changes), number to keep adjustable, restore via the settings. |
@@ -78,5 +78,5 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 | **Operation** | Grouped, collapsible sidebar; global search (Ctrl+K) across devices, software, files, notes and commands; short messages; display size Compact to Very large; Ctrl+N creates something new on every page; jump bars in device details and settings; Esc/Ctrl+W closes dialogs, visible keyboard focus; pencil, bin and ⋯ work the same everywhere (rules in `DESIGN.md`). |
 | **Help & manual** | Menu item "Help" with table of contents and search, F1 opens the help in a separate window at the section for the current page; "Manual as PDF" creates the complete manual with cover page and table of contents in the selected language. Own help: `Localization/help-xx.md`. |
 | **Language & region** | German, English, French or Dutch and the format for dates, numbers and prices (Germany, UK, USA, France, Netherlands), per computer, switchable without a restart. Interface, messages, PDF reports and ad texts are translated, with singular/plural; stored values are language-neutral. Language files: `Localization/<language>.txt` (`de.txt` = template). |
-| **Own translations** | The `Localization` folder in the project folder contains all language files (de/en/fr/nl.txt) and the help (help-xx.md) for editing; your changes are kept with new versions, new texts are added automatically; new files (e.g. `it.txt`) are new languages; missing translations in `fehlend-xx.txt`; "Reload translations" without a restart. |
+| **Own translations** | When installed with the setup, `Localization` is in the program folder; files in the `Localization` folder of the project folder take precedence. Without installation, the `Localization` folder in the project folder contains all language files (de/en/fr/nl.txt) and the help (help-xx.md) for editing; your changes are kept with new versions, new texts are added automatically; new files (e.g. `it.txt`) are new languages; missing translations in `fehlend-xx.txt`; "Reload translations" without a restart. |
 | **Windows** | Dialogs automatically fit the screen height; context menus always use the normal font; date fields with a calendar in the skin colours. |

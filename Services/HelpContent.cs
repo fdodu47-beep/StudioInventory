@@ -28,11 +28,8 @@ public static class HelpContent
         {
             try
             {
-                if (Loc.ExternalDir != null)
-                {
-                    var own = Path.Combine(Loc.ExternalDir, "help-" + lang + ".md");
-                    if (File.Exists(own)) return File.ReadAllText(own);
-                }
+                // Nutzerverzeichnis vor Programmordner (ab 1.40.2)
+                if (Loc.FindFile("help-" + lang + ".md") is string own) return File.ReadAllText(own);
                 var asm = typeof(HelpContent).Assembly;
                 var name = asm.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith("Help." + lang + ".md", StringComparison.OrdinalIgnoreCase));
                 if (name == null) continue;

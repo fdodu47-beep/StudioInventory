@@ -421,6 +421,7 @@ public partial class SettingsView : UserControl
         }
 
         var targetDb = Path.Combine(target, Data.Database.DbFileName);
+        bool overwrite = false;
         if (File.Exists(targetDb))
         {
             int n = Data.Database.CountDevicesIn(targetDb);
@@ -431,20 +432,36 @@ public partial class SettingsView : UserControl
                 return;
             }
             var lockInfo = InstanceLock.Read(target);
-            string lockNote = lockInfo != null && !lockInfo.IsThisMachine && !lockInfo.IsStale
-                ? $"\n\nHinweis: Das Inventar ist gerade auf „{lockInfo.Machine}“ geöffnet."
-                : "";
+            bool openElsewhere = lockInfo != null && !lockInfo.IsThisMachine && !lockInfo.IsStale;
+            string lockNote = openElsewhere ? "\n\n" + Loc.F("Hinweis: Das Inventar ist gerade auf „{0}“ geöffnet.", lockInfo.Machine) : "";
+            // ab 1.40.2: vorhandene Daten nutzen oder mit dem aktuellen Inventar überschreiben
+            var choice = Dlg.Show(
+                Loc.F("In diesem Ordner liegen bereits Daten – ein Inventar mit {0} Geräten:\n\n{1}", n, target) + lockNote + "\n\n" +
+                Loc.T("Ja = die vorhandenen Daten nutzen (das aktuelle Inventar wird nicht übernommen, bleibt aber im bisherigen Ordner erhalten)\n" +
+                      "Nein = die vorhandenen Daten mit dem aktuellen Inventar überschreiben\n" +
+                      "Abbrechen = nichts ändern") + "\n\n" + Loc.T("Die App startet danach neu."),
+                title, MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Cancel);
+            if (choice == MessageBoxResult.Yes)
+            {
+                DataLocation.Set(target);
+                DataLocation.Restart();
+                return;
+            }
+            if (choice != MessageBoxResult.No) return;
+            if (openElsewhere)
+            {
+                Dlg.Show(Loc.F("Das Inventar in diesem Ordner ist gerade auf „{0}“ geöffnet und kann nicht überschrieben werden. Bitte die App dort zuerst schließen.", lockInfo.Machine),
+                    title, MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             if (Dlg.Show(
-                    $"In diesem Ordner liegt bereits ein Inventar mit {n} Geräten.\n\n{target}\n\n" +
-                    "Dieses Inventar ab jetzt verwenden? Die Daten im bisherigen Ordner bleiben unverändert erhalten, " +
-                    "werden aber nicht übernommen." + lockNote + "\n\nDie App startet danach neu.",
-                    title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-            DataLocation.Set(target);
-            DataLocation.Restart();
-            return;
+                    Loc.F("Das Inventar in diesem Ordner ({0} Geräte) wirklich mit dem aktuellen Inventar überschreiben?\n\n" +
+                          "Die bisherige Datenbank wird vorher im Unterordner „Backups“ dieses Ordners gesichert.", n),
+                    title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            overwrite = true;
         }
 
-        if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any() &&
+        if (!overwrite && Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any() &&
             Dlg.Show("Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.\n" +
                             Path.Combine(target, DataLocation.DataFolderName) + "\n\nTrotzdem diesen Ordner verwenden?",
                             title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
@@ -457,6 +474,7 @@ public partial class SettingsView : UserControl
         try
         {
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
+            if (overwrite) MoveExistingDbToBackups(target);
             App.Db.CopyDataTo(target);
         }
         catch (Exception ex)
@@ -472,6 +490,21 @@ public partial class SettingsView : UserControl
                         "Auf dem zweiten Rechner nach der Synchronisation unter Einstellungen → „Datenordner ändern …“ denselben Ordner wählen.",
                         title, MessageBoxButton.OK, MessageBoxImage.Information);
         DataLocation.Restart();
+    }
+
+    /// <summary>Vor dem Überschreiben: vorhandene Datenbank des Zielordners nach Backups verschieben (mit Zeitstempel).</summary>
+    private static void MoveExistingDbToBackups(string target)
+    {
+        var backups = Path.Combine(target, BackupService.FolderName);
+        Directory.CreateDirectory(backups);
+        var stamp = DateTime.Now.ToString("yyyy-MM-dd_HHmmss");
+        var db = Path.Combine(target, Data.Database.DbFileName);
+        File.Move(db, Path.Combine(backups, $"inventar_vor-ueberschreiben_{stamp}.db"));
+        foreach (var ext in new[] { "-wal", "-shm" })
+        {
+            var f = db + ext;
+            if (File.Exists(f)) File.Move(f, Path.Combine(backups, $"inventar_vor-ueberschreiben_{stamp}.db{ext}"));
+        }
     }
 
     private void StringsInterval_Changed(object sender, SelectionChangedEventArgs e)
@@ -655,7 +688,7 @@ public partial class SettingsView : UserControl
     private void OpenLanguageFolder_Click(object sender, RoutedEventArgs e)
     {
         Loc.FlushMissing();
-        var dir = Loc.ExternalDir ?? System.IO.Path.Combine(FileLibrary.ProjectRoot, "Localization");
+        var dir = Loc.EditDir ?? App.UserLocalizationFolder;
         System.IO.Directory.CreateDirectory(dir);
         Shell.Open(dir);
     }

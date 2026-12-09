@@ -1,6 +1,6 @@
 # Funktionen – StudioInventory
 
-Stand: 09.12.2026 · Version 1.40.0 · English version: `FEATURES.en.md`
+Stand: 09.12.2026 · Version 1.40.2 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -41,7 +41,7 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 
 | Funktion | Kurzbeschreibung |
 |---|---|
-| **Dateiablage** | Rechnungen, Manuals, Software, Presets, Samples, Firmware und Treiber liegen in gleichnamigen Ordnern neben dem Datenordner (Unterordner erlaubt); die Datenbank speichert nur Verweise. Alle sieben Ordner sind in den Einstellungen unter „Ablageordner“ änderbar. |
+| **Dateiablage** | Rechnungen, Manuals, Software, Presets, Samples, Firmware und Treiber liegen in gleichnamigen Ordnern neben dem Datenordner (Unterordner erlaubt); die Datenbank speichert nur Verweise. Alle sieben Ordner sind in den Einstellungen unter „Ablageordner“ änderbar; Verweise auf alte oder nicht mehr vorhandene Orte setzt die App beim Start auf den Standard zurück. |
 | **Start-Scan** | Neue Dateien in den Ablageordnern werden beim Start erkannt und automatisch dem passenden Gerät bzw. der Software zugeordnet; unklare Fälle im Dialog „Neue Dateien zuordnen“. |
 | **Rechnungen zuordnen** | Neue PDF-Rechnungen (Thomann, Amazon, Gear4music u. a.) werden gelesen, Positionen Geräten zugeordnet; Beleg, Kaufdatum, Händler, Preis und Garantie werden übernommen. |
 | **Seite „Dateien“** | Vier Reiter, durchsuchbar: Dokumente (Handbücher, Kurzanleitungen, Belege) · Firmware · Software & Treiber · Sounds & Presets; Menü mit Öffnen, Im Explorer anzeigen, Entfernen; „Ordner öffnen“. |
@@ -64,11 +64,11 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 
 | Funktion | Kurzbeschreibung |
 |---|---|
-| **Installation** | Windows-Installer für alle Benutzer oder nur den angemeldeten Benutzer (mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation) oder einzelne EXE ohne Installation; Daten je Benutzer in `%APPDATA%\StudioInventory`. |
+| **Installation** | Windows-Installer für alle Benutzer oder nur den angemeldeten Benutzer (mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation) oder einzelne EXE ohne Installation; Daten je Benutzer in `%APPDATA%\StudioInventory`. Das Setup legt die Demo-Daten an, sofern im Anwendungsordner noch keine Daten liegen. Die Deinstallation fragt, ob die Anwendungsdaten in AppData mit gelöscht werden (Standard: nein, bei vorhandenem Inventar zweite Rückfrage); ein gewählter Datenordner außerhalb, z. B. in Synology Drive, bleibt immer erhalten. |
 | **Updates** | Prüfung beim Start gegen die GitHub-Releases, Hinweis mit Änderungen und „Jetzt installieren“ (Setup still bzw. EXE-Austausch, Neustart, vorher SHA-256-Prüfung, bei signiertem Programm auch Prüfung des Zertifikats); digitale Signatur mit eigenem Zertifikat „DoeKlong“; überspringen, pro Rechner abschaltbar; öffentliches Repository, kein Token nötig. |
 | **Android-App & Handy-Kopie** | Optional pro Rechner: Kopie (ohne Lizenzschlüssel, Zugangsdaten und Dateien) als `StudioInventory-Handy.zip` in Google Drive; Android-App zeigt sie offline an und schickt neue Wünsche über den Ordner `vom-handy` zurück, die in „Wünsche vom Handy“ erscheinen; die Hauptdaten bleiben lokal. |
 | **WebView (Handy-Ansicht)** | Nur lesende Webseite des Inventars fürs Handy im Ordner `WebView` im Projektordner (Ausgabeordner änderbar) (für den eigenen Webserver, z. B. Synology Web Station): Suche „Hab ich das schon?“, Gerätedetails, Wishlist, Software, Kabel, Racks; Bereiche und Angaben in den Einstellungen wählbar; Aktualisierung beim Beenden; als App auf dem Startbildschirm, über https offline nutzbar; Lizenzschlüssel und Zugangsdaten werden nie exportiert. |
-| **Synchronisation** | Datenordner frei wählbar (Standard: `%APPDATA%\StudioInventory\Data`, z. B. auch in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
+| **Synchronisation** | Datenordner frei wählbar (Standard: `%APPDATA%\StudioInventory\Data`, z. B. auch in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; liegen im gewählten Ordner schon Daten, fragt die App „nutzen oder überschreiben“ (vorher Sicherung in Backups); Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
 | **Zweites Sicherungsziel** | Zusätzliche Kopie pro Rechner, z. B. auf einer externen Platte: Datenbank beim Beenden (30 Stände), Bilder und Ablageordner im Hintergrund; im Ziel wird nie gelöscht, geänderte Dateien wandern nach `_Ersetzt`; Hinweis nach 14 Tagen ohne Sicherung. |
 | **Datenqualität prüfen** | Bericht: Geräte ohne Seriennummer, Kaufbeleg, Kaufdaten oder Bild, fehlende Dateien, mögliche Doppelte; Filter, „Öffnen“, dauerhaft ausblenden, als PDF. |
 | **Automatische Sicherung** | Sicherung beim Beenden in `Data\Backups` (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
@@ -78,5 +78,5 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 | **Bedienung** | Gruppierte, einklappbare Seitenleiste; globale Suche (Strg+K) über Geräte, Software, Dateien, Notizen und Befehle; Kurzmeldungen; Darstellungsgröße Kompakt bis Sehr groß; Strg+N legt auf jeder Seite Neues an; Sprungleisten in Gerätedetails und Einstellungen; Esc/Strg+W schließt Dialoge, sichtbarer Tastaturfokus; Stift, Papierkorb und ⋯ überall gleich (Regeln in `DESIGN.md`). |
 | **Hilfe & Handbuch** | Menüpunkt „Hilfe“ mit Inhaltsverzeichnis und Suche, F1 öffnet die Hilfe in einem eigenen Fenster beim Abschnitt zur aktuellen Seite; „Handbuch als PDF“ erzeugt das komplette Handbuch mit Deckblatt und Inhaltsverzeichnis in der gewählten Sprache. Eigene Hilfe: `Localization/help-xx.md`. |
 | **Sprache & Region** | Deutsch, Englisch, Französisch oder Niederländisch und Format für Datum, Zahlen und Preise (Deutschland, UK, USA, Frankreich, Niederlande), pro Rechner, umschaltbar ohne Neustart. Übersetzt werden Oberfläche, Meldungen, PDF-Berichte und Anzeigentexte, mit Einzahl/Mehrzahl; gespeicherte Werte sind sprachneutral. Sprachdateien: `Localization/<Sprache>.txt` (`de.txt` = Vorlage). |
-| **Eigene Übersetzungen** | Ordner `Localization` im Projektordner enthält alle Sprachdateien (de/en/fr/nl.txt) und die Hilfe (help-xx.md) zum Bearbeiten; eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu; neue Dateien (z. B. `it.txt`) sind neue Sprachen; fehlende Übersetzungen in `fehlend-xx.txt`; „Übersetzungen neu laden“ ohne Neustart. |
+| **Eigene Übersetzungen** | Mit dem Setup installiert liegt `Localization` im Programmordner; Dateien im Ordner `Localization` des Projektordners haben Vorrang. Ohne Installation enthält der Ordner `Localization` im Projektordner alle Sprachdateien (de/en/fr/nl.txt) und die Hilfe (help-xx.md) zum Bearbeiten; eigene Änderungen bleiben bei neuen Versionen erhalten, neue Texte kommen automatisch hinzu; neue Dateien (z. B. `it.txt`) sind neue Sprachen; fehlende Übersetzungen in `fehlend-xx.txt`; „Übersetzungen neu laden“ ohne Neustart. |
 | **Fenster** | Dialoge passen sich automatisch an die Bildschirmhöhe an; Kontextmenüs verwenden immer die normale Schrift; Datumsfelder mit Kalender in den Farben des Skins. |

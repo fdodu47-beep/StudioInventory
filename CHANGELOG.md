@@ -2,6 +2,33 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.40.2 – 09.12.2026
+- **Deinstallation fragt nach den Anwendungsdaten:** Nach dem Entfernen des Programms fragt die Deinstallation, ob auch
+  die Anwendungsdaten dieses Benutzers in AppData gelöscht werden sollen (`%LOCALAPPDATA%\StudioInventory` mit
+  Einstellungen, Sprache, Skins und WebView-Zwischenspeicher sowie `%APPDATA%\StudioInventory` mit dem
+  Standard-Datenordner; auch Reste unter dem alten Namen). Standard ist „Nein“ – dann bleibt alles erhalten.
+- Liegt in diesen Ordnern ein Inventar (`inventar.db`), folgt eine zweite, deutliche Rückfrage, bevor etwas gelöscht wird.
+- Ein in den Einstellungen gewählter Datenordner außerhalb von AppData, z. B. der Projektordner in Synology Drive mit
+  Data, Backups, Rechnungen und Manuals, wird nie gelöscht; die Frage nennt ihn ausdrücklich.
+- Eine stille Deinstallation (z. B. per Skript) löscht keine Daten.
+- **Localization im Programmordner:** Das Setup installiert die Sprach- und Hilfedateien (de/en/fr/nl.txt,
+  help-xx.md) in `Localization` neben der EXE; die Deinstallation entfernt den Ordner mit dem Programm. Dateien im
+  Ordner `Localization` des Projektordners (Nutzerverzeichnis) haben Vorrang – dort genügen eigene Änderungen, vollständige
+  Kopien legt die App dort nicht mehr neu an. Ohne Installation (einzelne EXE) gilt wie bisher nur der Projektordner.
+- **Demo-Daten beim Installieren:** Das Setup legt die Demo-Daten im Anwendungsordner (`%APPDATA%\StudioInventory\Data`)
+  an – nur wenn dort noch keine Daten liegen und kein eigener Datenordner gewählt ist. Ein Update ändert vorhandene
+  Daten nie.
+- **Einstellungen ohne alte Ordner:** Zeigen Ablageordner (Rechnungen, Manuals, Software, Presets, Samples, Firmware,
+  Treiber), der WebView-Ausgabeordner oder der zuletzt genutzte PDF-Ordner noch auf einen alten Ort – unter dem alten
+  Namen `FUStudioInventar`, einen nicht mehr vorhandenen Ordner oder ausdrücklich auf den Standardordner –, stellt die
+  App sie beim Start auf den Standard zurück. Bewusst gewählte, vorhandene Ordner bleiben; ein gerade nicht verbundenes
+  Netzlaufwerk ebenfalls.
+- **Datenordner ändern – vorhandene Daten nutzen oder überschreiben:** Liegt im gewählten Ordner schon ein Inventar,
+  fragt die App: **Ja** nutzt die vorhandenen Daten, **Nein** überschreibt sie mit dem aktuellen Inventar (nach einer
+  zweiten Rückfrage; die vorhandene Datenbank wird vorher als `Backups\inventar_vor-ueberschreiben_….db` im
+  Zielordner gesichert), **Abbrechen** ändert nichts. Ist das Inventar dort auf einem anderen Rechner geöffnet, wird
+  nicht überschrieben.
+
 ## 1.40.1 – 09.12.2026
 - **Projektordner frei verschiebbar:** Zeigt der gespeicherte Datenordner noch auf den alten Ort (z. B.
   `…\SynologyDrive\Mucke\FUStudioInventar\Data`) und liegt der Projektordner jetzt woanders (z. B.

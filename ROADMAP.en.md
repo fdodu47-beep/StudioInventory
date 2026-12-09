@@ -1,6 +1,6 @@
 # Roadmap – StudioInventory
 
-As of 06.12.2026 · current version: 1.39.1 · German version: `ROADMAP.md`
+As of 09.12.2026 · current version: 1.40.2 · German version: `ROADMAP.md`
 
 Planned features, grouped by benefit. The order within each priority is a suggestion.
 Completed items are ticked off and marked with the version in which they were implemented.
@@ -74,6 +74,9 @@ Align the interface with the design rules in `DESIGN.md` (review of 02.12.2026):
 
 ## Done
 
+- [x] Setup installs Localization into the program folder (user directory takes precedence) and creates demo data if no data exists yet (1.40.2)
+- [x] Settings without references to old/previous folders (storage folders, WebView, PDF export); when changing the data folder, "use or overwrite existing data" (1.40.2)
+- [x] Uninstalling asks whether the application data in AppData should be deleted (default: no, a second confirmation if an inventory is stored there; a data folder outside, e.g. Synology Drive, is always kept) (1.40.2)
 - [x] New name StudioInventory and new brand DoeKlong with logo; settings, data folder link, credentials and backups carried over; new signing certificate, Android app with a new ID (1.40.0)
 - [x] Program logo: app icon everywhere (also installer and Android app), wordmark under "About" (1.39.0), icon in the sidebar and digital signature with own certificate (1.39.1); jump links in the settings (1.38.1)
 - [x] Phone copy in Google Drive (optional, per computer), wishes from the Android app in the inbox, first Android app with offline view and new wishes (1.38.0)
