@@ -1,6 +1,9 @@
 # Git & GitHub für StudioInventory
 
-Dieser Ordner („Source“) ist die Arbeitskopie des Projekts. Er enthält **nur Programmcode** –
+Das Repository ist **öffentlich**: https://github.com/fdodu47-beep/StudioInventory – Code, Releases (Setup, EXE,
+Android-APK) und Änderungen kann jeder ansehen und herunterladen, ändern kannst nur du (und Claude mit deiner Freigabe).
+
+Der Ordner „Source“ im Projektordner ist die Arbeitskopie des Projekts. Er enthält **nur Programmcode** –
 die Inventardaten (Datenbank, Bilder, Backups) liegen getrennt in `Data`
 und werden durch `.gitignore` zusätzlich ausgeschlossen.
 
@@ -8,12 +11,10 @@ und werden durch `.gitignore` zusätzlich ausgeschlossen.
 
 1. Kostenloses Konto auf https://github.com anlegen (falls noch nicht vorhanden).
 2. **GitHub Desktop** installieren: https://desktop.github.com – beim ersten Start mit dem GitHub-Konto anmelden.
-3. In GitHub Desktop: **File → Add local repository …** → diesen Ordner wählen
-   (`SynologyDrive\Mucke\StudioInventory\Source`).
-   Es erscheint „This directory does not appear to be a Git repository“ → **create a repository** anklicken →
-   Name `StudioInventory`, sonst alles lassen → **Create repository**.
-4. Oben **Publish repository** → Häkchen bei **Keep this code private** lassen → **Publish repository**.
-5. In claude.ai unter **Einstellungen → Konnektoren** GitHub verbinden und dem Claude-GitHub-App Zugriff
+3. In GitHub Desktop: **File → Clone repository … → URL** → `fdodu47-beep/StudioInventory` eintragen,
+   als **Local path** den Ordner `Source` im Projektordner wählen (z. B. `SynologyDrive\Claude\StudioInventory\Source`;
+   der Ordner muss dafür leer sein – eine vorhandene reine Kopie vorher umbenennen) → **Clone**.
+4. In claude.ai unter **Einstellungen → Konnektoren** GitHub verbinden und der Claude-GitHub-App Zugriff
    auf das Repository `StudioInventory` geben. Danach kann Claude Änderungen direkt ins Repository schreiben.
 
 ## Automatischer Build & Releases (GitHub Actions)

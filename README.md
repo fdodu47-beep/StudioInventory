@@ -3,6 +3,11 @@
 Native Windows-Anwendung (WPF, .NET 8) zur Verwaltung deines Musik-Homestudios.
 Alle Daten liegen lokal in einer SQLite-Datenbank. Ein Programm von **DoeKlong** (Logo-Vorlagen als SVG in `Assets/Brand`).
 
+## Herunterladen
+
+Das Repository ist öffentlich: https://github.com/fdodu47-beep/StudioInventory. Die fertigen Versionen (Setup, EXE,
+Android-APK, Prüfsummen) liegen unter **Releases**. Die App prüft beim Start selbst auf Updates – ohne Konto oder Token.
+
 ## Starten / Bauen
 
 1. **.NET 8 SDK** installieren (einmalig): https://dotnet.microsoft.com/download/dotnet/8.0
@@ -66,7 +71,7 @@ Einstellungen → Ablageordner):
 StudioInventory\
   Data\         Datenordner (Datenbank, Bilder, Backups)
   Rechnungen\   Manuals\   Software\   Presets\   Samples\   Firmware\   Treiber\
-  Programm\     StudioInventory.exe + build.log
+  Programm\     Setup, EXE und Android-APK der aktuellen Version + SHA256SUMS.txt
   Source\       Quellcode (wird nach jedem Build aktualisiert)
 ```
 - `inventar.lock` – zeigt an, auf welchem Rechner die App gerade geöffnet ist
@@ -74,7 +79,7 @@ StudioInventory\
 ## Synchronisation zwischen mehreren Rechnern (z. B. Synology Drive)
 
 1. Auf dem Rechner mit den aktuellen Daten: Einstellungen → **Datenordner ändern …** → einen leeren Ordner in
-   Synology Drive wählen (z. B. `SynologyDrive\Mucke\StudioInventory\Data`). Datenbank, Bilder und Dokumente
+   Synology Drive wählen (z. B. `SynologyDrive\Claude\StudioInventory\Data`). Datenbank, Bilder und Dokumente
    werden dorthin kopiert, der alte Ordner bleibt als Sicherung erhalten.
 2. Warten, bis Synology Drive fertig synchronisiert hat.
 3. Auf dem zweiten Rechner: Einstellungen → **Datenordner ändern …** → denselben Ordner wählen →
