@@ -977,6 +977,12 @@ Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Syno
 Ja = erneut versuchen	Oui = réessayer
 Nein = nur für diese Sitzung den lokalen Standardordner verwenden	Non = utiliser le dossier local par défaut pour cette session seulement
 Abbrechen = App beenden	Annuler = quitter l'application
+Wurde der Projektordner verschoben oder umbenannt, wähle ihn einfach neu aus. Ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden, versuche es gleich noch einmal.	Si le dossier de projet a été déplacé ou renommé, sélectionne-le simplement à nouveau. Si Synology Drive (ou le lecteur réseau) n'est pas encore connecté, réessaie dans un instant.
+Ja = Ordner auswählen …	Oui = choisir le dossier …
+Nein = erneut versuchen	Non = réessayer
+In diesem Ordner liegt keine Inventar-Datenbank (inventar.db).	Ce dossier ne contient pas de base de données d'inventaire (inventar.db).
+Bitte den Projektordner (mit dem Unterordner „Data“) oder den Datenordner selbst wählen.	Choisis le dossier de projet (avec le sous-dossier « Data ») ou le dossier de données lui-même.
+Projektordner oder Datenordner von StudioInventory wählen	Choisir le dossier de projet ou de données de StudioInventory
 Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet	L'inventaire est actuellement ouvert sur l'ordinateur « {0} »
 (seit {0}, zuletzt aktiv {1} Uhr).	(depuis {0}, dernière activité {1}).
 Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an	Si les deux ordinateurs sont utilisés en même temps, la synchronisation crée des copies de conflit

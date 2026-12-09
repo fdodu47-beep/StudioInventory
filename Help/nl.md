@@ -9,7 +9,7 @@ Er zijn twee manieren:
 - **Installatieprogramma** (StudioInventory_Setup_vX.exe): de setup vraagt of het programma voor **alle gebruikers** (onder ‘Program Files’, met beheerdersrechten) of **alleen voor jou** (zonder beheerdersrechten) wordt geïnstalleerd en maakt een item in het Startmenu en desgewenst een snelkoppeling op het bureaublad. Een nieuwere setup werkt de bestaande installatie bij; via ‘Apps en onderdelen’ verwijder je haar – de gegevens blijven behouden.
 - **Eén bestand** (StudioInventory.exe): zonder installatie, bijv. direct starten vanuit een Synology Drive-map.
 
-**Updates:** bij het starten vraagt het programma op de achtergrond bij GitHub naar een nieuwe versie. Is die er, dan toont het de wijzigingen; **Nu installeren** downloadt bij een installatie de nieuwe setup en werkt stil bij (in dezelfde modus, alle gebruikers of alleen jij); bij het losse programmabestand wordt de EXE na het afsluiten vervangen – daarna start het programma opnieuw. Vooraf wordt het gedownloade bestand vergeleken met de SHA-256-controlesom uit de release (SHA256SUMS.txt); klopt die niet, dan wordt niets geïnstalleerd. Is het programma digitaal ondertekend (uitgever ‘DoeKlong’), dan moet ook de update met hetzelfde certificaat ondertekend zijn. Zodat Windows DoeKlong als geverifieerde uitgever toont, start je `DoeKlong-Zertifikat-installieren.cmd` uit de programmamap eenmaal per computer via rechtsklik ‘Als administrator uitvoeren’. ‘Later’ vraagt het bij de volgende start opnieuw, ‘Deze versie overslaan’ pas bij de versie daarna. Onder Instellingen → **Updates** zet je de controle per computer uit, zoek je direct naar updates en voer je – zolang de repository privé is – een GitHub-toegangstoken in (fine-grained, alleen leestoegang tot ‘Contents’).
+**Updates:** bij het starten vraagt het programma op de achtergrond bij GitHub naar een nieuwe versie. Is die er, dan toont het de wijzigingen; **Nu installeren** downloadt bij een installatie de nieuwe setup en werkt stil bij (in dezelfde modus, alle gebruikers of alleen jij); bij het losse programmabestand wordt de EXE na het afsluiten vervangen – daarna start het programma opnieuw. Vooraf wordt het gedownloade bestand vergeleken met de SHA-256-controlesom uit de release (SHA256SUMS.txt); klopt die niet, dan wordt niets geïnstalleerd. Is het programma digitaal ondertekend (uitgever ‘DoeKlong’), dan moet ook de update met hetzelfde certificaat ondertekend zijn. Zodat Windows DoeKlong als geverifieerde uitgever toont, start je `DoeKlong-Zertifikat-installieren.cmd` uit de programmamap eenmaal per computer via rechtsklik ‘Als administrator uitvoeren’. ‘Later’ vraagt het bij de volgende start opnieuw, ‘Deze versie overslaan’ pas bij de versie daarna. Onder Instellingen → **Updates** zet je de controle per computer uit en zoek je direct naar updates. De repository is openbaar, een toegangstoken is niet nodig.
 
 Het programma slaat de gegevens per gebruiker op in diens AppData-map: **%APPDATA%\StudioInventory** met de map **Data** (database, afbeeldingen, back-ups) en daarnaast de opslagmappen (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In de instellingen kun je in plaats daarvan een andere gegevensmap kiezen – staat die in een gesynchroniseerde map zoals Synology Drive, dan werk je op meerdere computers met dezelfde gegevens.
 
@@ -61,11 +61,11 @@ Bovenaan staan nog maar drie acties: **Onderzoek ▾** (online onderzoek, fabrik
 
 ### Online onderzoek {#research}
 
-Zoekt afbeeldingen, beschrijving en tweedehandsprijzen (Reverb) en Eurorack-gegevens (ModularGrid) – gratis. Met een eigen Claude-API-sleutel (instellingen) komen specificaties, nieuwprijzen, links en firmwareversies via zoeken op internet erbij. Je controleert elk voorstel voordat je het overneemt.
+Zoekt afbeeldingen, beschrijving en tweedehandsprijzen (Reverb) en Eurorack-gegevens (ModularGrid) – gratis. Je controleert elk voorstel voordat je het overneemt.
 
 ### Fabrikantonderzoek
 
-Vindt de productpagina, handleidingen als pdf, downloads van software en firmware en YouTube-video's. Handleidingen worden direct in de map Manuals opgeslagen.
+Kant-en-klare zoekopdrachten in de browser voor de productpagina, handleidingen als pdf, downloads van software en firmware en YouTube-video's; de YouTube-zoekopdracht kun je als link bij het apparaat opslaan.
 
 ### Onderhoud en verzorging
 
@@ -129,7 +129,7 @@ Je gegevens blijven lokaal in de Windows-app. Desgewenst zet die een **kopie voo
 Apparaten met de status „te koop”.
 
 - **Prijsvoorstel** op basis van de mediaan van tweedehandsprijzen op Reverb.
-- **Advertentietekst** voor Kleinanzeigen: kies staat, inhoud, verzending en prijs – de tekst ontstaat automatisch en kan optioneel door AI worden herschreven. Hij verschijnt in de gekozen taal.
+- **Advertentietekst** voor Kleinanzeigen: kies staat, inhoud, verzending en prijs – de tekst ontstaat automatisch. Hij verschijnt in de gekozen taal.
 - **Verkocht:** opbrengst en datum invullen; het apparaat gaat naar de verkoopgeschiedenis.
 
 ## Eurorack {#eurorack}
@@ -203,7 +203,6 @@ Bovenaan staan links naar alle onderdelen; bij het scrollen blijft een balk met 
 
 - **Weergave:** kies een skin (Studio Teal, Licht, Vintage Amp, Synthwave, Aluminium) – geldt voor deze computer.
 - **Taal en „Datum en getallen”:** direct actief, zonder herstart (zie „Taal en vertalingen”).
-- **AI-onderzoek:** eigen Claude-API-sleutel invoeren en testen; de sleutel wordt versleuteld opgeslagen.
 - **Opslagmappen:** de locatie van de zeven mappen wijzigen.
 - **Winkels:** eigen winkels met zoekadres toevoegen, favorieten kiezen en het ophalen van gegevens testen.
 - **Gegevens en back-up:** gegevensmap kiezen, back-ups bekijken en terugzetten, het aantal te bewaren back-ups instellen, ‘Gegevenskwaliteit controleren …’.
@@ -233,6 +232,7 @@ De WebView is een **alleen-lezen webpagina** van je inventaris voor de telefoon 
 - Bij het afsluiten wordt een **back-up** gemaakt in Data\Backups (alleen na wijzigingen). Terugzetten gaat via de instellingen.
 - Vóór grotere omzettingen maakt het programma daarnaast een eigen back-up.
 - Herkent het programma conflictkopieën van de synchronisatie, dan waarschuwt het bij het starten.
+- **Projectmap verplaatsen:** de hele projectmap (met Data, Rechnungen, Manuals …) kun je altijd verplaatsen of hernoemen – alle verwijzingen zijn relatief opgeslagen. Bij de volgende start zoekt het programma hem in de buurt van de oude plek; vindt het hem niet, dan kies je hem opnieuw met ‘Map kiezen …’.
 
 ### Tweede back-updoel
 

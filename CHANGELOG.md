@@ -2,6 +2,21 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.40.1 – 09.12.2026
+- **Projektordner frei verschiebbar:** Zeigt der gespeicherte Datenordner noch auf den alten Ort (z. B.
+  `…\SynologyDrive\Mucke\FUStudioInventar\Data`) und liegt der Projektordner jetzt woanders (z. B.
+  `…\SynologyDrive\Claude\StudioInventory`), sucht die App beim Start in der Nähe des alten Pfads danach und stellt den
+  Verweis automatisch um. Findet sie ihn nicht, bietet die Meldung „Ordner auswählen …“ an (Projekt- oder Datenordner).
+  Die bisherige Wahl „nur für diese Sitzung den lokalen Standardordner verwenden“ entfällt – sie zeigte nur die
+  Beispieldaten.
+- **Programm-Symbol mit transparentem Hintergrund:** Desktop, Taskleiste und Startmenü zeigen nur noch die Balken
+  (grau und orange) ohne Feld, damit passt das Symbol zu hellen und dunklen Hintergründen.
+- **Kostenpflichtige KI-Recherche entfernt:** Online-Recherche, Hersteller-Recherche und Anzeigentext kommen ohne
+  Claude-API aus; die Einstellung „KI-Recherche (Claude API)“ mit API-Key, Modell und Websuche ist entfallen.
+  Die Hersteller-Recherche bietet fertige Browser-Suchen (Produktseite, Handbuch-PDF, Firmware, YouTube).
+- **Kein GitHub-Token mehr:** Das Repository ist öffentlich, die Update-Prüfung braucht keinen Zugriffstoken; das
+  Eingabefeld unter Einstellungen → Updates ist entfallen.
+
 ## 1.40.0 – 09.12.2026
 - **Neuer Name StudioInventory, neue Marke DoeKlong:** Programm, EXE, Setup, Titelleiste, Handbuch, WebView und
   Android-App heißen jetzt StudioInventory; Herausgeber ist DoeKlong, mit neuem Logo (App-Symbol, Seitenleiste,

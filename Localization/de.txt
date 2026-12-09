@@ -1006,6 +1006,12 @@ Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Viel
 Ja = erneut versuchen	Ja = erneut versuchen
 Nein = nur für diese Sitzung den lokalen Standardordner verwenden	Nein = nur für diese Sitzung den lokalen Standardordner verwenden
 Abbrechen = App beenden	Abbrechen = App beenden
+Wurde der Projektordner verschoben oder umbenannt, wähle ihn einfach neu aus. Ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden, versuche es gleich noch einmal.	Wurde der Projektordner verschoben oder umbenannt, wähle ihn einfach neu aus. Ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden, versuche es gleich noch einmal.
+Ja = Ordner auswählen …	Ja = Ordner auswählen …
+Nein = erneut versuchen	Nein = erneut versuchen
+In diesem Ordner liegt keine Inventar-Datenbank (inventar.db).	In diesem Ordner liegt keine Inventar-Datenbank (inventar.db).
+Bitte den Projektordner (mit dem Unterordner „Data“) oder den Datenordner selbst wählen.	Bitte den Projektordner (mit dem Unterordner „Data“) oder den Datenordner selbst wählen.
+Projektordner oder Datenordner von StudioInventory wählen	Projektordner oder Datenordner von StudioInventory wählen
 Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet	Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet
 (seit {0}, zuletzt aktiv {1} Uhr).	(seit {0}, zuletzt aktiv {1} Uhr).
 Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an	Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an

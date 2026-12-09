@@ -48,48 +48,12 @@ public partial class ManufacturerResearchWindow : Window
         SearchButton.IsEnabled = false;
         _result = null;
 
-        if (!AppSettings.HasApiKey)
-        {
-            StatusText.Text = "Für die automatische Recherche (Herstellerseite, Handbuch-PDFs, Downloads mit Version, YouTube-Videos) wird ein " +
-                              "Claude-API-Key benötigt (Einstellungen → KI-Recherche; kostet je Gerät nur wenige Cent). " +
-                              "Bis dahin findest du hier fertige Suchen für den Browser – und kannst die YouTube-Suche als Link am Gerät speichern.";
-            BuildSearchSection();
-            ApplyButton.IsEnabled = true;
-            return;
-        }
-
-        _cts = new CancellationTokenSource();
-        var progress = new Progress<string>(t => StatusText.Text = t);
-        Mouse.OverrideCursor = Cursors.AppStarting;
-        try
-        {
-            _result = await ManufacturerResearch.ResearchAsync(_det, progress, _cts.Token);
-            int n = _result.Finds.Count;
-            StatusText.Text = n == 0
-                ? "Keine passenden Links gefunden." + (_result.Notes.Length > 0 ? " " + _result.Notes : "")
-                : $"{n} Funde – bitte prüfen und auswählen, was übernommen werden soll. Alle Links wurden auf Erreichbarkeit geprüft" +
-                  (_result.Removed > 0 ? $" ({_result.Removed} nicht vorhandene aussortiert)." : ".") +
-                  (_result.Notes.Length > 0 ? "\nHinweis: " + _result.Notes : "");
-            CostText.Text = $"{_result.SearchCount} Websuchen · ca. {_result.ApproxCostUsd.ToString("0.00", CultureInfo.InvariantCulture)} US-$";
-            BuildSection("Herstellerseite & Support", "", _result.Finds.Where(f => f.Kind is ResearchFind.Kinds.ProductPage or ResearchFind.Kinds.Support));
-            BuildSection("Handbücher", "", _result.Finds.Where(f => f.Kind == ResearchFind.Kinds.Manual));
-            BuildSection("Software & Firmware", "", _result.Finds.Where(f => f.Kind == ResearchFind.Kinds.Download));
-            BuildSection("YouTube-Videos", "", _result.Finds.Where(f => f.Kind == ResearchFind.Kinds.Video));
-            BuildSearchSection();
-            ApplyButton.IsEnabled = true;
-        }
-        catch (OperationCanceledException) { StatusText.Text = "Abgebrochen."; }
-        catch (Exception ex)
-        {
-            StatusText.Text = "Die Recherche ist fehlgeschlagen: " + ex.Message;
-            BuildSearchSection();
-            ApplyButton.IsEnabled = true;
-        }
-        finally
-        {
-            Mouse.OverrideCursor = null;
-            SearchButton.IsEnabled = true;
-        }
+        StatusText.Text = "Fertige Suchen für Herstellerseite, Handbuch-PDF, Firmware und YouTube-Videos – sie öffnen sich im Browser. " +
+                          "Die YouTube-Suche kannst du auch als Link am Gerät speichern.";
+        BuildSearchSection();
+        ApplyButton.IsEnabled = true;
+        SearchButton.IsEnabled = true;
+        await Task.CompletedTask;
     }
 
     private async void Search_Click(object sender, RoutedEventArgs e) => await RunAsync();

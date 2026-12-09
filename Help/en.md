@@ -9,7 +9,7 @@ There are two ways:
 - **Installer** (StudioInventory_Setup_vX.exe): the setup asks whether to install for **all users** (under "Program Files", with administrator rights) or **only for you** (without administrator rights) and creates a Start menu entry and, if you like, a desktop shortcut. A newer setup updates the existing installation; "Apps & features" uninstalls it – the data is kept.
 - **Single file** (StudioInventory.exe): no installation, e.g. start it directly from a Synology Drive folder.
 
-**Updates:** at start-up the program asks GitHub in the background for a new version. If there is one, it shows the changes; **Install now** downloads the new setup for an installation and updates silently (in the same mode, all users or only you), for the single program file the EXE is replaced after closing – then the program restarts. Beforehand the downloaded file is compared with the SHA-256 checksum from the release (SHA256SUMS.txt); if it does not match, nothing is installed. If the program is digitally signed (publisher "DoeKlong"), the update must be signed with the same certificate. So that Windows shows DoeKlong as a verified publisher, run `DoeKlong-Zertifikat-installieren.cmd` from the program folder once per computer via right-click "Run as administrator". "Later" asks again at the next start, "Skip this version" only for the version after. Under Settings → **Updates** you switch the check off per computer, search for updates immediately and – as long as the repository is private – enter a GitHub access token (fine-grained, read access to "Contents" only).
+**Updates:** at start-up the program asks GitHub in the background for a new version. If there is one, it shows the changes; **Install now** downloads the new setup for an installation and updates silently (in the same mode, all users or only you), for the single program file the EXE is replaced after closing – then the program restarts. Beforehand the downloaded file is compared with the SHA-256 checksum from the release (SHA256SUMS.txt); if it does not match, nothing is installed. If the program is digitally signed (publisher "DoeKlong"), the update must be signed with the same certificate. So that Windows shows DoeKlong as a verified publisher, run `DoeKlong-Zertifikat-installieren.cmd` from the program folder once per computer via right-click "Run as administrator". "Later" asks again at the next start, "Skip this version" only for the version after. Under Settings → **Updates** you switch the check off per computer and search for updates immediately. The repository is public, no access token is needed.
 
 The program stores the data for each user in that user's AppData folder: **%APPDATA%\StudioInventory** with the **Data** folder (database, images, backups) and next to it the storage folders (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In the settings you can choose a different data folder instead – if it is inside a synchronised folder such as Synology Drive, you work with the same data on several computers.
 
@@ -61,11 +61,11 @@ Only three actions remain at the top: **Research ▾** (online research, manufac
 
 ### Online research {#research}
 
-Finds images, description and used prices (Reverb) as well as Eurorack data (ModularGrid) – free of charge. With your own Claude API key (settings), specifications, new prices, links and firmware versions are added via web search. You check every suggestion before applying it.
+Finds images, description and used prices (Reverb) as well as Eurorack data (ModularGrid) – free of charge. You check every suggestion before applying it.
 
 ### Manufacturer research
 
-Finds the product page, manual PDFs, software and firmware downloads and YouTube videos. Manuals are stored directly in the Manuals folder.
+Ready-made browser searches for the product page, manual PDFs, software and firmware downloads and YouTube videos; the YouTube search can be saved as a link on the device.
 
 ### Maintenance & care
 
@@ -129,7 +129,7 @@ Your data stays local in the Windows app. If you like, it puts a **copy for the 
 Devices with the status "for sale".
 
 - **Price suggestion** from the median of Reverb used prices.
-- **Ad text** for Kleinanzeigen: choose condition, contents, shipping and price – the text is created automatically and can optionally be rephrased by AI. It appears in the selected language.
+- **Ad text** for Kleinanzeigen: choose condition, contents, shipping and price – the text is created automatically. It appears in the selected language.
 - **Sold:** enter revenue and date; the device moves into the sales history.
 
 ## Eurorack {#eurorack}
@@ -203,7 +203,6 @@ At the top there are links to all sections; while scrolling, a bar with the same
 
 - **Appearance:** choose a skin (Studio Teal, Light, Vintage Amp, Synthwave, Aluminium) – applies to this computer.
 - **Language and "Date & numbers":** take effect immediately, without a restart (see "Language & translations").
-- **AI research:** enter and test your own Claude API key; the key is stored encrypted.
 - **Storage folders:** change the locations of the seven folders.
 - **Shops:** add your own shops with a search address, choose favourites and test the data fetch.
 - **Data & backup:** choose the data folder, view and restore backups, set the number of backups to keep, "Check data quality …".
@@ -233,6 +232,7 @@ The WebView is a **read-only web page** of your inventory for the phone – e.g.
 - When you close the program, a **backup** is created in Data\Backups (only after changes). You restore a backup via the settings.
 - Before larger conversions, the program creates an additional backup of its own.
 - If the program detects conflict copies from the synchronisation, it warns you at start-up.
+- **Moving the project folder:** you can move or rename the whole project folder (with Data, Rechnungen, Manuals …) at any time – all references are stored relatively. At the next start the program looks for it near the old location; if it does not find it, you select it again with “Select folder …”.
 
 ### Second backup target
 

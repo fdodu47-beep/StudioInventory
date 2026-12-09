@@ -977,6 +977,12 @@ Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Miss
 Ja = erneut versuchen	Ja = opnieuw proberen
 Nein = nur für diese Sitzung den lokalen Standardordner verwenden	Nee = alleen voor deze sessie de lokale standaardmap gebruiken
 Abbrechen = App beenden	Annuleren = app afsluiten
+Wurde der Projektordner verschoben oder umbenannt, wähle ihn einfach neu aus. Ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden, versuche es gleich noch einmal.	Is de projectmap verplaatst of hernoemd, selecteer hem dan gewoon opnieuw. Is Synology Drive (of de netwerkschijf) nog niet verbonden, probeer het dan zo nog eens.
+Ja = Ordner auswählen …	Ja = map kiezen …
+Nein = erneut versuchen	Nee = opnieuw proberen
+In diesem Ordner liegt keine Inventar-Datenbank (inventar.db).	In deze map staat geen inventarisdatabase (inventar.db).
+Bitte den Projektordner (mit dem Unterordner „Data“) oder den Datenordner selbst wählen.	Kies de projectmap (met de submap ‘Data’) of de gegevensmap zelf.
+Projektordner oder Datenordner von StudioInventory wählen	Projectmap of gegevensmap van StudioInventory kiezen
 Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet	De inventaris is momenteel geopend op de computer „{0}”
 (seit {0}, zuletzt aktiv {1} Uhr).	(sinds {0}, laatst actief {1}).
 Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an	Als beide computers tegelijk worden gebruikt, maakt de synchronisatie conflictkopieën

@@ -1011,6 +1011,12 @@ Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Perh
 Ja = erneut versuchen	Yes = try again
 Nein = nur für diese Sitzung den lokalen Standardordner verwenden	No = use the local default folder for this session only
 Abbrechen = App beenden	Cancel = quit the app
+Wurde der Projektordner verschoben oder umbenannt, wähle ihn einfach neu aus. Ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden, versuche es gleich noch einmal.	If the project folder was moved or renamed, simply select it again. If Synology Drive (or the network drive) is not connected yet, try again in a moment.
+Ja = Ordner auswählen …	Yes = select folder …
+Nein = erneut versuchen	No = try again
+In diesem Ordner liegt keine Inventar-Datenbank (inventar.db).	There is no inventory database (inventar.db) in this folder.
+Bitte den Projektordner (mit dem Unterordner „Data“) oder den Datenordner selbst wählen.	Please select the project folder (with the “Data” subfolder) or the data folder itself.
+Projektordner oder Datenordner von StudioInventory wählen	Select the StudioInventory project folder or data folder
 Das Inventar ist gerade auf dem Rechner „{0}“ geöffnet	The inventory is currently open on the computer "{0}"
 (seit {0}, zuletzt aktiv {1} Uhr).	(since {0}, last active {1}).
 Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an	If both computers are used at the same time, the sync creates conflict copies

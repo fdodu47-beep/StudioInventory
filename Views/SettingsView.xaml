@@ -67,57 +67,6 @@
                 </StackPanel>
             </Border>
 
-            <!-- KI -->
-            <Border Style="{StaticResource Card}" Padding="24,18,24,22">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE99A;" FontSize="20" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,14,0" />
-                        <TextBlock Style="{StaticResource H2}" Text="KI-Recherche (Claude API)" />
-                        <Border x:Name="KeyState" CornerRadius="11" Padding="10,2" Margin="16,0,0,0" VerticalAlignment="Center" BorderThickness="1">
-                            <TextBlock x:Name="KeyStateText" FontSize="12.5" />
-                        </Border>
-                    </StackPanel>
-                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" TextTrimming="None" Margin="0,0,0,16" LineHeight="20"
-                               Text="Die „Online-Recherche“ in der Gerätedetailansicht findet Wikipedia-Texte und Bilder kostenlos. Mit einem eigenen Claude-API-Key kommen technische Daten, aktuelle Neu- und Gebrauchtpreise (per Websuche, mit Quellen), Hersteller-Links und Firmware-Stände dazu. Die Abrechnung erfolgt pro Abfrage über deinen Key – typischerweise wenige Cent; Websuchen kosten zusätzlich 0,01 US-$ je Suche. Der Key wird verschlüsselt (Windows-DPAPI, nur für dein Benutzerkonto) in der lokalen Datenbank gespeichert." />
-
-                    <TextBlock Style="{StaticResource FieldLabel}" Text="API-Key" />
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <PasswordBox x:Name="KeyBox" Height="42" />
-                        <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Tag="&#xE74E;" Content="Speichern" Margin="12,0,0,0" Click="SaveKey_Click" />
-                        <Button x:Name="TestButton" Grid.Column="2" Style="{StaticResource SecondaryButton}" Tag="&#xE703;" Content="Verbindung testen" Margin="12,0,0,0" Click="TestKey_Click" />
-                        <Button Grid.Column="3" Style="{StaticResource DangerButton}" Tag="&#xE74D;" Content="Entfernen" Margin="12,0,0,0" Click="RemoveKey_Click" />
-                    </Grid>
-                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                        <Button Style="{StaticResource LinkButton}" Tag="&#xE8A7;" Content="API-Key in der Claude Console erstellen" FontSize="13" Click="Console_Click" />
-                        <TextBlock x:Name="KeyMessage" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="16,0,0,0" />
-                    </StackPanel>
-
-                    <Grid Margin="0,20,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="18" />
-                            <ColumnDefinition Width="220" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource FieldLabel}" Text="Modell" />
-                            <ComboBox x:Name="ModelBox" Height="42" SelectionChanged="Model_Changed" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Style="{StaticResource FieldLabel}" Text="Max. Websuchen pro Abfrage" />
-                            <ComboBox x:Name="SearchesBox" Height="42" SelectionChanged="Searches_Changed" />
-                        </StackPanel>
-                    </Grid>
-                    <CheckBox x:Name="WebSearchBox" Margin="0,16,0,0" Content="Websuche verwenden (empfohlen – nötig für aktuelle Preise und Links)"
-                              Checked="WebSearch_Changed" Unchecked="WebSearch_Changed" />
-                </StackPanel>
-            </Border>
-
             <!-- Reverb -->
             <Border Style="{StaticResource Card}" Padding="24,18,24,22" Margin="0,18,0,0">
                 <StackPanel>

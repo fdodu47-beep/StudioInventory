@@ -53,10 +53,8 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBox x:Name="QueryBox" Height="44" FontSize="15" Tag="Hersteller und Modell, z. B. Waldorf Protein" />
-                        <Button x:Name="FreeButton" Grid.Column="1" Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Suchen (kostenlos)"
+                        <Button x:Name="FreeButton" Grid.Column="1" Style="{StaticResource SecondaryButton}" Tag="&#xE721;" Content="Suchen"
                                 Margin="12,0,0,0" Click="FreeSearch_Click" ToolTip="Kostenlos: Reverb (Angebote, Fotos, Gebrauchtpreise), ModularGrid (Eurorack), Herstellerseiten; Wikipedia nur als Rückfall" />
-                        <Button x:Name="AiButton" Grid.Column="2" Style="{StaticResource PrimaryButton}" Tag="&#xE99A;" Content="KI-Recherche"
-                                Margin="12,0,0,0" Click="AiSearch_Click" />
                         <Button x:Name="CancelSearchButton" Grid.Column="3" Style="{StaticResource SecondaryButton}" Content="Stopp"
                                 Margin="12,0,0,0" Click="StopSearch_Click" Visibility="Collapsed" />
                     </Grid>
@@ -167,7 +165,7 @@
                                 <CheckBox x:Name="ReplaceSpecs" Content="vorhandene Daten ersetzen (sonst ergänzen)" HorizontalAlignment="Right" />
                             </Grid>
                             <TextBlock x:Name="SpecsEmpty" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,4"
-                                       Text="Technische Daten liefert die KI-Recherche (Herstellerseiten, Synthmania, Händler); bei Eurorack-Modulen zusätzlich ModularGrid." />
+                                       Text="Technische Daten kommen bei Eurorack-Modulen von ModularGrid; sonst bitte selbst eintragen (z. B. von der Herstellerseite)." />
                             <ItemsControl x:Name="SpecsList">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -198,7 +196,7 @@
                                 <TextBlock Style="{StaticResource SectionTitle}" Text="Preise" />
                             </StackPanel>
                             <TextBlock x:Name="PriceEmpty" Style="{StaticResource Muted}" TextWrapping="Wrap"
-                                       Text="Gebrauchtpreise und Angebote kommen von Reverb („Suchen“), Neupreise bei deutschen Händlern von der KI-Recherche." />
+                                       Text="Gebrauchtpreise und Angebote kommen von Reverb („Suchen“)." />
 
                             <!-- Reverb -->
                             <StackPanel x:Name="ReverbPanel" Visibility="Collapsed" Margin="0,0,0,12">

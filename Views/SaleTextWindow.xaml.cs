@@ -46,7 +46,6 @@ public partial class SaleTextWindow : Window
         WarrantyBox.IsChecked = warranty;
         WarrantyBox.Content = warranty ? $"Restgarantie erwähnen ({ws})" : "Restgarantie erwähnen (keine)";
 
-        AiButton.Visibility = AppSettings.HasApiKey ? Visibility.Visible : Visibility.Collapsed;
 
         if (!string.IsNullOrWhiteSpace(d.SaleText))
         {
@@ -146,35 +145,6 @@ public partial class SaleTextWindow : Window
         var sentences = System.Text.RegularExpressions.Regex.Split(t, @"(?<=[.!?])\s+");
         var res = string.Join(" ", sentences.Take(2)).Trim();
         return res.Length > 400 ? res[..400].Trim() + " …" : res;
-    }
-
-    // ------------------------------------------------------------ KI
-
-    private async void Ai_Click(object sender, RoutedEventArgs e)
-    {
-        AiButton.IsEnabled = false;
-        Mouse.OverrideCursor = Cursors.AppStarting;
-        StatusText.Text = "Claude formuliert den Text …";
-        try
-        {
-            var prompt = $"Formuliere diese Verkaufsanzeige für kleinanzeigen.de freundlich, sachlich und gut lesbar auf {Loc.Current switch { "en" => "Englisch", "fr" => "Französisch", "nl" => "Niederländisch", _ => "Deutsch" }} um. " +
-                         "Verwende ausschließlich die Angaben aus dem Text – erfinde keine Eigenschaften, Mängel oder Zubehörteile dazu. " +
-                         "Behalte Preis, VB/Festpreis, Übergabe, Rechnungs-/Garantiehinweis und den letzten Satz zur Sachmängelhaftung inhaltlich bei. " +
-                         "Aufzählungen dürfen mit • bleiben. Antworte nur mit dem Anzeigentext, ohne Titel und ohne Einleitung.\n\n" + BodyBox.Text;
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(90));
-            var ans = await ClaudeResearch.AskAsync(prompt, false, 0, cts.Token, 1500);
-            if (!string.IsNullOrWhiteSpace(ans.Text))
-            {
-                BodyBox.Text = ans.Text.Trim();
-                StatusText.Text = "Von Claude formuliert – bitte kurz gegenlesen.";
-            }
-        }
-        catch (Exception ex) { StatusText.Text = "KI-Formulierung nicht möglich: " + ex.Message; }
-        finally
-        {
-            Mouse.OverrideCursor = null;
-            AiButton.IsEnabled = true;
-        }
     }
 
     // ------------------------------------------------------------ Aktionen
