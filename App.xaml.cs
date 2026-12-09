@@ -2,12 +2,12 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Markup;
 using System.Windows.Threading;
-using FUStudioInventar.Data;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Data;
+using StudioInventory.Models;
+using StudioInventory.Services;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar;
+namespace StudioInventory;
 
 public partial class App : Application
 {
@@ -18,6 +18,8 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // Ab 1.40.0: Einstellungen und Daten unter dem neuen Namen weiterführen (einmalig)
+        LegacyNames.Migrate();
         // Sprache und Region (Datum/Zahlen) dieses Rechners laden – setzt auch die Kultur des Programms
         Loc.Init();
         FrameworkElement.LanguageProperty.OverrideMetadata(
@@ -41,7 +43,7 @@ public partial class App : Application
         catch (Exception ex)
         {
             Dlg.Show("Die Datenbank konnte nicht geöffnet werden:\n\n" + ex.Message,
-                "FU Studio Inventar", MessageBoxButton.OK, MessageBoxImage.Error);
+                "StudioInventory", MessageBoxButton.OK, MessageBoxImage.Error);
             StartupUri = null;
             Shutdown(1);
             return;
@@ -91,7 +93,7 @@ public partial class App : Application
         var dir = DataLocation.Current;
         if (DataLocation.Configured != null && DataLocation.FindRenamed(dir) is string renamed)
         {
-            DataLocation.Set(renamed);   // Ordner wurde umbenannt (z. B. „FUStudioInventar-Daten“ → „Data“)
+            DataLocation.Set(renamed);   // Ordner wurde umbenannt (z. B. alter Datenordnername → „Data“)
             dir = renamed;
         }
         while (DataLocation.Configured != null && !Directory.Exists(dir))
@@ -102,7 +104,7 @@ public partial class App : Application
                 "Ja = erneut versuchen\n" +
                 "Nein = nur für diese Sitzung den lokalen Standardordner verwenden\n" +
                 "Abbrechen = App beenden",
-                "FU Studio Inventar – Datenordner", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning);
+                "StudioInventory – Datenordner", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning);
             if (r == MessageBoxResult.No) return DataLocation.DefaultDir;
             if (r != MessageBoxResult.Yes) return null;
         }
@@ -118,8 +120,8 @@ public partial class App : Application
         if (info.IsThisMachine)
         {
             if (!InstanceLock.IsProcessAlive(info)) return true;   // verwaist (z. B. Absturz)
-            return Dlg.Show("FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?",
-                "FU Studio Inventar", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
+            return Dlg.Show("StudioInventory ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?",
+                "StudioInventory", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
         }
 
         if (info.IsStale) return true;
@@ -130,7 +132,7 @@ public partial class App : Application
             "Wenn auf beiden Rechnern gleichzeitig gearbeitet wird, legt die Synchronisation Konfliktkopien an " +
             "und Änderungen können verloren gehen. Bitte die App dort zuerst schließen und warten, bis die " +
             "Synchronisation abgeschlossen ist.\n\nTrotzdem öffnen?",
-            "FU Studio Inventar – bereits geöffnet", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+            "StudioInventory – bereits geöffnet", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
         return r == MessageBoxResult.Yes;
     }
 
@@ -143,14 +145,14 @@ public partial class App : Application
             "Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App verwendet weiterhin „inventar.db“. " +
             "Änderungen, die nur in einer Konfliktkopie stehen, bitte von Hand übertragen und die Kopie danach löschen " +
             "oder umbenennen.\n\nDatenordner jetzt öffnen?",
-            "FU Studio Inventar – Synchronisationskonflikt", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            "StudioInventory – Synchronisationskonflikt", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (r == MessageBoxResult.Yes) Helpers.Shell.Open(dataDir);
     }
 
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         Dlg.Show("Es ist ein Fehler aufgetreten:\n\n" + e.Exception.Message,
-            "FU Studio Inventar", MessageBoxButton.OK, MessageBoxImage.Warning);
+            "StudioInventory", MessageBoxButton.OK, MessageBoxImage.Warning);
         e.Handled = true;
     }
 

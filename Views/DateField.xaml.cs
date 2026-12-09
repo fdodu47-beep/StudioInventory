@@ -3,10 +3,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Markup;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>
 /// Datumsfeld: freie Eingabe (z. B. „15.04.2025“, „04.2025“, „2025“) plus Kalender-Auswahl über das Symbol rechts.

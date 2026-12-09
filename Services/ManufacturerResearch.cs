@@ -4,9 +4,9 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>Ein Fund der Hersteller-Recherche.</summary>
 public class ResearchFind

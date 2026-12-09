@@ -6,9 +6,9 @@
     <UseWPF>true</UseWPF>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>FUStudioInventar</AssemblyName>
-    <RootNamespace>FUStudioInventar</RootNamespace>
-    <Product>FU Studio Inventar</Product>
+    <AssemblyName>StudioInventory</AssemblyName>
+    <RootNamespace>StudioInventory</RootNamespace>
+    <Product>StudioInventory</Product>
     <!-- Versionsnummer steht zentral in der Datei VERSION -->
     <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)VERSION').Trim())</Version>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
@@ -30,15 +30,15 @@
 
   <ItemGroup>
     <!-- Sprachdateien: Localization\<code>.txt (deutscher Text → Übersetzung); de.txt ist die Vorlage aller Texte -->
-    <EmbeddedResource Include="Localization\*.txt" LogicalName="FUStudioInventar.Localization.%(Filename).txt" />
+    <EmbeddedResource Include="Localization\*.txt" LogicalName="StudioInventory.Localization.%(Filename).txt" />
     <!-- Hilfe/Handbuch je Sprache (Markdown) -->
-    <EmbeddedResource Include="Help\*.md" LogicalName="FUStudioInventar.Help.%(Filename).md" />
+    <EmbeddedResource Include="Help\*.md" LogicalName="StudioInventory.Help.%(Filename).md" />
     <!-- WebView (Handy-Ansicht): Webseite, die in den Ordner „WebView“ geschrieben wird -->
-    <EmbeddedResource Include="Assets\WebView\*.*" LogicalName="FUStudioInventar.WebView.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Assets\app.png" LogicalName="FUStudioInventar.WebView.icon.png" />
+    <EmbeddedResource Include="Assets\WebView\*.*" LogicalName="StudioInventory.WebView.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\app.png" LogicalName="StudioInventory.WebView.icon.png" />
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\app.png" />
-    <Resource Include="Assets\Brand\fulabs-wordmark-dark.png" />
+    <Resource Include="Assets\Brand\doeklong-wordmark-dark.png" />
   </ItemGroup>
 
 </Project>

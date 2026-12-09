@@ -3,10 +3,10 @@ setlocal
 cd /d "%~dp0"
 set /p VER=<VERSION
 set LOG=%~dp0build.log
-title FU Studio Inventar %VER% - Build
+title StudioInventory %VER% - Build
 
 echo ==================================================== > "%LOG%"
-echo  FU Studio Inventar - Build-Protokoll >> "%LOG%"
+echo  StudioInventory - Build-Protokoll >> "%LOG%"
 echo  Version : %VER% >> "%LOG%"
 echo  Datum   : %DATE% %TIME% >> "%LOG%"
 echo  Ordner  : %~dp0 >> "%LOG%"
@@ -42,17 +42,17 @@ echo. >> "%LOG%"
 echo --- dotnet publish --- >> "%LOG%"
 
 echo.
-echo  Baue FU Studio Inventar %VER% (Release, eigenstaendige EXE) ...
+echo  Baue StudioInventory %VER% (Release, eigenstaendige EXE) ...
 echo  Protokoll: %LOG%
 echo.
-if exist "publish\v%VER%\FUStudioInventar.exe" del /q "publish\v%VER%\FUStudioInventar.exe"
-dotnet publish FUStudioInventar.csproj --configfile nuget.config -c Release -r win-x64 --self-contained true ^
+if exist "publish\v%VER%\StudioInventory.exe" del /q "publish\v%VER%\StudioInventory.exe"
+dotnet publish StudioInventory.csproj --configfile nuget.config -c Release -r win-x64 --self-contained true ^
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true ^
   -p:EnableCompressionInSingleFile=true -p:DebugType=none -o "publish\v%VER%" ^
   "-flp:logfile=%LOG%;verbosity=normal;append;encoding=utf-8"
 set RC=%ERRORLEVEL%
 if not "%RC%"=="0" goto :failed
-if not exist "publish\v%VER%\FUStudioInventar.exe" goto :failed
+if not exist "publish\v%VER%\StudioInventory.exe" goto :failed
 goto :ok
 
 :failed
@@ -69,9 +69,9 @@ goto :ok
 
 :ok
 echo. >> "%LOG%"
-echo ERGEBNIS: Build erfolgreich - publish\v%VER%\FUStudioInventar.exe >> "%LOG%"
+echo ERGEBNIS: Build erfolgreich - publish\v%VER%\StudioInventory.exe >> "%LOG%"
 echo.
-echo  Fertig: %~dp0publish\v%VER%\FUStudioInventar.exe
+echo  Fertig: %~dp0publish\v%VER%\StudioInventory.exe
 echo  Protokoll: %LOG%
 echo.
 start "" "%~dp0publish\v%VER%"

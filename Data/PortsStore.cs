@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>
 /// Anschlüsse je Gerät und Kabelverbindungen (ab 1.30.0). Jedes Gerät hat eigene Audio-Ein-/Ausgänge und MIDI-In/-Out;

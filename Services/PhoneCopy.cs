@@ -1,15 +1,15 @@
 using System.Globalization;
 using System.IO.Compression;
 using System.Text.Json;
-using FUStudioInventar.Models;
-using FUStudioInventar.Views;
+using StudioInventory.Models;
+using StudioInventory.Views;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Handy-Kopie (ab 1.38.0): Die Daten bleiben lokal; optional schreibt die App eine Kopie für die Android-App in
 /// einen Ordner von „Google Drive für Windows“ (Konzept: SYNC.md).
-/// <para>Im Ordner liegen <c>FUStudioInventar-Handy.zip</c> (die Handy-Ansicht wie bei der WebView, mit denselben
+/// <para>Im Ordner liegen <c>StudioInventory-Handy.zip</c> (die Handy-Ansicht wie bei der WebView, mit denselben
 /// Bereichen und Angaben; ohne Lizenzschlüssel, Zugangsdaten und Dateien) und der Unterordner <c>vom-handy</c>.
 /// Die Android-App legt dort je Änderung eine kleine JSON-Datei ab (zunächst neue Wünsche); die Windows-App holt sie
 /// beim Start und alle 5 Minuten in den Eingang „Wünsche vom Handy“ und löscht die Datei danach.</para>
@@ -17,7 +17,7 @@ namespace FUStudioInventar.Services;
 /// </summary>
 public static class PhoneCopy
 {
-    public const string ZipName = "FUStudioInventar-Handy.zip";
+    public const string ZipName = "StudioInventory-Handy.zip";
     public const string InboxName = "vom-handy";
 
     private static string Key(string k) => k + "@" + Environment.MachineName.ToUpperInvariant();
@@ -29,7 +29,7 @@ public static class PhoneCopy
         set => App.Db.SetMeta(Key("phone_on"), value ? "1" : "0");
     }
 
-    /// <summary>Zielordner (z. B. <c>G:\Meine Ablage\FUStudioInventar-Handy</c>), leer = nicht gewählt.</summary>
+    /// <summary>Zielordner (z. B. <c>G:\Meine Ablage\StudioInventory-Handy</c>), leer = nicht gewählt.</summary>
     public static string Folder
     {
         get => App.Db.GetMeta(Key("phone_dir")) ?? "";
@@ -47,7 +47,7 @@ public static class PhoneCopy
 
     /// <summary>Zwischenordner auf diesem Rechner (Vorschaubilder werden dort zwischengespeichert).</summary>
     private static string Staging => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "FUStudioInventar", "Handy");
+        "StudioInventory", "Handy");
 
     // ------------------------------------------------------------ Kopie schreiben
 
@@ -76,6 +76,8 @@ public static class PhoneCopy
         try { File.Delete(tmp); } catch { }
         System.IO.Compression.ZipFile.CreateFromDirectory(Staging, tmp, CompressionLevel.Optimal, includeBaseDirectory: false);
         File.Move(tmp, ZipFile, true);
+        // Handy-Kopie unter dem alten Namen (bis 1.39) entfernen, damit die Android-App nicht die veraltete Datei wählt
+        try { var old = Path.Combine(Folder, LegacyNames.OldPhoneZip); if (File.Exists(old)) File.Delete(old); } catch { }
         LastExport = Fmt.DateAndTime(DateTime.Now);
         return n;
     }

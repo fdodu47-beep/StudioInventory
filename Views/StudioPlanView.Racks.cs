@@ -3,10 +3,10 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Studio-Plan, Reiter „Racks &amp; Strom“ (ab 1.30.0): 19"-Racks mit Höheneinheiten, Steckdosenleisten und
 /// welche Geräte wo sitzen bzw. an welcher Steckdose hängen.</summary>

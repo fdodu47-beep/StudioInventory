@@ -1,7 +1,7 @@
-<Window x:Class="FUStudioInventar.MainWindow"
+<Window x:Class="StudioInventory.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="FU Studio Inventar"
+        Title="StudioInventory"
         Width="1640" Height="960" MinWidth="1100" MinHeight="660"
         WindowStartupLocation="Manual"
         WindowStyle="None" ResizeMode="CanResize"
@@ -96,7 +96,7 @@
                             </Grid.ColumnDefinitions>
                             <Border x:Name="LogoBox" Width="46" Height="46" CornerRadius="10" Background="{DynamicResource LogoBrush}" ClipToBounds="True">
                                 <Grid>
-                                    <TextBlock x:Name="LogoShort" Text="FU" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource OnAccentBrush}"
+                                    <TextBlock x:Name="LogoShort" Text="" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource OnAccentBrush}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     <Image x:Name="LogoImage" Stretch="UniformToFill" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality" />
                                 </Grid>

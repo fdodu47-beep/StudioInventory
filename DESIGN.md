@@ -1,4 +1,4 @@
-# Gestaltungsregeln – FU Studio Inventar
+# Gestaltungsregeln – StudioInventory
 
 Stand: 02.12.2026 · gilt ab Version 1.36.1
 

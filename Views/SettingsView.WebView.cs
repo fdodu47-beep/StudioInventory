@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Einstellungen → WebView (ab 1.34.0): Handy-Ansicht im Ordner „WebView“, Auswahl der angezeigten Angaben.</summary>
 public partial class SettingsView

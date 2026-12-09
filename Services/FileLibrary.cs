@@ -2,9 +2,9 @@ using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Dateiablage im Projektordner (neben dem Datenordner): Rechnungen, Manuals und Software liegen ausschließlich
@@ -221,7 +221,7 @@ public static class FileLibrary
     private const string MigratedMeta = "library_migrated";
 
     /// <summary>
-    /// Belege und Handbücher, die bisher als Kopie in „FUStudioInventar-Daten\files“ lagen, auf die Originale in
+    /// Belege und Handbücher, die bisher als Kopie im Datenordner unter „files“ lagen, auf die Originale in
     /// Rechnungen/Manuals umstellen (gleicher Inhalt) bzw. dorthin verschieben. Läuft einmal pro Datenbank.
     /// </summary>
     public static string MigrateFromDataFolder()

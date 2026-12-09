@@ -1,8 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Einstellungen → Wünsche per Telegram (ab 1.36.0): eigener Bot, Verbinden, Abholen.</summary>
 public partial class SettingsView

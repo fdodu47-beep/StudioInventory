@@ -1,4 +1,4 @@
-# Roadmap – FU Studio Inventar
+# Roadmap – StudioInventory
 
 Stand: 06.12.2026 · aktuelle Version: 1.39.1 · English version: `ROADMAP.en.md`
 
@@ -75,7 +75,8 @@ Oberfläche nach den Gestaltungsregeln in `DESIGN.md` angleichen (Prüfung vom 0
 
 ## Erledigt
 
-- [x] Neues Programm-Logo FUlabs: App-Symbol überall (auch Installer und Android-App), Schriftzug unter „Über“ (1.39.0), Symbol in der Seitenleiste und digitale Signatur mit eigenem Zertifikat (1.39.1); Sprunglinks in den Einstellungen (1.38.1)
+- [x] Neuer Name StudioInventory und neue Marke DoeKlong mit Logo; Übernahme von Einstellungen, Datenordner-Verweis, Zugangsdaten und Sicherungen; neues Signatur-Zertifikat, Android-App mit neuer Kennung (1.40.0)
+- [x] Programm-Logo: App-Symbol überall (auch Installer und Android-App), Schriftzug unter „Über“ (1.39.0), Symbol in der Seitenleiste und digitale Signatur mit eigenem Zertifikat (1.39.1); Sprunglinks in den Einstellungen (1.38.1)
 - [x] Handy-Kopie in Google Drive (optional, pro Rechner), Wünsche aus der Android-App im Eingang, erste Android-App mit Offline-Ansicht und neuen Wünschen (1.38.0)
 - [x] Gestaltungsregeln `DESIGN.md`; Paket A: Stift und Papierkorb überall, Kontrast ≥ 4,5 : 1 in allen Skins, einheitliche Begriffe, Strg+N, Tooltips für ⋯, Titelleiste „Version …“ (1.37.0); Gerätedetails mit Stift je Karte, Knopfleiste „Recherche ▾ · Verleihen · Verkaufen · Mehr“, nur passende Kabeltypen zur Auswahl (1.36.1)
 - [x] Verliehen an: Verleihen und Zurücknehmen mit Datum, Rückgabe bis und Rückgabe-Vermerk, Verlauf je Gerät, Kennzeichnung in Katalog und Übersicht; Wünsche per Telegram vom Handy; Wünsche direkt löschen (1.36.0)

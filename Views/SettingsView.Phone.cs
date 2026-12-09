@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Einstellungen → Android-App (ab 1.38.0): optionale Handy-Kopie in Google Drive.</summary>
 public partial class SettingsView
@@ -26,7 +26,7 @@ public partial class SettingsView
         var row = new WrapPanel { Margin = new Thickness(0, 0, 0, 12) };
         var path = new TextBlock
         {
-            Text = PhoneCopy.Folder.Length > 0 ? PhoneCopy.Folder : Loc.T("Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive."),
+            Text = PhoneCopy.Folder.Length > 0 ? PhoneCopy.Folder : Loc.T("Noch kein Ordner gewählt – z. B. ein Ordner „StudioInventory-Handy“ in „Meine Ablage“ von Google Drive."),
             FontSize = 12.5, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0)
         };
         Loc.SetSkip(path, PhoneCopy.Folder.Length > 0);

@@ -1,12 +1,12 @@
 using System.Globalization;
 using System.Windows;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Zweites Sicherungsziel (ab 1.28.0), z. B. eine externe Platte: eine Kopie, die ein Synchronisationsfehler nicht
 /// erreicht. Das Ziel wird pro Rechner eingestellt (Laufwerksbuchstaben unterscheiden sich).
-/// <para>Aufbau im Ziel: <c>FUStudioInventar-Sicherung\Data\inventar.db</c> (aktueller Stand) mit
+/// <para>Aufbau im Ziel: <c>StudioInventory-Sicherung\Data\inventar.db</c> (aktueller Stand) mit
 /// <c>Data\Backups</c> (datierte Stände), <c>Data\images</c>/<c>files</c> und die Ablageordner (Manuals, Rechnungen …)
 /// mit derselben Struktur wie im Projektordner – die Kopie lässt sich direkt als Datenordner öffnen.</para>
 /// <para>Dateien werden nur hinzugefügt oder aktualisiert, nie gelöscht: Verschwindet im Projektordner etwas,
@@ -15,7 +15,7 @@ namespace FUStudioInventar.Services;
 /// </summary>
 public static class SecondBackup
 {
-    public const string RootName = "FUStudioInventar-Sicherung";
+    public const string RootName = "StudioInventory-Sicherung";
     private const string ReplacedName = "_Ersetzt";
     private const int KeepDb = 30;
 
@@ -56,7 +56,21 @@ public static class SecondBackup
     /// <summary>Hinweis in der Übersicht: Ziel eingestellt, aber seit 14 Tagen keine erfolgreiche Sicherung.</summary>
     public static bool Overdue => Configured && (LastSuccess is not DateTime d || (DateTime.Now - d).TotalDays > 14);
 
-    public static string RootFolder => Path.Combine(Target, RootName);
+    public static string RootFolder
+    {
+        get
+        {
+            var root = Path.Combine(Target, RootName);
+            // Sicherung unter dem alten Ordnernamen (bis 1.39) weiterführen statt neu anzulegen
+            try
+            {
+                var old = Path.Combine(Target, LegacyNames.OldBackupRoot);
+                if (!Directory.Exists(root) && Directory.Exists(old)) Directory.Move(old, root);
+            }
+            catch { }
+            return root;
+        }
+    }
 
     public static bool Running { get; private set; }
     public static event Action StateChanged;

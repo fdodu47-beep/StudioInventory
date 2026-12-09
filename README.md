@@ -1,22 +1,22 @@
-# FU Studio Inventar
+# StudioInventory
 
 Native Windows-Anwendung (WPF, .NET 8) zur Verwaltung deines Musik-Homestudios.
-Alle Daten liegen lokal in einer SQLite-Datenbank. Ein Programm von **FUlabs** (Logo-Vorlagen als SVG in `Assets/Brand`).
+Alle Daten liegen lokal in einer SQLite-Datenbank. Ein Programm von **DoeKlong** (Logo-Vorlagen als SVG in `Assets/Brand`).
 
 ## Starten / Bauen
 
 1. **.NET 8 SDK** installieren (einmalig): https://dotnet.microsoft.com/download/dotnet/8.0
 2. Ordner entpacken und **`build.bat`** doppelklicken.
-3. Die fertige App liegt danach in `publish\v<Version>\FUStudioInventar.exe` – eine einzelne EXE,
+3. Die fertige App liegt danach in `publish\v<Version>\StudioInventory.exe` – eine einzelne EXE,
    die ohne weitere Installation läuft (auch auf Rechnern ohne .NET).
    Das komplette Build-Protokoll steht in `build.log`, die Versionsnummer in `VERSION`,
    Änderungen in `CHANGELOG.md`.
 
 Alternativ für Entwicklung: `dotnet run` im Projektordner oder die `.csproj` in Visual Studio 2022 öffnen.
 
-> EXE und Setup werden beim Build mit dem eigenen Zertifikat „FUlabs“ signiert (Secrets `FULABS_SIGN_PFX` und
-> `FULABS_SIGN_PASSWORD`). Damit Windows FUlabs als bestätigten Herausgeber zeigt, einmal je Rechner
-> `installer/FUlabs-Zertifikat-installieren.cmd` als Administrator ausführen. Auf fremden Rechnern kann SmartScreen
+> EXE und Setup werden beim Build mit dem eigenen Zertifikat „DoeKlong“ signiert (Secrets `DOEKLONG_SIGN_PFX` und
+> `DOEKLONG_SIGN_PASSWORD`; einmalig erzeugen mit `installer/DoeKlong-Zertifikat-erstellen.ps1`). Damit Windows DoeKlong als bestätigten Herausgeber zeigt, einmal je Rechner
+> `installer/DoeKlong-Zertifikat-installieren.cmd` als Administrator ausführen. Auf fremden Rechnern kann SmartScreen
 > beim ersten Start weiter warnen („Weitere Informationen“ → „Trotzdem ausführen“).
 
 ## Funktionen
@@ -56,7 +56,7 @@ Alle Ergebnisse sind Vorschläge – bitte vor dem Übernehmen prüfen.
 
 ## Daten
 
-Standard: `%LOCALAPPDATA%\FUStudioInventar\` – änderbar unter Einstellungen → „Datenordner ändern …“.
+Standard: `%LOCALAPPDATA%\StudioInventory\` – änderbar unter Einstellungen → „Datenordner ändern …“.
 
 - `inventar.db` – SQLite-Datenbank
 - `images\<Geräte-ID>\` – importierte Bilder (Kopien)
@@ -66,10 +66,10 @@ Dokumente liegen nicht im Datenordner, sondern in den Ablageordnern daneben (ein
 Einstellungen → Ablageordner):
 
 ```
-FUStudioInventar\
+StudioInventory\
   Data\         Datenordner (Datenbank, Bilder, Backups)
   Rechnungen\   Manuals\   Software\   Presets\   Samples\   Firmware\   Treiber\
-  Programm\     FUStudioInventar.exe + build.log
+  Programm\     StudioInventory.exe + build.log
   Source\       Quellcode (wird nach jedem Build aktualisiert)
 ```
 - `inventar.lock` – zeigt an, auf welchem Rechner die App gerade geöffnet ist
@@ -77,7 +77,7 @@ FUStudioInventar\
 ## Synchronisation zwischen mehreren Rechnern (z. B. Synology Drive)
 
 1. Auf dem Rechner mit den aktuellen Daten: Einstellungen → **Datenordner ändern …** → einen leeren Ordner in
-   Synology Drive wählen (z. B. `SynologyDrive\Mucke\FUStudioInventar\Data`). Datenbank, Bilder und Dokumente
+   Synology Drive wählen (z. B. `SynologyDrive\Mucke\StudioInventory\Data`). Datenbank, Bilder und Dokumente
    werden dorthin kopiert, der alte Ordner bleibt als Sicherung erhalten.
 2. Warten, bis Synology Drive fertig synchronisiert hat.
 3. Auf dem zweiten Rechner: Einstellungen → **Datenordner ändern …** → denselben Ordner wählen →

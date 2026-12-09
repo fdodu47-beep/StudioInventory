@@ -1,6 +1,6 @@
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>Beispieldaten beim allerersten Start (können einfach gelöscht werden).</summary>
 public static class SeedData

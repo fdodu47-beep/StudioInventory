@@ -3,9 +3,9 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Shell;
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>
 /// Skin-Editor (ab 1.28.0): einen Skin als Vorlage nehmen, Farben ändern (mit Live-Vorschau) und als eigenen Skin

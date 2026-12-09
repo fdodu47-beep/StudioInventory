@@ -6,7 +6,7 @@ using System.Net.Http.Headers;
 using System.Reflection;
 using System.Text.Json;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Update-Prüfung gegen die Releases im GitHub-Repository (ab 1.32.0). Beim Start im Hintergrund; ist eine neuere
@@ -21,7 +21,9 @@ namespace FUStudioInventar.Services;
 public static class UpdateService
 {
     public const string Owner = "fdodu47-beep";
-    public const string Repo = "FUStudioInventar";
+    public const string RepoName = "StudioInventory";
+    /// <summary>Repository der Releases. Solange es auf GitHub noch unter dem alten Namen liegt, wird dieser genommen.</summary>
+    public static string Repo { get; private set; } = RepoName;
 
     public sealed record Asset(long Id, string Name, long Size);
 
@@ -33,9 +35,9 @@ public static class UpdateService
         public string Url { get; init; } = "";
         public DateTime? Published { get; init; }
         public List<Asset> Assets { get; init; } = new();
-        public Asset Setup => Assets.FirstOrDefault(a => a.Name.StartsWith("FUStudioInventar_Setup_", StringComparison.OrdinalIgnoreCase) && a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
+        public Asset Setup => Assets.FirstOrDefault(a => a.Name.StartsWith("StudioInventory_Setup_", StringComparison.OrdinalIgnoreCase) && a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
         public Asset Sums => Assets.FirstOrDefault(a => a.Name.Equals("SHA256SUMS.txt", StringComparison.OrdinalIgnoreCase));
-        public Asset Exe => Assets.FirstOrDefault(a => a.Name.StartsWith("FUStudioInventar_v", StringComparison.OrdinalIgnoreCase) && a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
+        public Asset Exe => Assets.FirstOrDefault(a => a.Name.StartsWith("StudioInventory_v", StringComparison.OrdinalIgnoreCase) && a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
     }
 
     public sealed class CheckResult
@@ -62,7 +64,7 @@ public static class UpdateService
     {
         var h = new HttpClientHandler { AllowAutoRedirect = true, AutomaticDecompression = DecompressionMethods.All };
         var c = new HttpClient(h) { Timeout = TimeSpan.FromMinutes(10) };
-        c.DefaultRequestHeaders.UserAgent.ParseAdd("FUStudioInventar/" + CurrentText);
+        c.DefaultRequestHeaders.UserAgent.ParseAdd("StudioInventory/" + CurrentText);
         c.DefaultRequestHeaders.Add("X-GitHub-Api-Version", "2022-11-28");
         return c;
     }
@@ -106,8 +108,18 @@ public static class UpdateService
     {
         try
         {
-            using var req = Request($"https://api.github.com/repos/{Owner}/{Repo}/releases/latest", "application/vnd.github+json");
-            using var resp = await Http.SendAsync(req, ct).ConfigureAwait(false);
+            var req = Request($"https://api.github.com/repos/{Owner}/{Repo}/releases/latest", "application/vnd.github+json");
+            var resp = await Http.SendAsync(req, ct).ConfigureAwait(false);
+            if (resp.StatusCode == HttpStatusCode.NotFound && Repo == RepoName)
+            {
+                // Repository noch nicht umbenannt? Dann unter dem alten Namen nachsehen.
+                var req2 = Request($"https://api.github.com/repos/{Owner}/{LegacyNames.OldFolder}/releases/latest", "application/vnd.github+json");
+                var resp2 = await Http.SendAsync(req2, ct).ConfigureAwait(false);
+                if (resp2.IsSuccessStatusCode) { req.Dispose(); resp.Dispose(); req = req2; resp = resp2; Repo = LegacyNames.OldFolder; }
+                else { req2.Dispose(); resp2.Dispose(); }
+            }
+            using var reqUse = req;
+            using var respUse = resp;
             if (resp.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
                 return new CheckResult
                 {
@@ -225,7 +237,7 @@ public static class UpdateService
         if (IsInstalled)
         {
             if (rel.Setup is not { } setup) return Loc.T("Das Release enthält keinen Installer.");
-            var dir = Path.Combine(Path.GetTempPath(), "FUStudioInventar-Update");
+            var dir = Path.Combine(Path.GetTempPath(), "StudioInventory-Update");
             Directory.CreateDirectory(dir);
             var file = Path.Combine(dir, setup.Name);
             await DownloadAsync(setup, file, progress, ct);

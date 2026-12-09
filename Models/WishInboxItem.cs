@@ -1,4 +1,4 @@
-namespace FUStudioInventar.Models;
+namespace StudioInventory.Models;
 
 /// <summary>Wunsch, der vom Handy angekommen ist (Telegram) und noch übernommen oder verworfen werden muss.</summary>
 public class WishInboxItem

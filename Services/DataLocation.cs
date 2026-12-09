@@ -3,37 +3,37 @@ using System.Globalization;
 using System.Text;
 using System.Windows.Threading;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Ort des Datenordners. Die Einstellung liegt lokal auf jedem Rechner
-/// (%LOCALAPPDATA%\FUStudioInventar\datenordner.txt), damit z. B. ein Synology-Drive-Ordner
+/// (%LOCALAPPDATA%\StudioInventory\datenordner.txt), damit z. B. ein Synology-Drive-Ordner
 /// auf jedem PC unter einem anderen Pfad liegen darf.
 /// Ab 1.32.0 liegt der Standard-Datenordner im AppData-Ordner des Benutzers
-/// (%APPDATA%\FUStudioInventar\Data); daneben die Ablageordner (Rechnungen, Manuals …), Localization und Skins.
+/// (%APPDATA%\StudioInventory\Data); daneben die Ablageordner (Rechnungen, Manuals …), Localization und Skins.
 /// So funktioniert das Programm auch, wenn es (per Installer) unter „Programme“ liegt.
 /// </summary>
 public static class DataLocation
 {
     /// <summary>Lokale Einstellungen dieses Rechners (Datenordner-Verweis, Sprache, Skin …).</summary>
     public static string SettingsDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FUStudioInventar");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "StudioInventory");
 
     /// <summary>Projektordner im AppData-Ordner des Benutzers (Roaming).</summary>
     public static string UserProjectDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FUStudioInventar");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "StudioInventory");
 
-    /// <summary>Standard-Datenordner: %APPDATA%\FUStudioInventar\Data.</summary>
+    /// <summary>Standard-Datenordner: %APPDATA%\StudioInventory\Data.</summary>
     public static string DefaultDir => Path.Combine(UserProjectDir, DataFolderName);
 
-    /// <summary>Standard-Datenordner bis 1.31: %LOCALAPPDATA%\FUStudioInventar.</summary>
+    /// <summary>Standard-Datenordner bis 1.31: %LOCALAPPDATA%\StudioInventory.</summary>
     private static string OldDefaultDir => SettingsDir;
 
     private static string ConfigFile => Path.Combine(SettingsDir, "datenordner.txt");
 
     /// <summary>
-    /// Einmalig: Daten aus dem alten Standardordner (%LOCALAPPDATA%\FUStudioInventar) in den neuen
-    /// (%APPDATA%\FUStudioInventar\Data) verschieben – nur wenn kein eigener Datenordner gewählt ist.
+    /// Einmalig: Daten aus dem alten Standardordner (%LOCALAPPDATA%\StudioInventory) in den neuen
+    /// (%APPDATA%\StudioInventory\Data) verschieben – nur wenn kein eigener Datenordner gewählt ist.
     /// </summary>
     public static void MigrateOldDefault()
     {
@@ -72,12 +72,12 @@ public static class DataLocation
 
     public static string Current => Configured ?? DefaultDir;
 
-    /// <summary>Neuer Name des Datenordners im Projektordner (bis 1.20: „FUStudioInventar-Daten“).</summary>
+    /// <summary>Neuer Name des Datenordners im Projektordner (bis 1.20 ein anderer Name, siehe LegacyNames).</summary>
     public const string DataFolderName = "Data";
-    private static readonly string[] OldDataFolderNames = { "FUStudioInventar-Daten" };
+    private static readonly string[] OldDataFolderNames = { LegacyNames.OldDataFolder };
 
     /// <summary>
-    /// Wurde der Datenordner umbenannt (z. B. „FUStudioInventar-Daten“ → „Data“, auch per Synchronisation von einem
+    /// Wurde der Datenordner umbenannt (z. B. alter Name → „Data“, auch per Synchronisation von einem
     /// anderen Rechner), wird der neue Ordner gefunden und die lokale Einstellung angepasst.
     /// </summary>
     public static string FindRenamed(string dir)
@@ -202,7 +202,7 @@ public static class InstanceLock
         try
         {
             var p = Process.GetProcessById(info.Pid);
-            return !p.HasExited && p.ProcessName.Contains("FUStudioInventar", StringComparison.OrdinalIgnoreCase);
+            return !p.HasExited && p.ProcessName.Contains("StudioInventory", StringComparison.OrdinalIgnoreCase);
         }
         catch { return false; }
     }
@@ -223,7 +223,7 @@ public static class InstanceLock
         try
         {
             File.WriteAllText(_path,
-                "# FU Studio Inventar – zeigt an, dass das Inventar geöffnet ist. Kann gelöscht werden, wenn die App nirgends läuft.\r\n" +
+                "# StudioInventory – zeigt an, dass das Inventar geöffnet ist. Kann gelöscht werden, wenn die App nirgends läuft.\r\n" +
                 $"machine={Environment.MachineName}\r\nuser={Environment.UserName}\r\npid={Environment.ProcessId}\r\n" +
                 $"started={_started.ToUniversalTime():o}\r\nlastseen={DateTime.UtcNow:o}\r\n", Encoding.UTF8);
         }

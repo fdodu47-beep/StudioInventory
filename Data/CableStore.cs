@@ -1,8 +1,8 @@
 using System.Globalization;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>
 /// Kabel-Inventar (ab 1.33.0): Kabeltypen mit Mengen, Buchse je Anschluss, Kabeltyp je Verbindung im Studio-Plan und

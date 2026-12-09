@@ -1,8 +1,8 @@
 using System.Globalization;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>
 /// Preisalarm für die Wishlist (ab 1.35.0): gefundene Angebote (Shops und Kleinanzeigen) je Wunsch,

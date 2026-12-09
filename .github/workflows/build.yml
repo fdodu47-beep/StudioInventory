@@ -1,4 +1,4 @@
-# Baut FU Studio Inventar automatisch auf einem Windows-Server von GitHub.
+# Baut StudioInventory automatisch auf einem Windows-Server von GitHub.
 # - bei jedem Push auf main: EXE + build.log als Download unter „Actions“ → Lauf → „Artifacts“
 # - gibt es für die Nummer in der Datei VERSION noch kein Release, legt der Build Tag (v1.2.3) und
 #   Release mit EXE, build.log und den Änderungen aus CHANGELOG.md automatisch an
@@ -18,10 +18,10 @@ jobs:
   build:
     runs-on: windows-latest
     env:
-      # Code-Signatur (ab 1.39.1): Zertifikat „FUlabs“ als PFX (Base64) und Passwort als Repository-Secrets.
+      # Code-Signatur (ab 1.39.1): Zertifikat „DoeKlong“ als PFX (Base64) und Passwort als Repository-Secrets.
       # Fehlen die Secrets, wird unsigniert gebaut.
-      SIGN_PFX: ${{ secrets.FULABS_SIGN_PFX }}
-      SIGN_PASSWORD: ${{ secrets.FULABS_SIGN_PASSWORD }}
+      SIGN_PFX: ${{ secrets.DOEKLONG_SIGN_PFX }}
+      SIGN_PASSWORD: ${{ secrets.DOEKLONG_SIGN_PASSWORD }}
     steps:
       - name: Quellcode holen
         uses: actions/checkout@v4
@@ -46,7 +46,7 @@ jobs:
       - name: Bauen (dotnet publish)
         shell: pwsh
         run: >
-          dotnet publish FUStudioInventar.csproj --configfile nuget.config -c Release -r win-x64 --self-contained true
+          dotnet publish StudioInventory.csproj --configfile nuget.config -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
           -p:DebugType=none -o publish
           "-flp:logfile=build.log;verbosity=normal;encoding=utf-8"
@@ -55,17 +55,17 @@ jobs:
         if: env.SIGN_PFX != ''
         shell: pwsh
         run: |
-          $pfx = Join-Path $env:RUNNER_TEMP 'fulabs.pfx'
+          $pfx = Join-Path $env:RUNNER_TEMP 'doeklong.pfx'
           [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:SIGN_PFX))
           $st = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1
           "SIGNTOOL=$($st.FullName)" >> $env:GITHUB_ENV
           "SIGN_FILE=$pfx" >> $env:GITHUB_ENV
-          & $st.FullName sign /fd SHA256 /f $pfx /p $env:SIGN_PASSWORD /tr http://timestamp.digicert.com /td SHA256 /d "FU Studio Inventar" publish/FUStudioInventar.exe
+          & $st.FullName sign /fd SHA256 /f $pfx /p $env:SIGN_PASSWORD /tr http://timestamp.digicert.com /td SHA256 /d "StudioInventory" publish/StudioInventory.exe
           if ($LASTEXITCODE -ne 0) { throw "Signieren der EXE fehlgeschlagen." }
 
       - name: EXE umbenennen
         shell: pwsh
-        run: Copy-Item publish/FUStudioInventar.exe "publish/FUStudioInventar_v${{ steps.ver.outputs.version }}.exe"
+        run: Copy-Item publish/StudioInventory.exe "publish/StudioInventory_v${{ steps.ver.outputs.version }}.exe"
 
       - name: Installer bauen (Inno Setup)
         shell: pwsh
@@ -75,14 +75,14 @@ jobs:
             choco install innosetup -y --no-progress | Out-Null
           }
           if (-not (Test-Path $iscc)) { throw "Inno Setup (ISCC.exe) nicht gefunden." }
-          & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer\FUStudioInventar.iss
+          & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer\StudioInventory.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup fehlgeschlagen ($LASTEXITCODE)." }
 
       - name: Installer signieren
         if: env.SIGN_PFX != ''
         shell: pwsh
         run: |
-          & $env:SIGNTOOL sign /fd SHA256 /f $env:SIGN_FILE /p $env:SIGN_PASSWORD /tr http://timestamp.digicert.com /td SHA256 /d "FU Studio Inventar Setup" "publish/FUStudioInventar_Setup_v${{ steps.ver.outputs.version }}.exe"
+          & $env:SIGNTOOL sign /fd SHA256 /f $env:SIGN_FILE /p $env:SIGN_PASSWORD /tr http://timestamp.digicert.com /td SHA256 /d "StudioInventory Setup" "publish/StudioInventory_Setup_v${{ steps.ver.outputs.version }}.exe"
           if ($LASTEXITCODE -ne 0) { throw "Signieren des Installers fehlgeschlagen." }
           Remove-Item $env:SIGN_FILE -Force
 
@@ -90,7 +90,7 @@ jobs:
         shell: pwsh
         run: |
           $v = "${{ steps.ver.outputs.version }}"
-          $files = @("publish/FUStudioInventar_v$v.exe", "publish/FUStudioInventar_Setup_v$v.exe")
+          $files = @("publish/StudioInventory_v$v.exe", "publish/StudioInventory_Setup_v$v.exe")
           $lines = foreach ($f in $files) { "{0}  {1}" -f (Get-FileHash $f -Algorithm SHA256).Hash.ToLowerInvariant(), (Split-Path $f -Leaf) }
           Set-Content -Path publish/SHA256SUMS.txt -Value $lines -Encoding ascii
           Get-Content publish/SHA256SUMS.txt
@@ -108,15 +108,15 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           retention-days: 1   # Zwischenablage nur kurz – die Dateien liegen im Release (spart Actions-Speicher)
-          name: FUStudioInventar_v${{ steps.ver.outputs.version }}
-          path: publish/FUStudioInventar_v${{ steps.ver.outputs.version }}.exe
+          name: StudioInventory_v${{ steps.ver.outputs.version }}
+          path: publish/StudioInventory_v${{ steps.ver.outputs.version }}.exe
 
       - name: Installer bereitstellen
         uses: actions/upload-artifact@v4
         with:
           retention-days: 1   # Zwischenablage nur kurz – die Dateien liegen im Release (spart Actions-Speicher)
-          name: FUStudioInventar_Setup_v${{ steps.ver.outputs.version }}
-          path: publish/FUStudioInventar_Setup_v${{ steps.ver.outputs.version }}.exe
+          name: StudioInventory_Setup_v${{ steps.ver.outputs.version }}
+          path: publish/StudioInventory_Setup_v${{ steps.ver.outputs.version }}.exe
 
       - name: Release anlegen (neue Versionsnummer)
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -126,8 +126,8 @@ jobs:
         run: |
           $v   = "${{ steps.ver.outputs.version }}"
           $tag = "v$v"
-          $exe = "publish/FUStudioInventar_v$v.exe"
-          $setup = "publish/FUStudioInventar_Setup_v$v.exe"
+          $exe = "publish/StudioInventory_v$v.exe"
+          $setup = "publish/StudioInventory_Setup_v$v.exe"
           $sums = "publish/SHA256SUMS.txt"
 
           # Änderungen dieser Version aus CHANGELOG.md
@@ -152,7 +152,7 @@ jobs:
             }
             exit 0
           }
-          gh release create $tag $exe $setup $sums build.log --target $env:GITHUB_SHA --title "FU Studio Inventar $v" --notes-file release-notes.md
+          gh release create $tag $exe $setup $sums build.log --target $env:GITHUB_SHA --title "StudioInventory $v" --notes-file release-notes.md
           Write-Host "Release $tag angelegt."
 
   # Android-App (ab 1.38.0): APK bauen; bei einem Push auf main an das Release der Version anhängen.
@@ -180,8 +180,8 @@ jobs:
           echo "VERSION=$v" >> $GITHUB_ENV
           gradle -p android assembleRelease --no-daemon --stacktrace 2>&1 | tee android-build.log
           test ${PIPESTATUS[0]} -eq 0
-          cp android/app/build/outputs/apk/release/app-release.apk "FUStudioInventar_Android_v$v.apk"
-          sha256sum "FUStudioInventar_Android_v$v.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "StudioInventory_Android_v$v.apk"
+          sha256sum "StudioInventory_Android_v$v.apk"
 
       - name: android-build.log bereitstellen
         if: always()
@@ -196,8 +196,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           retention-days: 1   # Zwischenablage nur kurz – die Dateien liegen im Release (spart Actions-Speicher)
-          name: FUStudioInventar_Android_v${{ env.VERSION }}
-          path: FUStudioInventar_Android_v${{ env.VERSION }}.apk
+          name: StudioInventory_Android_v${{ env.VERSION }}
+          path: StudioInventory_Android_v${{ env.VERSION }}.apk
 
       - name: APK an das Release anhängen
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -205,4 +205,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view "v$VERSION" > /dev/null 2>&1 || { echo "Kein Release v$VERSION – nichts anzuhängen."; exit 0; }
-          gh release upload "v$VERSION" "FUStudioInventar_Android_v$VERSION.apk" --clobber
+          gh release upload "v$VERSION" "StudioInventory_Android_v$VERSION.apk" --clobber

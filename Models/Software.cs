@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Windows.Media;
 
-namespace FUStudioInventar.Models;
+namespace StudioInventory.Models;
 
 /// <summary>Auswahllisten für Software.</summary>
 public static class SoftwareCatalog

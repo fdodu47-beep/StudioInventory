@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>Ein Farbschema der Oberfläche: eingebaut (Themes/Colors.&lt;Id&gt;.xaml) oder als Datei im Ordner Skins.</summary>
 public record Skin(string Id, string Name, string Description, string Bg, string Card, string Accent, string Text)
@@ -48,7 +48,7 @@ public static class SkinManager
     /// <summary>Nach einem Skin-Wechsel (für Dekor, Logo usw.).</summary>
     public static event Action Changed;
 
-    private static string LocalDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FUStudioInventar");
+    private static string LocalDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "StudioInventory");
     private static string SettingsFile => Path.Combine(LocalDir, "skin.txt");
     private static string OptionsFile => Path.Combine(LocalDir, "skin-options.txt");
 
@@ -192,7 +192,7 @@ public static class SkinManager
         var file = Path.Combine(dir, safe + ".txt");
         var lines = new List<string>
         {
-            "# FU Studio Inventar – eigener Skin. Farben als #RRGGBB; nicht genannte Farben kommen vom Basis-Skin.",
+            "# StudioInventory – eigener Skin. Farben als #RRGGBB; nicht genannte Farben kommen vom Basis-Skin.",
             "Name = " + name, "Beschreibung = " + description, "Basis = " + baseId,
         };
         if (!string.IsNullOrEmpty(decor)) lines.Add("Dekor = " + decor);
@@ -209,7 +209,7 @@ public static class SkinManager
         var f = Path.Combine(dir, "LIESMICH.txt");
         if (System.IO.File.Exists(f)) return;
         System.IO.File.WriteAllText(f,
-@"FU Studio Inventar – eigene Skins
+@"StudioInventory – eigene Skins
 =================================
 
 Jede .txt-Datei in diesem Ordner ist ein Skin und erscheint in Einstellungen → Erscheinungsbild.
@@ -467,7 +467,8 @@ oder jeder Name aus den eingebauten Farbdateien (z. B. NavHoverBrush). Am einfac
 
     public static string BrandShort
     {
-        get { try { var v = App.Db?.GetMeta("brand_short"); return string.IsNullOrWhiteSpace(v) ? "FU" : v; } catch { return "FU"; } }
+        // Leer = DoeKlong-Symbol. Ein bis 1.39 gespeichertes altes Standard-Kürzel gilt ebenfalls als leer.
+        get { try { var v = App.Db?.GetMeta("brand_short")?.Trim(); return string.IsNullOrEmpty(v) || LegacyNames.IsOldDefaultShort(v) ? "" : v; } catch { return ""; } }
         set => App.Db.SetMeta("brand_short", value?.Trim() ?? "");
     }
 

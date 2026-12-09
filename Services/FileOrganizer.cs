@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Ordnet Dateien nach Art zu (ab 1.23.0):

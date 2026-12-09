@@ -4,13 +4,13 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
 using Microsoft.Win32;
 
-using FUStudioInventar.Services;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Software anlegen / bearbeiten.</summary>
 public partial class SoftwareEditWindow : Window

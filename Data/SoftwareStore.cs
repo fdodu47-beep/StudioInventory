@@ -1,7 +1,7 @@
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>Software-Verwaltung (ab 1.17.0).</summary>
 public partial class Database

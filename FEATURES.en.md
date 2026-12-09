@@ -1,6 +1,6 @@
-# Features – FU Studio Inventar
+# Features – StudioInventory
 
-As of 06.12.2026 · version 1.39.1 · German version: `FEATURES.md`
+As of 09.12.2026 · version 1.40.0 · German version: `FEATURES.md`
 
 Native Windows app (WPF, .NET 8) for managing the home studio: devices, software, files, wiring and values.
 What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.en.md`.
@@ -64,16 +64,16 @@ What changed when is in `CHANGELOG.md` (German); what is planned is in `ROADMAP.
 
 | Feature | Short description |
 |---|---|
-| **Installation** | Windows installer for all users or only the signed-in user (with Start menu entry, desktop shortcut, update and uninstall) or a single EXE without installation; data per user in `%APPDATA%\FUStudioInventar`. |
-| **Updates** | Check at start-up against the GitHub releases, notice with changes and "Install now" (silent setup or EXE replacement, restart, SHA-256 check beforehand, plus a certificate check for a signed program); digital signature with own certificate "FUlabs"; skip, can be switched off per computer, GitHub access token for the private repository. |
-| **Android app & phone copy** | Optional per computer: a copy (without licence keys, credentials and files) as `FUStudioInventar-Handy.zip` in Google Drive; the Android app shows it offline and sends new wishes back via the `vom-handy` folder, which appear in "Wishes from the phone"; the main data stays local. |
+| **Installation** | Windows installer for all users or only the signed-in user (with Start menu entry, desktop shortcut, update and uninstall) or a single EXE without installation; data per user in `%APPDATA%\StudioInventory`. |
+| **Updates** | Check at start-up against the GitHub releases, notice with changes and "Install now" (silent setup or EXE replacement, restart, SHA-256 check beforehand, plus a certificate check for a signed program); digital signature with own certificate "DoeKlong"; skip, can be switched off per computer, GitHub access token for the private repository. |
+| **Android app & phone copy** | Optional per computer: a copy (without licence keys, credentials and files) as `StudioInventory-Handy.zip` in Google Drive; the Android app shows it offline and sends new wishes back via the `vom-handy` folder, which appear in "Wishes from the phone"; the main data stays local. |
 | **WebView (phone view)** | Read-only web page of the inventory for the phone in the `WebView` folder of the project folder (output folder changeable) (for your own web server, e.g. Synology Web Station): search "Do I already have this?", device details, wishlist, software, cables, racks; sections and details selectable in the settings; update on exit; as an app on the home screen, usable offline via https; licence keys and credentials are never exported. |
-| **Synchronisation** | Data folder freely selectable (default: `%APPDATA%\FUStudioInventar\Data`, e.g. also in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
+| **Synchronisation** | Data folder freely selectable (default: `%APPDATA%\StudioInventory\Data`, e.g. also in Synology Drive); a renamed data folder is found automatically; notice when the inventory is open on another computer; warning about conflict copies. |
 | **Second backup target** | Additional copy per computer, e.g. on an external drive: database on exit (30 versions), images and storage folders in the background; nothing is ever deleted in the target, changed files go to `_Ersetzt`; notice after 14 days without a backup. |
 | **Check data quality** | Report: devices without serial number, receipt, purchase data or image, missing files, possible duplicates; filter, "Open", hide permanently, as PDF. |
 | **Automatic backup** | Backup on exit into `Data\Backups` (only after changes), number to keep adjustable, restore via the settings. |
 | **Skins** | Studio Teal, Light, Vintage Amp, Synthwave, Aluminium, High contrast – switchable live, per computer; own skins as files (Skins folder) with skin editor and live preview; accent colour (skin, Windows, own); automatic light/dark like Windows or by time; decoration (knobs, tubes, grid, faders, off) and font selectable. |
-| **Program logo FUlabs** | App icon (sidebar, window, taskbar, installer, WebView, Android app) and the "FUlabs" wordmark under Settings → About; source files as SVG in `Assets/Brand`. |
+| **Name and brand** | The program is called StudioInventory, the publisher is DoeKlong. App icon (sidebar, window, taskbar, installer, WebView, Android app) and the "DoeKlong" wordmark under Settings → About; source files as SVG in `Assets/Brand`. |
 | **Studio & logo** | Studio name, subtitle, initials and own logo in the sidebar, the manual cover and PDF reports; PDF colours default or skin accent. |
 | **Operation** | Grouped, collapsible sidebar; global search (Ctrl+K) across devices, software, files, notes and commands; short messages; display size Compact to Very large; Ctrl+N creates something new on every page; jump bars in device details and settings; Esc/Ctrl+W closes dialogs, visible keyboard focus; pencil, bin and ⋯ work the same everywhere (rules in `DESIGN.md`). |
 | **Help & manual** | Menu item "Help" with table of contents and search, F1 opens the help in a separate window at the section for the current page; "Manual as PDF" creates the complete manual with cover page and table of contents in the selected language. Own help: `Localization/help-xx.md`. |

@@ -1,4 +1,4 @@
-namespace FUStudioInventar.Models;
+namespace StudioInventory.Models;
 
 /// <summary>Ein Verleih: an wen, seit wann, Rückgabe bis, zurückgegeben am (leer = noch verliehen).</summary>
 public class Loan

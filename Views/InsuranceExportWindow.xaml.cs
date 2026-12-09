@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 public partial class InsuranceExportWindow : Window
 {

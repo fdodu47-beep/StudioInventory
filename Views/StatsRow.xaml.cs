@@ -1,8 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
-using FUStudioInventar.Models;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 public partial class StatsRow : UserControl
 {

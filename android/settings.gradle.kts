@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "FUStudioInventar"
+rootProject.name = "StudioInventory"
 include(":app")

@@ -16,7 +16,6 @@ build.log
 *.db-wal
 *.db-shm
 *.lock
-FUStudioInventar-Daten/
 Sicherungen/
 
 # Pakete älterer Versionen
@@ -27,3 +26,7 @@ android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
+
+# Privater Schlüssel des Code-Signatur-Zertifikats – niemals einchecken
+*.pfx
+*.pfx.txt

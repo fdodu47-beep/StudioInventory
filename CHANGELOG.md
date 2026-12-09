@@ -1,19 +1,36 @@
-# Änderungsprotokoll – FU Studio Inventar
+# Änderungsprotokoll – StudioInventory
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.40.0 – 09.12.2026
+- **Neuer Name StudioInventory, neue Marke DoeKlong:** Programm, EXE, Setup, Titelleiste, Handbuch, WebView und
+  Android-App heißen jetzt StudioInventory; Herausgeber ist DoeKlong, mit neuem Logo (App-Symbol, Seitenleiste,
+  Einstellungen → Über, Installer, WebView, Android-App). Vorlagen in `Assets/Brand`.
+- **Alles wird automatisch übernommen:** Einstellungen in AppData, der gewählte Datenordner (auch wenn der
+  Projektordner in Synology Drive in `StudioInventory` umbenannt wird), verschlüsselte Zugangsdaten (API-Key, Tokens),
+  das zweite Sicherungsziel und die Handy-Kopie (`StudioInventory-Handy.zip`, die alte Datei wird entfernt).
+- **Seitenleiste:** ohne eigenes Logo und ohne Kürzel steht dort das DoeKlong-Symbol; ein Kürzel ist jetzt optional.
+- **Installer:** installiert in den Programmordner „StudioInventory“ und entfernt den bisherigen Programmordner samt
+  Verknüpfungen (die Daten bleiben unberührt). Zertifikat und `DoeKlong-Zertifikat-installieren.cmd` werden mit
+  installiert, sobald das Zertifikat im Repository liegt.
+- **Signatur:** neues Zertifikat „DoeKlong“ – einmalig mit `installer/DoeKlong-Zertifikat-erstellen.ps1` erzeugen,
+  Secrets `DOEKLONG_SIGN_PFX` und `DOEKLONG_SIGN_PASSWORD` anlegen.
+- **Updates:** die Prüfung findet die Releases im Repository `StudioInventory` und, solange es noch nicht umbenannt
+  ist, unter dem bisherigen Namen. Wegen des neuen Zertifikats diese Version einmal von Hand installieren.
+- **Android-App:** neue Kennung `de.doeklong.studioinventory` – die bisherige App einmal deinstallieren.
+
 ## 1.39.1 – 06.12.2026
-- **FUlabs-Symbol in der Seitenleiste:** Ohne eigenes Logo und mit dem Kürzel „FU“ steht oben links jetzt das
-  FUlabs-Symbol statt der Buchstaben. Ein eigenes Logo oder ein anderes Kürzel (Einstellungen → Studio & Logo) hat
+- **DoeKlong-Symbol in der Seitenleiste:** Ohne eigenes Logo und ohne Kürzel steht oben links jetzt das
+  DoeKlong-Symbol statt der Buchstaben. Ein eigenes Logo oder ein anderes Kürzel (Einstellungen → Studio & Logo) hat
   weiterhin Vorrang.
-- **Digitale Signatur (Herausgeber „FUlabs“):** Der Build kann EXE und Setup mit einem eigenen Zertifikat signieren
-  (mit Zeitstempel). `FUlabs-Zertifikat-installieren.cmd` trägt das Zertifikat einmal je Rechner als vertrauenswürdig
+- **Digitale Signatur (Herausgeber „DoeKlong“):** Der Build kann EXE und Setup mit einem eigenen Zertifikat signieren
+  (mit Zeitstempel). `DoeKlong-Zertifikat-installieren.cmd` trägt das Zertifikat einmal je Rechner als vertrauenswürdig
   ein. Ist das Programm signiert, installiert das Update nur noch Dateien mit demselben Zertifikat.
 
 ## 1.39.0 – 06.12.2026
-- **Neues Programm-Logo FUlabs:** neues App-Symbol in Fenster, Taskleiste, Startmenü, Installer, WebView-App und
+- **Neues Programm-Logo DoeKlong:** neues App-Symbol in Fenster, Taskleiste, Startmenü, Installer, WebView-App und
   Android-App (als Vektorgrafik nachgebaut, gestochen scharf von 16 bis 512 Pixel). Unter **Einstellungen → Über**
-  steht der Schriftzug „FUlabs“; der Installer nennt FUlabs als Herausgeber.
+  steht der Schriftzug „DoeKlong“; der Installer nennt DoeKlong als Herausgeber.
 - Das Studio-Logo in der Seitenleiste (Kürzel oder eigenes Bild) bleibt unverändert.
 - Vorlagen in `Assets/Brand` (Symbol als SVG, dunkel und hell, sowie der Schriftzug).
 
@@ -23,7 +40,7 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
 
 ## 1.38.0 – 03.12.2026
 - **Handy-Kopie für die Android-App (optional):** Die Daten bleiben lokal. Unter **Einstellungen → Android-App
-  (Handy-Kopie)** schreibt die App beim Beenden oder mit „Jetzt aktualisieren“ die Datei `FUStudioInventar-Handy.zip` in
+  (Handy-Kopie)** schreibt die App beim Beenden oder mit „Jetzt aktualisieren“ die Datei `StudioInventory-Handy.zip` in
   einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne
   Lizenzschlüssel, Zugangsdaten und Dateien. Ein- und Ausschalten sowie der Ordner gelten pro Rechner.
 - **Wünsche aus der Android-App:** Dateien im Unterordner `vom-handy` werden beim Start und alle 5 Minuten in
@@ -146,14 +163,14 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
 - **Netzkabel je Gerät** unter „Rack & Strom“ aus dem Kabelbestand (oder „kein Netzkabel“ bei Steckernetzteilen).
 
 ## 1.32.0 – 02.12.2026
-- **Windows-Installer** (FUStudioInventar_Setup_vX.exe, wird bei jedem Release mitgebaut): fragt beim Start, ob für
+- **Windows-Installer** (StudioInventory_Setup_vX.exe, wird bei jedem Release mitgebaut): fragt beim Start, ob für
   **alle Benutzer** (Programme, Administratorrechte) oder **nur für den angemeldeten Benutzer** (ohne Administratorrechte)
   installiert wird; Eintrag im Startmenü, Desktop-Verknüpfung auf Wunsch, Programmstart am Ende; ein neueres Setup
   aktualisiert die Installation, die Deinstallation lässt die Daten unangetastet. Sprachen: Deutsch, Englisch, Französisch,
   Niederländisch.
-- **Daten im AppData-Ordner des Benutzers:** Der Standard-Datenordner ist jetzt `%APPDATA%\FUStudioInventar\Data`, die
-  Ablageordner, Localization und Skins liegen daneben in `%APPDATA%\FUStudioInventar` – so funktioniert das Programm auch
-  unter „Programme“. Bisherige Daten im alten Standardordner (`%LOCALAPPDATA%\FUStudioInventar`) werden beim ersten Start
+- **Daten im AppData-Ordner des Benutzers:** Der Standard-Datenordner ist jetzt `%APPDATA%\StudioInventory\Data`, die
+  Ablageordner, Localization und Skins liegen daneben in `%APPDATA%\StudioInventory` – so funktioniert das Programm auch
+  unter „Programme“. Bisherige Daten im alten Standardordner (`%LOCALAPPDATA%\StudioInventory`) werden beim ersten Start
   verschoben. Ein in den Einstellungen gewählter Datenordner (z. B. Synology Drive) bleibt unverändert.
 - Die einzelne EXE ohne Installation gibt es weiterhin.
 - **Update-Prüfung beim Start** gegen die Releases im GitHub-Repository: Hinweis mit den Änderungen der neuen Version und
@@ -269,7 +286,7 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
   - Datenbank beim Beenden (aktueller Stand und 30 datierte Stände), Bilder und Ablageordner etwa eine Minute nach dem
     Start im Hintergrund; „Jetzt sichern“ startet sofort.
   - Im Ziel wird nie etwas gelöscht; geänderte Dateien wandern vorher nach `_Ersetzt\Datum`. Der Ordner
-    `FUStudioInventar-Sicherung` hat den Aufbau des Projektordners und lässt sich im Notfall direkt als Datenordner öffnen.
+    `StudioInventory-Sicherung` hat den Aufbau des Projektordners und lässt sich im Notfall direkt als Datenordner öffnen.
   - Ist das Laufwerk nicht angeschlossen, wird übersprungen; nach 14 Tagen ohne Sicherung erscheint ein Hinweis in der Übersicht.
 
 ## 1.27.0 – 29.11.2026
@@ -384,7 +401,7 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
 - Englisch: gespeicherte Link-Titel wie „Herstellerseite (Novation)“, „Handbuch (Deutsch)“ werden übersetzt angezeigt.
 
 ## 1.21.0 – 26.11.2026
-- Ordnernamen vereinheitlicht: Der Datenordner heißt jetzt **Data** (bisher „FUStudioInventar-Daten“), die
+- Ordnernamen vereinheitlicht: Der Datenordner heißt jetzt **Data** (bisher „StudioInventory-Daten“), die
   Datenbank-Sicherungen liegen in **Data\Backups** (bisher „Sicherungen“), der Quellcode im Ordner **Source**.
   Die App findet einen umbenannten Datenordner selbst und passt die Einstellung des Rechners an (wichtig für den
   zweiten Rechner nach der Synchronisation); „Sicherungen“ wird beim Start nach „Backups“ übernommen.
@@ -427,7 +444,7 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
 **Dateiablage im Projektordner**
 - Rechnungen, Handbücher und Software liegen nur noch in den Ordnern **Rechnungen**, **Manuals** und **Software**
   neben dem Datenordner (Unterordner erlaubt). Die Datenbank speichert nur den Verweis (relativ, z. B.
-  „..\Manuals\Protein_Manual.pdf“) – keine Kopien mehr in „FUStudioInventar-Daten\files“.
+  „..\Manuals\Protein_Manual.pdf“) – keine Kopien mehr in „StudioInventory-Daten\files“.
 - Einmalige Umstellung beim ersten Start: Die bisherigen Kopien im Datenordner werden mit den inhaltsgleichen
   Originalen in Rechnungen/Manuals verknüpft bzw. dorthin verschoben; danach werden die Kopien gelöscht.
   Vorher wird eine Sicherung der Datenbank angelegt („…_vor-dateiablage“).
@@ -674,7 +691,7 @@ Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleis
 - Neu: Einstellungen → **„Datenordner ändern …“**. Kopiert Datenbank, Bilder und Dokumente in einen frei wählbaren
   Ordner (z. B. in Synology Drive) oder übernimmt ein dort bereits vorhandenes Inventar. Der bisherige Ordner bleibt
   als Sicherung erhalten. „Zurück zum lokalen Standardordner“ ist ebenfalls möglich.
-- Die Wahl des Datenordners wird pro Rechner gespeichert (`%LOCALAPPDATA%\FUStudioInventar\datenordner.txt`).
+- Die Wahl des Datenordners wird pro Rechner gespeichert (`%LOCALAPPDATA%\StudioInventory\datenordner.txt`).
 - Neu: **Sperrdatei** `inventar.lock` – beim Start Warnung, wenn das Inventar gerade auf einem anderen Rechner
   (oder doppelt auf diesem) geöffnet ist.
 - Neu: **Konflikterkennung** – Hinweis beim Start und in den Einstellungen, wenn Synology Konfliktkopien der

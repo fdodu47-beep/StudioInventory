@@ -3,11 +3,11 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 /// <summary>Anzeigentext für Kleinanzeigen &amp; Co. aus den Gerätedaten erzeugen, anpassen, kopieren und speichern.</summary>
 public partial class SaleTextWindow : Window

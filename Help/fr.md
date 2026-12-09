@@ -1,17 +1,17 @@
-# FU Studio Inventar – Manuel d'utilisation
+# StudioInventory – Manuel d'utilisation
 
-FU Studio Inventar gère ton home studio : appareils, logiciels, fichiers, câblage et valeurs. Ce manuel décrit toutes les parties du programme. Dans le programme, **F1** ouvre l'aide dans une fenêtre séparée, à la section correspondant à la page affichée.
+StudioInventory gère ton home studio : appareils, logiciels, fichiers, câblage et valeurs. Ce manuel décrit toutes les parties du programme. Dans le programme, **F1** ouvre l'aide dans une fenêtre séparée, à la section correspondant à la page affichée.
 
 ## Premiers pas {#start}
 
 Il y a deux possibilités :
 
-- **Installateur** (FUStudioInventar_Setup_vX.exe) : l'installation demande si le programme doit être installé pour **tous les utilisateurs** (dans « Programmes », avec droits d'administrateur) ou **seulement pour toi** (sans droits d'administrateur) et crée une entrée dans le menu Démarrer et, si tu le souhaites, un raccourci sur le bureau. Une nouvelle version de l'installateur met à jour l'installation existante ; « Applications et fonctionnalités » la désinstalle – les données sont conservées.
-- **Fichier unique** (FUStudioInventar.exe) : sans installation, p. ex. à lancer directement depuis un dossier Synology Drive.
+- **Installateur** (StudioInventory_Setup_vX.exe) : l'installation demande si le programme doit être installé pour **tous les utilisateurs** (dans « Programmes », avec droits d'administrateur) ou **seulement pour toi** (sans droits d'administrateur) et crée une entrée dans le menu Démarrer et, si tu le souhaites, un raccourci sur le bureau. Une nouvelle version de l'installateur met à jour l'installation existante ; « Applications et fonctionnalités » la désinstalle – les données sont conservées.
+- **Fichier unique** (StudioInventory.exe) : sans installation, p. ex. à lancer directement depuis un dossier Synology Drive.
 
-**Mises à jour :** au démarrage, le programme demande en arrière-plan à GitHub s'il existe une nouvelle version. Si oui, il affiche les changements ; **Installer maintenant** télécharge le nouvel installateur pour une installation et met à jour en silence (dans le même mode, tous les utilisateurs ou seulement toi) ; pour le fichier unique, l'EXE est remplacé après la fermeture – ensuite le programme redémarre. Auparavant, le fichier téléchargé est comparé à la somme de contrôle SHA-256 de la version (SHA256SUMS.txt) ; si elle ne correspond pas, rien n'est installé. Si le programme est signé numériquement (éditeur « FUlabs »), la mise à jour doit être signée avec le même certificat. Pour que Windows affiche FUlabs comme éditeur vérifié, lancer une fois par ordinateur `FUlabs-Zertifikat-installieren.cmd` du dossier du programme avec clic droit « Exécuter en tant qu'administrateur ». « Plus tard » redemande au prochain démarrage, « Ignorer cette version » seulement pour la version suivante. Sous Paramètres → **Mises à jour**, tu désactives la vérification par ordinateur, cherches tout de suite des mises à jour et saisis – tant que le dépôt est privé – un jeton d'accès GitHub (fine-grained, lecture seule sur « Contents »).
+**Mises à jour :** au démarrage, le programme demande en arrière-plan à GitHub s'il existe une nouvelle version. Si oui, il affiche les changements ; **Installer maintenant** télécharge le nouvel installateur pour une installation et met à jour en silence (dans le même mode, tous les utilisateurs ou seulement toi) ; pour le fichier unique, l'EXE est remplacé après la fermeture – ensuite le programme redémarre. Auparavant, le fichier téléchargé est comparé à la somme de contrôle SHA-256 de la version (SHA256SUMS.txt) ; si elle ne correspond pas, rien n'est installé. Si le programme est signé numériquement (éditeur « DoeKlong »), la mise à jour doit être signée avec le même certificat. Pour que Windows affiche DoeKlong comme éditeur vérifié, lancer une fois par ordinateur `DoeKlong-Zertifikat-installieren.cmd` du dossier du programme avec clic droit « Exécuter en tant qu'administrateur ». « Plus tard » redemande au prochain démarrage, « Ignorer cette version » seulement pour la version suivante. Sous Paramètres → **Mises à jour**, tu désactives la vérification par ordinateur, cherches tout de suite des mises à jour et saisis – tant que le dépôt est privé – un jeton d'accès GitHub (fine-grained, lecture seule sur « Contents »).
 
-Le programme enregistre les données de chaque utilisateur dans son dossier AppData : **%APPDATA%\FUStudioInventar** avec le dossier **Data** (base de données, images, sauvegardes) et, à côté, les dossiers de rangement (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). Dans les paramètres, tu peux choisir un autre dossier de données – s'il se trouve dans un dossier synchronisé comme Synology Drive, tu travailles avec les mêmes données sur plusieurs ordinateurs.
+Le programme enregistre les données de chaque utilisateur dans son dossier AppData : **%APPDATA%\StudioInventory** avec le dossier **Data** (base de données, images, sauvegardes) et, à côté, les dossiers de rangement (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). Dans les paramètres, tu peux choisir un autre dossier de données – s'il se trouve dans un dossier synchronisé comme Synology Drive, tu travailles avec les mêmes données sur plusieurs ordinateurs.
 
 - La navigation se trouve à gauche, le contenu de la page choisie à droite.
 - Presque toutes les listes peuvent être recherchées et filtrées ; un clic sur une entrée ouvre ses détails.
@@ -117,10 +117,10 @@ Tu as repéré quelque chose en déplacement ? Envoie-le à ton propre bot Teleg
 
 Tes données restent locales dans l'application Windows. Si tu le souhaites, elle dépose une **copie pour l'application Android** dans Google Drive.
 
-- **Configuration (Windows) :** installer « Google Drive pour Windows » et s'y connecter. Sous **Paramètres → Application Android (copie pour téléphone)**, activer « Créer la copie pour téléphone sur cet ordinateur » et choisir un dossier dans Google Drive, p. ex. « FUStudioInventar-Handy » dans « Mon Drive ». La copie est écrite à la fermeture ou avec « Mettre à jour maintenant ».
+- **Configuration (Windows) :** installer « Google Drive pour Windows » et s'y connecter. Sous **Paramètres → Application Android (copie pour téléphone)**, activer « Créer la copie pour téléphone sur cet ordinateur » et choisir un dossier dans Google Drive, p. ex. « StudioInventory-Handy » dans « Mon Drive ». La copie est écrite à la fermeture ou avec « Mettre à jour maintenant ».
 - **Contenu :** les mêmes sections et données que la WebView (Paramètres → WebView). Clés de licence, identifiants, factures et manuels ne vont jamais dans la copie.
-- **Installer l'application Android :** charger le fichier `FUStudioInventar_Android_v….apk` sur le téléphone et l'ouvrir ; Android demande une fois si les applications de cette source peuvent être installées.
-- **Premier démarrage :** « Handy-Kopie in Google Drive wählen » et toucher le fichier `FUStudioInventar-Handy.zip`. L'application mémorise le fichier, récupère le dernier état au démarrage et l'affiche aussi hors ligne. « Aktualisieren » en haut recharge l'état.
+- **Installer l'application Android :** charger le fichier `StudioInventory_Android_v….apk` sur le téléphone et l'ouvrir ; Android demande une fois si les applications de cette source peuvent être installées.
+- **Premier démarrage :** « Handy-Kopie in Google Drive wählen » et toucher le fichier `StudioInventory-Handy.zip`. L'application mémorise le fichier, récupère le dernier état au démarrage et l'affiche aussi hors ligne. « Aktualisieren » en haut recharge l'état.
 - **Nouvelle envie sur le téléphone :** « Neuer Wunsch … » – nom, prix cible, lien, note – « Weiter » et choisir comme emplacement le dossier **vom-handy** à côté de la copie. L'application Windows récupère l'envie au démarrage et toutes les 5 minutes dans **Envies depuis le téléphone** sur la liste d'envies ; tu l'y acceptes ou la rejettes.
 - La première version de l'application Android est uniquement en allemand.
 
@@ -211,7 +211,7 @@ En haut se trouvent des liens vers toutes les sections ; en faisant défiler, un
 - **Alerte de prix :** vérification automatique, sources et seuil pour les accessoires (voir « Alerte de prix » sous Liste d'envies).
 - **Envies par Telegram :** connecter ton propre bot (voir « Envies depuis le téléphone » sous Liste d'envies).
 - **WebView (vue mobile) :** créer une page web de l'inventaire pour le téléphone et choisir ce qu'elle affiche (voir « WebView »).
-- **À propos :** numéro de version et provenance des données en ligne ; FU Studio Inventar est un programme de **FUlabs** (logo en haut de la carte).
+- **À propos :** numéro de version et provenance des données en ligne ; StudioInventory est un programme de **DoeKlong** (logo en haut de la carte).
 
 ## WebView (vue mobile) {#webview}
 
@@ -239,7 +239,7 @@ La WebView est une **page web en lecture seule** de ton inventaire pour le tél�
 - Sous Paramètres → **Deuxième destination de sauvegarde**, tu choisis un dossier hors du dossier du projet, p. ex. sur un disque externe. La destination ne vaut que pour cet ordinateur.
 - La base de données y est sauvegardée à la fermeture (état actuel et 30 versions datées). Images et dossiers de rangement sont synchronisés en arrière-plan environ une minute après le démarrage ; « Sauvegarder maintenant » lance la synchronisation tout de suite.
 - **Rien n'est jamais supprimé** dans la destination. Si un fichier disparaît du dossier du projet – p. ex. à cause d'une erreur de synchronisation –, la copie est conservée. Un fichier modifié ne remplace l'ancien qu'après le déplacement de celui-ci vers **_Ersetzt\date**.
-- Le dossier **FUStudioInventar-Sicherung** a la même structure que le dossier du projet et peut être ouvert directement comme dossier de données en cas d'urgence (Paramètres → Changer le dossier de données → le dossier Data qu'il contient).
+- Le dossier **StudioInventory-Sicherung** a la même structure que le dossier du projet et peut être ouvert directement comme dossier de données en cas d'urgence (Paramètres → Changer le dossier de données → le dossier Data qu'il contient).
 - Si le disque n'est pas branché, la sauvegarde est ignorée ; après 14 jours sans sauvegarde, un bandeau apparaît dans la vue d'ensemble.
 
 ### Vérifier la qualité des données
@@ -275,7 +275,7 @@ La WebView est une **page web en lecture seule** de ton inventaire pour le tél�
 - **Changer automatiquement :** comme Windows (clair/sombre) ou selon l'heure ; choisir un thème clair et un thème sombre.
 - **Décor :** le motif en haut à droite – assorti au thème (potentiomètres, lampes, grille et soleil, faders) ou désactivé. **Police :** par défaut ou une autre police.
 - **Thèmes personnels :** « Créer un thème personnel … » ouvre l'éditeur avec aperçu en direct ; un clic droit sur un thème le prend comme modèle. Les thèmes personnels sont des fichiers texte dans le dossier **Skins** du dossier du projet (valables sur tous les ordinateurs, mode d'emploi dans LIESMICH.txt) et peuvent aussi y être modifiés.
-- **Studio et logo :** nom du studio, sous-titre, sigle et logo personnel pour la barre latérale, la couverture du manuel et les rapports PDF. Sans logo personnel et avec le sigle « FU », la barre latérale affiche le symbole FUlabs ; un autre sigle apparaît en texte. **Couleurs PDF :** par défaut (sarcelle) ou la couleur d'accent du thème.
+- **Studio et logo :** nom du studio, sous-titre, sigle et logo personnel pour la barre latérale, la couverture du manuel et les rapports PDF. Sans logo personnel et sans sigle, la barre latérale affiche le symbole DoeKlong ; un autre sigle apparaît en texte. **Couleurs PDF :** par défaut (sarcelle) ou la couleur d'accent du thème.
 
 ## Astuces et raccourcis {#tips}
 

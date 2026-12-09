@@ -9,3 +9,4 @@
 *.png binary
 *.cmd text eol=crlf
 *.cer binary
+*.ps1 text eol=crlf

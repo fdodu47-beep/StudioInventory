@@ -1,7 +1,7 @@
 using System.Globalization;
 using Microsoft.Data.Sqlite;
 
-namespace FUStudioInventar.Data;
+namespace StudioInventory.Data;
 
 /// <summary>Eingang für Wünsche vom Handy (ab 1.36.0, Telegram): noch nicht übernommene Nachrichten.</summary>
 public partial class Database

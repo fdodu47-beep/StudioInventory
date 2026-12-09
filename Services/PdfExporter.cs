@@ -2,10 +2,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Berichte als PDF: Vorschau mit direktem PDF-Export (siehe PdfWriter) oder Drucken.
@@ -674,7 +674,7 @@ public static class PdfExporter
         doc.Blocks.Add(toc);
         doc.Blocks.Add(new Paragraph { BreakPageBefore = true, Margin = new Thickness(0) });
         HelpContent.AddSections(doc, sections, st);
-        doc.Blocks.Add(new Paragraph(new Run($"FU Studio Inventar {v}")) { FontSize = 9, Foreground = Muted, Margin = new Thickness(0, 24, 0, 0) });
+        doc.Blocks.Add(new Paragraph(new Run($"StudioInventory {v}")) { FontSize = 9, Foreground = Muted, Margin = new Thickness(0, 24, 0, 0) });
         Print(doc, title);
     }
 
@@ -715,7 +715,7 @@ public static class PdfExporter
     /// <summary>Deckblatt des Handbuchs: Programmsymbol, Name, „Handbuch“, Untertitel, Version und Datum.</summary>
     private static void AddManualCover(FlowDocument doc, string title, string version)
     {
-        // „FU Studio Inventar – Handbuch“ → Name und Untertitel
+        // „StudioInventory – Handbuch“ → Name und Untertitel
         var parts = title.Split(new[] { " – ", " - " }, 2, StringSplitOptions.None);
         var name = parts[0].Trim();
         var sub = parts.Length > 1 ? parts[1].Trim() : Loc.T("Handbuch");
@@ -792,7 +792,7 @@ public static class PdfExporter
     private static Block Text(string text) => new Paragraph(new Run(text)) { Margin = new Thickness(0, 6, 0, 0), LineHeight = 17 };
 
     private static Block Footer()
-        => new Paragraph(new Run((SkinManager.HasOwnBrand ? SkinManager.BrandName + "  ·  " : "") + $"FU Studio Inventar  ·  erstellt am {Fmt.DateAndTime(DateTime.Now)}"))
+        => new Paragraph(new Run((SkinManager.HasOwnBrand ? SkinManager.BrandName + "  ·  " : "") + $"StudioInventory  ·  erstellt am {Fmt.DateAndTime(DateTime.Now)}"))
         { FontSize = 9, Foreground = Muted, Margin = new Thickness(0, 24, 0, 0) };
 
     private static Table KeyValueTable(List<(string Key, string Value)> rows)

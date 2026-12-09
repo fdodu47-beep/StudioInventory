@@ -1,17 +1,17 @@
-# FU Studio Inventar – Handleiding
+# StudioInventory – Handleiding
 
-FU Studio Inventar beheert je thuisstudio: apparaten, software, bestanden, bekabeling en waarden. Deze handleiding beschrijft alle onderdelen van het programma. In het programma opent **F1** de help in een apart venster bij het hoofdstuk van de pagina waarop je bent.
+StudioInventory beheert je thuisstudio: apparaten, software, bestanden, bekabeling en waarden. Deze handleiding beschrijft alle onderdelen van het programma. In het programma opent **F1** de help in een apart venster bij het hoofdstuk van de pagina waarop je bent.
 
 ## Aan de slag {#start}
 
 Er zijn twee manieren:
 
-- **Installatieprogramma** (FUStudioInventar_Setup_vX.exe): de setup vraagt of het programma voor **alle gebruikers** (onder ‘Program Files’, met beheerdersrechten) of **alleen voor jou** (zonder beheerdersrechten) wordt geïnstalleerd en maakt een item in het Startmenu en desgewenst een snelkoppeling op het bureaublad. Een nieuwere setup werkt de bestaande installatie bij; via ‘Apps en onderdelen’ verwijder je haar – de gegevens blijven behouden.
-- **Eén bestand** (FUStudioInventar.exe): zonder installatie, bijv. direct starten vanuit een Synology Drive-map.
+- **Installatieprogramma** (StudioInventory_Setup_vX.exe): de setup vraagt of het programma voor **alle gebruikers** (onder ‘Program Files’, met beheerdersrechten) of **alleen voor jou** (zonder beheerdersrechten) wordt geïnstalleerd en maakt een item in het Startmenu en desgewenst een snelkoppeling op het bureaublad. Een nieuwere setup werkt de bestaande installatie bij; via ‘Apps en onderdelen’ verwijder je haar – de gegevens blijven behouden.
+- **Eén bestand** (StudioInventory.exe): zonder installatie, bijv. direct starten vanuit een Synology Drive-map.
 
-**Updates:** bij het starten vraagt het programma op de achtergrond bij GitHub naar een nieuwe versie. Is die er, dan toont het de wijzigingen; **Nu installeren** downloadt bij een installatie de nieuwe setup en werkt stil bij (in dezelfde modus, alle gebruikers of alleen jij); bij het losse programmabestand wordt de EXE na het afsluiten vervangen – daarna start het programma opnieuw. Vooraf wordt het gedownloade bestand vergeleken met de SHA-256-controlesom uit de release (SHA256SUMS.txt); klopt die niet, dan wordt niets geïnstalleerd. Is het programma digitaal ondertekend (uitgever ‘FUlabs’), dan moet ook de update met hetzelfde certificaat ondertekend zijn. Zodat Windows FUlabs als geverifieerde uitgever toont, start je `FUlabs-Zertifikat-installieren.cmd` uit de programmamap eenmaal per computer via rechtsklik ‘Als administrator uitvoeren’. ‘Later’ vraagt het bij de volgende start opnieuw, ‘Deze versie overslaan’ pas bij de versie daarna. Onder Instellingen → **Updates** zet je de controle per computer uit, zoek je direct naar updates en voer je – zolang de repository privé is – een GitHub-toegangstoken in (fine-grained, alleen leestoegang tot ‘Contents’).
+**Updates:** bij het starten vraagt het programma op de achtergrond bij GitHub naar een nieuwe versie. Is die er, dan toont het de wijzigingen; **Nu installeren** downloadt bij een installatie de nieuwe setup en werkt stil bij (in dezelfde modus, alle gebruikers of alleen jij); bij het losse programmabestand wordt de EXE na het afsluiten vervangen – daarna start het programma opnieuw. Vooraf wordt het gedownloade bestand vergeleken met de SHA-256-controlesom uit de release (SHA256SUMS.txt); klopt die niet, dan wordt niets geïnstalleerd. Is het programma digitaal ondertekend (uitgever ‘DoeKlong’), dan moet ook de update met hetzelfde certificaat ondertekend zijn. Zodat Windows DoeKlong als geverifieerde uitgever toont, start je `DoeKlong-Zertifikat-installieren.cmd` uit de programmamap eenmaal per computer via rechtsklik ‘Als administrator uitvoeren’. ‘Later’ vraagt het bij de volgende start opnieuw, ‘Deze versie overslaan’ pas bij de versie daarna. Onder Instellingen → **Updates** zet je de controle per computer uit, zoek je direct naar updates en voer je – zolang de repository privé is – een GitHub-toegangstoken in (fine-grained, alleen leestoegang tot ‘Contents’).
 
-Het programma slaat de gegevens per gebruiker op in diens AppData-map: **%APPDATA%\FUStudioInventar** met de map **Data** (database, afbeeldingen, back-ups) en daarnaast de opslagmappen (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In de instellingen kun je in plaats daarvan een andere gegevensmap kiezen – staat die in een gesynchroniseerde map zoals Synology Drive, dan werk je op meerdere computers met dezelfde gegevens.
+Het programma slaat de gegevens per gebruiker op in diens AppData-map: **%APPDATA%\StudioInventory** met de map **Data** (database, afbeeldingen, back-ups) en daarnaast de opslagmappen (Manuals, Rechnungen, Software, Firmware, Treiber, Presets, Samples, Localization, Skins). In de instellingen kun je in plaats daarvan een andere gegevensmap kiezen – staat die in een gesynchroniseerde map zoals Synology Drive, dan werk je op meerdere computers met dezelfde gegevens.
 
 - Links staat de navigatie, rechts de inhoud van de gekozen pagina.
 - Bijna elke lijst kun je doorzoeken en filteren; een klik op een item opent de details.
@@ -117,10 +117,10 @@ Onderweg iets gezien? Stuur het naar je eigen Telegram-bot – de app haalt het 
 
 Je gegevens blijven lokaal in de Windows-app. Desgewenst zet die een **kopie voor de Android-app** in Google Drive.
 
-- **Instellen (Windows):** ‘Google Drive voor Windows’ installeren en aanmelden. Onder **Instellingen → Android-app (telefoonkopie)** ‘Telefoonkopie op deze computer maken’ inschakelen en een map in Google Drive kiezen, bijv. ‘FUStudioInventar-Handy’ in ‘Mijn Drive’. De kopie wordt bij het afsluiten geschreven of met ‘Nu bijwerken’.
+- **Instellen (Windows):** ‘Google Drive voor Windows’ installeren en aanmelden. Onder **Instellingen → Android-app (telefoonkopie)** ‘Telefoonkopie op deze computer maken’ inschakelen en een map in Google Drive kiezen, bijv. ‘StudioInventory-Handy’ in ‘Mijn Drive’. De kopie wordt bij het afsluiten geschreven of met ‘Nu bijwerken’.
 - **Inhoud:** dezelfde onderdelen en gegevens als de WebView (Instellingen → WebView). Licentiesleutels, inloggegevens, facturen en handleidingen komen nooit in de kopie.
-- **Android-app installeren:** het bestand `FUStudioInventar_Android_v….apk` op de telefoon zetten en openen; Android vraagt eenmalig of apps uit deze bron geïnstalleerd mogen worden.
-- **Eerste start:** ‘Handy-Kopie in Google Drive wählen’ en het bestand `FUStudioInventar-Handy.zip` aantikken. De app onthoudt het bestand, haalt bij het starten de nieuwste stand op en toont die ook offline. ‘Aktualisieren’ bovenaan laadt opnieuw.
+- **Android-app installeren:** het bestand `StudioInventory_Android_v….apk` op de telefoon zetten en openen; Android vraagt eenmalig of apps uit deze bron geïnstalleerd mogen worden.
+- **Eerste start:** ‘Handy-Kopie in Google Drive wählen’ en het bestand `StudioInventory-Handy.zip` aantikken. De app onthoudt het bestand, haalt bij het starten de nieuwste stand op en toont die ook offline. ‘Aktualisieren’ bovenaan laadt opnieuw.
 - **Nieuwe wens op de telefoon:** ‘Neuer Wunsch …’ – naam, doelprijs, link, notitie – ‘Weiter’ en als opslaglocatie de map **vom-handy** naast de telefoonkopie kiezen. De Windows-app haalt de wens bij het starten en elke 5 minuten op in **Wensen van de telefoon** op de verlanglijst; daar neem je hem over of verwerp je hem.
 - De eerste versie van de Android-app is alleen in het Duits.
 
@@ -211,7 +211,7 @@ Bovenaan staan links naar alle onderdelen; bij het scrollen blijft een balk met 
 - **Prijsalarm:** automatische controle, bronnen en grens voor accessoires (zie ‘Prijsalarm’ onder Verlanglijst).
 - **Wensen via Telegram:** je eigen bot verbinden (zie ‘Wensen van de telefoon’ onder Verlanglijst).
 - **WebView (telefoonweergave):** een webpagina van de inventaris voor je telefoon maken en kiezen wat erop staat (zie ‘WebView’).
-- **Over:** versienummer en herkomst van de online gegevens; FU Studio Inventar is een programma van **FUlabs** (logo bovenaan de kaart).
+- **Over:** versienummer en herkomst van de online gegevens; StudioInventory is een programma van **DoeKlong** (logo bovenaan de kaart).
 
 ## WebView (telefoonweergave) {#webview}
 
@@ -239,7 +239,7 @@ De WebView is een **alleen-lezen webpagina** van je inventaris voor de telefoon 
 - Onder Instellingen → **Tweede back-updoel** kies je een map buiten de projectmap, bijv. op een externe schijf. Het doel geldt alleen voor deze computer.
 - De database wordt daar bij het afsluiten geback-upt (huidige stand en 30 gedateerde versies). Afbeeldingen en opslagmappen worden ongeveer een minuut na de start op de achtergrond bijgewerkt; ‘Nu back-uppen’ start dit meteen.
 - In het doel wordt **nooit iets verwijderd**. Verdwijnt een bestand uit de projectmap – bijv. door een synchronisatiefout –, dan blijft de kopie bewaard. Een gewijzigd bestand vervangt het oude pas nadat dat naar **_Ersetzt\datum** is verplaatst.
-- De map **FUStudioInventar-Sicherung** heeft dezelfde opbouw als de projectmap en kan in noodgevallen direct als gegevensmap worden geopend (Instellingen → Gegevensmap wijzigen → de map Data daarin).
+- De map **StudioInventory-Sicherung** heeft dezelfde opbouw als de projectmap en kan in noodgevallen direct als gegevensmap worden geopend (Instellingen → Gegevensmap wijzigen → de map Data daarin).
 - Is de schijf niet aangesloten, dan wordt de back-up overgeslagen; na 14 dagen zonder back-up verschijnt een melding in het overzicht.
 
 ### Gegevenskwaliteit controleren
@@ -275,7 +275,7 @@ De WebView is een **alleen-lezen webpagina** van je inventaris voor de telefoon 
 - **Automatisch wisselen:** zoals Windows (licht/donker) of op tijd; kies daarvoor een lichte en een donkere skin.
 - **Decoratie:** het motief rechtsboven – passend bij de skin (knoppen, buizen, raster met zon, faders) of uit. **Lettertype:** standaard of een ander lettertype.
 - **Eigen skins:** ‘Eigen skin maken …’ opent de skin-editor met live voorbeeld; rechtsklikken op een skin gebruikt hem als sjabloon. Eigen skins staan als tekstbestand in de map **Skins** in de projectmap (geldt op alle computers, handleiding in LIESMICH.txt) en kunnen daar ook worden bewerkt.
-- **Studio en logo:** studionaam, ondertitel, afkorting en een eigen logo voor de zijbalk, het voorblad van de handleiding en pdf-rapporten. Zonder eigen logo en met de afkorting ‘FU’ toont de zijbalk het FUlabs-symbool; een andere afkorting verschijnt als tekst. **Pdf-kleuren:** standaard (teal) of de accentkleur van de skin.
+- **Studio en logo:** studionaam, ondertitel, afkorting en een eigen logo voor de zijbalk, het voorblad van de handleiding en pdf-rapporten. Zonder eigen logo en zonder afkorting toont de zijbalk het DoeKlong-symbool; een andere afkorting verschijnt als tekst. **Pdf-kleuren:** standaard (teal) of de accentkleur van de skin.
 
 ## Tips en sneltoetsen {#tips}
 

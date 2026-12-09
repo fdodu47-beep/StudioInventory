@@ -1,4 +1,4 @@
-# FU Studio Inventar – Sprachdatei Deutsch (Vorlage aller Texte / msgid-Liste)
+# StudioInventory – Sprachdatei Deutsch (Vorlage aller Texte / msgid-Liste)
 # Verfahren wie gettext: Der deutsche Text ist der Schlüssel. Jede weitere Sprache bekommt eine Datei <code>.txt
 # im selben Format: deutscher Text<TAB>Übersetzung. {0}, {1} … sind Platzhalter, \n ist ein Zeilenumbruch.
 # Diese Datei wird für Deutsch nicht übersetzt; sie dient als vollständige Liste für neue Sprachen.
@@ -997,10 +997,10 @@ Zeitüberschreitung beim Laden der Seite.	Zeitüberschreitung beim Laden der Sei
 # --- App start
 Es ist ein Fehler aufgetreten:\n\n{0}	Es ist ein Fehler aufgetreten:\n\n{0}
 Die Datenbank konnte nicht geöffnet werden:\n\n{0}	Die Datenbank konnte nicht geöffnet werden:\n\n{0}
-FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?
-FU Studio Inventar – bereits geöffnet	FU Studio Inventar – bereits geöffnet
-FU Studio Inventar – Datenordner	FU Studio Inventar – Datenordner
-FU Studio Inventar – Synchronisationskonflikt	FU Studio Inventar – Synchronisationskonflikt
+StudioInventory ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	StudioInventory ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?
+StudioInventory – bereits geöffnet	StudioInventory – bereits geöffnet
+StudioInventory – Datenordner	StudioInventory – Datenordner
+StudioInventory – Synchronisationskonflikt	StudioInventory – Synchronisationskonflikt
 Der Datenordner wurde nicht gefunden:	Der Datenordner wurde nicht gefunden:
 Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.
 Ja = erneut versuchen	Ja = erneut versuchen
@@ -1020,7 +1020,7 @@ oder umbenennen.\n\nDatenordner jetzt öffnen?	oder umbenennen.\n\nDatenordner j
 oder umbenennen.	oder umbenennen.
 Datenordner jetzt öffnen?	Datenordner jetzt öffnen?
 # --- PDF reports
-FU Studio Inventar  ·  erstellt am {0}	FU Studio Inventar  ·  erstellt am {0}
+StudioInventory  ·  erstellt am {0}	StudioInventory  ·  erstellt am {0}
 Gerätedatenblatt – {0}	Gerätedatenblatt – {0}
 Gesamtwert: {0}	Gesamtwert: {0}
 Alle Geräte	Alle Geräte
@@ -1122,7 +1122,7 @@ Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.	Im Ordner lie
 Im Zielordner liegt bereits eine inventar.db.	Im Zielordner liegt bereits eine inventar.db.
 Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner	Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner
 gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.
-FU Studio Inventar {0}.{1}.{2}	FU Studio Inventar {0}.{1}.{2}
+StudioInventory {0}.{1}.{2}	StudioInventory {0}.{1}.{2}
 Wünsche (0)	Wünsche (0)
 Wünsche ({0})	Wünsche ({0})
 „{0}“ als gekauft markieren und ins Inventar übernehmen?	„{0}“ als gekauft markieren und ins Inventar übernehmen?
@@ -1379,7 +1379,7 @@ Installer	Installer
 Inhalt	Inhalt
 Inventarverwaltung für das Homestudio	Inventarverwaltung für das Homestudio
 Geräte · Software · Dateien · Studio-Plan · Werte	Geräte · Software · Dateien · Studio-Plan · Werte
-Hilfe – FU Studio Inventar	Hilfe – FU Studio Inventar
+Hilfe – StudioInventory	Hilfe – StudioInventory
 # --- 1.28.0 Datenqualität, zweites Sicherungsziel
 Ohne Seriennummer	Ohne Seriennummer
 Ohne Kaufbeleg	Ohne Kaufbeleg
@@ -1476,7 +1476,7 @@ Nach Uhrzeit (hell {0}–{1} Uhr)	Nach Uhrzeit (hell {0}–{1} Uhr)
 Nach oben	Nach oben
 Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.	Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.
 Neues Gerät …	Neues Gerät …
-Ohne Logo zeigt die Seitenleiste das Kürzel.	Ohne Logo zeigt die Seitenleiste das Kürzel.
+Ohne Logo zeigt die Seitenleiste das Kürzel, ohne Kürzel das DoeKlong-Symbol.	Ohne Logo zeigt die Seitenleiste das Kürzel, ohne Kürzel das DoeKlong-Symbol.
 Ordner Skins öffnen	Ordner Skins öffnen
 PDF-Farben	PDF-Farben
 Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.	Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.
@@ -2011,7 +2011,7 @@ Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Verme
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)
 Gitarre	Gitarre
 # --- Wünsche per Telegram (1.36.0)
-Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.
+Verbunden mit StudioInventory. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Verbunden mit StudioInventory. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.
 Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.	Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.
 Im Eingang der Wishlist: {0}	Im Eingang der Wishlist: {0}
 Zielpreis {0}	Zielpreis {0}
@@ -2088,7 +2088,7 @@ Version {0}	Version {0}
 Deine Daten bleiben lokal. Auf Wunsch legt die App beim Beenden eine Kopie für die Android-App in einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne Lizenzschlüssel, Zugangsdaten und Dateien. Neue Wünsche aus der Android-App erscheinen unter „Wünsche vom Handy“.	Deine Daten bleiben lokal. Auf Wunsch legt die App beim Beenden eine Kopie für die Android-App in einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne Lizenzschlüssel, Zugangsdaten und Dateien. Neue Wünsche aus der Android-App erscheinen unter „Wünsche vom Handy“.
 Handy-Kopie auf diesem Rechner erstellen	Handy-Kopie auf diesem Rechner erstellen
 Ordner in Google Drive	Ordner in Google Drive
-Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive.	Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive.
+Noch kein Ordner gewählt – z. B. ein Ordner „StudioInventory-Handy“ in „Meine Ablage“ von Google Drive.	Noch kein Ordner gewählt – z. B. ein Ordner „StudioInventory-Handy“ in „Meine Ablage“ von Google Drive.
 Ordner wählen …	Ordner wählen …
 Die Bereiche und Angaben stellst du unter „WebView (Handy-Ansicht)“ ein. Google Drive für Windows muss laufen; der Modus „Streamen“ oder „Spiegeln“ ist egal, die Kopie ist klein.	Die Bereiche und Angaben stellst du unter „WebView (Handy-Ansicht)“ ein. Google Drive für Windows muss laufen; der Modus „Streamen“ oder „Spiegeln“ ist egal, die Kopie ist klein.
 Handy-Kopie aktualisiert ({0} Eintrag).	Handy-Kopie aktualisiert ({0} Eintrag).
@@ -2100,5 +2100,5 @@ Kein Ordner für die Handy-Kopie gewählt.	Kein Ordner für die Handy-Kopie gew�
 {0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} neuer Wunsch aus der Android-App – siehe Wishlist.
 {0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} neue Wünsche aus der Android-App – siehe Wishlist.
 Android-App	Android-App
-FUlabs	FUlabs
+DoeKlong	DoeKlong
 Das Update ist nicht mit dem Zertifikat dieses Programms signiert – die Datei wurde gelöscht und nicht installiert.	Das Update ist nicht mit dem Zertifikat dieses Programms signiert – die Datei wurde gelöscht und nicht installiert.

@@ -15,8 +15,8 @@ Stand: 03.12.2026 · umgesetzt ab 1.38.0
 Windows-App (lokal, Hauptdaten)
    │  schreibt beim Beenden / auf Knopfdruck
    ▼
-Google Drive/FUStudioInventar-Handy/
-   FUStudioInventar-Handy.zip   Kopie für das Handy (Ansicht wie WebView, Daten ohne Geheimes,
+Google Drive/StudioInventory-Handy/
+   StudioInventory-Handy.zip   Kopie für das Handy (Ansicht wie WebView, Daten ohne Geheimes,
                                 verkleinerte Bilder, stand.json mit Zeitpunkt, Version, Rechner)
    vom-handy/…                  Änderungen vom Handy, je Änderung eine kleine Datei
    ▲
@@ -37,7 +37,7 @@ Android-App
 | Einstellung | Bedeutung |
 |---|---|
 | Handy-Kopie an/aus | Standard: aus. Ohne Kopie ändert sich nichts gegenüber heute. |
-| Ordner | Ordner von „Google Drive für Windows“, z. B. `G:\Meine Ablage\FUStudioInventar-Handy` (Modus „Dateien spiegeln“ oder „Streamen“ – die Kopie ist klein) |
+| Ordner | Ordner von „Google Drive für Windows“, z. B. `G:\Meine Ablage\StudioInventory-Handy` (Modus „Dateien spiegeln“ oder „Streamen“ – die Kopie ist klein) |
 | Inhalt | Bereiche wählbar wie bei der WebView: Geräte, Wishlist, Software (ohne Schlüssel), Kabel, Racks, Verleih, Notizen |
 | Bilder | 1.38.0: Hauptbild, verkleinert auf 640 px (wie WebView); geplant: alle Bilder |
 | Änderungen vom Handy | 1.38.0: neue Wünsche landen in „Wünsche vom Handy“ zum Übernehmen/Verwerfen; geplant: weitere Arten, wahlweise automatisch |
@@ -50,7 +50,7 @@ nicht kopiert (nur Titel); auf Wunsch später einzeln.
 
 ## Android-App (Schritt 2)
 
-- Einmalige Anmeldung bei Google; Zugriff nur auf den Ordner `FUStudioInventar-Handy`.
+- Einmalige Anmeldung bei Google; Zugriff nur auf den Ordner `StudioInventory-Handy`.
 - Dafür legt Frank ein kostenloses Google-Cloud-Projekt mit OAuth-Zugang an (Eigengebrauch, ohne Google-Prüfung);
   die Anleitung kommt mit Schritt 2.
 - Funktionen der ersten Version: Suche „Hab ich das schon?“, Gerätedetails mit Bildern, Wishlist (anlegen, ändern),
@@ -59,7 +59,7 @@ nicht kopiert (nur Titel); auf Wunsch später einzeln.
 
 ## Erste Android-Version (1.38.0)
 
-- Ohne eigenes Google-Cloud-Projekt: Die App wählt `FUStudioInventar-Handy.zip` über die Android-Dateiauswahl
+- Ohne eigenes Google-Cloud-Projekt: Die App wählt `StudioInventory-Handy.zip` über die Android-Dateiauswahl
   (Google Drive erscheint dort als Speicherort) und merkt sich die Datei; beim Start wird der neueste Stand geholt.
 - Neue Wünsche: „Neuer Wunsch …“ speichert `wunsch-JJJJMMTT-HHMMSS.json` über den Android-Speichern-Dialog; als Ort
   den Ordner `vom-handy` wählen (Android merkt sich meist den letzten Ordner).

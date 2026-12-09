@@ -1,6 +1,6 @@
-# Funktionen – FU Studio Inventar
+# Funktionen – StudioInventory
 
-Stand: 06.12.2026 · Version 1.39.1 · English version: `FEATURES.en.md`
+Stand: 09.12.2026 · Version 1.40.0 · English version: `FEATURES.en.md`
 
 Native Windows-App (WPF, .NET 8) zur Verwaltung des Homestudios: Geräte, Software, Dateien, Verkabelung und Werte.
 Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in der `ROADMAP.md`.
@@ -64,16 +64,16 @@ Was sich wann geändert hat, steht im `CHANGELOG.md`; was noch geplant ist, in d
 
 | Funktion | Kurzbeschreibung |
 |---|---|
-| **Installation** | Windows-Installer für alle Benutzer oder nur den angemeldeten Benutzer (mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation) oder einzelne EXE ohne Installation; Daten je Benutzer in `%APPDATA%\FUStudioInventar`. |
-| **Updates** | Prüfung beim Start gegen die GitHub-Releases, Hinweis mit Änderungen und „Jetzt installieren“ (Setup still bzw. EXE-Austausch, Neustart, vorher SHA-256-Prüfung, bei signiertem Programm auch Prüfung des Zertifikats); digitale Signatur mit eigenem Zertifikat „FUlabs“; überspringen, pro Rechner abschaltbar, GitHub-Zugriffstoken für das private Repository. |
-| **Android-App & Handy-Kopie** | Optional pro Rechner: Kopie (ohne Lizenzschlüssel, Zugangsdaten und Dateien) als `FUStudioInventar-Handy.zip` in Google Drive; Android-App zeigt sie offline an und schickt neue Wünsche über den Ordner `vom-handy` zurück, die in „Wünsche vom Handy“ erscheinen; die Hauptdaten bleiben lokal. |
+| **Installation** | Windows-Installer für alle Benutzer oder nur den angemeldeten Benutzer (mit Startmenü, Desktop-Verknüpfung, Update und Deinstallation) oder einzelne EXE ohne Installation; Daten je Benutzer in `%APPDATA%\StudioInventory`. |
+| **Updates** | Prüfung beim Start gegen die GitHub-Releases, Hinweis mit Änderungen und „Jetzt installieren“ (Setup still bzw. EXE-Austausch, Neustart, vorher SHA-256-Prüfung, bei signiertem Programm auch Prüfung des Zertifikats); digitale Signatur mit eigenem Zertifikat „DoeKlong“; überspringen, pro Rechner abschaltbar, GitHub-Zugriffstoken für das private Repository. |
+| **Android-App & Handy-Kopie** | Optional pro Rechner: Kopie (ohne Lizenzschlüssel, Zugangsdaten und Dateien) als `StudioInventory-Handy.zip` in Google Drive; Android-App zeigt sie offline an und schickt neue Wünsche über den Ordner `vom-handy` zurück, die in „Wünsche vom Handy“ erscheinen; die Hauptdaten bleiben lokal. |
 | **WebView (Handy-Ansicht)** | Nur lesende Webseite des Inventars fürs Handy im Ordner `WebView` im Projektordner (Ausgabeordner änderbar) (für den eigenen Webserver, z. B. Synology Web Station): Suche „Hab ich das schon?“, Gerätedetails, Wishlist, Software, Kabel, Racks; Bereiche und Angaben in den Einstellungen wählbar; Aktualisierung beim Beenden; als App auf dem Startbildschirm, über https offline nutzbar; Lizenzschlüssel und Zugangsdaten werden nie exportiert. |
-| **Synchronisation** | Datenordner frei wählbar (Standard: `%APPDATA%\FUStudioInventar\Data`, z. B. auch in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
+| **Synchronisation** | Datenordner frei wählbar (Standard: `%APPDATA%\StudioInventory\Data`, z. B. auch in Synology Drive); ein umbenannter Datenordner wird automatisch gefunden; Sperrhinweis, wenn das Inventar auf einem anderen Rechner offen ist; Warnung bei Konfliktkopien. |
 | **Zweites Sicherungsziel** | Zusätzliche Kopie pro Rechner, z. B. auf einer externen Platte: Datenbank beim Beenden (30 Stände), Bilder und Ablageordner im Hintergrund; im Ziel wird nie gelöscht, geänderte Dateien wandern nach `_Ersetzt`; Hinweis nach 14 Tagen ohne Sicherung. |
 | **Datenqualität prüfen** | Bericht: Geräte ohne Seriennummer, Kaufbeleg, Kaufdaten oder Bild, fehlende Dateien, mögliche Doppelte; Filter, „Öffnen“, dauerhaft ausblenden, als PDF. |
 | **Automatische Sicherung** | Sicherung beim Beenden in `Data\Backups` (nur bei Änderungen), Anzahl einstellbar, Wiederherstellung über die Einstellungen. |
 | **Skins** | Studio Teal, Hell, Vintage Amp, Synthwave, Aluminium, Hoher Kontrast – live umschaltbar, pro Rechner; eigene Skins als Datei (Ordner Skins) mit Skin-Editor und Live-Vorschau; Akzentfarbe (Skin, Windows, eigene); automatisch hell/dunkel wie Windows oder nach Uhrzeit; Dekor (Regler, Röhren, Raster, Fader, aus) und Schrift wählbar. |
-| **Programm-Logo FUlabs** | App-Symbol (Seitenleiste, Fenster, Taskleiste, Installer, WebView, Android-App) und Schriftzug „FUlabs“ unter Einstellungen → Über; Vorlagen als SVG in `Assets/Brand`. |
+| **Name und Marke** | Das Programm heißt StudioInventory, Herausgeber ist DoeKlong. App-Symbol (Seitenleiste, Fenster, Taskleiste, Installer, WebView, Android-App) und Schriftzug „DoeKlong“ unter Einstellungen → Über; Vorlagen als SVG in `Assets/Brand`. |
 | **Studio & Logo** | Studioname, Untertitel, Kürzel und eigenes Logo in Seitenleiste, Handbuch-Deckblatt und PDF-Berichten; PDF-Farben Standard oder Skin-Akzent. |
 | **Bedienung** | Gruppierte, einklappbare Seitenleiste; globale Suche (Strg+K) über Geräte, Software, Dateien, Notizen und Befehle; Kurzmeldungen; Darstellungsgröße Kompakt bis Sehr groß; Strg+N legt auf jeder Seite Neues an; Sprungleisten in Gerätedetails und Einstellungen; Esc/Strg+W schließt Dialoge, sichtbarer Tastaturfokus; Stift, Papierkorb und ⋯ überall gleich (Regeln in `DESIGN.md`). |
 | **Hilfe & Handbuch** | Menüpunkt „Hilfe“ mit Inhaltsverzeichnis und Suche, F1 öffnet die Hilfe in einem eigenen Fenster beim Abschnitt zur aktuellen Seite; „Handbuch als PDF“ erzeugt das komplette Handbuch mit Deckblatt und Inhaltsverzeichnis in der gewählten Sprache. Eigene Hilfe: `Localization/help-xx.md`. |

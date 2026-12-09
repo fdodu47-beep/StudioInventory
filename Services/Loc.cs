@@ -11,7 +11,7 @@ using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace FUStudioInventar.Services;
+namespace StudioInventory.Services;
 
 /// <summary>
 /// Mehrsprachigkeit (i18n/l10n, ab 1.24.0). Verfahren wie gettext: Der deutsche Text ist der Schlüssel (msgid),
@@ -100,7 +100,7 @@ public static class Loc
     public static void Reload() => Apply(Saved, SavedRegion);
 
     private const string Readme =
-@"FU Studio Inventar – Sprachen und Hilfe
+@"StudioInventory – Sprachen und Hilfe
 =======================================
 
 Dieser Ordner liegt im Projektordner und gilt damit auf allen Rechnern. Hier liegen alle Sprach- und Hilfedateien
@@ -130,7 +130,7 @@ Name einer neuen Sprache in der ersten Zeile, z. B.:  # Sprache: Español
 Speichern als UTF-8. Danach in den Einstellungen „Übersetzungen neu laden“ – ein Neustart ist nicht nötig.
 ";
 
-    private static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FUStudioInventar");
+    private static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "StudioInventory");
     private static string SettingsFile => Path.Combine(Dir, "language.txt");
     private static string RegionFile => Path.Combine(Dir, "region.txt");
 

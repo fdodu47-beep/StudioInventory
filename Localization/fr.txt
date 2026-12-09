@@ -1,5 +1,5 @@
 # Sprache: Français
-# FU Studio Inventar – Français. Format: deutscher Text<TAB>Übersetzung. {0}, {1} … sind Platzhalter, \n = Zeilenumbruch.
+# StudioInventory – Français. Format: deutscher Text<TAB>Übersetzung. {0}, {1} … sind Platzhalter, \n = Zeilenumbruch.
 Übersicht	Vue d'ensemble
 Geräte	Appareils
 Wishlist	Liste d'envies
@@ -968,10 +968,10 @@ Thomann hat mit {0} {1} geantwortet.	Thomann a répondu {0} {1}.
 Zeitüberschreitung beim Laden der Seite.	Délai dépassé lors du chargement de la page.
 Es ist ein Fehler aufgetreten:\n\n{0}	Une erreur s'est produite :\n\n{0}
 Die Datenbank konnte nicht geöffnet werden:\n\n{0}	La base de données n'a pas pu être ouverte :\n\n{0}
-FU Studio Inventar ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	FU Studio Inventar est déjà ouvert sur cet ordinateur.\n\nOuvrir quand même une deuxième fenêtre ?
-FU Studio Inventar – bereits geöffnet	FU Studio Inventar – déjà ouvert
-FU Studio Inventar – Datenordner	FU Studio Inventar – dossier de données
-FU Studio Inventar – Synchronisationskonflikt	FU Studio Inventar – conflit de synchronisation
+StudioInventory ist auf diesem Rechner bereits geöffnet.\n\nTrotzdem ein zweites Fenster öffnen?	StudioInventory est déjà ouvert sur cet ordinateur.\n\nOuvrir quand même une deuxième fenêtre ?
+StudioInventory – bereits geöffnet	StudioInventory – déjà ouvert
+StudioInventory – Datenordner	StudioInventory – dossier de données
+StudioInventory – Synchronisationskonflikt	StudioInventory – conflit de synchronisation
 Der Datenordner wurde nicht gefunden:	Le dossier de données est introuvable :
 Vielleicht ist Synology Drive (bzw. das Netzlaufwerk) noch nicht verbunden.	Synology Drive (ou le lecteur réseau) n'est peut-être pas encore connecté.
 Ja = erneut versuchen	Oui = réessayer
@@ -990,7 +990,7 @@ Sie entstehen, wenn auf zwei Rechnern gleichzeitig gearbeitet wurde. Die App ver
 oder umbenennen.\n\nDatenordner jetzt öffnen?	ou renomme-la.\n\nOuvrir le dossier de données maintenant ?
 oder umbenennen.	ou renomme-la.
 Datenordner jetzt öffnen?	Ouvrir le dossier de données maintenant ?
-FU Studio Inventar  ·  erstellt am {0}	FU Studio Inventar  ·  créé le {0}
+StudioInventory  ·  erstellt am {0}	StudioInventory  ·  créé le {0}
 Gerätedatenblatt – {0}	Fiche technique – {0}
 Gesamtwert: {0}	Valeur totale : {0}
 Alle Geräte	Tous les appareils
@@ -1090,7 +1090,7 @@ Im Ordner liegt eine inventar.db, die nicht gelesen werden konnte.	Le dossier co
 Im Zielordner liegt bereits eine inventar.db.	Le dossier cible contient déjà un inventar.db.
 Dieser Ordner kann z. B. per Synology Drive synchronisiert werden. Die App bitte immer nur auf einem Rechner	Ce dossier peut être synchronisé p. ex. via Synology Drive. N'ouvre l'application que sur un ordinateur
 gleichzeitig geöffnet haben und vor dem Start auf dem anderen Rechner die Synchronisation abwarten.	à la fois et attends la synchronisation avant de la lancer sur l'autre ordinateur.
-FU Studio Inventar {0}.{1}.{2}	FU Studio Inventar {0}.{1}.{2}
+StudioInventory {0}.{1}.{2}	StudioInventory {0}.{1}.{2}
 Wünsche (0)	Envies (0)
 Wünsche ({0})	Envies ({0})
 „{0}“ als gekauft markieren und ins Inventar übernehmen?	Marquer « {0} » comme acheté et le transférer dans l'inventaire ?
@@ -1341,7 +1341,7 @@ Installer	Installeur
 Inhalt	Sommaire
 Inventarverwaltung für das Homestudio	Gestion d'inventaire pour le home studio
 Geräte · Software · Dateien · Studio-Plan · Werte	Appareils · Logiciels · Fichiers · Plan du studio · Valeurs
-Hilfe – FU Studio Inventar	Aide – FU Studio Inventar
+Hilfe – StudioInventory	Aide – StudioInventory
 # --- 1.28.0 Datenqualität, zweites Sicherungsziel
 Ohne Seriennummer	Sans numéro de série
 Ohne Kaufbeleg	Sans justificatif d'achat
@@ -1438,7 +1438,7 @@ Nach Uhrzeit (hell {0}–{1} Uhr)	Selon l'heure (clair de {0} à {1} h)
 Nach oben	Haut de page
 Name und Logo deines Studios in der Seitenleiste, auf dem Handbuch-Deckblatt und in den PDF-Berichten. Gilt auf allen Rechnern.	Nom et logo de ton studio dans la barre latérale, sur la couverture du manuel et dans les rapports PDF. Valable sur tous les ordinateurs.
 Neues Gerät …	Nouvel appareil …
-Ohne Logo zeigt die Seitenleiste das Kürzel.	Sans logo, la barre latérale affiche le sigle.
+Ohne Logo zeigt die Seitenleiste das Kürzel, ohne Kürzel das DoeKlong-Symbol.	Sans logo, la barre latérale affiche le sigle, sans sigle le symbole DoeKlong.
 Ordner Skins öffnen	Ouvrir le dossier Skins
 PDF-Farben	Couleurs PDF
 Rechtsklick auf einen Skin: als Vorlage verwenden oder bearbeiten.	Clic droit sur un thème : l'utiliser comme modèle ou le modifier.
@@ -1973,7 +1973,7 @@ Vermerken, an wen das Gerät verliehen ist – mit Datum und Rückgabe bis	Noter
 Wunsch löschen (mit Bildern, Notizen und gefundenen Angeboten)	Supprimer l'envie (avec images, notes et offres trouvées)
 Gitarre	Guitare
 # --- Wünsche per Telegram (1.36.0)
-Verbunden mit FU Studio Inventar. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Connecté à FU Studio Inventar. Envoie-moi un lien de boutique ou un nom d'appareil – p. ex. « Moog Labyrinth jusqu'à 650 € » – et il arrive dans la boîte d'entrée de la liste d'envies.
+Verbunden mit StudioInventory. Schick mir einen Shop-Link oder einen Gerätenamen – z. B. „Moog Labyrinth bis 650 €“ – und er landet im Eingang der Wishlist.	Connecté à StudioInventory. Envoie-moi un lien de boutique ou un nom d'appareil – p. ex. « Moog Labyrinth jusqu'à 650 € » – et il arrive dans la boîte d'entrée de la liste d'envies.
 Schick einen Shop-Link (z. B. von Thomann) oder einen Gerätenamen, gern mit Zielpreis: „Moog Labyrinth bis 650 €“. Die App holt die Nachrichten beim Start und alle 15 Minuten ab.	Envoie un lien de boutique (p. ex. Thomann) ou un nom d'appareil, avec prix cible si tu veux : « Moog Labyrinth jusqu'à 650 € ». L'application récupère les messages au démarrage et toutes les 15 minutes.
 Im Eingang der Wishlist: {0}	Dans la boîte d'entrée de la liste d'envies : {0}
 Zielpreis {0}	prix cible {0}
@@ -2050,7 +2050,7 @@ Version {0}	Version {0}
 Deine Daten bleiben lokal. Auf Wunsch legt die App beim Beenden eine Kopie für die Android-App in einen Ordner von „Google Drive für Windows“ – mit denselben Bereichen und Angaben wie die WebView, ohne Lizenzschlüssel, Zugangsdaten und Dateien. Neue Wünsche aus der Android-App erscheinen unter „Wünsche vom Handy“.	Tes données restent locales. Si tu le souhaites, l'application dépose à la fermeture une copie pour l'application Android dans un dossier de « Google Drive pour Windows » – avec les mêmes sections et données que la WebView, sans clés de licence, identifiants ni fichiers. Les nouvelles envies de l'application Android apparaissent sous « Envies depuis le téléphone ».
 Handy-Kopie auf diesem Rechner erstellen	Créer la copie pour téléphone sur cet ordinateur
 Ordner in Google Drive	Dossier dans Google Drive
-Noch kein Ordner gewählt – z. B. ein Ordner „FUStudioInventar-Handy“ in „Meine Ablage“ von Google Drive.	Aucun dossier choisi – p. ex. un dossier « FUStudioInventar-Handy » dans « Mon Drive » de Google Drive.
+Noch kein Ordner gewählt – z. B. ein Ordner „StudioInventory-Handy“ in „Meine Ablage“ von Google Drive.	Aucun dossier choisi – p. ex. un dossier « StudioInventory-Handy » dans « Mon Drive » de Google Drive.
 Ordner wählen …	Choisir le dossier …
 Die Bereiche und Angaben stellst du unter „WebView (Handy-Ansicht)“ ein. Google Drive für Windows muss laufen; der Modus „Streamen“ oder „Spiegeln“ ist egal, die Kopie ist klein.	Les sections et données se règlent sous « WebView (vue téléphone) ». Google Drive pour Windows doit être lancé ; le mode « Streaming » ou « Mise en miroir » n'a pas d'importance, la copie est petite.
 Handy-Kopie aktualisiert ({0} Eintrag).	Copie pour téléphone mise à jour ({0} entrée).
@@ -2062,5 +2062,5 @@ Kein Ordner für die Handy-Kopie gewählt.	Aucun dossier choisi pour la copie po
 {0} neuer Wunsch aus der Android-App – siehe Wishlist.	{0} nouvelle envie de l'application Android – voir la liste d'envies.
 {0} neue Wünsche aus der Android-App – siehe Wishlist.	{0} nouvelles envies de l'application Android – voir la liste d'envies.
 Android-App	Application Android
-FUlabs	FUlabs
+DoeKlong	DoeKlong
 Das Update ist nicht mit dem Zertifikat dieses Programms signiert – die Datei wurde gelöscht und nicht installiert.	La mise à jour n'est pas signée avec le certificat de ce programme – le fichier a été supprimé et n'a pas été installé.

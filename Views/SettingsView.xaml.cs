@@ -3,11 +3,11 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using FUStudioInventar.Helpers;
-using FUStudioInventar.Models;
-using FUStudioInventar.Services;
+using StudioInventory.Helpers;
+using StudioInventory.Models;
+using StudioInventory.Services;
 
-namespace FUStudioInventar.Views;
+namespace StudioInventory.Views;
 
 public partial class SettingsView : UserControl
 {
@@ -56,7 +56,7 @@ public partial class SettingsView : UserControl
         var cur = MaintenanceService.StringsDefaultMonths;
         StringsIntervalBox.SelectedItem = intervals.FirstOrDefault(o => o.Months == cur) ?? intervals.First(o => o.Months == 6);
         var v = Assembly.GetExecutingAssembly().GetName().Version;
-        AboutText.Text = $"FU Studio Inventar {v?.Major}.{v?.Minor}.{v?.Build}\n" +
+        AboutText.Text = $"StudioInventory {v?.Major}.{v?.Minor}.{v?.Build}\n" +
                          "Native Windows-App (WPF, .NET 8) mit lokaler SQLite-Datenbank.\n" +
                          "Online-Quellen: Reverb (Angebote/Fotos), ModularGrid (Eurorack), Produktseiten der Hersteller, Wikipedia/Wikimedia Commons als Rückfall, optional Claude API mit Websuche.";
 
@@ -399,8 +399,7 @@ public partial class SettingsView : UserControl
         name.Tag = "Fred Urb";
         var sub = Box(App.Db.GetMeta("brand_sub") ?? "", 260);
         sub.Tag = "Studio Inventar";
-        var shortBox = Box(App.Db.GetMeta("brand_short") ?? "", 70);
-        shortBox.Tag = "FU";
+        var shortBox = Box(SkinManager.BrandShort, 70);
         shortBox.MaxLength = 3;
         var r1 = new WrapPanel();
         r1.Children.Add(Label("Studioname"));
@@ -439,7 +438,7 @@ public partial class SettingsView : UserControl
             r2.Children.Add(rm);
             r2.Children.Add(new TextBlock { Text = System.IO.Path.GetFileName(SkinManager.BrandLogo), Style = (Style)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center });
         }
-        else r2.Children.Add(new TextBlock { Text = Loc.T("Ohne Logo zeigt die Seitenleiste das Kürzel."), Style = (Style)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center });
+        else r2.Children.Add(new TextBlock { Text = Loc.T("Ohne Logo zeigt die Seitenleiste das Kürzel, ohne Kürzel das DoeKlong-Symbol."), Style = (Style)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center });
         BrandPanel.Children.Add(r2);
 
         var r3 = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
@@ -519,7 +518,7 @@ public partial class SettingsView : UserControl
 
         if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any() &&
             Dlg.Show("Der gewählte Ordner ist nicht leer. Empfohlen ist ein eigener, leerer Ordner, z. B.\n" +
-                            Path.Combine(target, "FUStudioInventar-Daten") + "\n\nTrotzdem diesen Ordner verwenden?",
+                            Path.Combine(target, DataLocation.DataFolderName) + "\n\nTrotzdem diesen Ordner verwenden?",
                             title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
 
         if (Dlg.Show(
