@@ -41,12 +41,15 @@ public partial class App : Application
         EventManager.RegisterClassHandler(typeof(Window), UIElement.KeyDownEvent, new System.Windows.Input.KeyEventHandler(DialogKeys));
         Services.SkinManager.ApplySaved();
 
+        // ab 1.40.3: vorgemerkten Umzug des Datenordners ausführen, bevor die Datenbank geöffnet wird
+        try { DataMove.RunPending(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Umzug: " + ex.Message); }
+
         var dataDir = ResolveDataDir();
         if (dataDir == null || !CheckLock(dataDir)) { StartupUri = null; Shutdown(0); return; }
 
         try
         {
-            Db = new Database(dataDir);
+            Db = new Database(dataDir, _seedDemo);
         }
         catch (Exception ex)
         {
@@ -120,6 +123,8 @@ public partial class App : Application
             if (DataLocation.Configured != null) return;
             var dir = DataLocation.DefaultDir;
             if (System.IO.File.Exists(System.IO.Path.Combine(dir, Database.DbFileName))) return;
+            // ab 1.40.3: liegen dort schon Daten (Sicherungen, Bilder, Ablageordner), ist das Inventar nur noch nicht da – keine Demo-Daten
+            if (DataLocation.HasExistingData(dir)) return;
             Db = new Database(dir);   // neue Datenbank: legt die Beispieldaten an
         }
         catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Demo-Daten: " + ex.Message); }
@@ -152,6 +157,62 @@ public partial class App : Application
                 "StudioInventory – Datenordner", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning);
             if (r == MessageBoxResult.Cancel || r == MessageBoxResult.None) return null;
             if (r == MessageBoxResult.Yes && PickDataDir() is string picked)
+            {
+                DataLocation.Set(picked);
+                dir = picked;
+            }
+        }
+        return EnsureInventory(dir);
+    }
+
+    /// <summary>Neue Datenbank mit Demo-Daten anlegen? Nur im Standardordner, wenn dort gar keine Daten liegen.</summary>
+    private static bool _seedDemo = true;
+
+    /// <summary>
+    /// Ab 1.40.3: Liegt im Datenordner keine inventar.db, wird nicht mehr stillschweigend ein neues Inventar (mit Demo-Daten)
+    /// angelegt. Ist der Projektordner eingetragen, wird dessen Datenordner genommen. Deuten Sicherungen, Bilder oder
+    /// Ablageordner auf vorhandene Daten hin (z. B. Umzug noch nicht fertig), wird nachgefragt.
+    /// </summary>
+    private static string EnsureInventory(string dir)
+    {
+        while (dir != null && !File.Exists(Path.Combine(dir, Database.DbFileName)))
+        {
+            // Projektordner statt Datenordner eingetragen?
+            var sub = new[] { DataLocation.DataFolderName, LegacyNames.OldDataFolder }
+                .Select(n => Path.Combine(dir, n))
+                .FirstOrDefault(c => File.Exists(Path.Combine(c, Database.DbFileName)));
+            if (sub != null)
+            {
+                DataLocation.Set(sub);
+                return sub;
+            }
+            bool configuredNotEmpty = DataLocation.Configured != null && Directory.Exists(dir) &&
+                                      Directory.EnumerateFileSystemEntries(dir).Any(e => !Path.GetFileName(e).Equals(InstanceLock.FileName, StringComparison.OrdinalIgnoreCase));
+            if (!DataLocation.HasExistingData(dir) && !configuredNotEmpty)
+            {
+                // wirklich neu: Demo-Daten nur im Standardordner
+                _seedDemo = DataLocation.IsDefault(dir);
+                return dir;
+            }
+            var r = Dlg.Show(
+                Loc.F("Im Datenordner liegt keine Inventar-Datenbank (inventar.db):
+{0}
+
+" +
+                      "Dort liegen aber schon Daten (z. B. Sicherungen, Bilder oder Ablageordner). Wurde der Datenordner verschoben " +
+                      "oder ist der Umzug bzw. die Synchronisation noch nicht fertig, dann Abbrechen wählen, die Datenbank " +
+                      "dorthin kopieren und die App neu starten.
+
+" +
+                      "Ja = Ordner mit der Datenbank auswählen …
+" +
+                      "Nein = hier ein neues, leeres Inventar anlegen
+" +
+                      "Abbrechen = App beenden", dir),
+                "StudioInventory – Datenordner", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel);
+            if (r == MessageBoxResult.No) { _seedDemo = false; return dir; }
+            if (r != MessageBoxResult.Yes) return null;
+            if (PickDataDir() is string picked)
             {
                 DataLocation.Set(picked);
                 dir = picked;

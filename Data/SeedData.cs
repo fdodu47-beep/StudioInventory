@@ -5,6 +5,9 @@ namespace StudioInventory.Data;
 /// <summary>Beispieldaten beim allerersten Start (können einfach gelöscht werden).</summary>
 public static class SeedData
 {
+    /// <summary>Namen der Demo-Geräte – daran wird ein Inventar erkannt, das nur aus den Demo-Daten besteht.</summary>
+    public static readonly string[] DemoNames = { "Waldorf Protein", "Behringer CRAVE", "Behringer EDGE", "Novation Circuit Tracks", "Korg Volca Bass", "Behringer UMC204HD", "Make Noise Maths", "Mutable Instruments Rings", "Mutable Instruments Veils", "Doepfer A-110-1 VCO", "Korg Opsix SE", "Elektron Syntakt", "Mutable Instruments Plaits" };
+
     public static void SeedIfEmpty(Database db)
     {
         if (db.GetMeta("seeded") == "1") return;

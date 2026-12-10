@@ -99,6 +99,40 @@ public static class DataLocation
         return null;
     }
 
+    /// <summary>
+    /// Ab 1.40.3: Gibt es zu diesem Datenordner schon Daten, obwohl keine inventar.db darin liegt? Hinweise sind
+    /// Sicherungen der Datenbank, Bilder im Datenordner oder Dateien in den Ablageordnern daneben (Rechnungen, Manuals …).
+    /// Dann wurde der Datenordner vermutlich verschoben oder der Umzug ist noch nicht fertig – keine neue Datenbank anlegen.
+    /// </summary>
+    public static bool HasExistingData(string dataDir)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(dataDir)) return false;
+            var full = Path.GetFullPath(dataDir).TrimEnd('\\', '/');
+            if (Directory.Exists(full))
+            {
+                var backups = Path.Combine(full, "Backups");
+                if (Directory.Exists(backups) && Directory.EnumerateFiles(backups, "inventar*.db").Any()) return true;
+                foreach (var sub in new[] { "images", "files" })
+                {
+                    var d = Path.Combine(full, sub);
+                    if (Directory.Exists(d) && Directory.EnumerateFiles(d, "*", SearchOption.AllDirectories).Any()) return true;
+                }
+            }
+            var project = Path.GetDirectoryName(full);
+            if (string.IsNullOrEmpty(project) || !Directory.Exists(project) ||
+                string.Equals(Path.GetPathRoot(project)?.TrimEnd('\\'), project.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) return false;
+            foreach (var kind in FileLibrary.AllKinds)
+            {
+                var d = Path.Combine(project, kind);
+                if (Directory.Exists(d) && Directory.EnumerateFiles(d, "*", SearchOption.AllDirectories).Any()) return true;
+            }
+        }
+        catch { }
+        return false;
+    }
+
     public static bool IsDefault(string dir) =>
         string.Equals(Path.GetFullPath(dir).TrimEnd('\\'), Path.GetFullPath(DefaultDir).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
 

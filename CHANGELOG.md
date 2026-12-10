@@ -2,6 +2,22 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (wird in EXE, Titelleiste und Build-Ordner übernommen).
 
+## 1.40.3 – 10.12.2026
+- **Keine leere Demo-Datenbank mehr nach einem Umzug:** Fehlte im Datenordner die `inventar.db`, legte die App bisher
+  stillschweigend ein neues Inventar mit den Demo-Daten an – z. B. wenn sie gestartet wurde, bevor die Datenbank beim
+  Umzug angekommen war. Jetzt gilt: Ist statt des Datenordners der Projektordner eingetragen, nimmt die App dessen
+  Ordner `Data`. Deuten Sicherungen, Bilder oder Ablageordner (Rechnungen, Manuals …) auf vorhandene Daten hin, fragt
+  sie nach: **Ja** = Ordner mit der Datenbank auswählen, **Nein** = neues, leeres Inventar (ohne Demo-Daten),
+  **Abbrechen** = beenden, um den Umzug abzuschließen. Demo-Daten entstehen nur noch im Standardordner, wenn dort gar
+  keine Daten liegen – das gilt auch für das Setup.
+- **Datenordner verschieben:** Neuer Knopf in den Einstellungen unter „Daten“. Er verschiebt den Datenordner samt Inhalt
+  (Datenbank, Bilder, Dokumente, Backups) und die Ordner daneben (Rechnungen, Manuals, Software, Presets, Samples,
+  Firmware, Treiber, Localization, Skins) in einen frei wählbaren Ordner. Vorher entsteht eine Sicherung; der Umzug
+  läuft beim Neustart, bevor das Inventar geöffnet wird. Die Datenbank wird zuerst kopiert und geprüft, erst dann wird
+  der alte Ort geräumt. Dateien, die am Ziel schon liegen, werden nie überschrieben.
+- **Datenordner ändern:** Liegen im gewählten Ordner nur die Demo-Daten, sagt die App das ausdrücklich und schlägt
+  „überschreiben“ vor.
+
 ## 1.40.2 – 09.12.2026
 - **Deinstallation fragt nach den Anwendungsdaten:** Nach dem Entfernen des Programms fragt die Deinstallation, ob auch
   die Anwendungsdaten dieses Benutzers in AppData gelöscht werden sollen (`%LOCALAPPDATA%\StudioInventory` mit

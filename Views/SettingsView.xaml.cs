@@ -400,6 +400,51 @@ public partial class SettingsView : UserControl
 
     private void ResetDataDir_Click(object sender, RoutedEventArgs e) => SwitchTo(DataLocation.DefaultDir);
 
+    /// <summary>
+    /// Ab 1.40.3: Datenordner samt Inhalt (und den Ablageordnern daneben) an einen beliebigen Ort verschieben.
+    /// Der Umzug läuft beim Neustart, bevor die Datenbank geöffnet wird.
+    /// </summary>
+    private void MoveDataDir_Click(object sender, RoutedEventArgs e)
+    {
+        const string title = "Datenordner verschieben";
+        var current = Path.GetFullPath(App.Db.DataDir).TrimEnd('\\');
+        var oldProject = Path.GetDirectoryName(current) ?? current;
+        var dlg = new Microsoft.Win32.OpenFolderDialog
+        {
+            Title = Loc.T("Neuen Ort für den Projektordner wählen (darin entstehen Data, Rechnungen, Manuals …)"),
+            InitialDirectory = Path.GetDirectoryName(oldProject) ?? "",
+        };
+        if (dlg.ShowDialog() != true) return;
+        var targetProject = Path.GetFullPath(dlg.FolderName).TrimEnd('\\');
+        var newData = DataMove.NewDataDir(current, targetProject);
+
+        if (string.Equals(targetProject, oldProject, StringComparison.OrdinalIgnoreCase) ||
+            DataMove.IsInside(targetProject, current) ||
+            DataMove.CompanionFolders.Any(n => DataMove.IsInside(targetProject, Path.Combine(oldProject, n))))
+        {
+            Dlg.Show("Das Ziel darf nicht der bisherige Ordner sein und nicht darin liegen.", title, MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        if (File.Exists(Path.Combine(newData, Data.Database.DbFileName)))
+        {
+            Dlg.Show(Loc.F("Im Ziel liegt bereits eine Inventar-Datenbank:\n{0}\n\nUm diese zu nutzen oder zu überschreiben, „Datenordner ändern …“ verwenden.", newData),
+                title, MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        var folders = new List<string> { Path.GetFileName(current) };
+        folders.AddRange(DataMove.CompanionFolders.Where(n => Directory.Exists(Path.Combine(oldProject, n))));
+        if (Dlg.Show(
+                Loc.F("Der Datenordner wird samt Inhalt verschoben:\n\nvon  {0}\nnach  {1}\n\nMit verschoben werden: {2}\n\n" +
+                      "Dateien, die am Ziel schon liegen, werden nicht überschrieben. Die App startet neu und verschiebt die Daten, " +
+                      "bevor sie das Inventar öffnet. Auf einem zweiten Rechner danach unter „Datenordner ändern …“ den neuen Ordner wählen.\n\nFortfahren?",
+                    oldProject, targetProject, string.Join(", ", folders)),
+                title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        try { BackupService.Create("vor-umzug"); } catch { }
+        DataMove.Schedule(current, targetProject);
+        App.SkipAutoBackup = true;   // beim Beenden nichts mehr in den alten Ordner schreiben
+        DataLocation.Restart();
+    }
+
     private void SwitchTo(string target)
     {
         const string title = "Datenordner ändern";
@@ -435,12 +480,16 @@ public partial class SettingsView : UserControl
             bool openElsewhere = lockInfo != null && !lockInfo.IsThisMachine && !lockInfo.IsStale;
             string lockNote = openElsewhere ? "\n\n" + Loc.F("Hinweis: Das Inventar ist gerade auf „{0}“ geöffnet.", lockInfo.Machine) : "";
             // ab 1.40.2: vorhandene Daten nutzen oder mit dem aktuellen Inventar überschreiben
+            // ab 1.40.3: nur Demo-Daten im Ziel? Dann ausdrücklich darauf hinweisen und „Überschreiben“ vorschlagen
+            bool demoOnly = Data.Database.IsDemoOnly(targetDb);
             var choice = Dlg.Show(
-                Loc.F("In diesem Ordner liegen bereits Daten – ein Inventar mit {0} Geräten:\n\n{1}", n, target) + lockNote + "\n\n" +
+                (demoOnly
+                    ? Loc.F("In diesem Ordner liegen nur die Demo-Daten ({0} Geräte):\n\n{1}\n\nUm dein Inventar dorthin zu übernehmen, „Nein“ (überschreiben) wählen.", n, target)
+                    : Loc.F("In diesem Ordner liegen bereits Daten – ein Inventar mit {0} Geräten:\n\n{1}", n, target)) + lockNote + "\n\n" +
                 Loc.T("Ja = die vorhandenen Daten nutzen (das aktuelle Inventar wird nicht übernommen, bleibt aber im bisherigen Ordner erhalten)\n" +
                       "Nein = die vorhandenen Daten mit dem aktuellen Inventar überschreiben\n" +
                       "Abbrechen = nichts ändern") + "\n\n" + Loc.T("Die App startet danach neu."),
-                title, MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Cancel);
+                title, MessageBoxButton.YesNoCancel, MessageBoxImage.Question, demoOnly ? MessageBoxResult.No : MessageBoxResult.Cancel);
             if (choice == MessageBoxResult.Yes)
             {
                 DataLocation.Set(target);
