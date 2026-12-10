@@ -195,19 +195,12 @@ public partial class App : Application
                 return dir;
             }
             var r = Dlg.Show(
-                Loc.F("Im Datenordner liegt keine Inventar-Datenbank (inventar.db):
-{0}
-
-" +
+                Loc.F("Im Datenordner liegt keine Inventar-Datenbank (inventar.db):\n{0}\n\n" +
                       "Dort liegen aber schon Daten (z. B. Sicherungen, Bilder oder Ablageordner). Wurde der Datenordner verschoben " +
                       "oder ist der Umzug bzw. die Synchronisation noch nicht fertig, dann Abbrechen wählen, die Datenbank " +
-                      "dorthin kopieren und die App neu starten.
-
-" +
-                      "Ja = Ordner mit der Datenbank auswählen …
-" +
-                      "Nein = hier ein neues, leeres Inventar anlegen
-" +
+                      "dorthin kopieren und die App neu starten.\n\n" +
+                      "Ja = Ordner mit der Datenbank auswählen …\n" +
+                      "Nein = hier ein neues, leeres Inventar anlegen\n" +
                       "Abbrechen = App beenden", dir),
                 "StudioInventory – Datenordner", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel);
             if (r == MessageBoxResult.No) { _seedDemo = false; return dir; }
