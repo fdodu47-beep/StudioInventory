@@ -111,6 +111,7 @@
                     <TextBlock x:Name="ConflictText" TextWrapping="Wrap" Margin="0,0,0,12" Foreground="{DynamicResource WarningBrush}" Visibility="Collapsed" />
                     <WrapPanel Orientation="Horizontal" Margin="0,0,0,12">
                         <Button Style="{StaticResource PrimaryButton}" Tag="&#xE8DE;" Content="Datenordner ändern …" Click="ChangeDataDir_Click" />
+                        <Button Style="{StaticResource SecondaryButton}" Tag="&#xE8DE;" Content="Datenordner verschieben …" Margin="12,0,0,0" Click="MoveDataDir_Click" />
                         <Button x:Name="ResetDataDirButton" Style="{StaticResource SecondaryButton}" Tag="&#xE777;" Content="Zurück zum lokalen Standardordner" Margin="12,0,0,0" Click="ResetDataDir_Click" />
                     </WrapPanel>
                     <StackPanel Orientation="Horizontal">

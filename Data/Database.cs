@@ -21,7 +21,8 @@ public partial class Database
     public const string DbFileName = "inventar.db";
     private static string _root = "";
 
-    public Database(string dataDir)
+    /// <param name="seedDemo">false: neue Datenbank ohne Demo-Daten anlegen (ab 1.40.3).</param>
+    public Database(string dataDir, bool seedDemo = true)
     {
         DataDir = Path.GetFullPath(dataDir);
         _root = DataDir;
@@ -34,6 +35,7 @@ public partial class Database
         // Ohne Connection-Pool: die Datei wird nach jeder Abfrage freigegeben (wichtig für die Synchronisation).
         _cs = new SqliteConnectionStringBuilder { DataSource = DbPath, Pooling = false }.ToString();
         EnsureSchema();
+        if (!seedDemo && GetMeta("seeded") != "1") SetMeta("seeded", "1");
         SeedData.SeedIfEmpty(this);
     }
 
@@ -1187,6 +1189,24 @@ VALUES($dev,$t,$n,$l,$sd,$sp,$td,$tp,$m,$no)",
             return Convert.ToInt32(cmd.ExecuteScalar(), CultureInfo.InvariantCulture);
         }
         catch { return -1; }
+    }
+
+    /// <summary>Enthält die Inventar-Datei nur die Demo-Geräte (oder gar keine)? Bei Lesefehler false.</summary>
+    public static bool IsDemoOnly(string dbFile)
+    {
+        try
+        {
+            using var c = new SqliteConnection(new SqliteConnectionStringBuilder
+                { DataSource = dbFile, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
+            c.Open();
+            using var cmd = c.CreateCommand();
+            cmd.CommandText = "SELECT name FROM devices";
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+                if (!SeedData.DemoNames.Contains(r.IsDBNull(0) ? "" : r.GetString(0), StringComparer.OrdinalIgnoreCase)) return false;
+            return true;
+        }
+        catch { return false; }
     }
 
     /// <summary>Kopiert Datenbank, Bilder und Dokumente in einen neuen Datenordner.

@@ -204,7 +204,7 @@ Oben stehen Links zu allen Abschnitten; beim Scrollen bleibt eine Leiste mit den
 - **Sprache und „Datum & Zahlen“:** wirken sofort, ohne Neustart (siehe „Sprache & Übersetzungen“).
 - **Ablageordner:** Speicherorte der sieben Ordner ändern.
 - **Shops:** eigene Shops mit Such-Adresse eintragen, Favoriten wählen und den Datenabruf testen.
-- **Daten & Sicherung:** Datenordner wählen (liegen im neuen Ordner schon Daten, fragt das Programm, ob es sie **nutzen** oder mit dem aktuellen Inventar **überschreiben** soll – vor dem Überschreiben wird die vorhandene Datenbank im Unterordner Backups des Zielordners gesichert), Sicherungen anzeigen und wiederherstellen, Anzahl der Sicherungen festlegen, „Datenqualität prüfen …“.
+- **Daten & Sicherung:** Datenordner wählen (liegen im neuen Ordner schon Daten, fragt das Programm, ob es sie **nutzen** oder mit dem aktuellen Inventar **überschreiben** soll – vor dem Überschreiben wird die vorhandene Datenbank im Unterordner Backups des Zielordners gesichert), **Datenordner verschieben** (Datenordner und Ablageordner samt Inhalt an einen beliebigen Ort umziehen; der Umzug läuft beim Neustart, vorhandene Dateien am Ziel werden nie überschrieben), Sicherungen anzeigen und wiederherstellen, Anzahl der Sicherungen festlegen, „Datenqualität prüfen …“.
 - **Ablageordner:** Zeigt ein Ablageordner noch auf einen alten oder nicht mehr vorhandenen Ort (z. B. nach dem Verschieben des Projektordners), stellt das Programm ihn beim Start auf den Standard zurück; bewusst gewählte, vorhandene Ordner bleiben.
 - **Zweites Sicherungsziel:** zusätzliche Kopie auf einer externen Platte (siehe „Daten, Synchronisation & Sicherung“).
 - **Preisalarm:** automatische Prüfung, Quellen und Zubehör-Grenze (siehe „Preisalarm“ unter Wishlist).
